@@ -46,6 +46,7 @@ Mistakes of the old site that must not return:
 8. Content first. The scene never blocks LCP and never causes layout shift (reserve its box).
 9. The primary navigation is a normal, visible, keyboard-accessible nav made of real `<a>` links. Clickable stops inside the scene are an extra, never the only way.
 10. Portrait mobile is designed first, not adapted later.
+11. Desktop carries equal weight (Andreas, 2026-11-17). It must look genuinely excellent on wide screens (1440 px and up, checked at 1920 too), using the extra width on purpose: composition, landscape, type scale. Never a stretched or boxed phone layout. A design is not done until both phone and desktop are judged good.
 
 ## 3. Architecture (settled)
 
@@ -61,7 +62,7 @@ Mistakes of the old site that must not return:
 - Photoreal landscape graded into ONE dominant hue, so photos, renders and UI read as one world. Palette defined once as OKLCH tokens: one hue, steps in lightness and chroma.
 - One accent is allowed, reserved for light sources and the primary action (tail lights, headlights, the main CTA, focus ring). Without it a single-hue UI cannot show what is clickable. Hue and accent are open decisions (section 12).
 - Cinematic light: one strong key light, atmospheric haze in the palette hue that increases with distance, subtle film grain, vignette. Depth comes from 5 to 6 layers, not from effects.
-- Interface: confident, minimal, generous spacing, editorial type. One display face plus one text face, both self-hosted variable fonts, subset, `font-display: swap`. Premium, not noisy.
+- Interface: confident, minimal, generous spacing, editorial type. One display face plus one text face, both self-hosted variable fonts, subset, `font-display: swap`. Premium, not noisy. Never a monospace font, not even for numbers or labels (Andreas); use the text face's tabular figures.
 - Contrast: every text/background pair meets WCAG AA (4.5:1 body, 3:1 large). Compute it, do not eyeball it. Text never sits directly on the photo without a scrim or solid surface.
 
 ### Craft details that make it feel alive (build after the baseline works, cheapest first)
@@ -156,7 +157,7 @@ Starting targets, on a mid-range Android over throttled 4G. Adjust only with mea
 
 ### 10.2 Engineering
 - Plan, then one vertical slice, then verify, then commit. Small commits with clear messages. Never mix a refactor with a feature.
-- After every change that affects the UI: run it, open it in the browser tooling at 360x800, 390x844 and 1440x900, and look at the screenshot yourself before reporting.
+- After every change that affects the UI: run it, open it in the browser tooling at 360x800, 390x844, 1440x900 and 1920x1080, and look at the screenshot yourself before reporting.
 - After every change that affects the stage: check frame times with the performance tooling, with 4x CPU throttling, and test interruption by clicking a second stop mid-drive.
 - Check the three fallback paths every milestone: JS disabled, reduced motion, motion toggle off.
 - Debugging: reproduce first, form one hypothesis, test it, then fix the cause. Do not stack speculative fixes.
@@ -206,9 +207,9 @@ Do them in order. Do not start the next one before the exit criteria are met and
 
 ## 12. Open decisions (ask Andreas, never decide alone)
 
-- Dominant hue and the accent color. Note the existing brand uses deep navy with a peach accent; one of the three proposals should start from that so the site still feels like him.
+- Dominant hue and the accent color. Note the existing brand uses deep navy with a peach accent; one of the three proposals should start from that so the site still feels like him. DECIDED 2026-11-17: "Den" (main Den, secondary Mist, accent Gloed), text face Instrument Sans with Syne for display; see `DECISIONS.md`.
 - Stage proportions on mobile and desktop, after the motion spike.
-- Car: which car, and confirmation of composited sprites after the visual spike. Real-time 3D only if sprites fail.
+- Car: which car, and confirmation of composited sprites after the visual spike. Real-time 3D only if sprites fail. Car DECIDED 2026-11-17: debadged Volvo V60 (CC BY, see `ASSETS.md`); sprite confirmation still open.
 - Whether Tier 2 is attempted at all, and for which stop.
 - Which 3 to 4 cases besides Binderbase. Needed per case: four sentences (problem, role, tech, result), real numbers with a source, screenshots or screen recordings, and for client work written permission.
 - Hosting, contact approach (form endpoint or mailto), and whether analytics are wanted.

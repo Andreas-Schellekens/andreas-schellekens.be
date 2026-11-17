@@ -17,7 +17,20 @@ Log of choices and why. Newest first. Each research entry lists its sources so t
 ### Type
 - No monospace font anywhere, also not for numbers or labels (Andreas). Numbers use the text face's tabular figures (`tabular-nums`). The dev-only perf HUD switched from `font-mono` to `tabular-nums`. In M3, `--font-*: initial` in `@theme` removes Tailwind's mono stack so it cannot come back by accident.
 - Display: Syne (variable, weight 400 to 800, OFL on Google Fonts). It comes from the current brand; revisit when Andreas redoes the logo and brand.
-- Text face: proposed Instrument Sans, shown next to IBM Plex Sans and Hanken Grotesk on the Den home page at 390 px. Pending Andreas. All three are OFL on Google Fonts; verify the licence and the variable build again at install time and self-host them (subset, `font-display: swap`) in M3.
+- Text face: Instrument Sans (Andreas picked it from a comparison with IBM Plex Sans and Hanken Grotesk on the Den home page). OFL on Google Fonts; verify the licence and the variable build again at install time and self-host it (subset, `font-display: swap`) in M3.
+
+### Desktop and the stage presentation (Andreas)
+- Desktop carries equal weight with phone; added to CLAUDE.md as hard UX rule 11, and 1920x1080 joins the screenshot viewports in 10.2.
+- The M2 review looked like a window: a framed picture strip between header and content. Andreas would prefer a seamless page where the landscape flows into the site, but the window stays a valid option. Next: real variants side by side (window, seamless band, full-bleed Home) at 1920, 1440, 390 and 360, then his pick. Stage proportions were already an open section 12 item.
+- The car in the scene: Andreas said to continue with the plan without commenting on the car. Recorded as not yet explicitly confirmed.
+- Variants built on the real Den render with real UI (Instrument Sans, Syne), at 1920x1080, 1440x900, 390x844 and 360x800; images in `art/renders/home/variants/` (not in git):
+  - A, window: header, then the landscape as a framed band, then content.
+  - B, seamless band: the header floats on the sky, the sky starts exactly at Mist so the top edge disappears, the ground fades into Mist at the bottom, content continues on Mist.
+  - C, full screen (Home only, as CLAUDE.md section 3 allows): the hero text sits in the sky, which is a CSS gradient on the Mist token and not photo, so text stays on a solid surface; the landscape fills the lower 60% and fades into the page.
+  - Recommendation: C on Home, B on the other stops. Both use the same seamless sky and fade, and the landscape band keeps the same size; only where the page heading sits changes (above the landscape on Home, below it elsewhere). Cost: the persistent stage moves vertically between Home and the other stops, which needs a transform-based move during navigation. Pending Andreas.
+- For a seamless top the grade must not touch the sky: `composite.mjs` now grades the layers on a transparent canvas and draws them over an untouched sky gradient (top pixel checked: exactly Mist, 238 245 243).
+- At 360 px the wordmark at 0.12em tracking plus the motion pill overflow by 19 px. M3 header rule: below 380 px use 0.06em tracking and a tighter pill (checked: no overflow).
+- Still to do for C and B to be sharp on 2x screens: render the stage at about 1300 px tall (currently 500 px, upscaled), and frame the camera with more ground under the road so the fade into Mist does not eat into the verge.
 
 ## 2026-11-17: Andreas's calls after M1, and the M2 tooling check
 

@@ -29,7 +29,7 @@ const HORIZON = 0.625; // horizon height from the top, as a fraction (camera shi
 // Three variants within green (Andreas leaned to green, CLAUDE.md 10.3: judge on the render).
 const GRADES = {
 	mist: { dark: '#1D2722', light: '#EEF2EC', sky: '#C9D3CB', haze: '#DCE3DC', strength: 0.35 },
-	den: { dark: '#0E1D19', light: '#E2ECE8', sky: '#B7C9C3', haze: '#CCDBD6', strength: 0.4 },
+	den: { dark: '#0E1D19', light: '#E2ECE8', sky: '#EEF5F3', skyHorizon: '#DAE6E1', haze: '#CCDBD6', strength: 0.4 },
 	mos: { dark: '#20251A', light: '#EFF0E3', sky: '#D1D5C2', haze: '#DFE1D1', strength: 0.35 }
 };
 
@@ -57,11 +57,12 @@ const results = await page.evaluate(
 			c.width = W;
 			c.height = H;
 			const ctx = c.getContext('2d');
-			const sky = ctx.createLinearGradient(0, 0, 0, H * HORIZON);
-			sky.addColorStop(0, p.sky);
-			sky.addColorStop(1, p.light);
-			ctx.fillStyle = sky;
-			ctx.fillRect(0, 0, W, H);
+			// Layers first, on a transparent canvas, so the grade never touches the sky:
+			// the sky stays exactly on its tokens and can meet the page background without a seam.
+			const scene = document.createElement('canvas');
+			scene.width = W;
+			scene.height = H;
+			const sc = scene.getContext('2d');
 			for (const [n, d] of LAYERS) {
 				const l = document.createElement('canvas');
 				l.width = W;
@@ -72,21 +73,28 @@ const results = await page.evaluate(
 				lc.globalAlpha = 1 - Math.exp(-d / HAZE_K);
 				lc.fillStyle = p.haze;
 				lc.fillRect(0, 0, W, H);
-				ctx.drawImage(l, 0, 0);
+				sc.drawImage(l, 0, 0);
 			}
 			// Shared grade: map luminance onto the palette ramp, blend with the original.
-			const id = ctx.getImageData(0, 0, W, H);
+			const id = sc.getImageData(0, 0, W, H);
 			const a = hex(p.dark);
 			const b = hex(p.light);
 			const px = id.data;
 			for (let i = 0; i < px.length; i += 4) {
+				if (px[i + 3] === 0) continue;
 				const lum = (0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]) / 255;
 				for (let k = 0; k < 3; k++) {
 					const target = a[k] + (b[k] - a[k]) * lum;
 					px[i + k] = px[i + k] + (target - px[i + k]) * p.strength;
 				}
 			}
-			ctx.putImageData(id, 0, 0);
+			sc.putImageData(id, 0, 0);
+			const sky = ctx.createLinearGradient(0, 0, 0, H * HORIZON);
+			sky.addColorStop(0, p.sky);
+			sky.addColorStop(1, p.skyHorizon ?? p.light);
+			ctx.fillStyle = sky;
+			ctx.fillRect(0, 0, W, H);
+			ctx.drawImage(scene, 0, 0);
 			out[`composite_${g}`] = c.toDataURL('image/png');
 			for (const [name, { aspect, anchor }] of Object.entries(CROPS)) {
 				const cw = Math.round(H * aspect);
