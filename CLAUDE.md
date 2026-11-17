@@ -208,8 +208,8 @@ Do them in order. Do not start the next one before the exit criteria are met and
 ## 12. Open decisions (ask Andreas, never decide alone)
 
 - Dominant hue and the accent color. Note the existing brand uses deep navy with a peach accent; one of the three proposals should start from that so the site still feels like him. DECIDED 2026-11-17: "Den" (main Den, secondary Mist, accent Gloed), text face Instrument Sans with Syne for display; see `DECISIONS.md`.
-- Stage proportions on mobile and desktop, after the motion spike.
-- Car: which car, and confirmation of composited sprites after the visual spike. Real-time 3D only if sprites fail. Car DECIDED 2026-11-17: debadged Volvo V60 (CC BY, see `ASSETS.md`); sprite confirmation still open.
+- Stage proportions on mobile and desktop, after the motion spike. DECIDED 2026-11-17: presentation C on Home (hero above a landscape frame, one screen tall), the seamless band B on the other stops; see `DECISIONS.md`.
+- Car: which car, and confirmation of composited sprites after the visual spike. Real-time 3D only if sprites fail. DECIDED 2026-11-17: debadged Volvo V60 (CC BY, see `ASSETS.md`), composited render passes confirmed by Andreas.
 - Whether Tier 2 is attempted at all, and for which stop.
 - Which 3 to 4 cases besides Binderbase. Needed per case: four sentences (problem, role, tech, result), real numbers with a source, screenshots or screen recordings, and for client work written permission.
 - Hosting, contact approach (form endpoint or mailto), and whether analytics are wanted.

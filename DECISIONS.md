@@ -2,6 +2,35 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-17: Presentation C picked, car approved, M2 closed
+
+### Calls by Andreas
+- Presentation: "Ontwerp C is prachtig, hier gaan we mee verder." C (full screen) on Home. Assumption, stated in the report: the other stops use B (the seamless band). That was the recommendation he answered, and CLAUDE.md section 3 allows full screen only on Home. If he wants C on every stop, section 3 changes first.
+- Car: "de auto ziet er ook echt goed uit". The Volvo as a composited render passes the visual spike; no real-time 3D.
+- With hue, accent and the car confirmed, the M2 exit criteria in CLAUDE.md section 11 are met. Weight and LCP with real imagery were promised for M2 in the M0 plan; they are measured as the first step of the stage integration below and logged in `PERF.md`.
+
+### Stage geometry for C and B (derived from the variants)
+- One stage frame, the same size on every stop: the landscape frame is 60svh tall on desktop and 42svh on phones (the variants used 40 and 44 on phones; one value avoids resizing the stage between stops). Its sky is a CSS gradient that starts exactly at Mist, so the frame has no visible top edge, and the ground fades into Mist at the bottom.
+- Home: header, hero (eyebrow, h1, lead, actions), then the frame, at least one viewport tall on desktop. Other stops: the header floats on the frame's sky and the page content starts under the frame.
+- The stage stays in the root layout. Only the hero above it differs per stop, so the frame moves down or up by the hero's height when navigating between Home and another stop. That move is animated with a transform (FLIP: measure before and after, then animate from the old offset to zero), together with the content under the frame, so new content is never covered by the moving frame. Motion off: no move animation.
+
+### Stage with real art (built the same day)
+- New frame, set by `art/scripts/stage_frame.py` (idempotent, run headless with `blender -b`): 84.9 mm lens, road 12% above the frame bottom so the fade into Mist stops short of it, about 20% clear sky above the ridge so the header sits on sky on the band stops, and 4.6 frame heights wide at 1300 px tall. The car is now 0.41 frame heights long (was 0.44). Ground grids were widened to cover the wider frame, the near verge reaches the frame bottom, and the front strips draw no ground of their own (transparent material, so it casts no shadow). A ground plate under the road layer fills a hairline gap between asphalt and verge that rendered at alpha 0.85 to 0.97.
+- Transit loop solved by tiling the stop's own layers instead of rendering separate tiles: every layer is a seamless 4H tile. `art/scripts/export_stage.mjs` blends the 0.6H overlap with a minimum-error vertical cut and a short feather; the centre-line dash period (11.8 m) divides the tile width at the line's depth, so dashes line up across the wrap. Checked by putting the end and start of every tile side by side: no visible seam.
+- Every stop shares the Home renders until M4 renders the others, and all skies are the Home morning sky for now. The morning-to-dusk progression comes back with the per-stop renders. Stops are told apart by a place-name sign beside the road (placeholder landmark: Mist plate, Den post, real-world size, just ahead of the parked car) and by the page content.
+- Slices one frame height wide (the 2048 px rule), cropped to the layer's visible rows, in AVIF and WebP, 1x and a high-density copy, content-hashed in `static/stage/<stop>/`, plus a typed manifest in `src/lib/stage/art/<stop>.ts`. Phones get the 1x copy whatever their DPR (the frame is about 650 device px tall there); desktop screens from 1.5 dppx get the high-density copy. Weight decisions and numbers are in `PERF.md`.
+- Car: one composited sprite (body, wheels and contact shadow from the car pass). Wheel rotation is gone until wheel sprites exist (craft pass); body pitch and turning still work on the whole sprite.
+- Car anchor 55% on desktop (was 40%), 50% on phones: under a left-aligned hero the car belongs in the right half, as in variant C.
+- Header and route nav as in the variants: one row on desktop inside the 1440 px column, wordmark and toggle above a 4-column route on phones. One `<nav>` element at all sizes. The motion toggle moved from the stage corner into the header.
+- Den tokens, Instrument Sans and Syne are in `src/app.css` (`--color-*: initial`, `--font-*: initial`, so no Tailwind palette or mono stack is left). One `--stage-h` variable (42svh, 60svh from 48rem) drives the stage, the tuck under the header and the hero height.
+- Spike switch `?band` removed: the stage proportions are decided.
+- `art/scripts/review.mjs` and `art/scripts/variants.mjs` removed: the hue and the presentation are decided, and both scripts read crops that `composite.mjs` no longer writes. They remain in git history (commit `66e8cd9`).
+- Smoke tests changed in two places: the layout-shift test now ignores shifts with `hadRecentInput` (as CLS does), because leaving Home removes the hero right after the click; the scroll-out-of-view test starts on a band stop, because the Home page is too short at 390x500 to scroll the frame away.
+
+### Dependencies added (all dev; nothing ships to the browser except the font files)
+- `sharp` 0.35.5, Apache-2.0, released 2026-09-27: encodes the stage images in `export_stage.mjs`. Replaces nothing (the composite step used Playwright canvas only).
+- `@fontsource-variable/instrument-sans` 5.3.0, OFL-1.1, released 2026-07-19: self-hosted text face (latin file 30 KB). Replaces the Google Fonts link used in the review pages.
+- `@fontsource-variable/syne` 5.3.0, OFL-1.1, released 2026-07-19: self-hosted display face (latin file 35 KB).
 ## 2026-11-17: Colour system and type
 
 ### Colour (decided by Andreas: the "den" grade, as three colours)

@@ -2,6 +2,46 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-17: real Home art in the stage, presentation C and B
+
+Environment as in M1 below. Build served by `vite preview`. Reproduce: `npm run build`, `npx vite preview --port 4175`, then `npm run first-view -- http://localhost:4175 /nl` and `npm run capture`.
+
+### First view (Home, `/nl`; `/nl/over-mij` gives the same numbers)
+
+Phones throttled like Lighthouse mobile (150 ms RTT, 1.6 Mbit/s, 4x CPU); desktop not throttled. "First view" is every response that started before the load event.
+
+| Viewport (DPR) | Images, first view | Images loaded after load (for the drive) | LCP | LCP element | Budget (images) |
+|---|---|---|---|---|---|
+| 360×800 (3) | 190 KB, 11 files | 280 KB | 1468 ms | front layer slice | 350 KB |
+| 390×844 (3) | 190 KB, 11 files | 280 KB | 1292 ms | front layer slice | 350 KB |
+| 1440×900 (2) | 617 KB, 21 files | none | 88 ms (no throttling) | front layer slice | 700 KB |
+| 1920×1080 (1) | 470 KB, 21 files | none | 116 ms (no throttling) | front layer slice | 700 KB |
+
+Same for every viewport: fonts 63 KB (two variable latin files), initial JS 47.3 KB gzip (`npm run size`, budget 70 KB), CSS 5.7 KB gzip.
+
+How the image weight got there (2x desktop started at 1.36 MB):
+- Rows of a layer that nearer layers always cover, whatever the parallax offset, are not exported (the ridge keeps 216 of 550 rows).
+- AVIF with 4:2:0 chroma; quality 50 for 1x and 32 for 2x (artefacts are half as big on a 2x screen; checked side by side at 1:1).
+- Ridge and hills ship one density (they are soft with haze); the tree layer's high-density copy is 1.5x.
+- Portrait phones (aspect up to 4:7) skip the two slices per layer they cannot see when parked until the load event (blank `<source>`, removed after load). Native `loading="lazy"` was tried first and failed both ways: phones loaded the clipped slices anyway and desktop held back visible slices until after load.
+
+Decoded image memory, all slices of all layers: about 14 MB at 1x and about 38 MB at 2x (width × height × 4 bytes). The second copy of each tile uses the same URLs and the same decoded image.
+
+### Drive frame times, 10 drives per viewport (3 interrupted), 4x CPU
+
+| Viewport (DPR) | Mean fps | Lowest drive fps | p95 interval | Max interval | Frames > 32 ms | Slowest interaction |
+|---|---|---|---|---|---|---|
+| 360×800 (3) | 60.1 | 59.94 | 16.8 ms | 33.4 ms | 2 | 32 ms |
+| 390×844 (3) | 60.0 | 59.56 | 16.8 ms | 33.4 ms | 2 | 24 ms |
+| 1440×900 (1.5) | 60.1 | 60.06 | 16.8 ms | 33.4 ms | 1 | 40 ms |
+| 1920×1080 (1) | 60.1 | 59.96 | 16.8 ms | 33.4 ms | 1 | 56 ms |
+
+Same pattern as M1: the frames over 32 ms fall right after a click, when the new page renders.
+
+### Not measured yet
+- **Compositor and raster cost of the real images.** Headless Chromium runs frames at a synthetic 60 Hz, so the GPU work of moving 40 image slices does not show in these numbers. This needs the phone run (and a desktop trace with the GPU), and it is the main open performance risk of the image stage.
+- **Real phone, Lighthouse, screen reader.** Still open from M1.
+
 ## 2026-11-17: M1 motion spike, placeholder art (commit `adfc9c4` + HUD fallback)
 
 Environment: laptop with Ryzen 7 8845HS, RTX 4060 Laptop, 31 GB RAM, Windows 11. Playwright 1.65.1 with Chromium headless shell 159.0.8154.6. CPU throttled 4x via the DevTools protocol. Preset `b`, mode `turn`. Reproduce with `npm run capture` (writes `captures/`).
