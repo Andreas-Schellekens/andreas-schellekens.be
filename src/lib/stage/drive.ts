@@ -1,4 +1,4 @@
-import { STOPS, stopIndex, type StopId } from '#lib/stops';
+import { STOPS, stopIndex, type StopId } from '#lib/stops.ts';
 
 /**
  * Drive model for the stage. Pure TypeScript, no DOM.

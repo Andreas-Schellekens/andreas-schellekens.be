@@ -1,0 +1,243 @@
+import { STOPS, type StopId } from '#lib/stops.ts';
+import { Drive, PRESETS, type Placement, type View } from './drive';
+import { createLoop } from './loop';
+import { FrameRecorder, type DriveStats } from './perf';
+import { LAYERS, SCENE_LAYERS } from './scene';
+import type { Variants } from './variants';
+
+export interface StageElements {
+	root: HTMLElement;
+	car: HTMLElement;
+	body: HTMLElement;
+	wheels: HTMLElement[];
+	/** One tile element per entry in LAYERS, same order. */
+	tiles: HTMLElement[];
+	skies: Record<StopId, HTMLElement>;
+}
+
+/** A stop's scenery element in one layer. */
+export interface SceneEntry {
+	el: HTMLElement;
+	factor: number;
+}
+
+export interface StageCallbacks {
+	/** Called when the set of placed stops changes (rare, never per frame). */
+	placements(placements: Placement[]): void;
+	/** Called when a drive comes to rest, with its frame statistics. */
+	driveEnd(stats: DriveStats): void;
+}
+
+const SKY_SMOOTHING = 0.25;
+const FADE_MS = 180;
+const VIEW_MARGIN = 0.05;
+const TWO_PI = Math.PI * 2;
+
+/**
+ * Connects the drive model to the stage DOM. Writes only `transform` and `opacity`,
+ * and runs its animation loop only while something moves.
+ */
+export class StageController {
+	readonly drive: Drive;
+	/** Animation frames run since load. Zero after a direct landing. */
+	frames = 0;
+
+	private els: StageElements;
+	private scenes: Map<number, SceneEntry[]>;
+	private callbacks: StageCallbacks;
+	private loop = createLoop((dt, now) => this.tick(dt, now));
+	private recorder = new FrameRecorder();
+	private sky: Record<StopId, number>;
+	private height = 1;
+	private width = 1;
+	private anchor = 0;
+	private motion: boolean;
+	private onScreen = true;
+	private fadeTimer: ReturnType<typeof setTimeout> | undefined;
+	private resizeObserver: ResizeObserver;
+	private intersectionObserver: IntersectionObserver;
+	private onVisibility = () => this.updateVisibility();
+
+	constructor(
+		els: StageElements,
+		scenes: Map<number, SceneEntry[]>,
+		stop: StopId,
+		variants: Variants,
+		motion: boolean,
+		callbacks: StageCallbacks
+	) {
+		this.els = els;
+		this.scenes = scenes;
+		this.callbacks = callbacks;
+		this.motion = motion;
+		this.drive = new Drive(stop, PRESETS[variants.preset], variants.mode, SCENE_LAYERS);
+		this.sky = this.drive.stopWeights();
+
+		this.resizeObserver = new ResizeObserver(() => {
+			this.measure();
+			if (!this.loop.running) this.render();
+		});
+		this.resizeObserver.observe(els.root);
+		this.intersectionObserver = new IntersectionObserver(([entry]) => {
+			this.onScreen = entry.isIntersecting;
+			this.updateVisibility();
+		});
+		this.intersectionObserver.observe(els.root);
+		document.addEventListener('visibilitychange', this.onVisibility);
+		this.measure();
+	}
+
+	get running(): boolean {
+		return this.loop.running;
+	}
+
+	driveTo(stop: StopId): void {
+		if (!this.motion) {
+			if (this.drive.arriveAt(stop)) this.fadeSwap();
+			return;
+		}
+		if (!this.drive.driveTo(stop, this.view())) return;
+		this.publish();
+		if (!this.visible) {
+			this.finishNow();
+			return;
+		}
+		if (!this.recorder.recording) this.recorder.start(performance.now());
+		this.loop.start();
+	}
+
+	setMotion(enabled: boolean): void {
+		this.motion = enabled;
+		if (!enabled) this.finishNow();
+	}
+
+	/** Positions a scene element the moment it is added, so it never shows at the wrong place for a frame. */
+	placeScene(id: number, entry: SceneEntry): void {
+		const placement = this.drive.placements.find((p) => p.id === id);
+		if (!placement) return;
+		entry.el.style.transform = this.sceneTransform(placement, entry.factor);
+		const fadingIn = !this.motion && id === this.drive.targetId && this.drive.placements.length > 1;
+		if (fadingIn) {
+			entry.el.style.opacity = '0';
+			requestAnimationFrame(() => requestAnimationFrame(() => (entry.el.style.opacity = '1')));
+		}
+	}
+
+	destroy(): void {
+		this.loop.stop();
+		clearTimeout(this.fadeTimer);
+		this.resizeObserver.disconnect();
+		this.intersectionObserver.disconnect();
+		document.removeEventListener('visibilitychange', this.onVisibility);
+	}
+
+	private get visible(): boolean {
+		return this.onScreen && !document.hidden;
+	}
+
+	private updateVisibility(): void {
+		if (!this.visible && this.loop.running) this.finishNow();
+	}
+
+	private measure(): void {
+		const root = this.els.root;
+		this.height = root.clientHeight || 1;
+		this.width = root.clientWidth || 1;
+		const anchorPercent = parseFloat(getComputedStyle(root).getPropertyValue('--anchor')) || 50;
+		this.anchor = (anchorPercent / 100) * this.width;
+	}
+
+	private view(): View {
+		return {
+			left: this.anchor / this.height + VIEW_MARGIN,
+			right: (this.width - this.anchor) / this.height + VIEW_MARGIN
+		};
+	}
+
+	private publish(): void {
+		this.callbacks.placements([...this.drive.placements]);
+	}
+
+	/** Ends any motion at once: hidden tab, stage scrolled away, or motion switched off. */
+	private finishNow(): void {
+		this.loop.stop();
+		this.recorder.finish();
+		this.drive.snap();
+		this.drive.prune(this.view());
+		this.publish();
+		this.sky = this.drive.stopWeights();
+		this.render();
+	}
+
+	/** Motion off: the new stop fades in where the car stands, the old one fades out, under 200 ms. */
+	private fadeSwap(): void {
+		this.publish();
+		this.sky = this.drive.stopWeights();
+		this.render();
+		for (const p of this.drive.placements) {
+			if (p.id === this.drive.targetId) continue;
+			for (const entry of this.scenes.get(p.id) ?? []) entry.el.style.opacity = '0';
+		}
+		clearTimeout(this.fadeTimer);
+		this.fadeTimer = setTimeout(() => {
+			this.drive.keepOnlyTarget();
+			this.publish();
+		}, FADE_MS + 20);
+	}
+
+	private tick(dt: number, now: number): boolean {
+		const workStart = performance.now();
+		this.frames++;
+		this.drive.step(dt);
+		if (this.drive.prune(this.view())) this.publish();
+
+		const weights = this.drive.stopWeights();
+		const blend = 1 - Math.exp(-dt / SKY_SMOOTHING);
+		let skyDone = true;
+		for (const stop of STOPS) {
+			const next = this.sky[stop] + (weights[stop] - this.sky[stop]) * blend;
+			const close = Math.abs(weights[stop] - next) < 0.004;
+			this.sky[stop] = close ? weights[stop] : next;
+			skyDone &&= close;
+		}
+
+		this.render();
+		this.recorder.frame(now, performance.now() - workStart);
+
+		const done = this.drive.settled && skyDone;
+		if (done) {
+			const stats = this.recorder.finish();
+			if (stats) this.callbacks.driveEnd(stats);
+		}
+		return !done;
+	}
+
+	private sceneTransform(placement: Placement, factor: number): string {
+		const x = (placement.s - this.drive.camera) * factor * this.height;
+		return `translate3d(${x.toFixed(2)}px,0,0)`;
+	}
+
+	private render(): void {
+		const { drive, els, height } = this;
+		const camera = drive.camera;
+
+		LAYERS.forEach((layer, i) => {
+			const tileWidth = layer.tile * height;
+			const offset = (((camera * layer.factor * height) % tileWidth) + tileWidth) % tileWidth;
+			els.tiles[i].style.transform = `translate3d(${(-offset).toFixed(2)}px,0,0)`;
+		});
+
+		for (const placement of drive.placements) {
+			for (const entry of this.scenes.get(placement.id) ?? []) {
+				entry.el.style.transform = this.sceneTransform(placement, entry.factor);
+			}
+		}
+
+		els.car.style.transform = `translate3d(${(drive.lead * height).toFixed(2)}px,0,0)`;
+		els.body.style.transform = `scaleX(${drive.facing}) rotate(${(-drive.pitch).toFixed(3)}deg)`;
+		const wheel = `rotate(${(drive.wheelAngle % TWO_PI).toFixed(4)}rad)`;
+		for (const el of els.wheels) el.style.transform = wheel;
+
+		for (const stop of STOPS) els.skies[stop].style.opacity = this.sky[stop].toFixed(3);
+	}
+}

@@ -1,1 +1,33 @@
 @import 'tailwindcss';
+
+@custom-variant js (&:where(.js, .js *));
+@custom-variant motion-off (&:where([data-motion='off'], [data-motion='off'] *));
+
+/*
+ * Placeholder tokens for the motion spike. The real hue and accent are an open decision
+ * (CLAUDE.md section 12) and are picked after the visual spike.
+ */
+@theme {
+	--color-*: initial;
+	--color-ink: oklch(0.25 0.03 255);
+	--color-muted: oklch(0.45 0.03 255);
+	--color-line: oklch(0.86 0.015 255);
+	--color-paper: oklch(0.985 0.004 255);
+}
+
+@layer base {
+	body {
+		background: var(--color-paper);
+		color: var(--color-ink);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-ink);
+		outline-offset: 2px;
+	}
+
+	/* Headings get focus programmatically after navigation; they are not controls, so no ring. */
+	[tabindex='-1']:focus {
+		outline: none;
+	}
+}

@@ -1,9 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="nl">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<script>
+			// Runs before first paint: marks JS as available and applies the motion preference,
+			// so the stage and the toggle never flash in the wrong state.
+			(function () {
+				var root = document.documentElement;
+				root.classList.add('js');
+				try {
+					var stored = localStorage.getItem('motion');
+					var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+					if (stored === 'off' || (stored !== 'on' && reduce)) root.dataset.motion = 'off';
+				} catch (e) {}
+			})();
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
