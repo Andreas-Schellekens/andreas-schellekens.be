@@ -18,4 +18,4 @@ Status: milestone 1, motion spike with placeholder art.
 | `npm run capture` | Screenshots and frame-time measurements to `captures/` |
 | `npm run size` | Initial JS size of `/nl` after a build |
 
-Spike switches in the URL: `?drive=a|b|c` (soft, standard, snappy), `?dir=turn|forward`, `?band=35..55` (stage height in svh), `?perf` (measurement panel). They stick for the browser session.
+Spike switches in the URL: `?drive=a|b|c` (soft, standard, snappy), `?dir=turn|forward`, `?perf` (measurement panel). They stick for the browser session.

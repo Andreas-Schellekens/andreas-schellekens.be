@@ -1,10 +1,12 @@
 <script lang="ts">
 	import '../app.css';
+	import textFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+	import displayFont from '@fontsource-variable/syne/files/syne-latin-wght-normal.woff2?url';
 	import { fade } from 'svelte/transition';
-	import { afterNavigate } from '$app/navigation';
+	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { page } from '$app/state';
-	import MotionToggle from '#lib/components/MotionToggle.svelte';
-	import SiteNav from '#lib/components/SiteNav.svelte';
+	import HomeHero from '#lib/components/HomeHero.svelte';
+	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import PerfHud from '#lib/stage/PerfHud.svelte';
 	import Stage from '#lib/stage/Stage.svelte';
 	import { stageState } from '#lib/stage/state.svelte.ts';
@@ -15,11 +17,34 @@
 
 	const stop = $derived(stopFromPath(page.url.pathname));
 
+	/**
+	 * Home shows the hero above the stage, the other stops do not, so the stage and everything
+	 * under it move by the hero's height between Home and another stop. The layout changes at
+	 * once with the content; this animates only the visual move, with a transform (FLIP).
+	 */
+	let below = $state<HTMLElement>();
+	let topBefore: number | null = null;
+	const MOVE = { duration: 420, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' };
+
+	beforeNavigate(({ to, willUnload }) => {
+		topBefore = !willUnload && to && below ? below.getBoundingClientRect().top : null;
+	});
+
 	afterNavigate(({ type }) => {
 		if (type === 'enter') return;
-		document.querySelector<HTMLElement>('main h1')?.focus();
+		document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true });
+		if (topBefore === null || !below) return;
+		const delta = topBefore - below.getBoundingClientRect().top;
+		topBefore = null;
+		if (!stageState.motion || Math.abs(delta) < 1 || Math.abs(delta) > innerHeight) return;
+		below.animate([{ transform: `translateY(${delta}px)` }, { transform: 'none' }], MOVE);
 	});
 </script>
+
+<svelte:head>
+	<link rel="preload" as="font" type="font/woff2" href={textFont} crossorigin="anonymous" />
+	<link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin="anonymous" />
+</svelte:head>
 
 {#if stop}
 	<a
@@ -28,23 +53,26 @@
 	>
 		Naar de inhoud
 	</a>
-	<header class="flex h-14 items-center px-4 md:px-8">
-		<SiteNav locale="nl" current={stop} />
-	</header>
-	<div class="relative">
-		<Stage />
-		<div class="absolute top-3 right-3 md:top-4 md:right-8">
-			<MotionToggle />
-		</div>
-	</div>
+	<SiteHeader locale="nl" current={stop} />
 {/if}
 
-<main id="inhoud" class="mx-auto max-w-2xl px-4 pt-8 pb-24 md:px-8">
-	{#key page.url.pathname}
-		<div in:fade={{ duration: 150 }}>
-			{@render children()}
-		</div>
-	{/key}
+<main id="inhoud">
+	{#if stop === 'home'}
+		<HomeHero locale="nl" />
+	{/if}
+	<div bind:this={below}>
+		{#if stop}
+			<!-- The frame's top 14% is clear sky; it tucks under the header or the hero. -->
+			<div class="-mt-[calc(0.14*var(--stage-h))]">
+				<Stage />
+			</div>
+		{/if}
+		{#key page.url.pathname}
+			<div in:fade={{ duration: 150 }} class="mx-auto max-w-[1440px] px-5 pt-6 pb-24 md:px-12 md:pt-10">
+				{@render children()}
+			</div>
+		{/key}
+	</div>
 </main>
 
 {#if stageState.variants?.perf}

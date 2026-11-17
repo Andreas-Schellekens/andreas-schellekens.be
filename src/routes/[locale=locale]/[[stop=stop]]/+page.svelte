@@ -14,9 +14,16 @@
 	<title>{title}</title>
 </svelte:head>
 
-<h1 tabindex="-1" class="text-3xl font-semibold tracking-tight text-ink md:text-4xl">{copy.title}</h1>
-<p class="mt-3 text-lg text-muted">{copy.lead}</p>
+<!-- Home's heading lives in the hero above the stage (presentation C); the other stops start under it. -->
+{#if data.stop !== 'home'}
+	<h1 tabindex="-1" class="font-display text-[clamp(2.25rem,4.5vw,4rem)] leading-none font-bold tracking-[-0.015em] text-heading">
+		{copy.title}
+	</h1>
+	<p class="mt-4 max-w-[38rem] text-[17px] leading-[1.55] text-muted md:text-[1.3125rem]">{copy.lead}</p>
+{/if}
 
-{#each FILLER as paragraph, i (i)}
-	<p class="mt-6 leading-relaxed text-ink">{paragraph}</p>
-{/each}
+<div class="max-w-2xl">
+	{#each FILLER as paragraph, i (i)}
+		<p class="mt-6 leading-relaxed text-ink">{paragraph}</p>
+	{/each}
+</div>

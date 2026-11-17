@@ -6,6 +6,8 @@ Every asset shipped with the site: file, source, license, attribution, date. No 
 |---|---|---|---|---|
 | `static/favicon.svg` | Own work (placeholder) | Own | None | 2026-11-17 |
 | `static/stage/home/*.avif`, `*.webp` (5 layer tiles in 4 slices, car sprite; 1x and 2x) | Own render of `art/home/home.blend` (see Art sources below), exported by `art/scripts/export_stage.mjs` | Own work built from the CC0 sources and the CC BY car below | The car sprite is a render of "Volvo V60 Polestar (2013)" by myedsu, CC BY 4.0: credit on the site before launch | 2026-11-17 |
+| `@fontsource-variable/instrument-sans` 5.3.0 (latin and latin-ext, variable weight, bundled at build) | https://github.com/Instrument/instrument-sans via Fontsource | OFL-1.1 | Copyright 2022 The Instrument Sans Project Authors | 2026-11-17 |
+| `@fontsource-variable/syne` 5.3.0 (latin, latin-ext and greek, variable weight, bundled at build) | https://gitlab.com/bonjour-monde/fonderie/syne-typeface via Fontsource | OFL-1.1 | Copyright 2019 The Syne Project Authors | 2026-11-17 |
 
 ## Art sources (M2)
 

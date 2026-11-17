@@ -19,14 +19,18 @@
 		"test:e2e": "playwright test --project smoke",
 		"capture": "playwright test --project capture --reporter=line",
 		"size": "node scripts/measure-js.mjs build/nl.html",
+		"first-view": "node scripts/measure-first-view.mjs",
 		"preview:lan": "vite preview --host --port 4173"
 	},
 	"devDependencies": {
+		"@fontsource-variable/instrument-sans": "^5.3.0",
+		"@fontsource-variable/syne": "^5.3.0",
 		"@playwright/test": "^1.60.0",
 		"@sveltejs/adapter-static": "^4.0.0",
 		"@sveltejs/kit": "^3.0.0",
 		"@sveltejs/vite-plugin-svelte": "^7.2.0",
 		"@tailwindcss/vite": "^4.3.0",
+		"sharp": "^0.35.5",
 		"svelte": "^5.57.2",
 		"svelte-check": "^4.6.0",
 		"tailwindcss": "^4.3.0",

@@ -2,16 +2,15 @@ import { STOPS, type StopId } from '#lib/stops.ts';
 import { Drive, PRESETS, type Placement, type View } from './drive';
 import { createLoop } from './loop';
 import { FrameRecorder, type DriveStats } from './perf';
-import { LAYERS, SCENE_LAYERS } from './scene';
+import { ART, FACTOR, SCENE_LAYERS } from './scene';
 import type { Variants } from './variants';
 
 export interface StageElements {
 	root: HTMLElement;
 	car: HTMLElement;
 	body: HTMLElement;
-	wheels: HTMLElement[];
-	/** One tile element per entry in LAYERS, same order. */
-	tiles: HTMLElement[];
+	/** One row of tile slices per entry in ART.layers, same order. */
+	rows: HTMLElement[];
 	skies: Record<StopId, HTMLElement>;
 }
 
@@ -31,7 +30,6 @@ export interface StageCallbacks {
 const SKY_SMOOTHING = 0.25;
 const FADE_MS = 180;
 const VIEW_MARGIN = 0.05;
-const TWO_PI = Math.PI * 2;
 
 /**
  * Connects the drive model to the stage DOM. Writes only `transform` and `opacity`,
@@ -221,10 +219,14 @@ export class StageController {
 		const { drive, els, height } = this;
 		const camera = drive.camera;
 
-		LAYERS.forEach((layer, i) => {
-			const tileWidth = layer.tile * height;
-			const offset = (((camera * layer.factor * height) % tileWidth) + tileWidth) % tileWidth;
-			els.tiles[i].style.transform = `translate3d(${(-offset).toFixed(2)}px,0,0)`;
+		// CSS places each row with the tile's car column under the anchor (camera 0). The row holds
+		// two tiles, so wrapping its left edge into [-tile, 0) keeps the frame covered up to one tile wide.
+		const tile = ART.tile * height;
+		const base = this.anchor - ART.carColumn * height;
+		ART.layers.forEach((layer, i) => {
+			const x = base - camera * FACTOR[layer.id] * height;
+			const left = (((x % tile) + tile) % tile) - tile;
+			els.rows[i].style.transform = `translate3d(${(left - base).toFixed(2)}px,0,0)`;
 		});
 
 		for (const placement of drive.placements) {
@@ -235,8 +237,6 @@ export class StageController {
 
 		els.car.style.transform = `translate3d(${(drive.lead * height).toFixed(2)}px,0,0)`;
 		els.body.style.transform = `scaleX(${drive.facing}) rotate(${(-drive.pitch).toFixed(3)}deg)`;
-		const wheel = `rotate(${(drive.wheelAngle % TWO_PI).toFixed(4)}rad)`;
-		for (const el of els.wheels) el.style.transform = wheel;
 
 		for (const stop of STOPS) els.skies[stop].style.opacity = this.sky[stop].toFixed(3);
 	}

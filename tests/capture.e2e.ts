@@ -11,7 +11,8 @@ mkdirSync(OUT, { recursive: true });
 const VIEWPORTS = [
 	{ name: '360x800', width: 360, height: 800, deviceScaleFactor: 3, mobile: true },
 	{ name: '390x844', width: 390, height: 844, deviceScaleFactor: 3, mobile: true },
-	{ name: '1440x900', width: 1440, height: 900, deviceScaleFactor: 1.5, mobile: false }
+	{ name: '1440x900', width: 1440, height: 900, deviceScaleFactor: 1.5, mobile: false },
+	{ name: '1920x1080', width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false }
 ];
 
 async function hydrated(page: Page) {
@@ -75,12 +76,13 @@ for (const viewport of VIEWPORTS) {
 				['/nl/contact']
 			];
 			for (const [first, second] of plan) {
-				// Real pointer clicks, so the Event Timing API sees interactions.
-				await page.locator(`a[href="${first}"]`).click();
+				// Real pointer clicks, so the Event Timing API sees interactions. The route nav comes
+				// first in the page; the Home hero repeats two of its links.
+				await page.locator(`a[href="${first}"]`).first().click();
 				await page.waitForFunction(() => window.__stage!.running);
 				if (second) {
 					await page.waitForTimeout(300);
-					await page.locator(`a[href="${second}"]`).click();
+					await page.locator(`a[href="${second}"]`).first().click();
 				}
 				await untilParked(page);
 				await page.waitForTimeout(150);

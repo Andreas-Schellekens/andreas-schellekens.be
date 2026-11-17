@@ -123,15 +123,24 @@ test('landing directly on a stop shows the car parked and runs no animation', as
 	expect(state.s).toBe(0);
 	expect(state.targetStop).toBe('contact');
 
+	// The stop's scenery is centred on the car anchor, and the parked car sits on it.
+	const anchor = await page.evaluate(() => {
+		const stage = document.querySelector<HTMLElement>('[data-stage]')!;
+		const box = stage.getBoundingClientRect();
+		return box.x + (parseFloat(getComputedStyle(stage).getPropertyValue('--anchor')) / 100) * box.width;
+	});
 	const car = await page.locator('[data-stage] .car').boundingBox();
 	const sign = await page.locator('[data-stage] .scene', { hasText: 'Contact' }).boundingBox();
 	expect(car && sign).toBeTruthy();
-	expect(Math.abs(car!.x + car!.width / 2 - (sign!.x + sign!.width / 2))).toBeLessThan(1);
+	expect(Math.abs(sign!.x + sign!.width / 2 - anchor)).toBeLessThan(1);
+	expect(car!.x).toBeLessThan(anchor);
+	expect(car!.x + car!.width).toBeGreaterThan(anchor);
 });
 
 test('no drive runs while the stage is scrolled out of view', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 500 });
-	await page.goto('/nl');
+	// A band stop: the stage sits at the top there, so the page can scroll it out of view.
+	await page.goto('/nl/over-mij');
 	await hydrated(page);
 	await page.mouse.wheel(0, 2000);
 	await page.waitForFunction(() => document.querySelector('[data-stage]')!.getBoundingClientRect().bottom < 0);
@@ -187,19 +196,23 @@ test('the motion toggle turns the drive off and is remembered', async ({ page })
 	expect((await stageState(page)).frames).toBe(0);
 });
 
+// Shifts right after a click are the navigation itself (Home has a hero above the stage, the
+// other stops do not); CLS leaves them out via hadRecentInput, and so does this test.
 test('no layout shift on load or during navigation', async ({ page }) => {
 	await page.addInitScript(() => {
 		const w = window as unknown as { __shift: number };
 		w.__shift = 0;
 		new PerformanceObserver((list) => {
-			for (const entry of list.getEntries() as unknown as { value: number }[]) w.__shift += entry.value;
+			for (const entry of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) {
+				if (!entry.hadRecentInput) w.__shift += entry.value;
+			}
 		}).observe({ type: 'layout-shift', buffered: true });
 	});
 	await page.goto('/nl');
 	await hydrated(page);
-	for (const name of ['Over mij', 'Projecten', 'Contact']) {
+	for (const name of ['Over mij', 'Projecten', 'Contact', 'Home']) {
 		await nav(page).getByRole('link', { name }).click();
-		await expect(heading(page)).toHaveText(name);
+		await expect(heading(page)).toHaveText(name === 'Home' ? 'Andreas Schellekens' : name);
 		await page.waitForTimeout(1600);
 	}
 	const shift = await page.evaluate(() => (window as unknown as { __shift: number }).__shift);

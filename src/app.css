@@ -1,29 +1,66 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/syne';
 
 @custom-variant js (&:where(.js, .js *));
 @custom-variant motion-off (&:where([data-motion='off'], [data-motion='off'] *));
 
 /*
- * Placeholder tokens for the motion spike. The real hue and accent are an open decision
- * (CLAUDE.md section 12) and are picked after the visual spike.
+ * Den colour system (DECISIONS.md): one hue in lightness steps, plus one accent.
+ * Main Den = den-700, secondary Mist = den-50, accent Gloed = ember.
+ * Roles: ink (body text, 15:1 on Mist), heading, muted (6.6:1), line (decorative only).
  */
 @theme {
 	--color-*: initial;
-	--color-ink: oklch(0.25 0.03 255);
-	--color-muted: oklch(0.45 0.03 255);
-	--color-line: oklch(0.86 0.015 255);
-	--color-paper: oklch(0.985 0.004 255);
+	--color-den-50: oklch(96.4% 0.008 177.3); /* #EEF5F3 Mist */
+	--color-den-100: oklch(93% 0.014 174.1); /* #DFEBE7 */
+	--color-den-200: oklch(87% 0.021 173.9); /* #C7D9D3 */
+	--color-den-300: oklch(78% 0.03 175); /* #A4BEB6 */
+	--color-den-400: oklch(65.9% 0.038 176.1); /* #7A9A91 */
+	--color-den-500: oklch(54% 0.042 174.5); /* #55776D, not a text colour (4.47:1) */
+	--color-den-600: oklch(44.9% 0.043 176.2); /* #3A5D54 */
+	--color-den-700: oklch(37.1% 0.046 173.7); /* #24483E Den */
+	--color-den-800: oklch(29% 0.041 174.6); /* #12322A */
+	--color-den-900: oklch(23% 0.033 175); /* #09221C */
+	--color-den-950: oklch(17.9% 0.026 176.8); /* #041511 */
+	--color-ember: oklch(53.5% 0.152 34); /* #B4432A Gloed: primary action, focus, light sources */
+	--color-white: oklch(100% 0 0);
+
+	--color-paper: var(--color-den-50);
+	--color-ink: var(--color-den-900);
+	--color-heading: var(--color-den-700);
+	--color-muted: var(--color-den-600);
+	--color-line: var(--color-den-200);
+	/* Stage sky: from Mist at the top of the frame to this at the horizon (no seam with the page). */
+	--color-horizon: oklch(91.4% 0.014 169.2); /* #DAE6E1 */
+
+	/* No monospace stack at all (Andreas): numbers use tabular figures of the text face. */
+	--font-*: initial;
+	--font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-display: 'Syne Variable', 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
+	/* Height of the stage frame (DECISIONS.md, presentation C and B). One value per breakpoint, the same on every stop. */
+	:root {
+		--stage-h: 42svh;
+	}
+
+	@media (min-width: 48rem) {
+		:root {
+			--stage-h: 60svh;
+		}
+	}
+
 	body {
 		background: var(--color-paper);
 		color: var(--color-ink);
+		font-family: var(--font-sans);
 	}
 
 	:focus-visible {
-		outline: 2px solid var(--color-ink);
-		outline-offset: 2px;
+		outline: 2px solid var(--color-ember);
+		outline-offset: 3px;
 	}
 
 	/* Headings get focus programmatically after navigation; they are not controls, so no ring. */

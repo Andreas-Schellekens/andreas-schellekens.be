@@ -3,10 +3,11 @@
 	import { beforeNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { STOPS, stopFromPath, type StopId } from '#lib/stops.ts';
+	import type { Densities } from './art/types';
 	import { StageController, type SceneEntry } from './controller';
 	import type { Placement } from './drive';
-	import Landmark from './Landmark.svelte';
-	import { LAYERS, SKY } from './scene';
+	import RoadSign from './RoadSign.svelte';
+	import { ART, SIGN, SKY } from './scene';
 	import { initMotion, stageState } from './state.svelte';
 	import { readVariants } from './variants';
 
@@ -14,17 +15,34 @@
 	const initialStop: StopId = stopFromPath(page.url.pathname) ?? 'home';
 
 	let placements = $state.raw<Placement[]>([{ id: 0, stop: initialStop, s: 0 }]);
-	let band = $state<number | null>(null);
 
 	let root = $state<HTMLElement>();
 	let car = $state<HTMLElement>();
 	let body = $state<HTMLElement>();
-	let rearWheel = $state<HTMLElement>();
-	let frontWheel = $state<HTMLElement>();
-	const tiles: HTMLElement[] = [];
+	const rows: HTMLElement[] = [];
 	const skies = {} as Record<StopId, HTMLElement>;
 	const scenes = new Map<number, SceneEntry[]>();
 	let controller: StageController | undefined;
+
+	/** Phones and standard screens get the 1x images (the frame is at most ~650 device px tall there). */
+	const HIDPI = '(min-width: 768px) and (min-resolution: 1.5dppx)';
+	const pct = (v: number) => `${(v * 100).toFixed(3)}%`;
+
+	/**
+	 * A portrait phone (aspect up to 4:7, frame 42svh) sees at most 0.68 frame heights each side of the car when parked, so only the
+	 * slices around the car column are needed for its first view. Until the page has loaded, the
+	 * other slices get a blank source on such screens; then the blank is removed and the real image
+	 * loads, well before a drive needs it. Native lazy loading was tried and does not fit: it loaded
+	 * clipped slices on phones and held back visible ones on desktop until after the load event.
+	 */
+	const PHONE_VIEW = '(max-width: 767px) and (max-aspect-ratio: 4/7)';
+	const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+	const phoneFirstView = (slice: number) =>
+		slice >= Math.floor(ART.carColumn - 0.68) && slice <= Math.floor(ART.carColumn + 0.68);
+
+	function loadDeferred() {
+		for (const source of root?.querySelectorAll('source[data-deferred]') ?? []) source.remove();
+	}
 
 	function attachScene(id: number, factor: number) {
 		return (el: HTMLElement) => {
@@ -43,10 +61,9 @@
 		initMotion();
 		const variants = readVariants();
 		stageState.variants = variants;
-		band = variants.band;
-		if (!root || !car || !body || !rearWheel || !frontWheel) return;
+		if (!root || !car || !body) return;
 		controller = new StageController(
-			{ root, car, body, wheels: [rearWheel, frontWheel], tiles, skies },
+			{ root, car, body, rows, skies },
 			scenes,
 			initialStop,
 			variants,
@@ -73,7 +90,12 @@
 			},
 			variants
 		};
-		return () => controller?.destroy();
+		if (document.readyState === 'complete') loadDeferred();
+		else addEventListener('load', loadDeferred, { once: true });
+		return () => {
+			removeEventListener('load', loadDeferred);
+			controller?.destroy();
+		};
 	});
 
 	$effect(() => {
@@ -93,12 +115,32 @@
 	});
 </script>
 
+{#snippet image(src: Densities, size: [number, number], deferOnPhone = false)}
+	<picture>
+		{#if deferOnPhone}
+			<source media={PHONE_VIEW} srcset={BLANK} data-deferred />
+		{/if}
+		<source media={HIDPI} type="image/avif" srcset={src.x2.avif} />
+		<source media={HIDPI} type="image/webp" srcset={src.x2.webp} />
+		<source type="image/avif" srcset={src.x1.avif} />
+		<img
+			src={src.x1.webp}
+			alt=""
+			width={size[0]}
+			height={size[1]}
+			decoding="async"
+			draggable="false"
+		/>
+	</picture>
+{/snippet}
+
 <div
 	class="stage"
 	bind:this={root}
 	data-stage
 	aria-hidden="true"
-	style:--stage-h={band ? `${band}svh` : undefined}
+	style:--car-col={ART.carColumn}
+	style:--horizon={pct(ART.horizon)}
 >
 	{#each STOPS as stop (stop)}
 		<div
@@ -109,157 +151,124 @@
 		></div>
 	{/each}
 
-	{#each LAYERS as layer, i (layer.id)}
-		<div
-			class="tile"
-			bind:this={tiles[i]}
-			style:--tile={layer.tile}
-			style:bottom="{layer.bottom}%"
-			style:height="{layer.height}%"
-			style:background-image={layer.svg}
-		></div>
-
-		{#if layer.scene}
-			{#each placements as placement (placement.id)}
-				<div
-					class="scene"
-					style:--hw={layer.scene.halfWidth}
-					style:bottom="{layer.scene.bottom}%"
-					style:height="{layer.scene.height}%"
-					{@attach attachScene(placement.id, layer.factor)}
-				>
-					<Landmark stop={placement.stop} layer={layer.id} />
-				</div>
-			{/each}
-		{/if}
+	{#each ART.layers as layer, i (layer.id)}
+		<div class="layer" style:top={pct(layer.top)} style:height={pct(layer.height)}>
+			<!-- Two copies of the tile, so a row shifted by up to one tile still covers the frame. -->
+			<div class="row" bind:this={rows[i]} style:--slices={layer.slices.length * 2}>
+				{#each [0, 1] as copy (copy)}
+					{#each layer.slices as slice, j (j)}
+						{@render image(slice, layer.size, !phoneFirstView(j))}
+					{/each}
+				{/each}
+			</div>
+		</div>
 
 		{#if layer.id === 'road'}
-			<div class="car" bind:this={car}>
-				<div class="shadow"></div>
-				<div class="body" bind:this={body}>
-					<div class="cabin"></div>
-					<div class="hull"></div>
-					<div class="tail-light"></div>
+			{#each placements as placement (placement.id)}
+				<div class="scene" style:--hw={SIGN.halfWidth} {@attach attachScene(placement.id, SIGN.factor)}>
+					<RoadSign stop={placement.stop} />
 				</div>
-				<div class="wheel rear" bind:this={rearWheel}></div>
-				<div class="wheel front" bind:this={frontWheel}></div>
+			{/each}
+
+			<div
+				class="car"
+				bind:this={car}
+				style:--left={ART.car.left}
+				style:top={pct(ART.car.top)}
+				style:--w={ART.car.width}
+				style:--ht={ART.car.height}
+			>
+				<div class="body" bind:this={body} style:transform-origin="{pct(-ART.car.left / ART.car.width)} 92%">
+					{@render image(ART.car.image, ART.car.size)}
+				</div>
 			</div>
 		{/if}
 	{/each}
+
+	<div class="fade"></div>
 </div>
 
 <style>
 	.stage {
-		--stage-h: 38svh;
+		--h: var(--stage-h);
 		--anchor: 50%;
 		position: relative;
-		height: var(--stage-h);
+		height: var(--h);
 		overflow: hidden;
 		contain: strict;
-		background: #c9d6e4;
 	}
 
 	@media (min-width: 768px) {
 		.stage {
-			--stage-h: 50svh;
-			--anchor: 40%;
+			--anchor: 55%;
 		}
 	}
 
-	.sky {
+	.sky,
+	.fade {
 		position: absolute;
 		inset: 0;
 	}
 
-	.tile {
+	.layer {
 		position: absolute;
 		left: 0;
-		width: calc(100% + var(--tile) * var(--stage-h));
-		background-repeat: repeat-x;
-		background-size: calc(var(--tile) * var(--stage-h)) 100%;
+		right: 0;
+	}
+
+	.row {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: var(--anchor);
+		margin-left: calc(-1 * var(--car-col) * var(--h));
+		display: flex;
+		width: calc(var(--slices) * var(--h));
 		will-change: transform;
+	}
+
+	.row :global(img),
+	.car :global(img) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		user-select: none;
+	}
+
+	.row :global(picture) {
+		flex: none;
+		width: var(--h);
+		height: 100%;
 	}
 
 	.scene {
 		position: absolute;
 		left: var(--anchor);
-		width: calc(2 * var(--hw) * var(--stage-h));
-		margin-left: calc(-1 * var(--hw) * var(--stage-h));
-		overflow: hidden;
+		top: 0;
+		width: calc(2 * var(--hw) * var(--h));
+		height: 84%; /* bottom edge on the far verge, just behind the asphalt */
+		margin-left: calc(-1 * var(--hw) * var(--h));
 		will-change: transform;
 	}
 
 	.car {
 		position: absolute;
 		left: var(--anchor);
-		bottom: 7%;
-		width: calc(0.44 * var(--stage-h));
-		height: calc(0.17 * var(--stage-h));
-		margin-left: calc(-0.22 * var(--stage-h));
+		margin-left: calc(var(--left) * var(--h));
+		width: calc(var(--w) * var(--h));
+		height: calc(var(--ht) * var(--h));
 		will-change: transform;
-	}
-
-	.shadow {
-		position: absolute;
-		left: 4%;
-		right: 4%;
-		bottom: -3%;
-		height: 14%;
-		border-radius: 50%;
-		background: radial-gradient(closest-side, rgb(10 16 28 / 0.45), transparent);
 	}
 
 	.body {
-		position: absolute;
-		inset: 0 0 calc(0.045 * var(--stage-h)) 0;
-		transform-origin: 50% 100%;
+		height: 100%;
 		will-change: transform;
 	}
 
-	.hull {
-		position: absolute;
-		inset: 38% 0 0 0;
-		border-radius: 18% 30% 12% 12% / 40% 50% 20% 20%;
-		background: #1f2a3a;
-	}
-
-	.cabin {
-		position: absolute;
-		left: 22%;
-		right: 30%;
-		top: 0;
-		height: 50%;
-		border-radius: 30% 45% 0 0;
-		background: #34445a;
-	}
-
-	.tail-light {
-		position: absolute;
-		left: 0;
-		top: 48%;
-		width: 4%;
-		height: 14%;
-		background: #e8604c;
-	}
-
-	.wheel {
-		position: absolute;
-		bottom: 0;
-		width: calc(0.1 * var(--stage-h));
-		height: calc(0.1 * var(--stage-h));
-		border-radius: 50%;
-		background:
-			linear-gradient(90deg, transparent 46%, #8a97a8 46% 54%, transparent 54%),
-			radial-gradient(circle, #5d6a7b 32%, #11161f 34%);
-		will-change: transform;
-	}
-
-	.wheel.rear {
-		left: 14%;
-	}
-
-	.wheel.front {
-		right: 14%;
+	.fade {
+		top: auto;
+		height: 9%;
+		background: linear-gradient(transparent, var(--color-paper));
 	}
 
 	:global([data-motion='off']) .sky,
