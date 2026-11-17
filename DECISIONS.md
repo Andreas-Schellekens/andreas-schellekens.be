@@ -19,6 +19,17 @@ Log of choices and why. Newest first. Each research entry lists its sources so t
   - BlenderKit (public search API, free, `royalty_free`): high-poly and photoreal, but nearly all real brands (Ford Mustang, Audi R8, Mercedes EQS, VW Beetle). Needs a free account and its addon. The `royalty_free` terms are not verified yet.
   - Conclusion: no free model found that is both photoreal and unbranded. Options for Andreas: a paid generic or fictional model, a debadged free real model (its design stays recognizable), or a game model with rebuilt materials (quality risk at 2x density). The car type itself is still open (CLAUDE.md section 12).
 
+### Car: type and source (Andreas, same day)
+- Type: station wagon first choice; a sedan or coupe is acceptable.
+- Source: a free real model, debadged (logos, plates and wheel-centre badges removed). Andreas accepts that the design stays recognizable. Downloads go through his Sketchfab account.
+- Provenance rule: a CC-BY label only counts if the uploader made the model. Models whose description says they were ripped or exported from a game are excluded, whatever the label. Excluded on that basis: 2009 Skoda Superb, Ford Focus Sedan and Subaru Legacy Wagon (all "from a GTA SA mod", BHP3D), 2023 BMW M3 Touring by adrianaflak09 ("Model from Need For Speed Unbound").
+- Shortlist shown to Andreas (Sketchfab, CC-BY, no rip mentioned, provenance otherwise unverified): Volvo V60 Polestar (myedsu, 53k faces), BMW 3 Touring E46 (speedmodel, 1.2M), Audi RS 6 Avant C8 (Car2022, 234k; its description reads like a game data sheet), Mercedes C-Class Estate (SLBofficial, 1.1M, no description), BMW M4 G82 coupe (SLBofficial, 1.5M), Roadjack Wagon (TinoD2, own work based on a 1970s Holden, 371k).
+- CC-BY means the author is credited: a row in `ASSETS.md` and a visible credits line on the site.
+
+### Blender MCP update
+- Addon updated from 1.8 (protocol 15) to 2.0 (protocol 16) with `uvx mcp-for-blender install-addon` and reloaded in the running Blender. On Windows the installer crashes while printing its success message (cp1252 console); run it with `PYTHONIOENCODING=utf-8`.
+- Poly Haven and Sketchfab are switched on. These switches are scene properties, so they live in the .blend file and must be set again in the M2 scene file. Sketchfab needs Andreas's API token in the addon preferences; Claude does not enter tokens.
+
 ## 2026-11-17: Milestone 1 motion spike, build decisions
 
 Andreas approved the M0 plan and said to start M1 (phone: Samsung Galaxy S26; "don't worry too much about phones").
