@@ -1,0 +1,207 @@
+import { expect, test, type Page } from '@playwright/test';
+
+const STOPS = [
+	{ path: '/nl', heading: 'Andreas Schellekens', nav: 'Home', id: 'home' },
+	{ path: '/nl/over-mij', heading: 'Over mij', nav: 'Over mij', id: 'about' },
+	{ path: '/nl/projecten', heading: 'Projecten', nav: 'Projecten', id: 'projects' },
+	{ path: '/nl/contact', heading: 'Contact', nav: 'Contact', id: 'contact' }
+];
+
+const heading = (page: Page) => page.locator('main h1');
+const nav = (page: Page) => page.getByRole('navigation', { name: 'Hoofdnavigatie' });
+
+async function hydrated(page: Page) {
+	await page.waitForFunction(() => window.__stage !== undefined);
+}
+
+async function stageState(page: Page) {
+	return page.evaluate(() => ({ frames: window.__stage!.frames, running: window.__stage!.running, ...window.__stage!.state }));
+}
+
+test.describe('without JavaScript', () => {
+	test.use({ javaScriptEnabled: false });
+
+	for (const stop of STOPS) {
+		test(`${stop.path} renders heading, nav and a parked stage`, async ({ page }) => {
+			await page.goto(stop.path);
+			await expect(heading(page)).toHaveText(stop.heading);
+			await expect(nav(page).getByRole('link')).toHaveCount(4);
+			await expect(nav(page).getByRole('link', { name: stop.nav })).toHaveAttribute('aria-current', 'page');
+			await expect(page.locator('[data-stage]')).toBeVisible();
+			await expect(page.locator('[data-stage] .sign', { hasText: stop.nav })).toBeVisible();
+			await expect(page.getByRole('button', { name: 'Beweging' })).toBeHidden();
+		});
+	}
+
+	test('nav links are real links', async ({ page }) => {
+		await page.goto('/nl');
+		await nav(page).getByRole('link', { name: 'Projecten' }).click();
+		await expect(page).toHaveURL('/nl/projecten');
+		await expect(heading(page)).toHaveText('Projecten');
+	});
+
+	test('the root sends visitors to /nl', async ({ page }) => {
+		await page.goto('/');
+		await expect(page).toHaveURL('/nl');
+	});
+});
+
+test('the stage survives client-side navigation', async ({ page }) => {
+	await page.goto('/nl');
+	await hydrated(page);
+	await page.evaluate(() => ((document.querySelector('[data-stage]') as HTMLElement).dataset.marker = 'same'));
+
+	await nav(page).getByRole('link', { name: 'Over mij' }).click();
+	await expect(heading(page)).toHaveText('Over mij');
+	await nav(page).getByRole('link', { name: 'Contact' }).click();
+	await expect(heading(page)).toHaveText('Contact');
+
+	await expect(page.locator('[data-stage]')).toHaveAttribute('data-marker', 'same');
+});
+
+test('content changes at once while the car is still driving', async ({ page }) => {
+	await page.goto('/nl');
+	await hydrated(page);
+	const result = await page.evaluate(
+		() =>
+			new Promise<{ ms: number; driving: boolean }>((resolve) => {
+				const h1 = () => document.querySelector('main h1')?.textContent;
+				const before = h1();
+				const start = performance.now();
+				new MutationObserver((_, observer) => {
+					if (h1() === before) return;
+					observer.disconnect();
+					resolve({ ms: performance.now() - start, driving: window.__stage!.running });
+				}).observe(document.querySelector('main')!, { subtree: true, childList: true, characterData: true });
+				document.querySelector<HTMLElement>('a[href="/nl/projecten"]')!.click();
+			})
+	);
+	expect(result.ms).toBeLessThan(100);
+	expect(result.driving).toBe(true);
+});
+
+test('a second click mid-drive retargets without a jump', async ({ page }) => {
+	await page.goto('/nl');
+	await hydrated(page);
+	const samples = await page.evaluate(
+		() =>
+			new Promise<{ t: number; s: number; v: number }[]>((resolve) => {
+				const out: { t: number; s: number; v: number }[] = [];
+				const start = performance.now();
+				document.querySelector<HTMLElement>('a[href="/nl/over-mij"]')!.click();
+				setTimeout(() => document.querySelector<HTMLElement>('a[href="/nl/contact"]')!.click(), 300);
+				const frame = (now: number) => {
+					const { s, v } = window.__stage!.state;
+					out.push({ t: now - start, s, v });
+					const done = now - start > 400 && !window.__stage!.running;
+					if (done || now - start > 6000) resolve(out);
+					else requestAnimationFrame(frame);
+				};
+				requestAnimationFrame(frame);
+			})
+	);
+
+	// Preset b limits: 9 H/s top speed, 30 H/s² acceleration. One frame of slack for sampling order.
+	for (let i = 1; i < samples.length; i++) {
+		const dt = Math.min(0.1, (samples[i].t - samples[i - 1].t) / 1000) + 1 / 60;
+		expect(Math.abs(samples[i].s - samples[i - 1].s)).toBeLessThanOrEqual(9 * dt);
+		expect(Math.abs(samples[i].v - samples[i - 1].v)).toBeLessThanOrEqual(30 * dt);
+	}
+	const state = await stageState(page);
+	expect(state.running).toBe(false);
+	expect(state.targetStop).toBe('contact');
+	await expect(page).toHaveURL('/nl/contact');
+	await expect(heading(page)).toHaveText('Contact');
+});
+
+test('landing directly on a stop shows the car parked and runs no animation', async ({ page }) => {
+	await page.goto('/nl/contact');
+	await hydrated(page);
+	await page.waitForTimeout(1000);
+	const state = await stageState(page);
+	expect(state.frames).toBe(0);
+	expect(state.s).toBe(0);
+	expect(state.targetStop).toBe('contact');
+
+	const car = await page.locator('[data-stage] .car').boundingBox();
+	const sign = await page.locator('[data-stage] .scene', { hasText: 'Contact' }).boundingBox();
+	expect(car && sign).toBeTruthy();
+	expect(Math.abs(car!.x + car!.width / 2 - (sign!.x + sign!.width / 2))).toBeLessThan(1);
+});
+
+test('no drive runs while the stage is scrolled out of view', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 500 });
+	await page.goto('/nl');
+	await hydrated(page);
+	await page.mouse.wheel(0, 2000);
+	await page.waitForFunction(() => document.querySelector('[data-stage]')!.getBoundingClientRect().bottom < 0);
+	await page.evaluate(() => document.querySelector<HTMLElement>('a[href="/nl/contact"]')!.click());
+	await expect(heading(page)).toHaveText('Contact');
+	const state = await stageState(page);
+	expect(state.running).toBe(false);
+	expect(state.targetStop).toBe('contact');
+	expect(state.s).toBe(state.placements.find((p) => p.stop === 'contact')!.s);
+});
+
+test('focus moves to the page heading after navigation', async ({ page }) => {
+	await page.goto('/nl');
+	await hydrated(page);
+	await nav(page).getByRole('link', { name: 'Over mij' }).click();
+	await expect(heading(page)).toBeFocused();
+});
+
+test.describe('reduced motion', () => {
+	test.use({ reducedMotion: 'reduce' });
+
+	test('there is no drive, the stop swaps in place', async ({ page }) => {
+		await page.goto('/nl');
+		await hydrated(page);
+		await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
+		await nav(page).getByRole('link', { name: 'Projecten' }).click();
+		await expect(heading(page)).toHaveText('Projecten');
+		await page.waitForTimeout(400);
+		const state = await stageState(page);
+		expect(state.frames).toBe(0);
+		expect(state.s).toBe(0);
+		expect(state.targetStop).toBe('projects');
+		expect(state.placements).toHaveLength(1);
+	});
+});
+
+test('the motion toggle turns the drive off and is remembered', async ({ page }) => {
+	await page.goto('/nl');
+	await hydrated(page);
+	const toggle = page.getByRole('button', { name: 'Beweging' });
+	await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+	await toggle.click();
+	await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+
+	await page.reload();
+	await hydrated(page);
+	await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
+	await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+
+	await nav(page).getByRole('link', { name: 'Contact' }).click();
+	await expect(heading(page)).toHaveText('Contact');
+	await page.waitForTimeout(400);
+	expect((await stageState(page)).frames).toBe(0);
+});
+
+test('no layout shift on load or during navigation', async ({ page }) => {
+	await page.addInitScript(() => {
+		const w = window as unknown as { __shift: number };
+		w.__shift = 0;
+		new PerformanceObserver((list) => {
+			for (const entry of list.getEntries() as unknown as { value: number }[]) w.__shift += entry.value;
+		}).observe({ type: 'layout-shift', buffered: true });
+	});
+	await page.goto('/nl');
+	await hydrated(page);
+	for (const name of ['Over mij', 'Projecten', 'Contact']) {
+		await nav(page).getByRole('link', { name }).click();
+		await expect(heading(page)).toHaveText(name);
+		await page.waitForTimeout(1600);
+	}
+	const shift = await page.evaluate(() => (window as unknown as { __shift: number }).__shift);
+	expect(shift).toBeLessThan(0.01);
+});
