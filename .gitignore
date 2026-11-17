@@ -29,3 +29,6 @@ playwright-report
 /references/*.png
 /references/*.webp
 /references/*.avif
+
+# Capture output (screenshots, frame-time reports)
+/captures

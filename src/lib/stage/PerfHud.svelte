@@ -27,10 +27,18 @@
 		return () => observer.disconnect();
 	});
 
+	/** Shown instead of copying when the clipboard is unavailable (plain http on a LAN address). */
+	let fallback = $state<string | null>(null);
+
 	async function copy() {
 		const report = { userAgent: navigator.userAgent, preset, mode, worstInteraction, drives: stageState.drives };
-		await navigator.clipboard.writeText(JSON.stringify(report, null, 2));
-		copied = true;
+		const json = JSON.stringify(report, null, 2);
+		try {
+			await navigator.clipboard.writeText(json);
+			copied = true;
+		} catch {
+			fallback = json;
+		}
 	}
 </script>
 
@@ -48,4 +56,12 @@
 	{/if}
 	<div>traagste interactie {worstInteraction ?? 'n.v.t.'} ms</div>
 	<button type="button" class="mt-1 underline" onclick={copy}>{copied ? 'gekopieerd' : 'kopieer json'}</button>
+	{#if fallback}
+		<textarea
+			readonly
+			class="mt-2 block h-40 w-72 max-w-[85vw] bg-paper p-1 text-ink"
+			aria-label="Meetresultaten als JSON"
+			value={fallback}
+		></textarea>
+	{/if}
 </aside>

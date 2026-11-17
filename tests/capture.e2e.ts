@@ -3,9 +3,9 @@ import { expect, test, type Page } from '@playwright/test';
 
 /**
  * Evidence for PERF.md and design review, run with `npm run capture`.
- * Writes screenshots and a JSON report to test-results/capture.
+ * Writes screenshots and a JSON report to captures/ (kept out of Playwright's output folder, which is wiped per run).
  */
-const OUT = 'test-results/capture';
+const OUT = 'captures';
 mkdirSync(OUT, { recursive: true });
 
 const VIEWPORTS = [

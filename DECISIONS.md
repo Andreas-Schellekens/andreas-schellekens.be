@@ -2,6 +2,44 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-17: Milestone 1 motion spike, build decisions
+
+Andreas approved the M0 plan and said to start M1 (phone: Samsung Galaxy S26; "don't worry too much about phones").
+
+### Dependencies (all dev-only; the shipped JS is SvelteKit and Svelte runtime, 44.5 KB gzip for `/nl`)
+Scaffolded with `sv` 1.4.0 (minimal template, TypeScript). Versions as installed, license, release date:
+- `@sveltejs/kit` 3.2.0, MIT, 2026-11-10: framework (section 7).
+- `svelte` 5.57.3, MIT, 2026-10-26: framework (section 7).
+- `vite` 8.3.8, MIT, 2026-11-11, and `@sveltejs/vite-plugin-svelte` 7.3.1, MIT, 2026-09-23: build tool required by SvelteKit.
+- `@sveltejs/adapter-static` 4.0.1, MIT, 2026-10-29: static output (section 7).
+- `tailwindcss` and `@tailwindcss/vite` 4.3.5, MIT, 2026-11-06: styling (section 7).
+- `vitest` 4.1.12, MIT, 2026-10-15: unit tests for the drive model; replaces nothing.
+- `@playwright/test` 1.65.1, Apache-2.0, 2026-11-13: smoke tests and captures (section 10.2).
+- `svelte-check` 4.7.8, MIT, 2026-11-01, and `typescript` 6.0.3, Apache-2.0, 2026-04-16: type-checking. TypeScript 7.0 exists but the scaffold pins 6; SvelteKit 3 requires at least 6.
+
+### SvelteKit 3 specifics found while building (not in the M0 notes)
+- Config lives in `vite.config.ts` (`sveltekit({ adapter })`); there is no `svelte.config.js`.
+- `$lib` is replaced by `#lib/*` subpath imports in `package.json`. TypeScript needs the extension: `#lib/stops.ts`, `#lib/stage/state.svelte.ts`.
+- Param matchers live in one `src/params.ts` that exports `params = defineParams({...})` from `@sveltejs/kit/params` (a function returning the value or `undefined`, or a Standard Schema).
+- Sources: installed types `node_modules/@sveltejs/kit/types/index.d.ts`, `src/exports/params/index.js`, `src/core/params.js`.
+
+### Drive and stage
+- Drive model: a spring toward the target with acceleration, braking and top-speed limits, integrated in fixed 1/240 s steps (frame-rate independent, unit-tested at 30/60/120 fps). Positions in stage heights so the drive covers the same number of car lengths on every screen. Not `svelte/motion` Spring: it exposes no velocity.
+- Virtual road: the target stop is placed 6 H ahead (constant duration). On a retarget, stops that are not on screen are dropped; a stop already on screen is driven past.
+- Default variant: preset `b`, mode `turn` (the car turns to face an earlier stop). Both are spike switches; Andreas picks after trying them.
+- Sky colour per stop crossfades with opacity, smoothed (time constant 0.25 s) so a dropped stop never pops.
+- The drive starts in `beforeNavigate`; a failed or cancelled navigation retargets back to the current page.
+- Hidden tab or stage scrolled out of view: the drive snaps to its end and the loop stops.
+- Motion preference: a stored choice wins; with no stored choice the OS `prefers-reduced-motion` setting decides. An inline script in `app.html` applies it before first paint. A reduced-motion user can opt in with the toggle.
+- The toggle sits in the stage's top-right corner: in the header it pushed the nav to two lines at 360 px.
+- Content swap: Svelte `in:fade` 150 ms, no `out`, no View Transitions API (see M0 research).
+- Programmatically focused headings (`tabindex="-1"`) get no focus ring; real controls keep `:focus-visible`.
+
+### Deviations from the M0 plan
+- No separate Tier 0 poster image in M1: the server-rendered DOM stage already is a static first paint with flat shapes. The poster matters for LCP once real imagery exists, so it moves to M2.
+- No mini route map or slim strip on scroll yet; that is foundation work (M3).
+- `<html lang="nl">` is static for now; `%lang%` via `transformPageChunk` comes with English in M3.
+
 ## 2026-11-17: Milestone 0 research (docs checked against current versions)
 
 Versions on npm that day: `@sveltejs/kit` 3.2.0, `svelte` 5.57.3, `@sveltejs/adapter-static` 4.0.1, `@sveltejs/enhanced-img` 1.0.1, `tailwindcss` and `@tailwindcss/vite` 4.3.5, `vite` 8.3.8, `@playwright/test` 1.65.1, `typescript` 7.0.2. SvelteKit 3 requires at least Svelte 5.57.1, Vite 8.0.12, TypeScript 6 and Node 22.17 (migration guide). Re-check at install time.
