@@ -1,0 +1,317 @@
+import { STOPS, stopIndex, type StopId } from '#lib/stops';
+
+/**
+ * Drive model for the stage. Pure TypeScript, no DOM.
+ *
+ * Units: positions in stage heights (H), time in seconds. Using the stage height as the
+ * unit keeps the car the same size relative to the road on every viewport, so the drive
+ * covers the same number of car lengths on a phone and on a desktop.
+ *
+ * The road is virtual. Stops are not at fixed places: when a drive starts, the target stop
+ * is placed a constant distance ahead, so every drive takes about the same time. Placements
+ * that are neither the target nor visible are dropped.
+ */
+
+/** 'forward': the car always drives right. 'turn': the car turns to face the stop's side of the route. */
+export type DriveMode = 'forward' | 'turn';
+
+export interface DriveParams {
+	/** Spring stiffness toward the target, in 1/s². */
+	stiffness: number;
+	/** Spring damping ratio. 1 is critical damping. */
+	dampingRatio: number;
+	/** Max acceleration, in H/s². */
+	maxAccel: number;
+	/** Max braking deceleration, in H/s². */
+	maxBrake: number;
+	/** Top speed, in H/s. */
+	maxSpeed: number;
+	/** How far the car runs ahead of the camera, in seconds of velocity. */
+	leadTime: number;
+	/** Body pitch, in degrees nose-up per H/s² of forward acceleration. */
+	pitchGain: number;
+}
+
+export type PresetId = 'a' | 'b' | 'c';
+
+/** Three feels to choose from in the spike: soft, standard, snappy. Checked by the arrival tests in drive.spec.ts. */
+export const PRESETS: Record<PresetId, DriveParams> = {
+	// Arrival (within 0.01 H) at about 1.45 s, long ease-out.
+	a: {
+		stiffness: 50,
+		dampingRatio: 1,
+		maxAccel: 24,
+		maxBrake: 24,
+		maxSpeed: 11,
+		leadTime: 0.03,
+		pitchGain: 0.06
+	},
+	// Arrival at about 1.25 s.
+	b: {
+		stiffness: 80,
+		dampingRatio: 1,
+		maxAccel: 30,
+		maxBrake: 24,
+		maxSpeed: 9,
+		leadTime: 0.03,
+		pitchGain: 0.055
+	},
+	// Arrival at about 1.05 s, quick pull-away and firmer stop.
+	c: {
+		stiffness: 120,
+		dampingRatio: 1,
+		maxAccel: 38,
+		maxBrake: 36,
+		maxSpeed: 11,
+		leadTime: 0.03,
+		pitchGain: 0.045
+	}
+};
+
+/** Distance to a newly placed stop, in H. */
+export const DRIVE_DISTANCE = 6;
+/** Min distance between the centres of two placed stops, in H. */
+const PLACEMENT_SPACING = 3.4;
+const LEAD_LIMIT = 0.35;
+const WHEEL_RADIUS = 0.05;
+const STEP = 1 / 240;
+const MAX_FRAME = 0.1;
+const PITCH_STIFFNESS = 150;
+const PITCH_DAMPING = 2 * 0.45 * Math.sqrt(PITCH_STIFFNESS);
+
+export interface Placement {
+	id: number;
+	stop: StopId;
+	/** Road position of the stop's centre, in H. */
+	s: number;
+}
+
+/** Visible extent around the camera, in H: distance from the car anchor to the left and right edge. */
+export interface View {
+	left: number;
+	right: number;
+}
+
+/** Geometry of a layer that carries stop scenery: parallax factor and half the scenery width, in H. */
+export interface SceneLayer {
+	factor: number;
+	halfWidth: number;
+}
+
+const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+
+export class Drive {
+	/** Car position on the road, in H. */
+	s = 0;
+	/** Car velocity, in H/s. */
+	v = 0;
+	/** Last acceleration, in H/s². */
+	a = 0;
+	/** Body pitch, degrees nose-up. */
+	pitch = 0;
+	facing: 1 | -1 = 1;
+	placements: Placement[];
+	targetId = 0;
+
+	params: DriveParams;
+	mode: DriveMode;
+
+	private sceneLayers: SceneLayer[];
+	private pitchVelocity = 0;
+	private nextId = 1;
+	private pending = 0;
+
+	constructor(stop: StopId, params: DriveParams, mode: DriveMode, sceneLayers: SceneLayer[]) {
+		this.params = params;
+		this.mode = mode;
+		this.sceneLayers = sceneLayers;
+		this.placements = [{ id: 0, stop, s: 0 }];
+	}
+
+	get targetPlacement(): Placement {
+		const target = this.placements.find((p) => p.id === this.targetId);
+		if (!target) throw new Error('Drive lost its target placement');
+		return target;
+	}
+
+	get targetStop(): StopId {
+		return this.targetPlacement.stop;
+	}
+
+	/** Horizontal offset of the car ahead of the camera, in H. */
+	get lead(): number {
+		return clamp(this.v * this.params.leadTime, -LEAD_LIMIT, LEAD_LIMIT);
+	}
+
+	get camera(): number {
+		return this.s - this.lead;
+	}
+
+	/** Wheel rotation in radians, matched to ground speed. */
+	get wheelAngle(): number {
+		return this.s / WHEEL_RADIUS;
+	}
+
+	get settled(): boolean {
+		return (
+			Math.abs(this.s - this.targetPlacement.s) < 1e-3 &&
+			Math.abs(this.v) < 1e-2 &&
+			Math.abs(this.pitch) < 0.02 &&
+			Math.abs(this.pitchVelocity) < 0.05
+		);
+	}
+
+	/** Retargets toward a stop from the current position and velocity. Returns true if anything changed. */
+	driveTo(stop: StopId, view: View): boolean {
+		if (stop === this.targetStop) return false;
+		const reference = this.nearestPlacement();
+		// The old target may go too: a stop that is not on screen yet is simply never reached.
+		this.placements = this.placements.filter((p) => this.isVisibleAt(p.s, view));
+
+		const reusable = this.findReusable(stop);
+		if (reusable) {
+			this.targetId = reusable.id;
+			return true;
+		}
+
+		const direction = this.directionTo(stop, reference);
+		const placement = { id: this.nextId++, stop, s: this.freePosition(direction, view) };
+		this.placements.push(placement);
+		this.targetId = placement.id;
+		return true;
+	}
+
+	/** Swaps to a stop in place, without driving (reduced motion or motion off). */
+	arriveAt(stop: StopId): boolean {
+		if (stop === this.targetStop) return false;
+		this.snap();
+		const placement = { id: this.nextId++, stop, s: this.s };
+		this.placements.push(placement);
+		this.targetId = placement.id;
+		return true;
+	}
+
+	/** Jumps to the target and stops all motion. */
+	snap(): void {
+		this.s = this.targetPlacement.s;
+		this.v = 0;
+		this.a = 0;
+		this.pitch = 0;
+		this.pitchVelocity = 0;
+		this.pending = 0;
+	}
+
+	/** Drops every placement except the target. */
+	keepOnlyTarget(): void {
+		this.placements = [this.targetPlacement];
+	}
+
+	/** Drops placements that are neither the target nor visible. Returns true if any were dropped. */
+	prune(view: View): boolean {
+		const before = this.placements.length;
+		this.placements = this.placements.filter(
+			(p) => p.id === this.targetId || this.isVisibleAt(p.s, view)
+		);
+		return this.placements.length !== before;
+	}
+
+	/** Advances the simulation in fixed steps, so the result does not depend on the frame rate. */
+	step(dt: number): void {
+		this.pending += Math.min(dt, MAX_FRAME);
+		while (this.pending >= STEP) {
+			this.integrate(STEP);
+			this.pending -= STEP;
+		}
+		if (this.settled) this.snap();
+	}
+
+	/**
+	 * Desired visual weight of each stop, 0 to 1, for crossfading the sky.
+	 * A stop weighs more the closer the car is to it. The caller smooths these values,
+	 * so a weight may jump when placements change.
+	 */
+	stopWeights(): Record<StopId, number> {
+		const weights = Object.fromEntries(STOPS.map((stop) => [stop, 0])) as Record<StopId, number>;
+		const target = this.targetPlacement;
+		for (const p of this.placements) {
+			const shadowed = p.id !== target.id && Math.abs(p.s - target.s) < PLACEMENT_SPACING;
+			const weight = shadowed ? 0 : clamp(1 - Math.abs(p.s - this.s) / DRIVE_DISTANCE, 0, 1);
+			weights[p.stop] = Math.max(weights[p.stop], weight);
+		}
+		return weights;
+	}
+
+	isVisibleAt(position: number, view: View): boolean {
+		const offset = position - this.camera;
+		return this.sceneLayers.some(({ factor, halfWidth }) => {
+			const x = offset * factor;
+			return x + halfWidth > -view.left && x - halfWidth < view.right;
+		});
+	}
+
+	private integrate(h: number): void {
+		const { stiffness, dampingRatio, maxAccel, maxBrake, maxSpeed, pitchGain } = this.params;
+		const damping = 2 * dampingRatio * Math.sqrt(stiffness);
+
+		let a = -stiffness * (this.s - this.targetPlacement.s) - damping * this.v;
+		const braking = this.v !== 0 && Math.sign(a) !== Math.sign(this.v);
+		const limit = braking ? maxBrake : maxAccel;
+		a = clamp(a, -limit, limit);
+
+		const previous = this.v;
+		this.v = clamp(this.v + a * h, -maxSpeed, maxSpeed);
+		this.s += this.v * h;
+		this.a = (this.v - previous) / h;
+
+		this.updateFacing();
+
+		const pitchTarget = pitchGain * this.a * this.facing;
+		const pitchAccel =
+			-PITCH_STIFFNESS * (this.pitch - pitchTarget) - PITCH_DAMPING * this.pitchVelocity;
+		this.pitchVelocity += pitchAccel * h;
+		this.pitch += this.pitchVelocity * h;
+	}
+
+	private updateFacing(): void {
+		if (this.mode === 'forward') return;
+		if (Math.abs(this.v) > 0.05) {
+			this.facing = this.v > 0 ? 1 : -1;
+		} else {
+			const ahead = this.targetPlacement.s - this.s;
+			if (Math.abs(ahead) > 0.05) this.facing = ahead > 0 ? 1 : -1;
+		}
+	}
+
+	private findReusable(stop: StopId): Placement | undefined {
+		const stoppingDistance = (this.v * this.v) / (2 * this.params.maxBrake);
+		const candidates = this.placements.filter(
+			(p) =>
+				p.stop === stop &&
+				(this.mode === 'turn' || (this.v >= 0 && p.s - this.s >= stoppingDistance))
+		);
+		candidates.sort((x, y) => Math.abs(x.s - this.s) - Math.abs(y.s - this.s));
+		return candidates[0];
+	}
+
+	private nearestPlacement(): Placement {
+		return [...this.placements].sort((x, y) => Math.abs(x.s - this.s) - Math.abs(y.s - this.s))[0];
+	}
+
+	private directionTo(stop: StopId, reference: Placement): 1 | -1 {
+		if (this.mode === 'forward') return 1;
+		return stopIndex(stop) >= stopIndex(reference.stop) ? 1 : -1;
+	}
+
+	/** First position in the given direction that is far enough ahead, clear of other stops and offscreen. */
+	private freePosition(dir: 1 | -1, view: View): number {
+		let position = this.s + dir * DRIVE_DISTANCE;
+		for (const p of this.placements) {
+			if ((p.s - this.s) * dir >= 0) {
+				const clear = p.s + dir * PLACEMENT_SPACING;
+				position = dir > 0 ? Math.max(position, clear) : Math.min(position, clear);
+			}
+		}
+		for (let i = 0; i < 40 && this.isVisibleAt(position, view); i++) position += dir * 0.5;
+		return position;
+	}
+}
