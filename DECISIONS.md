@@ -2,6 +2,23 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-17: Andreas's calls after M1, and the M2 tooling check
+
+### Calls by Andreas
+- Go for M2, given after seeing the M1 spike and the Claude Design canvas. The M1 exit criteria are not all met: Andreas has not yet reported a drive preset or direction, so the defaults (preset b, mode turn) stay until he does, and real-phone numbers are still missing from `PERF.md` (low priority per Andreas). Proceeding on his explicit go.
+- Hue: Andreas leans towards direction B (misty green-grey) after the flat canvas mockups. CLAUDE.md 10.3 says a hue is judged on the real landscape, so it is confirmed on the M2 render. Proposed (not yet agreed): the three M2 grades become three variants within green, each with its accent, instead of A/B/C.
+- Logo and brand will be redone later by Andreas. Not an M2 input: the wordmark stays a text placeholder.
+
+### M2 tooling check
+- Blender 5.2.2 LTS is reachable through the MCP for Blender addon 1.8. Its protocol is 15 while the server expects 16 (`uvx mcp-for-blender install-addon` updates it). Code execution, scene info and capture work.
+- The addon's asset libraries (Poly Haven, Sketchfab, Poly Pizza) and its 3D generators are all off, and Blender's "Allow Online Access" is off. Not blocking: Poly Haven assets come straight from its public API (https://api.polyhaven.com) and are loaded from disk.
+- Cycles on the RTX 4060 Laptop GPU with OptiX works: a 1280x720, 64-sample RGBA PNG with transparent film rendered in 7.3 s. Shadow catcher, holdout, Z and mist passes exist; numpy 2.3.4 is available inside Blender; view transform is AgX. The check left the Cycles compute device preference on OptiX (the probe cycled through device types, so the earlier value was overwritten).
+- Poly Haven (CC0) covers the landscape: 700+ outdoor HDRIs (134 overcast, 331 morning-afternoon), fir and pine trees and saplings (`fir_tree_01`, `pine_tree_01`, the `pine_forest` collection), shrubs, grass, rocks, asphalt and verge textures. It has no usable car (only `covered_car`).
+- Car, free options:
+  - Sketchfab (public search API, downloadable, CC-BY or CC0): mostly game-quality low poly with fictional names, or look-alikes of real models (Mercedes T1, Citroen H, Ford LTD wagon). Downloading needs a Sketchfab account token.
+  - BlenderKit (public search API, free, `royalty_free`): high-poly and photoreal, but nearly all real brands (Ford Mustang, Audi R8, Mercedes EQS, VW Beetle). Needs a free account and its addon. The `royalty_free` terms are not verified yet.
+  - Conclusion: no free model found that is both photoreal and unbranded. Options for Andreas: a paid generic or fictional model, a debadged free real model (its design stays recognizable), or a game model with rebuilt materials (quality risk at 2x density). The car type itself is still open (CLAUDE.md section 12).
+
 ## 2026-11-17: Milestone 1 motion spike, build decisions
 
 Andreas approved the M0 plan and said to start M1 (phone: Samsung Galaxy S26; "don't worry too much about phones").
