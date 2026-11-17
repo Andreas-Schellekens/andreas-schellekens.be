@@ -1,0 +1,31 @@
+node_modules
+
+# Output
+.output
+/.svelte-kit
+/build
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# Playwright
+test-results
+playwright-report
+
+# Third-party reference images (mood only, not ours to redistribute)
+/references/*.jpg
+/references/*.jpeg
+/references/*.png
+/references/*.webp
+/references/*.avif
