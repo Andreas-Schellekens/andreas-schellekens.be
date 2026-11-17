@@ -5,7 +5,7 @@ Every asset shipped with the site: file, source, license, attribution, date. No 
 | File | Source | License | Attribution | Added |
 |---|---|---|---|---|
 | `static/favicon.svg` | Own work (placeholder) | Own | None | 2026-11-17 |
-| `src/lib/stage/scene.ts` (inline SVG shapes, placeholder layers) | Own work (placeholder) | Own | None | 2026-11-17 |
+| `static/stage/home/*.avif`, `*.webp` (5 layer tiles in 4 slices, car sprite; 1x and 2x) | Own render of `art/home/home.blend` (see Art sources below), exported by `art/scripts/export_stage.mjs` | Own work built from the CC0 sources and the CC BY car below | The car sprite is a render of "Volvo V60 Polestar (2013)" by myedsu, CC BY 4.0: credit on the site before launch | 2026-11-17 |
 
 ## Art sources (M2)
 

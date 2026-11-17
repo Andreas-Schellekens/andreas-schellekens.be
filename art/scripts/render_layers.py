@@ -10,6 +10,7 @@ into shadow catchers so the car's contact shadow lands in the car pass, not in
 the road layer (the car moves, the road does not).
 """
 
+import json
 import os
 import time
 
@@ -18,6 +19,8 @@ import bpy
 LAYERS = ["L_ridge", "L_hills", "L_trees", "L_road", "L_front"]
 ROAD_CATCHERS = ["road_asphalt", "road_lines", "verge_near", "verge_far"]
 SAMPLES = int(os.environ.get("LAYER_SAMPLES", "96"))
+PERCENT = int(os.environ.get("LAYER_PERCENT", "100"))  # lower for a quick look
+ONLY = set(filter(None, os.environ.get("LAYER_ONLY", "").split(",")))  # e.g. "road,car"
 
 scene = bpy.context.scene
 out_dir = bpy.path.abspath("//../renders/" + scene.name + "/")
@@ -59,18 +62,34 @@ scene.render.film_transparent = True
 scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGBA"
 scene.render.image_settings.color_depth = "8"
+scene.render.resolution_percentage = PERCENT
+
+# Camera facts the composite and export scripts need (vertical sensor fit: shift is in frame heights).
+with open(out_dir + "frame.json", "w") as f:
+    json.dump(
+        {
+            "width": scene.render.resolution_x * PERCENT // 100,
+            "height": scene.render.resolution_y * PERCENT // 100,
+            "horizonFromTop": 0.5 + scene.camera.data.shift_y,
+        },
+        f,
+    )
 
 timings = {}
 set_catchers(False)
 for name in LAYERS:
+    if ONLY and name[2:] not in ONLY:
+        continue
     show_only({name}, car_visible=False)
     timings[name] = render(out_dir + "layer_" + name[2:] + ".png")
 
-show_only(set(), car_visible=True)
-set_catchers(True)
-timings["car"] = render(out_dir + "layer_car.png")
+if not ONLY or "car" in ONLY:
+    show_only(set(), car_visible=True)
+    set_catchers(True)
+    timings["car"] = render(out_dir + "layer_car.png")
 
 set_catchers(False)
 show_only(set(LAYERS), car_visible=True)
+scene.render.resolution_percentage = 100
 print("rendered to", out_dir)
 print({k: round(v, 1) for k, v in timings.items()})

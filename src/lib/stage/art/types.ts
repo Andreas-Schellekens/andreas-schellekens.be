@@ -1,0 +1,45 @@
+/** Image URLs for one crop, per format. */
+export interface Sources {
+	avif: string;
+	webp: string;
+}
+
+/** One crop at 1x (phones and standard desktop screens) and 2x (high-density desktop screens). */
+export interface Densities {
+	x1: Sources;
+	x2: Sources;
+}
+
+/**
+ * One depth layer of a stop, as a seamless tile cut into slices one frame height wide.
+ * Vertical placement is in frame heights from the top of the frame.
+ */
+export interface ArtLayer {
+	id: 'ridge' | 'hills' | 'trees' | 'road' | 'front';
+	top: number;
+	height: number;
+	/** Pixel size of one 2x slice, for width and height attributes. */
+	size: [number, number];
+	slices: Densities[];
+}
+
+/** A stop's rendered art, as written by art/scripts/export_stage.mjs. Lengths are in frame heights. */
+export interface StopArt {
+	frameHeight: number;
+	/** Tile width, in frame heights. Equals the number of slices per layer. */
+	tile: number;
+	/** Column of the car in the tile, in frame heights from the tile's left edge. */
+	carColumn: number;
+	/** Horizon height from the top of the frame. */
+	horizon: number;
+	layers: ArtLayer[];
+	car: {
+		/** Left edge relative to the car column. */
+		left: number;
+		top: number;
+		width: number;
+		height: number;
+		size: [number, number];
+		image: Densities;
+	};
+}
