@@ -15,5 +15,12 @@ Source files used to render the stop layers and car sprites. They stay out of gi
 |---|---|---|---|---|---|---|
 | Volvo V60 Polestar (2013) 3D model | `art/home/home.blend`, collection `car` | https://sketchfab.com/3d-models/504ce39150fe49c7979f702d5f0f8580 | CC BY 4.0 | "Volvo V60 Polestar (2013)" by myedsu, CC BY 4.0. Credit must also appear on the site. | Debadged: wheel-centre logos, plates and rear lettering removed; front emblem removed (a faint outline is left in the grille, not visible side-on); paint set to graphite for tests (original base colour 0.006, 0.287, 0.724) | 2026-11-17 |
 | Kloofendal Misty Morning HDRI (2k) | `art/home/home.blend`, world lighting | https://polyhaven.com/a/kloofendal_misty_morning | CC0 | Greg Zaal, Poly Haven (not required) | None | 2026-11-17 |
+| Fir Tree 01 (3 variants, 1k textures) | `home.blend`, instanced on tree line, hills, ridge | https://polyhaven.com/a/fir_tree_01 | CC0 | Rico Cilliers, Rob Tuytel, Poly Haven (not required) | None | 2026-11-17 |
+| Fir Sapling (3 variants, 1k) | `home.blend`, front layer | https://polyhaven.com/a/fir_sapling | CC0 | Rico Cilliers, Rob Tuytel, Poly Haven (not required) | Scaled 2.5 to 4x | 2026-11-17 |
+| Grass Medium 01 (clumps, 1k) | `home.blend`, verges and verge edge | https://polyhaven.com/a/grass_medium_01 | CC0 | Rico Cilliers, Rob Tuytel, Poly Haven (not required) | None | 2026-11-17 |
+| Shrub 02 (4 variants, 1k) | `home.blend`, far verge and front layer | https://polyhaven.com/a/shrub_02 | CC0 | Rico Cilliers, Poly Haven (not required) | None | 2026-11-17 |
+| Asphalt 02 texture (2k) | `home.blend`, road | https://polyhaven.com/a/asphalt_02 | CC0 | Rob Tuytel, Poly Haven (not required) | Displacement unplugged | 2026-11-17 |
+| Leafy Grass texture (2k) | imported, replaced by the procedural `meadow_proc` material | https://polyhaven.com/a/leafy_grass | CC0 | Charlotte Baglioni, Poly Haven (not required) | Unused for now | 2026-11-17 |
+| Forest Ground 04 texture (1k) | `home.blend`, hills and ridge ground | https://polyhaven.com/a/forest_ground_04 | CC0 | Rico Cilliers, Rob Tuytel, Poly Haven (not required) | Darkened and shifted to green, displacement unplugged | 2026-11-17 |
 
 Not shipped, not in git: the mood photos in `/references` (third-party, mood only; see `docs/REFERENCES.md`).
