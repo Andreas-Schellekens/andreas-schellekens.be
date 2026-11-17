@@ -43,7 +43,7 @@
 </script>
 
 <aside
-	class="fixed bottom-2 left-2 z-50 rounded-md bg-ink/90 px-3 py-2 font-mono text-xs leading-relaxed text-paper"
+	class="fixed bottom-2 left-2 z-50 rounded-md bg-ink/90 px-3 py-2 text-xs tabular-nums leading-relaxed text-paper"
 	aria-label="Meetpaneel"
 >
 	<div>preset {preset} · {mode} · ritten {stageState.drives.length}</div>

@@ -2,6 +2,23 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-17: Colour system and type
+
+### Colour (decided by Andreas: the "den" grade, as three colours)
+- Section 12 hue and accent: Andreas picked "den" from the M2 review. Still open from M2: his confirmation that the car belongs in the scene.
+- Three colours, one hue plus one accent, as CLAUDE.md section 4 asks:
+  - Main, "Den": `#24483E`, `oklch(37% 0.045 175.3)`. Identity colour: headings, dark surfaces, logo.
+  - Secondary, "Mist": `#EEF5F3`, `oklch(96.5% 0.008 175.3)`. Page background and calm surfaces.
+  - Accent, "Gloed" (token `ember`): `#B4432A`, `oklch(53.5% 0.152 34)`. Only for the primary action, the focus ring, the active stop dot, and light sources in the scene (tail lights, headlights).
+- Everything else is a lightness step of the Den hue (175.3), defined once as tokens: den-50 `#EEF5F3` (= Mist), 100 `#DFEBE7`, 200 `#C7D9D3`, 300 `#A4BEB6`, 400 `#7A9A91`, 500 `#55776D`, 600 `#3A5D54`, 700 `#24483E` (= Den), 800 `#12322A`, 900 `#09221C`, 950 `#041511`.
+- Roles: body text den-900 (15.1:1 on Mist), headings den-700 (9.2:1), muted text den-600 (6.6:1), lines den-200 (decorative only, 1.3:1). den-500 is 4.47:1 on Mist, just under AA, so it is not a text colour. White on Gloed 5.6:1, Gloed on Mist 5.0:1 (links, focus ring), Gloed on den-950 3.4:1 (focus ring on dark surfaces only, not text).
+- Rough share: Mist about 60%, Den about 30%, Gloed under 10%.
+
+### Type
+- No monospace font anywhere, also not for numbers or labels (Andreas). Numbers use the text face's tabular figures (`tabular-nums`). The dev-only perf HUD switched from `font-mono` to `tabular-nums`. In M3, `--font-*: initial` in `@theme` removes Tailwind's mono stack so it cannot come back by accident.
+- Display: Syne (variable, weight 400 to 800, OFL on Google Fonts). It comes from the current brand; revisit when Andreas redoes the logo and brand.
+- Text face: proposed Instrument Sans, shown next to IBM Plex Sans and Hanken Grotesk on the Den home page at 390 px. Pending Andreas. All three are OFL on Google Fonts; verify the licence and the variable build again at install time and self-host them (subset, `font-display: swap`) in M3.
+
 ## 2026-11-17: Andreas's calls after M1, and the M2 tooling check
 
 ### Calls by Andreas
