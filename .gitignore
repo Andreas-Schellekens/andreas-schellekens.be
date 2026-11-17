@@ -32,3 +32,9 @@ playwright-report
 
 # Capture output (screenshots, frame-time reports)
 /captures
+
+# Art sources: heavy binaries stay out of git; ASSETS.md records where each came from.
+/art/assets/
+/art/**/*.blend
+/art/**/*.blend1
+/art/renders/

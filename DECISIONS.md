@@ -26,6 +26,11 @@ Log of choices and why. Newest first. Each research entry lists its sources so t
 - Shortlist shown to Andreas (Sketchfab, CC-BY, no rip mentioned, provenance otherwise unverified): Volvo V60 Polestar (myedsu, 53k faces), BMW 3 Touring E46 (speedmodel, 1.2M), Audi RS 6 Avant C8 (Car2022, 234k; its description reads like a game data sheet), Mercedes C-Class Estate (SLBofficial, 1.1M, no description), BMW M4 G82 coupe (SLBofficial, 1.5M), Roadjack Wagon (TinoD2, own work based on a 1970s Holden, 371k).
 - CC-BY means the author is credited: a row in `ASSETS.md` and a visible credits line on the site.
 
+### Car picked: Volvo V60 Polestar (Andreas, same day)
+- Imported at real size (4.63 x 2.07 x 1.48 m with mirrors) into `art/home/home.blend` and debadged (see `ASSETS.md`). A faint outline of the front emblem stays in the grille after two removal passes; it is not visible from the side-on camera, so it is left (revisit only if a camera ever sees the front).
+- First side-on test (Cycles, 100 mm lens at 18 m, eye height 1.2 m, shadow catcher, misty morning HDRI): 1600x900 at 128 samples in about 14 s. The car sits right with a contact shadow, but the paint reads flat and matte. Next: a proper car paint (clear coat, metallic flake) and a darker graphite that fits the green grade.
+- Art files: `/art/assets/`, `/art/**/*.blend` and `/art/renders/` stay out of git because they are large binaries. Assumption, to revisit: a backup of the .blend outside git (or Git LFS) once the scene is worth keeping.
+
 ### Blender MCP update
 - Addon updated from 1.8 (protocol 15) to 2.0 (protocol 16) with `uvx mcp-for-blender install-addon` and reloaded in the running Blender. On Windows the installer crashes while printing its success message (cp1252 console); run it with `PYTHONIOENCODING=utf-8`.
 - Poly Haven and Sketchfab are switched on. These switches are scene properties, so they live in the .blend file and must be set again in the M2 scene file. Sketchfab needs Andreas's API token in the addon preferences; Claude does not enter tokens.
