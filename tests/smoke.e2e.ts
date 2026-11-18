@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { art } from '../src/lib/stage/art/home';
 
 const STOPS = [
 	{ path: '/nl', heading: 'Andreas Schellekens', nav: 'Home', id: 'home' },
@@ -101,9 +102,12 @@ test('a second click mid-drive retargets without a jump', async ({ page }) => {
 			})
 	);
 
-	// Preset b limits: 9 H/s top speed, 30 H/s² acceleration. One frame of slack for sampling order.
+	// Preset b limits: 9 H/s top speed, 30 H/s² acceleration. One frame of slack for sampling order:
+	// this sampler and the stage's loop share frames but not their order within a frame, so an
+	// interval can hold one more step of the drive, as long as the frame before it.
 	for (let i = 1; i < samples.length; i++) {
-		const dt = Math.min(0.1, (samples[i].t - samples[i - 1].t) / 1000) + 1 / 60;
+		const previous = i > 1 ? samples[i - 1].t - samples[i - 2].t : 1000 / 60;
+		const dt = Math.min(0.1, (samples[i].t - samples[i - 1].t) / 1000) + Math.max(1 / 60, previous / 1000);
 		expect(Math.abs(samples[i].s - samples[i - 1].s)).toBeLessThanOrEqual(9 * dt);
 		expect(Math.abs(samples[i].v - samples[i - 1].v)).toBeLessThanOrEqual(30 * dt);
 	}
@@ -135,6 +139,41 @@ test('landing directly on a stop shows the car parked and runs no animation', as
 	expect(Math.abs(sign!.x + sign!.width / 2 - anchor)).toBeLessThan(1);
 	expect(car!.x).toBeLessThan(anchor);
 	expect(car!.x + car!.width).toBeGreaterThan(anchor);
+});
+
+test('the wheels roll with the road and blur at speed', async ({ page }) => {
+	await page.goto('/nl');
+	await hydrated(page);
+	const result = await page.evaluate(
+		() =>
+			new Promise<{ peakBlur: number; angle: number; s: number; blur: number; sharp: number }>((resolve) => {
+				const wheel = document.querySelector<HTMLElement>('[data-stage] .spin')!;
+				const [sharp, blur] = wheel.children as unknown as HTMLElement[];
+				let peakBlur = 0;
+				let started = false;
+				document.querySelector<HTMLElement>('a[href="/nl/over-mij"]')!.click();
+				const frame = () => {
+					peakBlur = Math.max(peakBlur, Number(blur.style.opacity || 0));
+					started ||= window.__stage!.running;
+					if (!started || window.__stage!.running) return requestAnimationFrame(frame);
+					const m = new DOMMatrix(getComputedStyle(wheel).transform);
+					resolve({
+						peakBlur,
+						angle: Math.atan2(m.b, m.a),
+						s: window.__stage!.state.s,
+						blur: Number(blur.style.opacity),
+						sharp: Number(sharp.style.opacity)
+					});
+				};
+				requestAnimationFrame(frame);
+			})
+	);
+	// Rolling without slip: the wheel has turned by distance over radius.
+	const expected = Math.atan2(Math.sin(result.s / art.car.wheel.radius), Math.cos(result.s / art.car.wheel.radius));
+	expect(Math.abs(Math.atan2(Math.sin(result.angle - expected), Math.cos(result.angle - expected)))).toBeLessThan(0.01);
+	expect(result.peakBlur).toBeGreaterThan(0.95);
+	expect(result.blur).toBe(0);
+	expect(result.sharp).toBe(1);
 });
 
 test('no drive runs while the stage is scrolled out of view', async ({ page }) => {

@@ -18,8 +18,13 @@
 
 	let root = $state<HTMLElement>();
 	let car = $state<HTMLElement>();
+	let facing = $state<HTMLElement>();
 	let body = $state<HTMLElement>();
 	const rows: HTMLElement[] = [];
+	const blurRows: HTMLElement[] = [];
+	const wheels: HTMLElement[] = [];
+	const wheelSharp: HTMLElement[] = [];
+	const wheelBlur: HTMLElement[] = [];
 	const skies = {} as Record<StopId, HTMLElement>;
 	const scenes = new Map<number, SceneEntry[]>();
 	let controller: StageController | undefined;
@@ -40,8 +45,20 @@
 	const phoneFirstView = (slice: number) =>
 		slice >= Math.floor(ART.carColumn - 0.68) && slice <= Math.floor(ART.carColumn + 0.68);
 
+	/** Wheel sprite size, in frame heights. */
+	const WHEEL = ART.car.wheel.size[0] / ART.frameHeight;
+
+	/**
+	 * Lets the deferred images load, and decodes each one as soon as it has loaded. Left to the
+	 * browser, they decode the first time a drive shows them, which stalled that frame by up to
+	 * 85 ms (PERF.md).
+	 */
 	function loadDeferred() {
-		for (const source of root?.querySelectorAll('source[data-deferred]') ?? []) source.remove();
+		for (const source of root?.querySelectorAll('source[data-deferred]') ?? []) {
+			const img = source.parentElement?.querySelector('img');
+			img?.addEventListener('load', () => img.decode().catch(() => {}), { once: true });
+			source.remove();
+		}
 	}
 
 	function attachScene(id: number, factor: number) {
@@ -61,9 +78,9 @@
 		initMotion();
 		const variants = readVariants();
 		stageState.variants = variants;
-		if (!root || !car || !body) return;
+		if (!root || !car || !facing || !body) return;
 		controller = new StageController(
-			{ root, car, body, rows, skies },
+			{ root, car, facing, body, rows, blurRows, wheels, wheelSharp, wheelBlur, skies },
 			scenes,
 			initialStop,
 			variants,
@@ -115,10 +132,16 @@
 	});
 </script>
 
-{#snippet image(src: Densities, size: [number, number], deferOnPhone = false)}
+<!--
+	defer 'phone': blank on portrait phones until load (off-screen slices).
+	defer 'always': blank everywhere until load (images only a drive needs: motion-blurred copies).
+-->
+{#snippet image(src: Densities, size: [number, number], defer: 'phone' | 'always' | null = null)}
 	<picture>
-		{#if deferOnPhone}
+		{#if defer === 'phone'}
 			<source media={PHONE_VIEW} srcset={BLANK} data-deferred />
+		{:else if defer === 'always'}
+			<source srcset={BLANK} data-deferred />
 		{/if}
 		<source media={HIDPI} type="image/avif" srcset={src.x2.avif} />
 		<source media={HIDPI} type="image/webp" srcset={src.x2.webp} />
@@ -157,10 +180,20 @@
 			<div class="row" bind:this={rows[i]} style:--slices={layer.slices.length * 2}>
 				{#each [0, 1] as copy (copy)}
 					{#each layer.slices as slice, j (j)}
-						{@render image(slice, layer.size, !phoneFirstView(j))}
+						{@render image(slice, layer.size, phoneFirstView(j) ? null : 'phone')}
 					{/each}
 				{/each}
 			</div>
+			{#if layer.blur}
+				<!-- Motion-blurred copy, faded in with speed by the controller. -->
+				<div class="row blur" bind:this={blurRows[i]} style:--slices={layer.blur.length * 2}>
+					{#each [0, 1] as copy (copy)}
+						{#each layer.blur as slice, j (j)}
+							{@render image(slice, layer.size, 'always')}
+						{/each}
+					{/each}
+				</div>
+			{/if}
 		</div>
 
 		{#if layer.id === 'road'}
@@ -178,8 +211,30 @@
 				style:--w={ART.car.width}
 				style:--ht={ART.car.height}
 			>
-				<div class="body" bind:this={body} style:transform-origin="{pct(-ART.car.left / ART.car.width)} 92%">
-					{@render image(ART.car.image, ART.car.size)}
+				<!-- Turns the whole car around the car column; inside it the body pitches and bounces on its
+				     springs while the shadow stays on the road and the wheels roll. -->
+				<div class="facing" bind:this={facing} style:transform-origin="{pct(-ART.car.left / ART.car.width)} 50%">
+					<div class="sprite">{@render image(ART.car.shadow, ART.car.size)}</div>
+					<div class="sprite body" bind:this={body} style:transform-origin="{pct(-ART.car.left / ART.car.width)} 92%">
+						{@render image(ART.car.image, ART.car.size)}
+					</div>
+					{#each ART.car.wheel.centres as centre, k (k)}
+						<div
+							class="wheel"
+							style:left={pct((centre.x - ART.car.left - WHEEL / 2) / ART.car.width)}
+							style:top={pct((centre.y - ART.car.top - WHEEL / 2) / ART.car.height)}
+							style:--size={WHEEL}
+						>
+							<div class="spin" bind:this={wheels[k]}>
+								<div class="sprite" bind:this={wheelSharp[k]}>
+									{@render image(ART.car.wheel.image, ART.car.wheel.size)}
+								</div>
+								<div class="sprite" bind:this={wheelBlur[k]} style:opacity="0">
+									{@render image(ART.car.wheel.blur, ART.car.wheel.size, 'always')}
+								</div>
+							</div>
+						</div>
+					{/each}
 				</div>
 			</div>
 		{/if}
@@ -227,6 +282,10 @@
 		will-change: transform;
 	}
 
+	.blur {
+		opacity: 0;
+	}
+
 	.row :global(img),
 	.car :global(img) {
 		display: block;
@@ -260,9 +319,33 @@
 		will-change: transform;
 	}
 
-	.body {
-		height: 100%;
+	.facing,
+	.sprite {
+		position: absolute;
+		inset: 0;
+	}
+
+	.facing,
+	.body,
+	.spin {
 		will-change: transform;
+	}
+
+	.car :global(picture) {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.wheel {
+		position: absolute;
+		width: calc(var(--size) * var(--h));
+		height: calc(var(--size) * var(--h));
+	}
+
+	.spin {
+		position: absolute;
+		inset: 0;
 	}
 
 	.fade {

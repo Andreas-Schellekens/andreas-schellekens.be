@@ -73,7 +73,6 @@ export const DRIVE_DISTANCE = 6;
 /** Min distance between the centres of two placed stops, in H. */
 const PLACEMENT_SPACING = 3.4;
 const LEAD_LIMIT = 0.35;
-const WHEEL_RADIUS = 0.05;
 const STEP = 1 / 240;
 const MAX_FRAME = 0.1;
 const PITCH_STIFFNESS = 150;
@@ -145,11 +144,6 @@ export class Drive {
 
 	get camera(): number {
 		return this.s - this.lead;
-	}
-
-	/** Wheel rotation in radians, matched to ground speed. */
-	get wheelAngle(): number {
-		return this.s / WHEEL_RADIUS;
 	}
 
 	get settled(): boolean {

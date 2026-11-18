@@ -18,6 +18,7 @@
 		"test": "npm run test:unit -- --run && npm run test:e2e",
 		"test:e2e": "playwright test --project smoke",
 		"capture": "playwright test --project capture --reporter=line",
+		"capture:gpu": "playwright test --project capture-gpu --reporter=line",
 		"size": "node scripts/measure-js.mjs build/nl.html",
 		"first-view": "node scripts/measure-first-view.mjs",
 		"preview:lan": "vite preview --host --port 4173"

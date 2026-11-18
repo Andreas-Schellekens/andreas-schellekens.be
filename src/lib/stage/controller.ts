@@ -8,9 +8,18 @@ import type { Variants } from './variants';
 export interface StageElements {
 	root: HTMLElement;
 	car: HTMLElement;
+	/** Turns the car around (body, shadow and wheels). */
+	facing: HTMLElement;
+	/** Pitches and bounces on the springs. */
 	body: HTMLElement;
 	/** One row of tile slices per entry in ART.layers, same order. */
 	rows: HTMLElement[];
+	/** Motion-blurred row per layer that has one (sparse, same index as rows). */
+	blurRows: HTMLElement[];
+	/** Rear and front wheel: the rotating element, and its sharp and blurred sprite. */
+	wheels: HTMLElement[];
+	wheelSharp: HTMLElement[];
+	wheelBlur: HTMLElement[];
 	skies: Record<StopId, HTMLElement>;
 }
 
@@ -30,6 +39,33 @@ export interface StageCallbacks {
 const SKY_SMOOTHING = 0.25;
 const FADE_MS = 180;
 const VIEW_MARGIN = 0.05;
+const TWO_PI = Math.PI * 2;
+const DEG = Math.PI / 180;
+
+/**
+ * Motion blur fades in with each layer's own speed (H/s): none below `from`, full at `full`.
+ * At top speed the road moves 0.15 H per frame, so it is fully blurred for most of a drive.
+ */
+const LAYER_BLUR = { from: 0.8, full: 4 };
+/**
+ * The front layer swaps sharp for blurred (thin plants go see-through when blurred, as on film).
+ * The others keep the sharp copy under the blurred one: their ground is opaque, and a
+ * crossfade would let the layer behind show through halfway.
+ */
+const CROSSFADE: ReadonlySet<string> = new Set(['front']);
+/**
+ * The rim has six spokes, 60 degrees apart. Above about 25 degrees of turn per 60 Hz frame
+ * the eye loses track of them (the wagon-wheel effect), so the spin-blurred sprite takes over
+ * between 6 and 25 degrees per frame.
+ */
+const WHEEL_BLUR = { from: 6 * DEG * 60 * ART.car.wheel.radius, full: 25 * DEG * 60 * ART.car.wheel.radius };
+/** Body bounce on the springs while driving: amplitude in H at speed, two road frequencies in Hz. */
+const BOUNCE = { amplitude: 0.0015, speed: 3, hz: [9.3, 13.1] };
+
+const smooth = (x: number, { from, full }: { from: number; full: number }) => {
+	const t = Math.min(1, Math.max(0, (x - from) / (full - from)));
+	return t * t * (3 - 2 * t);
+};
 
 /**
  * Connects the drive model to the stage DOM. Writes only `transform` and `opacity`,
@@ -55,6 +91,7 @@ export class StageController {
 	private resizeObserver: ResizeObserver;
 	private intersectionObserver: IntersectionObserver;
 	private onVisibility = () => this.updateVisibility();
+	private opacities = new Map<HTMLElement, string>();
 
 	constructor(
 		els: StageElements,
@@ -210,6 +247,14 @@ export class StageController {
 		return !done;
 	}
 
+	/** Writes opacity only when it changes (two decimals), to keep style work per frame small. */
+	private setOpacity(el: HTMLElement, value: number): void {
+		const next = value.toFixed(2);
+		if (this.opacities.get(el) === next) return;
+		this.opacities.set(el, next);
+		el.style.opacity = next;
+	}
+
 	private sceneTransform(placement: Placement, factor: number): string {
 		const x = (placement.s - this.drive.camera) * factor * this.height;
 		return `translate3d(${x.toFixed(2)}px,0,0)`;
@@ -223,10 +268,18 @@ export class StageController {
 		// two tiles, so wrapping its left edge into [-tile, 0) keeps the frame covered up to one tile wide.
 		const tile = ART.tile * height;
 		const base = this.anchor - ART.carColumn * height;
+		const speed = Math.abs(drive.v);
 		ART.layers.forEach((layer, i) => {
 			const x = base - camera * FACTOR[layer.id] * height;
 			const left = (((x % tile) + tile) % tile) - tile;
-			els.rows[i].style.transform = `translate3d(${(left - base).toFixed(2)}px,0,0)`;
+			const transform = `translate3d(${(left - base).toFixed(2)}px,0,0)`;
+			els.rows[i].style.transform = transform;
+			const blurred = els.blurRows[i];
+			if (!blurred) return;
+			const amount = smooth(speed * FACTOR[layer.id], LAYER_BLUR);
+			blurred.style.transform = transform;
+			this.setOpacity(blurred, amount);
+			if (CROSSFADE.has(layer.id)) this.setOpacity(els.rows[i], 1 - amount);
 		});
 
 		for (const placement of drive.placements) {
@@ -236,7 +289,22 @@ export class StageController {
 		}
 
 		els.car.style.transform = `translate3d(${(drive.lead * height).toFixed(2)}px,0,0)`;
-		els.body.style.transform = `scaleX(${drive.facing}) rotate(${(-drive.pitch).toFixed(3)}deg)`;
+		els.facing.style.transform = `scaleX(${drive.facing})`;
+
+		const t = performance.now() / 1000;
+		const road = BOUNCE.hz.reduce((sum, hz, k) => sum + Math.sin(TWO_PI * hz * t + k * 1.3), 0) / BOUNCE.hz.length;
+		const bounce = road * BOUNCE.amplitude * height * Math.min(1, speed / BOUNCE.speed);
+		els.body.style.transform = `translate3d(0,${bounce.toFixed(2)}px,0) rotate(${(-drive.pitch).toFixed(3)}deg)`;
+
+		// Rolling without slip. Inside the mirrored car (facing -1) the turn is mirrored too, so the
+		// angle takes the facing's sign to keep the wheels rolling the way the car moves.
+		const angle = ((drive.s / ART.car.wheel.radius) * drive.facing) % TWO_PI;
+		const blur = smooth(speed, WHEEL_BLUR);
+		els.wheels.forEach((wheel, k) => {
+			wheel.style.transform = `rotate(${angle.toFixed(4)}rad)`;
+			this.setOpacity(els.wheelSharp[k], 1 - blur);
+			this.setOpacity(els.wheelBlur[k], blur);
+		});
 
 		for (const stop of STOPS) els.skies[stop].style.opacity = this.sky[stop].toFixed(3);
 	}
