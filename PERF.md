@@ -2,6 +2,22 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-18: calm ride (preset b: 5.5 H/s, arrival 2.4 s)
+
+Images unchanged except the blurred copies (79 KB, was 148 KB; no blurred tree layer).
+
+Drive frames, 10 drives per viewport (3 interrupted), 4x CPU:
+
+| Viewport (DPR) | GPU: p95 | GPU: max | GPU: frames > 32 ms | Software: mean fps | Software: frames > 32 ms |
+|---|---|---|---|---|---|
+| 360×800 (3) | 6.2 ms | 248 ms (one frame) | 3 | 60.1 | 2 |
+| 390×844 (3) | 6.2 ms | 48 ms | 2 | 60.1 | 1 |
+| 1440×900 (1.5) | 6.2 ms | 42.5 ms | 1 | 42.8 | 496 |
+| 1920×1080 (1) | 6.4 ms | 42.6 ms | 2 | 35.7 | 468 |
+
+- GPU compositing (the relevant case for real browsers) stays smooth. Software compositing at desktop sizes is worse than before only because the drive is longer, so more frames run with the blurred layers on.
+- The single long frame at 360x800 reproduces only on the first drive to Home in a session, at 4x CPU: frames of 43, 109, 42 and 261 ms, then none on three repeats. Most likely image tiles that come into view for the first time are rasterized during the drive. Andreas reports the S26 feels smooth; to look at again on a real mid-range phone.
+
 ## 2026-11-18: rolling wheels, motion blur, verge grass layer
 
 Same environment and commands as below, plus `npm run capture:gpu`.

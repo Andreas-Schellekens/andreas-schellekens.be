@@ -2,6 +2,22 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-18: A calm ride (Andreas)
+
+- Andreas, after the rolling wheels: it feels much better, but too fast; he wants "een rustig ritje, niet snel snel". CLAUDE.md section 3 said 1.0 to 1.5 s per drive; changed there to about 2.4 s on his call. Navigation still never waits and the drive stays interruptible, so a longer drive costs nothing in UX terms.
+- New presets (simulated with the drive model, checked by the arrival tests), all critically damped:
+
+| Preset | Stiffness | Max accel / brake (H/s²) | Top speed (H/s) | Arrival | At rest | Pitch gain |
+|---|---|---|---|---|---|---|
+| a, unhurried | 13 | 6.5 / 5.5 | 4.8 | 3.0 s | 3.7 s | 0.16 |
+| b, default | 18 | 8.5 / 7 | 5.5 | 2.4 s | 3.0 s | 0.13 |
+| c, a little brisker | 30 | 12 / 12 | 6.8 | 2.1 s | 2.6 s | 0.11 |
+
+- The previous presets, for reference: a 50, 24/24, 11 H/s, arrival 1.45 s; b 80, 30/24, 9 H/s, 1.25 s; c 120, 38/36, 11 H/s, 1.05 s. The pitch gains went up so the body still visibly dips and squats with the gentler acceleration (about 1.3 degrees at the default, was 2).
+- Motion blur re-baked for the lower top speed (half a frame of travel at 5.5 H/s): road and grass 0.045 H, front 0.065 H. The tree layer lost its blurred copy: at 5.5 H/s it moves about 0.03 H per frame, too little to pay for one more large layer. Blurred images went from 148 to 79 KB.
+- Performance on Andreas's Galaxy S26 feels good to him (subjective, a flagship). Desktop looks more impressive; the phone frame is small by nature.
+- The frame-time capture needed a longer test timeout (ten drives of about 3.5 s at 4x CPU).
+
 ## 2026-11-18: The car rolls (Andreas: "laat het voelen alsof de auto echt aan het rijden is")
 
 Andreas said the car slid instead of drove, and asked to fix the wheels first.
