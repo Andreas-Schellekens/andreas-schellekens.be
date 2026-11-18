@@ -34,9 +34,10 @@ const WEBP = { x1: { quality: 76, alphaQuality: 85, effort: 5 }, x2: { quality: 
 // Far layers are soft with haze, so extra pixels buy nothing (PERF.md, M2 image weight).
 const HIDPI_SCALE = { ridge: null, hills: null, trees: 0.75, road: 1, grass: 0.75, front: 0.85, car: 1, shadow: null, wheel: 1 };
 // Motion blur per layer, as a box in frame heights: about half of what the layer moves in one
-// 60 Hz frame at top speed (9 H/s times its parallax factor), like a 180 degree shutter. The far
-// layers barely move and get none. Blurred copies ship at 1x only.
-const BLUR = { trees: 0.02, road: 0.07, grass: 0.07, front: 0.1 };
+// 60 Hz frame at the default preset's top speed (5.5 H/s times its parallax factor), like a 180
+// degree shutter. The trees (factor 0.3) move about 0.03 H per frame at that speed: too little
+// blur to pay for another large layer, so only the near layers get a copy. 1x only.
+const BLUR = { road: 0.045, grass: 0.045, front: 0.065 };
 const SPOKE_PERIOD = Math.PI / 3; // the rim has six spokes, so a 60 degree spin blur evens it out
 // The shadow catcher leaves this alpha on the whole asphalt, far from the car too. Without
 // subtracting it, a faint rectangle would travel with the car.
