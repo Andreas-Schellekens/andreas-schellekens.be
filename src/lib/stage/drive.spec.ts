@@ -20,7 +20,7 @@ interface Sample {
 }
 
 /** Runs frames until settled (or a time limit) and records every frame. */
-function run(drive: Drive, seconds = 5, onFrame?: (t: number) => void): Sample[] {
+function run(drive: Drive, seconds = 8, onFrame?: (t: number) => void): Sample[] {
 	const samples: Sample[] = [];
 	for (let t = 0; t < seconds; t += FRAME) {
 		onFrame?.(t);
@@ -37,9 +37,12 @@ function arrivalTime(samples: Sample[], target: number): number {
 	return samples[index + 1]?.t ?? Infinity;
 }
 
+/** Arrival windows per preset, in seconds: a calm ride (Andreas, 2026-11-18). */
+const ARRIVAL: Record<PresetId, [number, number]> = { a: [2.8, 3.2], b: [2.2, 2.6], c: [1.9, 2.3] };
+
 describe('drive presets', () => {
 	for (const preset of ['a', 'b', 'c'] as const) {
-		it(`preset ${preset} arrives in 1.0 to 1.5 s without rolling past the stop`, () => {
+		it(`preset ${preset} arrives in ${ARRIVAL[preset].join(' to ')} s without rolling past the stop`, () => {
 			const drive = makeDrive(preset);
 			drive.driveTo('about', DESKTOP_VIEW);
 			const target = drive.targetPlacement.s;
@@ -47,8 +50,8 @@ describe('drive presets', () => {
 
 			expect(target).toBe(DRIVE_DISTANCE);
 			const arrival = arrivalTime(samples, target);
-			expect(arrival).toBeGreaterThanOrEqual(1.0);
-			expect(arrival).toBeLessThanOrEqual(1.5);
+			expect(arrival).toBeGreaterThanOrEqual(ARRIVAL[preset][0]);
+			expect(arrival).toBeLessThanOrEqual(ARRIVAL[preset][1]);
 			const overshoot = Math.max(...samples.map((sample) => sample.s - target));
 			expect(overshoot).toBeLessThan(0.02);
 			expect(drive.settled).toBe(true);
@@ -60,7 +63,7 @@ describe('retargeting', () => {
 	it('keeps position and velocity continuous when a second stop is clicked mid-drive', () => {
 		const drive = makeDrive('b');
 		drive.driveTo('about', PHONE_VIEW);
-		const samples = run(drive, 5, (t) => {
+		const samples = run(drive, 8, (t) => {
 			if (Math.abs(t - 0.3) < FRAME / 2) drive.driveTo('contact', PHONE_VIEW);
 		});
 

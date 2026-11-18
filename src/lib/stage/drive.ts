@@ -34,37 +34,42 @@ export interface DriveParams {
 
 export type PresetId = 'a' | 'b' | 'c';
 
-/** Three feels to choose from in the spike: soft, standard, snappy. Checked by the arrival tests in drive.spec.ts. */
+/**
+ * Three calm feels (Andreas, 2026-11-18: "een rustig ritje, niet snel snel"): unhurried, standard,
+ * a little brisker. Gentle pull-away, moderate cruise, long ease-out. Times are for one drive of
+ * DRIVE_DISTANCE and are checked by the arrival tests in drive.spec.ts. The earlier, quicker
+ * presets (arrival 1.05 to 1.45 s, up to 11 H/s and 38 H/s²) are in DECISIONS.md.
+ */
 export const PRESETS: Record<PresetId, DriveParams> = {
-	// Arrival (within 0.01 H) at about 1.45 s, long ease-out.
+	// Arrival (within 0.01 H) at about 3.0 s, at rest at 3.7 s.
 	a: {
-		stiffness: 50,
+		stiffness: 13,
 		dampingRatio: 1,
-		maxAccel: 24,
-		maxBrake: 24,
-		maxSpeed: 11,
-		leadTime: 0.03,
-		pitchGain: 0.06
+		maxAccel: 6.5,
+		maxBrake: 5.5,
+		maxSpeed: 4.8,
+		leadTime: 0.04,
+		pitchGain: 0.16
 	},
-	// Arrival at about 1.25 s.
+	// Arrival at about 2.4 s, at rest at 3.0 s. The default.
 	b: {
-		stiffness: 80,
+		stiffness: 18,
 		dampingRatio: 1,
-		maxAccel: 30,
-		maxBrake: 24,
-		maxSpeed: 9,
-		leadTime: 0.03,
-		pitchGain: 0.055
+		maxAccel: 8.5,
+		maxBrake: 7,
+		maxSpeed: 5.5,
+		leadTime: 0.04,
+		pitchGain: 0.13
 	},
-	// Arrival at about 1.05 s, quick pull-away and firmer stop.
+	// Arrival at about 2.1 s, at rest at 2.6 s.
 	c: {
-		stiffness: 120,
+		stiffness: 30,
 		dampingRatio: 1,
-		maxAccel: 38,
-		maxBrake: 36,
-		maxSpeed: 11,
-		leadTime: 0.03,
-		pitchGain: 0.045
+		maxAccel: 12,
+		maxBrake: 12,
+		maxSpeed: 6.8,
+		leadTime: 0.035,
+		pitchGain: 0.11
 	}
 };
 

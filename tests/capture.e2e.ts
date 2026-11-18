@@ -48,6 +48,7 @@ for (const viewport of VIEWPORTS) {
 		});
 
 		test('frame times at 4x CPU throttling', async ({ page }) => {
+			test.setTimeout(120_000); // ten calm drives of about 3.5 s each, at 4x CPU
 			const cdp = await page.context().newCDPSession(page);
 			await page.addInitScript(() => {
 				const w = window as unknown as { __worstInteraction: number };

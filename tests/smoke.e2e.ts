@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { art } from '../src/lib/stage/art/home';
+import { PRESETS } from '../src/lib/stage/drive';
 
 const STOPS = [
 	{ path: '/nl', heading: 'Andreas Schellekens', nav: 'Home', id: 'home' },
@@ -102,14 +103,14 @@ test('a second click mid-drive retargets without a jump', async ({ page }) => {
 			})
 	);
 
-	// Preset b limits: 9 H/s top speed, 30 H/s² acceleration. One frame of slack for sampling order:
+	// Preset b limits (top speed, the larger of acceleration and braking). One frame of slack for sampling order:
 	// this sampler and the stage's loop share frames but not their order within a frame, so an
 	// interval can hold one more step of the drive, as long as the frame before it.
 	for (let i = 1; i < samples.length; i++) {
 		const previous = i > 1 ? samples[i - 1].t - samples[i - 2].t : 1000 / 60;
 		const dt = Math.min(0.1, (samples[i].t - samples[i - 1].t) / 1000) + Math.max(1 / 60, previous / 1000);
-		expect(Math.abs(samples[i].s - samples[i - 1].s)).toBeLessThanOrEqual(9 * dt);
-		expect(Math.abs(samples[i].v - samples[i - 1].v)).toBeLessThanOrEqual(30 * dt);
+		expect(Math.abs(samples[i].s - samples[i - 1].s)).toBeLessThanOrEqual(PRESETS.b.maxSpeed * dt);
+		expect(Math.abs(samples[i].v - samples[i - 1].v)).toBeLessThanOrEqual(Math.max(PRESETS.b.maxAccel, PRESETS.b.maxBrake) * dt);
 	}
 	const state = await stageState(page);
 	expect(state.running).toBe(false);
