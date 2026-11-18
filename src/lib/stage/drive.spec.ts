@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DRIVE_DISTANCE, Drive, PRESETS, type DriveMode, type PresetId, type View } from './drive';
+import { DRIVE_DISTANCE, Drive, PRESETS, TURN_TIME, type DriveMode, type PresetId, type View } from './drive';
 
 const SCENE_LAYERS = [
 	{ factor: 0.5, halfWidth: 0.7 },
@@ -117,13 +117,27 @@ describe('direction', () => {
 		expect(drive.facing).toBe(1);
 	});
 
-	it('turn mode drives left to an earlier stop and faces that way', () => {
+	it('turn mode makes a U-turn in place, then drives left to an earlier stop', () => {
 		const drive = new Drive('contact', PRESETS.b, 'turn', SCENE_LAYERS);
 		drive.driveTo('home', PHONE_VIEW);
-		run(drive, 0.2);
-		expect(drive.facing).toBe(-1);
+		run(drive, TURN_TIME / 2);
+		expect(drive.turning).toBe(true);
+		expect(drive.s).toBe(0);
 		run(drive);
+		expect(drive.facing).toBe(-1);
 		expect(drive.s).toBeLessThan(0);
+		expect(drive.settled).toBe(true);
+	});
+
+	it('turn mode turns back when the stop ahead is clicked again mid-turn', () => {
+		const drive = new Drive('contact', PRESETS.b, 'turn', SCENE_LAYERS);
+		drive.driveTo('home', PHONE_VIEW);
+		run(drive, TURN_TIME / 2);
+		drive.driveTo('contact', PHONE_VIEW);
+		run(drive);
+		expect(drive.facing).toBe(1);
+		expect(drive.s).toBe(0);
+		expect(drive.targetStop).toBe('contact');
 	});
 
 	it('turn mode returns to the stop it just left when clicked again', () => {

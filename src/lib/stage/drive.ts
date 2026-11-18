@@ -12,7 +12,11 @@ import { STOPS, stopIndex, type StopId } from '#lib/stops.ts';
  * that are neither the target nor visible are dropped.
  */
 
-/** 'forward': the car always drives right. 'turn': the car turns to face the stop's side of the route. */
+/**
+ * 'forward': the car always drives right. 'turn': the car drives toward the stop's side of the
+ * route; to go back it stops, makes a U-turn across the road (TURN_TIME) and drives on. It never
+ * reverses.
+ */
 export type DriveMode = 'forward' | 'turn';
 
 export interface DriveParams {
@@ -80,6 +84,12 @@ const PLACEMENT_SPACING = 3.4;
 const LEAD_LIMIT = 0.35;
 const STEP = 1 / 240;
 const MAX_FRAME = 0.1;
+/** Duration of a U-turn, in seconds. */
+export const TURN_TIME = 1.3;
+/** Below this speed (H/s) the car counts as stopped and may start a U-turn. */
+const STOP_SPEED = 0.05;
+/** A target closer than this (H) is neither ahead nor behind. */
+const AT_TARGET = 0.01;
 const PITCH_STIFFNESS = 150;
 const PITCH_DAMPING = 2 * 0.45 * Math.sqrt(PITCH_STIFFNESS);
 
@@ -113,7 +123,11 @@ export class Drive {
 	a = 0;
 	/** Body pitch, degrees nose-up. */
 	pitch = 0;
+	/** Direction the car faces: 1 right (near lane), -1 left (far lane). During a U-turn, the side it turns from. */
 	facing: 1 | -1 = 1;
+	/** U-turn progress, 0 (facing `facing`) to 1 (turned), while `turning`. */
+	turn = 0;
+	turning = false;
 	placements: Placement[];
 	targetId = 0;
 
@@ -153,6 +167,7 @@ export class Drive {
 
 	get settled(): boolean {
 		return (
+			!this.turning &&
 			Math.abs(this.s - this.targetPlacement.s) < 1e-3 &&
 			Math.abs(this.v) < 1e-2 &&
 			Math.abs(this.pitch) < 0.02 &&
@@ -190,8 +205,11 @@ export class Drive {
 		return true;
 	}
 
-	/** Jumps to the target and stops all motion. */
+	/** Jumps to the target and stops all motion, as if any U-turn on the way had been made. */
 	snap(): void {
+		if (this.mode === 'turn' && this.targetBehind()) this.facing = this.facing === 1 ? -1 : 1;
+		this.turning = false;
+		this.turn = 0;
 		this.s = this.targetPlacement.s;
 		this.v = 0;
 		this.a = 0;
@@ -251,18 +269,39 @@ export class Drive {
 	private integrate(h: number): void {
 		const { stiffness, dampingRatio, maxAccel, maxBrake, maxSpeed, pitchGain } = this.params;
 		const damping = 2 * dampingRatio * Math.sqrt(stiffness);
-
-		let a = -stiffness * (this.s - this.targetPlacement.s) - damping * this.v;
-		const braking = this.v !== 0 && Math.sign(a) !== Math.sign(this.v);
-		const limit = braking ? maxBrake : maxAccel;
-		a = clamp(a, -limit, limit);
-
 		const previous = this.v;
-		this.v = clamp(this.v + a * h, -maxSpeed, maxSpeed);
+
+		if (this.mode === 'turn' && (this.turning || this.targetBehind())) {
+			if (!this.targetBehind()) {
+				// Clicked back to the way the car came from, mid-turn: turn back.
+				this.turn = Math.max(0, this.turn - h / TURN_TIME);
+				this.turning = this.turn > 0;
+			} else if (this.turning || Math.abs(this.v) < STOP_SPEED) {
+				// Stopped with the target behind: make the U-turn.
+				this.v = 0;
+				this.turning = true;
+				this.turn = Math.min(1, this.turn + h / TURN_TIME);
+				if (this.turn >= 1) {
+					this.facing = this.facing === 1 ? -1 : 1;
+					this.turn = 0;
+					this.turning = false;
+				}
+			} else {
+				// Still rolling the old way: brake to a stop first, never past zero.
+				const next = this.v + clamp(-damping * this.v, -maxBrake, maxBrake) * h;
+				this.v = Math.sign(next) === Math.sign(this.v) ? next : 0;
+			}
+		} else {
+			let a = -stiffness * (this.s - this.targetPlacement.s) - damping * this.v;
+			const braking = this.v !== 0 && Math.sign(a) !== Math.sign(this.v);
+			a = clamp(a, -(braking ? maxBrake : maxAccel), braking ? maxBrake : maxAccel);
+			this.v = clamp(this.v + a * h, -maxSpeed, maxSpeed);
+			// In turn mode the car only ever drives the way it faces.
+			if (this.mode === 'turn' && this.v * this.facing < 0) this.v = 0;
+		}
+
 		this.s += this.v * h;
 		this.a = (this.v - previous) / h;
-
-		this.updateFacing();
 
 		const pitchTarget = pitchGain * this.a * this.facing;
 		const pitchAccel =
@@ -271,14 +310,9 @@ export class Drive {
 		this.pitch += this.pitchVelocity * h;
 	}
 
-	private updateFacing(): void {
-		if (this.mode === 'forward') return;
-		if (Math.abs(this.v) > 0.05) {
-			this.facing = this.v > 0 ? 1 : -1;
-		} else {
-			const ahead = this.targetPlacement.s - this.s;
-			if (Math.abs(ahead) > 0.05) this.facing = ahead > 0 ? 1 : -1;
-		}
+	/** True when the target lies behind the way the car faces. */
+	private targetBehind(): boolean {
+		return (this.targetPlacement.s - this.s) * this.facing < -AT_TARGET;
 	}
 
 	private findReusable(stop: StopId): Placement | undefined {
