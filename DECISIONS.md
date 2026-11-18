@@ -15,6 +15,7 @@ Log of choices and why. Newest first. Each research entry lists its sources so t
 
 - The previous presets, for reference: a 50, 24/24, 11 H/s, arrival 1.45 s; b 80, 30/24, 9 H/s, 1.25 s; c 120, 38/36, 11 H/s, 1.05 s. The pitch gains went up so the body still visibly dips and squats with the gentler acceleration (about 1.3 degrees at the default, was 2).
 - Motion blur re-baked for the lower top speed (half a frame of travel at 5.5 H/s): road and grass 0.045 H, front 0.065 H. The tree layer lost its blurred copy: at 5.5 H/s it moves about 0.03 H per frame, too little to pay for one more large layer. Blurred images went from 148 to 79 KB.
+- Andreas tried the three and picked the default, preset b ("de standaard is goed"). This settles the drive feel left open after M1. Still open from M1: what the car does when driving back to an earlier stop (mode `turn` flips the sprite, which Andreas noticed; options in the 2026-11-18 discussion: always drive forward, or a rendered U-turn).
 - Performance on Andreas's Galaxy S26 feels good to him (subjective, a flagship). Desktop looks more impressive; the phone frame is small by nature.
 - The frame-time capture needed a longer test timeout (ten drives of about 3.5 s at 4x CPU).
 
