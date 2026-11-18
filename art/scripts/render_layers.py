@@ -18,21 +18,36 @@ The car is split into sprites that move differently in the stage:
 - wheel: the front near wheel alone, shaded by the body (the shading differs by
   about 2% around the wheel, so it can rotate as one image). The rear wheel is
   the same sprite at the rear wheel's centre.
+
+The car has two poses: R, in the near lane heading right, and L, in the far lane
+heading left after a U-turn (right-hand traffic; the camera then sees the car's
+left side, lit correctly, never a mirrored sprite). Between them it turns in a
+half circle across the road: turn_rl shows its back at mid-turn, turn_lr its
+front. Turn frames hold the whole car with its shadow, since nothing on the car
+moves on its own while it turns.
 """
 
 import json
+import math
 import os
 import time
 
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
-from mathutils import Vector
+from mathutils import Euler, Vector
 
 LAYERS = ["L_ridge", "L_hills", "L_trees", "L_road", "L_grass", "L_front"]
 ROAD_CATCHERS = ["road_asphalt", "road_lines", "verge_near", "verge_far"]
 # The car's shadow falls on the asphalt; the bumpy verges would add their own self-shadowing.
 SHADOW_CATCHERS = ["road_asphalt", "road_lines"]
-NEAR_WHEELS = {"front": "wheel FL.001_wheel ", "rear": "wheel FL.002_wheel "}  # tyre, rim, nuts
+LANE_GAP = 3.5  # m between the lane centres; the car's near-lane position is x = 0
+POSES = {
+    # Near lane heading right (+y): near wheels are the car's right ones (tyre, rim, nuts).
+    "R": {"x": 0.0, "heading": 0.0, "wheels": {"front": "wheel FL.001_wheel ", "rear": "wheel FL.002_wheel "}},
+    # Far lane heading left: near wheels are the car's left ones; "front" is at screen left.
+    "L": {"x": -LANE_GAP, "heading": math.pi, "wheels": {"front": "wheel FL_wheel ", "rear": "wheel RL_wheel "}},
+}
+TURN_FRAMES = int(os.environ.get("TURN_FRAMES", "24"))
 SAMPLES = int(os.environ.get("LAYER_SAMPLES", "96"))
 PERCENT = int(os.environ.get("LAYER_PERCENT", "100"))  # lower for a quick look
 ONLY = set(filter(None, os.environ.get("LAYER_ONLY", "").split(",")))  # e.g. "road,car"
@@ -66,25 +81,44 @@ def car_meshes():
     return [ob for ob in bpy.data.collections["car"].all_objects if ob.type == "MESH"]
 
 
-def wheel_parts(key):
-    return [ob for ob in car_meshes() if ob.name.startswith(NEAR_WHEELS[key])]
+CAR_REST = (bpy.data.objects["car"].location.copy(), bpy.data.objects["car"].rotation_quaternion.copy())
+
+
+def place_car(x, y, heading):
+    """Moves the car's root from its rest pose; heading is the turn from facing +y, counter-clockwise seen from above."""
+    car = bpy.data.objects["car"]
+    location, rotation = CAR_REST
+    car.location = location + Vector((x, y, 0.0))
+    car.rotation_mode = "QUATERNION"
+    car.rotation_quaternion = Euler((0.0, 0.0, heading)).to_quaternion() @ rotation
+    bpy.context.view_layer.update()
+
+
+def wheel_parts(pose, key):
+    return [ob for ob in car_meshes() if ob.name.startswith(POSES[pose]["wheels"][key])]
+
+
+def project(point):
+    """Pixel position (from the frame's top left) and camera depth of a world point."""
+    u, v, depth = world_to_camera_view(scene, scene.camera, point)
+    w, h = frame_size()
+    return u * w, (1 - v) * h, depth
 
 
 def frame_size():
     return scene.render.resolution_x * PERCENT // 100, scene.render.resolution_y * PERCENT // 100
 
 
-def wheel_geometry(key):
+def wheel_geometry(pose, key):
     """Centre (px from the frame's top left) and radius (px) of a near wheel, from its tyre."""
-    tyre = next(ob for ob in wheel_parts(key) if "tire" in ob.name)
+    tyre = next(ob for ob in wheel_parts(pose, key) if "tire" in ob.name)
     corners = [tyre.matrix_world @ Vector(c) for c in tyre.bound_box]
     centre = sum(corners, Vector()) / 8
     radius = (max(c.z for c in corners) - min(c.z for c in corners)) / 2
+    x, y, depth = project(centre)
     cam = scene.camera
-    u, v, depth = world_to_camera_view(scene, cam, centre)
-    w, h = frame_size()
-    px_per_m = h / (cam.data.sensor_height / cam.data.lens * depth)
-    return {"x": round(u * w, 2), "y": round((1 - v) * h, 2), "r": round(radius * px_per_m, 2)}
+    px_per_m = frame_size()[1] / (cam.data.sensor_height / cam.data.lens * depth)
+    return {"x": round(x, 2), "y": round(y, 2), "r": round(radius * px_per_m, 2)}
 
 
 def set_border(x0, y0, x1, y1):
@@ -96,18 +130,32 @@ def set_border(x0, y0, x1, y1):
     r.border_min_y, r.border_max_y = max(0, 1 - y1 / h), min(1, 1 - y0 / h)
 
 
-def car_border(wheels):
-    w, h = frame_size()
-    cx = (wheels["front"]["x"] + wheels["rear"]["x"]) / 2
-    set_border(cx - 0.45 * h, 0.55 * h, cx + 0.45 * h, h)
+def car_border():
+    """Border around the car wherever it is: its root, projected, plus room for its length and shadow."""
+    x, _, _ = project(bpy.data.objects["car"].matrix_world.translation)
+    h = frame_size()[1]
+    set_border(x - 0.45 * h, 0.5 * h, x + 0.45 * h, h)
 
 
-def render_car(path, wheels):
+def only_car_casts(enabled):
+    """With True, nothing but the car casts shadows (so catchers record the car's shadow only)."""
+    for name in LAYERS:
+        for ob in layer_objects(name):
+            ob.visible_shadow = not enabled
+
+
+def catch_on_asphalt(enabled):
+    for name in SHADOW_CATCHERS:
+        bpy.data.objects[name].is_shadow_catcher = enabled
+        bpy.data.objects[name].visible_camera = enabled
+
+
+def render_car(path, pose):
     """Body, far wheels and brakes; the near tyres and rims are left out."""
-    hidden = wheel_parts("front") + wheel_parts("rear")
+    hidden = wheel_parts(pose, "front") + wheel_parts(pose, "rear")
     for ob in hidden:
         ob.visible_camera = False
-    car_border(wheels)
+    car_border()
     t = render(path)
     for ob in hidden:
         ob.visible_camera = True
@@ -115,33 +163,25 @@ def render_car(path, wheels):
     return t
 
 
-def render_shadow(path, wheels):
-    """The car's shadow on the road and nothing else: the car is hidden but casts, nothing else casts."""
-    others = [ob for name in LAYERS for ob in layer_objects(name)]
-    saved = {ob: ob.visible_shadow for ob in others}
-    for ob in others:
-        ob.visible_shadow = False
+def render_shadow(path):
+    """The car's shadow on the asphalt and nothing else: the car is hidden but casts."""
+    only_car_casts(True)
     for ob in car_meshes():
         ob.visible_camera = False
-    for name in SHADOW_CATCHERS:
-        bpy.data.objects[name].is_shadow_catcher = True
-        bpy.data.objects[name].visible_camera = True
-    car_border(wheels)
+    catch_on_asphalt(True)
+    car_border()
     t = render(path)
-    for name in SHADOW_CATCHERS:
-        bpy.data.objects[name].is_shadow_catcher = False
-        bpy.data.objects[name].visible_camera = False
+    catch_on_asphalt(False)
     for ob in car_meshes():
         ob.visible_camera = True
-    for ob, shadow in saved.items():
-        ob.visible_shadow = shadow
+    only_car_casts(False)
     scene.render.use_border = False
     return t
 
 
-def render_wheel(path, wheel):
+def render_wheel(path, pose, wheel):
     """The front near wheel alone, shaded by the body."""
-    own = set(wheel_parts("front"))
+    own = set(wheel_parts(pose, "front"))
     for ob in car_meshes():
         ob.visible_camera = ob in own
     pad = wheel["r"] * 1.5
@@ -151,6 +191,32 @@ def render_wheel(path, wheel):
         ob.visible_camera = True
     scene.render.use_border = False
     return t
+
+
+def render_turn(path):
+    """The whole car with its shadow on the asphalt, wherever it is placed."""
+    only_car_casts(True)
+    catch_on_asphalt(True)
+    car_border()
+    t = render(path)
+    catch_on_asphalt(False)
+    only_car_casts(False)
+    scene.render.use_border = False
+    return t
+
+
+def turn_placement(sequence, k):
+    """Car root position and heading for frame k of a U-turn, a half circle between the lanes.
+
+    rl: from the near lane heading right, turning left across the road, ends in the far lane
+    heading left; at mid-turn the car points away from the camera. lr: the way back; at mid-turn
+    it points at the camera.
+    """
+    t = math.pi * k / (TURN_FRAMES - 1)
+    r = LANE_GAP / 2
+    if sequence == "rl":
+        return -r + r * math.cos(t), r * math.sin(t), t
+    return -r - r * math.cos(t), -r * math.sin(t), math.pi + t
 
 
 def render(path):
@@ -171,14 +237,20 @@ scene.render.image_settings.color_depth = "8"
 scene.render.resolution_percentage = PERCENT
 
 # Camera facts the composite and export scripts need (vertical sensor fit: shift is in frame heights).
-wheels = {key: wheel_geometry(key) for key in NEAR_WHEELS}
+poses = {}
+for name, pose in POSES.items():
+    place_car(pose["x"], 0.0, pose["heading"])
+    poses[name] = {key: wheel_geometry(name, key) for key in pose["wheels"]}
+place_car(0.0, 0.0, 0.0)
 with open(out_dir + "frame.json", "w") as f:
     json.dump(
         {
             "width": frame_size()[0],
             "height": frame_size()[1],
             "horizonFromTop": 0.5 + scene.camera.data.shift_y,
-            "wheels": wheels,
+            "wheels": poses["R"],
+            "poses": poses,
+            "turnFrames": TURN_FRAMES,
         },
         f,
     )
@@ -193,9 +265,23 @@ for name in LAYERS:
 
 if not ONLY or "car" in ONLY:
     show_only(set(), car_visible=True)
-    timings["car"] = render_car(out_dir + "layer_car.png", wheels)
-    timings["shadow"] = render_shadow(out_dir + "layer_shadow.png", wheels)
-    timings["wheel"] = render_wheel(out_dir + "layer_wheel.png", wheels["front"])
+    for name, pose in POSES.items():
+        suffix = "" if name == "R" else "_" + name
+        place_car(pose["x"], 0.0, pose["heading"])
+        timings["car" + suffix] = render_car(out_dir + "layer_car" + suffix + ".png", name)
+        timings["shadow" + suffix] = render_shadow(out_dir + "layer_shadow" + suffix + ".png")
+        timings["wheel" + suffix] = render_wheel(out_dir + "layer_wheel" + suffix + ".png", name, poses[name]["front"])
+    place_car(0.0, 0.0, 0.0)
+
+if not ONLY or "turn" in ONLY:
+    show_only(set(), car_visible=True)
+    start = time.time()
+    for sequence in ("rl", "lr"):
+        for k in range(TURN_FRAMES):
+            place_car(*turn_placement(sequence, k))
+            render_turn(out_dir + f"layer_turn_{sequence}_{k:02d}.png")
+    place_car(0.0, 0.0, 0.0)
+    timings["turn"] = time.time() - start
 
 set_catchers(False)
 show_only(set(LAYERS), car_visible=True)
