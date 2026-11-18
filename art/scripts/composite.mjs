@@ -17,13 +17,17 @@ const dir = new URL(`../renders/${stop}/`, import.meta.url);
 const png = (name) => `data:image/png;base64,${readFileSync(new URL(name, dir)).toString('base64')}`;
 const frame = JSON.parse(readFileSync(new URL('frame.json', dir), 'utf8'));
 
-// Representative camera distance per layer (metres), used for haze. Back to front.
+// Representative camera distance per layer (metres), used for haze. Back to front, as stacked
+// in the stage: the car's shadow, body and wheels sit between the road and the verge grass.
 const LAYERS = [
 	['ridge', 2200],
 	['hills', 650],
 	['trees', 140],
 	['road', 0],
+	['shadow', 0],
 	['car', 0],
+	['wheel', 0],
+	['grass', 0],
 	['front', 0]
 ];
 const HAZE_K = 1100; // haze = 1 - exp(-d / k)
@@ -36,7 +40,7 @@ const layers = Object.fromEntries(LAYERS.map(([n]) => [n, png(`layer_${n}.png`)]
 const browser = await chromium.launch();
 const page = await browser.newPage();
 const results = await page.evaluate(
-	async ({ layers, LAYERS, GRADE, SKY, HAZE_K, horizon }) => {
+	async ({ layers, LAYERS, GRADE, SKY, HAZE_K, horizon, rearOffset }) => {
 		const load = (src) =>
 			new Promise((res, rej) => {
 				const i = new Image();
@@ -87,11 +91,15 @@ const results = await page.evaluate(
 		sky.addColorStop(1, SKY.horizon);
 		ctx.fillStyle = sky;
 		ctx.fillRect(0, 0, W, H);
-		for (const [n] of LAYERS) ctx.drawImage(graded[n], 0, 0);
+		for (const [n] of LAYERS) {
+			ctx.drawImage(graded[n], 0, 0);
+			// The wheel pass holds the front wheel; the rear wheel is the same sprite moved back.
+			if (n === 'wheel') ctx.drawImage(graded[n], rearOffset, 0);
+		}
 		out.composite = c.toDataURL('image/png');
 		return out;
 	},
-	{ layers, LAYERS, GRADE, SKY, HAZE_K, horizon: frame.horizonFromTop }
+	{ layers, LAYERS, GRADE, SKY, HAZE_K, horizon: frame.horizonFromTop, rearOffset: frame.wheels.rear.x - frame.wheels.front.x }
 );
 await browser.close();
 for (const [name, url] of Object.entries(results)) {

@@ -15,12 +15,14 @@ export interface Densities {
  * Vertical placement is in frame heights from the top of the frame.
  */
 export interface ArtLayer {
-	id: 'ridge' | 'hills' | 'trees' | 'road' | 'front';
+	id: 'ridge' | 'hills' | 'trees' | 'road' | 'grass' | 'front';
 	top: number;
 	height: number;
 	/** Pixel size of one 2x slice, for width and height attributes. */
 	size: [number, number];
 	slices: Densities[];
+	/** Horizontally blurred copy for the cruise (near layers only), same placement, 1x only. */
+	blur?: Densities[];
 }
 
 /** A stop's rendered art, as written by art/scripts/export_stage.mjs. Lengths are in frame heights. */
@@ -33,6 +35,7 @@ export interface StopArt {
 	/** Horizon height from the top of the frame. */
 	horizon: number;
 	layers: ArtLayer[];
+	/** Body, contact shadow and wheels. Body and shadow share this box. */
 	car: {
 		/** Left edge relative to the car column. */
 		left: number;
@@ -41,5 +44,17 @@ export interface StopArt {
 		height: number;
 		size: [number, number];
 		image: Densities;
+		shadow: Densities;
+		wheel: {
+			/** Tyre radius, for rolling without slip. */
+			radius: number;
+			/** Pixel size of the square 2x sprite; the sprite is centred on the axle. */
+			size: [number, number];
+			/** Axle centres, rear then front: x relative to the car column, y from the frame top. */
+			centres: { x: number; y: number }[];
+			image: Densities;
+			/** Blurred around the axle over one spoke period, for speed. */
+			blur: Densities;
+		};
 	};
 }

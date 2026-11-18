@@ -15,6 +15,7 @@ export const FACTOR: Record<ArtLayer['id'], number> = {
 	hills: 0.06,
 	trees: 0.3,
 	road: 1,
+	grass: 1,
 	front: 1.48
 };
 

@@ -77,6 +77,31 @@ for name in ("front_left", "front_right"):
                 if getattr(it, "in_out", None) == "INPUT" and it.name == "Keep Ground":
                     getattr(m.properties.inputs, it.identifier).value = True
 
+# The near verge's grass stands between the camera and the car, so it gets its own layer
+# (L_grass), drawn over the car in the stage. Otherwise the blades cut holes in the car pass
+# that slide over the road as soon as the car moves. verge_near keeps the ground only; a
+# second object on the same mesh scatters the grass with the same seed, so nothing moves.
+def scatter_inputs(m):
+    return {it.name: it.identifier for it in m.node_group.interface.items_tree if getattr(it, "in_out", None) == "INPUT"}
+
+
+verge = bpy.data.objects["verge_near"]
+scatter = next(m for m in verge.modifiers if m.type == "NODES")
+ids = scatter_inputs(scatter)
+grass = bpy.data.objects.get("verge_near_grass")
+if grass is None:
+    grass = bpy.data.objects.new("verge_near_grass", verge.data)
+    layer = bpy.data.collections.get("L_grass") or bpy.data.collections.new("L_grass")
+    if layer.name not in scene.collection.children:
+        scene.collection.children.link(layer)
+    layer.objects.link(grass)
+    gm = grass.modifiers.new("Scatter", "NODES")
+    gm.node_group = scatter.node_group
+    for name in ("Collection", "Density", "Scale Min", "Scale Max", "Seed"):
+        getattr(gm.properties.inputs, ids[name]).value = getattr(scatter.properties.inputs, ids[name]).value
+    getattr(gm.properties.inputs, ids["Keep Ground"]).value = False
+    getattr(scatter.properties.inputs, ids["Density"]).value = 0.0
+
 # A ground plate under the road layer fills hairline gaps between asphalt and verges (they
 # rendered at alpha 0.85 to 0.97). It sits below every surface, so it only shows through gaps.
 plate = bpy.data.objects.get("road_underlay")

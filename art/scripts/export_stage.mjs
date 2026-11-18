@@ -2,7 +2,7 @@
 // AVIF and WebP, plus a typed manifest the stage reads.
 // Usage: node art/scripts/export_stage.mjs [stop]   (run composite.mjs first)
 //
-// In:  art/renders/<stop>/graded_<layer>.png, graded_car.png, frame.json
+// In:  art/renders/<stop>/graded_<layer>.png, graded_car|shadow|wheel.png, frame.json
 // Out: static/stage/<stop>/*.avif|webp (content-hashed names) and src/lib/stage/art/<stop>.ts
 //
 // Tiling: the frame is TILE + overlap frame heights wide. The tile keeps columns [0, TILE)
@@ -11,6 +11,8 @@
 // error boundary cut), with a short feather. Column TILE then continues into column 0.
 // Slicing: each tile is cut into TILE slices one frame height wide (2048 px rule, CLAUDE.md
 // section 6) and cropped vertically to the layer's opaque rows.
+// Motion: the near layers also get a horizontally blurred copy for the cruise, and the wheel a
+// copy blurred around its axle, which the stage fades in with speed (CLAUDE.md section 4).
 import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -24,13 +26,21 @@ const frame = JSON.parse(readFileSync(new URL('frame.json', renders), 'utf8'));
 
 const TILE = 4; // frame heights per tile
 const FEATHER = 0.006; // of the frame height, each side of the cut
-const LAYERS = ['ridge', 'hills', 'trees', 'road', 'front'];
+const LAYERS = ['ridge', 'hills', 'trees', 'road', 'grass', 'front'];
 // High-density copies can take harder compression: each artefact is half as big on screen.
 const AVIF = { x1: { quality: 50, effort: 6, chromaSubsampling: '4:2:0' }, x2: { quality: 32, effort: 6, chromaSubsampling: '4:2:0' } };
 const WEBP = { x1: { quality: 76, alphaQuality: 85, effort: 5 }, x2: { quality: 66, alphaQuality: 80, effort: 5 } };
 // Scale of the high-density copy relative to the render (null: the 1x copy serves every screen).
 // Far layers are soft with haze, so extra pixels buy nothing (PERF.md, M2 image weight).
-const HIDPI_SCALE = { ridge: null, hills: null, trees: 0.75, road: 1, front: 1, car: 1 };
+const HIDPI_SCALE = { ridge: null, hills: null, trees: 0.75, road: 1, grass: 0.75, front: 0.85, car: 1, shadow: null, wheel: 1 };
+// Motion blur per layer, as a box in frame heights: about half of what the layer moves in one
+// 60 Hz frame at top speed (9 H/s times its parallax factor), like a 180 degree shutter. The far
+// layers barely move and get none. Blurred copies ship at 1x only.
+const BLUR = { trees: 0.02, road: 0.07, grass: 0.07, front: 0.1 };
+const SPOKE_PERIOD = Math.PI / 3; // the rim has six spokes, so a 60 degree spin blur evens it out
+// The shadow catcher leaves this alpha on the whole asphalt, far from the car too. Without
+// subtracting it, a faint rectangle would travel with the car.
+const SHADOW_BASE = 10;
 
 async function raw(file) {
 	const { data, info } = await sharp(fileURLToPath(new URL(file, renders)))
@@ -147,6 +157,88 @@ function hiddenFrom(nearer) {
 	return cut;
 }
 
+/** Horizontal box blur of a seamless tile, wrapping around, on premultiplied colour. */
+function motionBlur(img, length) {
+	const { data, width: W, height: H } = img;
+	const n = Math.max(1, Math.round(length)) | 1;
+	const half = (n - 1) / 2;
+	const out = Buffer.alloc(data.length);
+	const acc = new Float64Array(4);
+	const add = (row, x, sign) => {
+		const i = (row + (((x % W) + W) % W)) * 4;
+		const a = data[i + 3];
+		acc[3] += sign * a;
+		for (let k = 0; k < 3; k++) acc[k] += (sign * data[i + k] * a) / 255;
+	};
+	for (let y = 0; y < H; y++) {
+		const row = y * W;
+		acc.fill(0);
+		for (let x = -half; x <= half; x++) add(row, x, 1);
+		for (let x = 0; x < W; x++) {
+			const o = (row + x) * 4;
+			const a = acc[3] / n;
+			out[o + 3] = Math.round(a);
+			for (let k = 0; k < 3; k++) out[o + k] = a > 0.5 ? Math.min(255, Math.round((acc[k] * 255) / acc[3])) : 0;
+			add(row, x + half + 1, 1);
+			add(row, x - half, -1);
+		}
+	}
+	return { data: out, width: W, height: H };
+}
+
+/** Premultiplied bilinear sample at a continuous position (pixel centres at i + 0.5). */
+function sample(img, x, y, into) {
+	into.fill(0);
+	const x0 = Math.floor(x - 0.5);
+	const y0 = Math.floor(y - 0.5);
+	const fx = x - 0.5 - x0;
+	const fy = y - 0.5 - y0;
+	for (const [dx, dy, w] of [
+		[0, 0, (1 - fx) * (1 - fy)],
+		[1, 0, fx * (1 - fy)],
+		[0, 1, (1 - fx) * fy],
+		[1, 1, fx * fy]
+	]) {
+		const px = x0 + dx;
+		const py = y0 + dy;
+		if (w === 0 || px < 0 || py < 0 || px >= img.width || py >= img.height) continue;
+		const i = (py * img.width + px) * 4;
+		const a = img.data[i + 3];
+		into[3] += w * a;
+		for (let k = 0; k < 3; k++) into[k] += (w * img.data[i + k] * a) / 255;
+	}
+}
+
+/**
+ * Square crop of size S centred exactly on (cx, cy), resampled so the wheel centre is the
+ * crop centre (CSS rotates about the centre; a half-pixel offset would make the rim wobble).
+ * With spin > 0, every pixel averages `steps` samples rotated over `spin` radians.
+ */
+function wheelCrop(img, cx, cy, S, spin = 0, steps = 48) {
+	const out = Buffer.alloc(S * S * 4);
+	const px = new Float64Array(4);
+	const acc = new Float64Array(4);
+	const n = spin > 0 ? steps : 1;
+	for (let y = 0; y < S; y++) {
+		for (let x = 0; x < S; x++) {
+			const dx = x + 0.5 - S / 2;
+			const dy = y + 0.5 - S / 2;
+			acc.fill(0);
+			for (let k = 0; k < n; k++) {
+				const t = spin > 0 ? (k / n - 0.5) * spin : 0;
+				const c = Math.cos(t);
+				const s = Math.sin(t);
+				sample(img, cx + dx * c - dy * s, cy + dx * s + dy * c, px);
+				for (let j = 0; j < 4; j++) acc[j] += px[j] / n;
+			}
+			const o = (y * S + x) * 4;
+			out[o + 3] = Math.round(acc[3]);
+			for (let j = 0; j < 3; j++) out[o + j] = acc[3] > 0.5 ? Math.min(255, Math.round((acc[j] * 255) / acc[3])) : 0;
+		}
+	}
+	return { data: out, width: S, height: S };
+}
+
 const written = [];
 async function write(name, pipeline, density) {
 	const urls = {};
@@ -195,40 +287,66 @@ for (const [i, id] of LAYERS.entries()) {
 	const [y0, opaqueEnd] = rows(t);
 	// Rows always covered by nearer layers carry nothing visible: drop them (plus a small overlap).
 	const y1 = Math.min(opaqueEnd, Math.ceil((hiddenFrom(tiles.slice(i + 1)) + 0.004 * H) / 2) * 2);
-	const slices = [];
-	for (let i = 0; i < TILE; i++) slices.push(await densities(`${id}-${i}`, t, i * H, y0, H, y1 - y0, HIDPI_SCALE[id]));
-	manifest.layers.push({ id, top: y0 / H, height: (y1 - y0) / H, size: [H, y1 - y0], slices });
-	console.log(id, 'rows', y0, y1, `(opaque to ${opaqueEnd})`);
+	const crop = async (img, name, scale) => {
+		const slices = [];
+		for (let j = 0; j < TILE; j++) slices.push(await densities(`${name}-${j}`, img, j * H, y0, H, y1 - y0, scale));
+		return slices;
+	};
+	const layer = { id, top: y0 / H, height: (y1 - y0) / H, size: [H, y1 - y0], slices: await crop(t, id, HIDPI_SCALE[id]) };
+	if (BLUR[id]) layer.blur = await crop(motionBlur(t, BLUR[id] * H), `${id}-blur`, null);
+	manifest.layers.push(layer);
+	console.log(id, 'rows', y0, y1, `(opaque to ${opaqueEnd})`, layer.blur ? `blur ${Math.round(BLUR[id] * H)} px` : '');
 }
 
-// Car: the opaque box around the frame centre (the pass also holds faint catcher shading elsewhere).
+// Car: body and shadow share one box around the car, so they line up in the stage.
 const car = await raw('graded_car.png');
-const cx0 = Math.round(car.width / 2 - 0.4 * H);
-const cx1 = Math.round(car.width / 2 + 0.4 * H);
-let bx0 = cx1;
-let bx1 = cx0;
-let by0 = H;
-let by1 = 0;
-for (let y = Math.round(0.5 * H); y < H; y++) {
-	for (let x = cx0; x < cx1; x++) {
-		if (car.data[(y * car.width + x) * 4 + 3] > 24) {
-			bx0 = Math.min(bx0, x);
-			bx1 = Math.max(bx1, x + 1);
-			by0 = Math.min(by0, y);
-			by1 = Math.max(by1, y + 1);
+const shadow = await raw('graded_shadow.png');
+for (let i = 3; i < shadow.data.length; i += 4) {
+	shadow.data[i] = Math.max(0, Math.round(((shadow.data[i] - SHADOW_BASE) * 255) / (255 - SHADOW_BASE)));
+}
+const centre = (frame.wheels.front.x + frame.wheels.rear.x) / 2;
+let bx0 = Infinity;
+let bx1 = -Infinity;
+let by0 = Infinity;
+let by1 = -Infinity;
+for (const img of [car, shadow]) {
+	for (let y = Math.round(0.55 * H); y < H; y++) {
+		for (let x = Math.round(centre - 0.45 * H); x < Math.round(centre + 0.45 * H); x++) {
+			if (img.data[(y * img.width + x) * 4 + 3] > 24) {
+				bx0 = Math.min(bx0, x);
+				bx1 = Math.max(bx1, x + 1);
+				by0 = Math.min(by0, y);
+				by1 = Math.max(by1, y + 1);
+			}
 		}
 	}
 }
 const pad = Math.round(0.01 * H);
 const even = (v) => Math.round(v / 2) * 2;
 const [l, t, r, b] = [even(bx0 - pad), even(by0 - pad), even(bx1 + pad), Math.min(H, even(by1 + pad))];
+const carColumnPx = manifest.carColumn * H;
+
+// Wheel: the front near wheel, centred exactly; the rear wheel reuses it at its own centre.
+const wheelImg = await raw('graded_wheel.png');
+const { front, rear } = frame.wheels;
+const S = even(2 * Math.ceil(front.r + 0.006 * H));
+const wheel = {
+	radius: front.r / H,
+	size: [S, S],
+	centres: [rear, front].map((w) => ({ x: (w.x - carColumnPx) / H, y: w.y / H })),
+	image: await densities('wheel', wheelCrop(wheelImg, front.x, front.y, S), 0, 0, S, S, HIDPI_SCALE.wheel),
+	blur: await densities('wheel-blur', wheelCrop(wheelImg, front.x, front.y, S, SPOKE_PERIOD), 0, 0, S, S, null)
+};
+
 manifest.car = {
 	left: l / H - manifest.carColumn,
 	top: t / H,
 	width: (r - l) / H,
 	height: (b - t) / H,
 	size: [r - l, b - t],
-	image: await densities('car', car, l, t, r - l, b - t, HIDPI_SCALE.car)
+	image: await densities('car', car, l, t, r - l, b - t, HIDPI_SCALE.car),
+	shadow: await densities('shadow', shadow, l, t, r - l, b - t, HIDPI_SCALE.shadow),
+	wheel
 };
 
 const banner = `// Generated by art/scripts/export_stage.mjs from the ${stop} renders. Do not edit by hand.\n`;
@@ -236,15 +354,17 @@ writeFileSync(
 	manifestFile,
 	`${banner}import type { StopArt } from './types';\n\nexport const art: StopArt = ${JSON.stringify(manifest, null, '\t')};\n`
 );
-const sum = (re) => written.filter((w) => re.test(w.file)).reduce((s, w) => s + w.bytes, 0);
 const kb = (n) => `${(n / 1024).toFixed(0)} KB`;
+const total = (test) => kb(written.filter((w) => w.file.endsWith('.avif') && test(w.file)).reduce((n, w) => n + w.bytes, 0));
 console.log('files', written.length);
-for (const id of [...LAYERS, 'car']) {
-	const size = (d) => kb(written.filter((w) => w.file.startsWith(id) && w.file.includes(`@${d}.`) && w.file.endsWith('.avif')).reduce((n, w) => n + w.bytes, 0));
-	console.log(id.padEnd(6), `1x avif ${size('1x')}, 2x avif ${size('2x')}`);
+for (const id of [...LAYERS, 'car', 'shadow', 'wheel']) {
+	const own = (f) => f.startsWith(`${id}-`) || f.startsWith(`${id}@`);
+	console.log(
+		id.padEnd(6),
+		`1x avif ${total((f) => own(f) && !f.includes('blur') && f.includes('@1x.'))},`,
+		`2x avif ${total((f) => own(f) && !f.includes('blur') && f.includes('@2x.'))},`,
+		`blur avif ${total((f) => own(f) && f.includes('blur'))}`
+	);
 }
-for (const d of ['1x', '2x']) {
-	for (const fmt of ['avif', 'webp']) {
-		console.log(`${d} ${fmt}: layers ${kb(sum(new RegExp(`^(?!car).*@${d}\\..*\\.${fmt}$`)))}, car ${kb(sum(new RegExp(`^car@${d}\\..*\\.${fmt}$`)))}`);
-	}
-}
+const sharpOnly = (d) => (f) => !f.includes('blur') && f.includes(`@${d}.`);
+console.log(`sharp 1x avif ${total(sharpOnly('1x'))}, sharp 2x avif ${total(sharpOnly('2x'))}, blurred avif ${total((f) => f.includes('blur'))}`);
