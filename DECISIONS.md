@@ -2,6 +2,22 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-18: The car rolls (Andreas: "laat het voelen alsof de auto echt aan het rijden is")
+
+Andreas said the car slid instead of drove, and asked to fix the wheels first.
+
+- Car sprites as CLAUDE.md section 6 asks: body (near tyres and rims left out, brake discs and callipers kept because the calliper does not turn), contact shadow, and one wheel. `render_layers.py` renders them with render borders (about 15 s together) and writes the wheel centres and radius, projected through the camera, to `frame.json`.
+- One wheel sprite serves both near wheels: the body shades the wheel by about 2% around its rim (measured), so it can rotate as one image without a separate shade layer.
+- Rolling without slip: wheel angle = distance / tyre radius (0.0285 H), mirrored with the car's facing. The placeholder radius in `drive.ts` (`wheelAngle`, 0.05 H) is gone; the controller uses the rendered radius.
+- Wagon-wheel effect: the rim has six spokes (counted from a brightness ring). Above about 25 degrees per frame the eye loses the spokes, so a copy blurred around the axle over 60 degrees fades in between 6 and 25 degrees per frame (0.18 to 0.75 H/s). At cruise the wheel is a smooth ring, slowing down the spokes come back.
+- Motion blur on the near layers during the cruise (section 4 craft list): box-blurred copies of the trees (0.02 H), road and grass (0.07 H) and front (0.1 H) tiles, about half a frame of travel at top speed. They fade in with each layer's own speed (0.8 to 4 H/s). Ground layers keep the sharp copy under the blurred one (a crossfade lets the layer behind show through halfway); the front layer crossfades, since thin plants going see-through is what blur does. Blurred copies ship at 1x only.
+- Suspension: the body bounces on its springs while driving (0.0015 H, two road frequencies, scaled with speed up to 3 H/s) on top of the existing pitch; the shadow and wheels stay on the road.
+- Bug found and fixed: the near-verge grass stood between the camera and the car but was part of the road layer, so in the car pass the blades cut holes in the car. Parked that was invisible; driving, the holes slid over the road. The grass is now its own layer (`L_grass`, same scatter and seed, parallax 1) drawn over the car.
+- The shadow pass catches only on the asphalt (the bumpy verges added their own self-shadowing), and the catcher's faint alpha on the whole asphalt (about 10 of 255) is subtracted, so no rectangle travels with the car.
+- Deferred images (motion blur, the wheel blur, off-screen slices on phones) are decoded as soon as they load: left to the browser they decoded on first sight, during a drive (one 85 ms frame).
+- Measuring: the headless shell composites in software, which overstates the cost of many large layers; `npm run capture:gpu` measures with GPU compositing. Details and numbers in `PERF.md`.
+- Smoke tests: new test that the wheels have turned by distance over radius after a drive and were blurred at speed. The retarget test's sampling slack is now one previous frame instead of a fixed 1/60 s, because this sampler and the stage loop share frames but not their order within a frame.
+
 ## 2026-11-17: Presentation C picked, car approved, M2 closed
 
 ### Calls by Andreas

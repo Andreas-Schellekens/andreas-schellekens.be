@@ -2,6 +2,47 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-18: rolling wheels, motion blur, verge grass layer
+
+Same environment and commands as below, plus `npm run capture:gpu`.
+
+### First view (Home)
+
+| Viewport (DPR) | Images, first view | Loaded after load | LCP | Budget (images) |
+|---|---|---|---|---|
+| 360×800 (3), throttled | 235 KB, 15 files | 473 KB | 936 ms | 350 KB |
+| 390×844 (3), throttled | 235 KB, 15 files | 473 KB | 1016 ms | 350 KB |
+| 1440×900 (2) | 677 KB, 27 files | 148 KB | 116 ms (no throttling) | 700 KB |
+| 1920×1080 (1) | 560 KB, 27 files | 148 KB | 128 ms (no throttling) | 700 KB |
+
+Initial JS 48.9 KB gzip. The near-verge grass is now its own layer (it stands in front of the car), which added about 90 KB at 1x; its high-density copy is 1.5x and the front layer's 1.7x to stay under 700 KB at 2x. The motion-blurred copies (148 KB) and the wheel's blurred sprite load after the load event and are decoded as soon as they arrive.
+
+### Drive frame times, 10 drives per viewport (3 interrupted), 4x CPU
+
+Software compositing (`npm run capture`, the headless shell renders with SwiftShader):
+
+| Viewport (DPR) | Mean fps | Lowest drive fps | p95 interval | Max | Frames > 32 ms |
+|---|---|---|---|---|---|
+| 360×800 (3) | 60.1 | 60.05 | 16.8 ms | 33.3 ms | 1 |
+| 390×844 (3) | 60.1 | 60.05 | 16.8 ms | 23.6 ms | 0 |
+| 1440×900 (1.5) | 51.1 | 46.45 | 33.4 ms | 50.1 ms | 199 |
+| 1920×1080 (1) | 40.8 | 34.37 | 66.6 ms | 83.3 ms | 327 |
+
+GPU compositing (`npm run capture:gpu`, AMD Radeon iGPU through D3D11; frames are not vsynced, so fps is meaningless here):
+
+| Viewport (DPR) | p95 interval | Max | Frames > 32 ms | Slowest interaction |
+|---|---|---|---|---|
+| 360×800 (3) | 6.8 ms | 309 ms (one frame, drive 4, the interrupted drive to Home) | 3 | 32 ms |
+| 390×844 (3) | 12.0 ms | 42.5 ms | 5 | 24 ms |
+| 1440×900 (1.5) | 6.4 ms | 30.3 ms | 0 | 32 ms |
+| 1920×1080 (1) | 12.1 ms | 42.2 ms | 2 | 32 ms |
+
+Reading:
+- The M1 note "headless Chromium does not show compositor cost" was wrong. The headless shell composites in software, so every large layer costs CPU time, and the four motion-blurred rows push 1440 and 1920 over the frame budget there. With the blurred rows switched off it measured 0 of 361 frames over 20 ms; drawing the blurred rows instead of the sharp ones (not on top) did not help, so it is the number of large blended layers, not overdraw.
+- With GPU compositing, the same pages stay smooth. Real browsers composite on the GPU, so the GPU numbers are the relevant ones for laptops; a real mid-range phone is still unmeasured, and its fill rate is the open risk (12 large layers during a drive).
+- First-drive stall: the blurred images first appear during a drive, and decoding them then cost one frame of up to 85 ms. Decoding each deferred image as soon as it loads removed it (worst frame 6 to 13 ms in the same test).
+- The single 309 ms frame at 360x800 did not repeat at 390x844 or in other drives; it falls in the drive back to Home, which also renders the hero. Not investigated further yet.
+
 ## 2026-11-17: real Home art in the stage, presentation C and B
 
 Environment as in M1 below. Build served by `vite preview`. Reproduce: `npm run build`, `npx vite preview --port 4175`, then `npm run first-view -- http://localhost:4175 /nl` and `npm run capture`.
