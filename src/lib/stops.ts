@@ -2,13 +2,14 @@
 export const STOPS = ['home', 'about', 'projects', 'contact'] as const;
 export type StopId = (typeof STOPS)[number];
 
-/** Locales with content. English is added in milestone 3. */
-export const LOCALES = ['nl'] as const;
+/** Locales, Dutch first: it is the default and the language copy is written in. */
+export const LOCALES = ['nl', 'en'] as const;
 export type Locale = (typeof LOCALES)[number];
 
 /** URL slug per stop and locale. Home has no slug. */
 const SLUGS: Record<Locale, Record<StopId, string>> = {
-	nl: { home: '', about: 'over-mij', projects: 'projecten', contact: 'contact' }
+	nl: { home: '', about: 'over-mij', projects: 'projecten', contact: 'contact' },
+	en: { home: '', about: 'about', projects: 'projects', contact: 'contact' }
 };
 
 export function isLocale(value: string): value is Locale {
@@ -25,9 +26,20 @@ export function stopFromSlug(locale: Locale, slug: string | undefined): StopId |
 	return STOPS.find((stop) => SLUGS[locale][stop] === wanted);
 }
 
+/** The stop's URL segment in this locale; empty for Home. */
+export function stopSlug(locale: Locale, stop: StopId): string {
+	return SLUGS[locale][stop];
+}
+
 export function stopHref(locale: Locale, stop: StopId): string {
-	const slug = SLUGS[locale][stop];
+	const slug = stopSlug(locale, stop);
 	return slug ? `/${locale}/${slug}` : `/${locale}`;
+}
+
+/** The locale a pathname like `/en/about` starts with, or undefined. */
+export function localeFromPath(pathname: string): Locale | undefined {
+	const [, locale] = pathname.split('/');
+	return locale && isLocale(locale) ? locale : undefined;
 }
 
 /** Resolves a pathname like `/nl/over-mij` to its stop, or undefined for other paths. */

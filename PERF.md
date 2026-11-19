@@ -2,6 +2,10 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-19: English and the UI dictionary (M3)
+
+Initial JS 56.8 KB gzip for `/nl` (budget 70 KB), was 56.0 KB: the English stop pages join the content chunk, plus the dictionary and the language switch. Images, stage and frame times untouched.
+
 ## 2026-11-19: content from Markdown (M3)
 
 Initial JS 56.0 KB gzip (`npm run size`, budget 70 KB), was 55.5 KB: the four compiled Dutch stop pages are one 0.86 KB gzip chunk. Markdown, YAML and schema code: 0 bytes in the browser (build time only). Images, stage and frame times untouched.

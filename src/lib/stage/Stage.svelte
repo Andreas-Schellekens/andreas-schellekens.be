@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { beforeNavigate } from '$app/navigation';
 	import { page } from '$app/state';
-	import { STOPS, stopFromPath, type StopId } from '#lib/stops.ts';
+	import { STOPS, stopFromPath, type Locale, type StopId } from '#lib/stops.ts';
 	import type { Densities } from './art/types';
 	import { POSES, StageController, TURNS, type PoseElements, type SceneEntry } from './controller';
 	import type { Placement } from './drive';
@@ -10,6 +10,8 @@
 	import { ART, SIGN, SKY, signPost } from './scene';
 	import { initMotion, stageState } from './state.svelte';
 	import { readVariants } from './variants';
+
+	let { locale }: { locale: Locale } = $props();
 
 	// The stage lives in the root layout and is created once; later route changes drive the car.
 	const initialStop: StopId = stopFromPath(page.url.pathname) ?? 'home';
@@ -215,7 +217,7 @@
 					style:--post={signPost(placement.s)}
 					{@attach attachScene(placement.id, SIGN.factor)}
 				>
-					<RoadSign stop={placement.stop} />
+					<RoadSign stop={placement.stop} {locale} />
 				</div>
 			{/each}
 

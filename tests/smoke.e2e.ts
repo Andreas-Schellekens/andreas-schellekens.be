@@ -51,6 +51,63 @@ test.describe('without JavaScript', () => {
 	});
 });
 
+test.describe('English', () => {
+	const EN_STOPS = [
+		{ path: '/en', heading: 'Andreas Schellekens', nav: 'Home', nl: '/nl' },
+		{ path: '/en/about', heading: 'About', nav: 'About', nl: '/nl/over-mij' },
+		{ path: '/en/projects', heading: 'Projects', nav: 'Projects', nl: '/nl/projecten' },
+		{ path: '/en/contact', heading: 'Contact', nav: 'Contact', nl: '/nl/contact' }
+	];
+	const enNav = (page: Page) => page.getByRole('navigation', { name: 'Main navigation' });
+
+	test.describe('without JavaScript', () => {
+		test.use({ javaScriptEnabled: false });
+
+		for (const stop of EN_STOPS) {
+			test(`${stop.path} is prerendered in English, with its Dutch alternate`, async ({ page }) => {
+				await page.goto(stop.path);
+				await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+				await expect(heading(page)).toHaveText(stop.heading);
+				await expect(enNav(page).getByRole('link', { name: stop.nav })).toHaveAttribute('aria-current', 'page');
+				await expect(page.locator('[data-stage] .sign', { hasText: stop.nav })).toBeVisible();
+				const alternate = (lang: string) => page.locator(`link[rel="alternate"][hreflang="${lang}"]`);
+				await expect(alternate('en')).toHaveAttribute('href', `https://andreas-schellekens.be${stop.path}`);
+				await expect(alternate('nl')).toHaveAttribute('href', `https://andreas-schellekens.be${stop.nl}`);
+				await expect(alternate('x-default')).toHaveAttribute('href', `https://andreas-schellekens.be${stop.nl}`);
+				await expect(page.getByRole('link', { name: 'NL · Nederlands' })).toHaveAttribute('href', stop.nl);
+			});
+		}
+	});
+
+	test('the Dutch pages say they are Dutch', async ({ page }) => {
+		await page.goto('/nl/over-mij');
+		await expect(page.locator('html')).toHaveAttribute('lang', 'nl');
+		await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', 'https://andreas-schellekens.be/en/about');
+	});
+
+	test('switching language keeps the stop and the stage, and changes every word', async ({ page }) => {
+		await page.goto('/nl/over-mij');
+		await hydrated(page);
+		await page.evaluate(() => ((document.querySelector('[data-stage]') as HTMLElement).dataset.marker = 'same'));
+
+		await page.getByRole('link', { name: 'EN · English' }).click();
+		await expect(page).toHaveURL('/en/about');
+		await expect(heading(page)).toHaveText('About');
+		await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+		await expect(enNav(page)).toBeVisible();
+		await expect(page.getByRole('button', { name: 'Motion' })).toBeVisible();
+		await expect(page.locator('[data-stage] .sign')).toHaveText('About');
+		await expect(page.locator('[data-stage]')).toHaveAttribute('data-marker', 'same');
+		const state = await stageState(page);
+		expect(state.running).toBe(false);
+		expect(state.targetStop).toBe('about');
+
+		await page.getByRole('link', { name: 'NL · Nederlands' }).click();
+		await expect(heading(page)).toHaveText('Over mij');
+		await expect(page.locator('html')).toHaveAttribute('lang', 'nl');
+	});
+});
+
 test('the stage survives client-side navigation', async ({ page }) => {
 	await page.goto('/nl');
 	await hydrated(page);

@@ -2,6 +2,16 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-19: English, the UI dictionary and the language switch (M3)
+
+- Routes `/en`, `/en/about`, `/en/projects`, `/en/contact` (CLAUDE.md section 2), from the same `[locale]/[[stop]]` route with per-locale slugs in `stops.ts`. The page's `entries` lists every locale and stop, so pages no link reaches yet are prerendered too.
+- Interface strings live in one typed dictionary per locale (`src/lib/i18n.ts`: skip link, navigation name, stop names, motion toggle, language switch); page copy stays in `content/<locale>/*.md`. No i18n library: about twenty strings.
+- `<html lang>`: `%lang%` in `app.html`, filled per page by the `handle` hook (`transformPageChunk`) at prerender time; a client-side switch of language sets `document.documentElement.lang`, because SvelteKit does not touch `<html>` on navigation.
+- Every stop page links its alternates with absolute URLs (`hreflang` nl, en, and `x-default` to the Dutch page), from `SITE_URL` in `src/lib/site.ts`.
+- English copy follows the final Dutch (CLAUDE.md section 8), so every English text field is a `TODO(andreas)` placeholder; only interface words and page names are filled in (Home, About, Projects, Contact, "Drive to projects", "Stop 1 of 4 · departure").
+- Language switch: a short text link in the header ("EN" on Dutch pages, "NL" on English ones; accessible name "EN · English", `lang` and `hreflang` set) to the same stop in the other language. The car stays parked, the stage keeps its node, and every word changes, road sign included (smoke test). A pill like the motion toggle did not fit beside it on a 360 px phone; the text link does.
+- Phone header: the wordmark now scales with the screen width below 768 px (`clamp(11px, (100vw - 178px) / 16, 13px)`, tracking 0.08em), so the row with the language link and the motion toggle keeps 5 to 9 px to spare at every width from 360 to 767 px (measured at 360, 375, 384, 390, 412, 430 and 767). The fixed sizes it replaces left the Dutch row 1 px short at 360 and 5 px at 390. If large system text still breaks it, the controls wrap to their own row, right-aligned.
+
 ## 2026-11-19: Milestone 3 starts (Andreas: "Ja, start M3"); content in Markdown with a schema
 
 The M1 exit criterion for a real mid-range phone is still open; Andreas chose to go on, as before M2. Order for M3, risky and load-bearing first: content and schema, English and the UI dictionary, the SEO base, then the route map (with variants for Andreas to pick).
@@ -230,6 +240,7 @@ Scaffolded with `sv` 1.4.0 (minimal template, TypeScript). Versions as installed
 - Config lives in `vite.config.ts` (`sveltekit({ adapter })`); there is no `svelte.config.js`.
 - `$lib` is replaced by `#lib/*` subpath imports in `package.json`. TypeScript needs the extension: `#lib/stops.ts`, `#lib/stage/state.svelte.ts`.
 - Param matchers live in one `src/params.ts` that exports `params = defineParams({...})` from `@sveltejs/kit/params` (a function returning the value or `undefined`, or a Standard Schema).
+- Hook types (`Handle`, `sequence`) come from `@sveltejs/kit/hooks`, not `@sveltejs/kit`.
 - Sources: installed types `node_modules/@sveltejs/kit/types/index.d.ts`, `src/exports/params/index.js`, `src/core/params.js`.
 
 ### Drive and stage
@@ -247,7 +258,7 @@ Scaffolded with `sv` 1.4.0 (minimal template, TypeScript). Versions as installed
 ### Deviations from the M0 plan
 - No separate Tier 0 poster image in M1: the server-rendered DOM stage already is a static first paint with flat shapes. The poster matters for LCP once real imagery exists, so it moves to M2.
 - No mini route map or slim strip on scroll yet; that is foundation work (M3).
-- `<html lang="nl">` is static for now; `%lang%` via `transformPageChunk` comes with English in M3.
+- `<html lang="nl">` is static for now; `%lang%` via `transformPageChunk` comes with English in M3. Done in M3 (entry above).
 
 ## 2026-11-17: Milestone 0 research (docs checked against current versions)
 

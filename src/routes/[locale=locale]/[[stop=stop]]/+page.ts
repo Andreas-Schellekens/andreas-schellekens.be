@@ -1,7 +1,11 @@
 import { error } from '@sveltejs/kit';
 import { stopContent } from '#lib/content/pages.ts';
-import { stopFromSlug } from '#lib/stops.ts';
-import type { PageLoad } from './$types';
+import { LOCALES, STOPS, stopFromSlug, stopSlug } from '#lib/stops.ts';
+import type { EntryGenerator, PageLoad } from './$types';
+
+/** Every stop in every locale, so pages no link leads to (yet) are prerendered too. */
+export const entries: EntryGenerator = () =>
+	LOCALES.flatMap((locale) => STOPS.map((stop) => ({ locale, stop: stopSlug(locale, stop) || undefined })));
 
 export const load: PageLoad = ({ params }) => {
 	const stop = stopFromSlug(params.locale, params.stop);

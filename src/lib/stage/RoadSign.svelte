@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { SPIKE_COPY } from '#lib/content/spike.ts';
-	import type { StopId } from '#lib/stops.ts';
+	import { DICTIONARY } from '#lib/i18n.ts';
+	import type { Locale, StopId } from '#lib/stops.ts';
 
 	/** Placeholder landmark until milestone 4: a place-name sign on the far verge, beside the parked car. */
-	let { stop }: { stop: StopId } = $props();
+	let { stop, locale }: { stop: StopId; locale: Locale } = $props();
 </script>
 
 <div class="sign" data-stop={stop}>
-	<span>{SPIKE_COPY[stop].nav}</span>
+	<span>{DICTIONARY[locale].stops[stop]}</span>
 </div>
 
 <style>
