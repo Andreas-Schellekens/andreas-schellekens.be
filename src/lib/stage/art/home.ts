@@ -6,6 +6,10 @@ export const art: StopArt = {
 	"tile": 4,
 	"carColumn": 2.3,
 	"horizon": 0.5962040647864342,
+	"poles": [
+		0.055,
+		1.801153846153846
+	],
 	"layers": [
 		{
 			"id": "ridge",

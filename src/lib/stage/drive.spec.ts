@@ -1,16 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { DRIVE_DISTANCE, Drive, PRESETS, TURN_TIME, type DriveMode, type PresetId, type View } from './drive';
+import { Drive, PRESETS, TURN_TIME, type DriveMode, type PresetId, type View } from './drive';
+import { SCENE_LAYERS, STOP_GRID } from './scene';
+import type { StopId } from '#lib/stops.ts';
 
-const SCENE_LAYERS = [
-	{ factor: 0.5, halfWidth: 0.7 },
-	{ factor: 1, halfWidth: 1.2 }
-];
 const PHONE_VIEW: View = { left: 0.6, right: 0.6 };
 const DESKTOP_VIEW: View = { left: 1.1, right: 2.1 };
 const FRAME = 1 / 60;
 
 function makeDrive(preset: PresetId = 'b', mode: DriveMode = 'forward') {
-	return new Drive('home', PRESETS[preset], mode, SCENE_LAYERS);
+	return new Drive('home', PRESETS[preset], mode, SCENE_LAYERS, STOP_GRID);
 }
 
 interface Sample {
@@ -38,7 +36,7 @@ function arrivalTime(samples: Sample[], target: number): number {
 }
 
 /** Arrival windows per preset, in seconds: a calm ride (Andreas, 2026-11-18). */
-const ARRIVAL: Record<PresetId, [number, number]> = { a: [2.8, 3.2], b: [2.2, 2.6], c: [1.9, 2.3] };
+const ARRIVAL: Record<PresetId, [number, number]> = { a: [2.6, 3.0], b: [2.1, 2.5], c: [1.8, 2.2] };
 
 describe('drive presets', () => {
 	for (const preset of ['a', 'b', 'c'] as const) {
@@ -48,7 +46,7 @@ describe('drive presets', () => {
 			const target = drive.targetPlacement.s;
 			const samples = run(drive);
 
-			expect(target).toBe(DRIVE_DISTANCE);
+			expect(target).toBe(2 * STOP_GRID);
 			const arrival = arrivalTime(samples, target);
 			expect(arrival).toBeGreaterThanOrEqual(ARRIVAL[preset][0]);
 			expect(arrival).toBeLessThanOrEqual(ARRIVAL[preset][1]);
@@ -110,7 +108,7 @@ describe('retargeting', () => {
 
 describe('direction', () => {
 	it('forward mode always drives right, also back to an earlier stop', () => {
-		const drive = new Drive('contact', PRESETS.b, 'forward', SCENE_LAYERS);
+		const drive = new Drive('contact', PRESETS.b, 'forward', SCENE_LAYERS, STOP_GRID);
 		drive.driveTo('home', PHONE_VIEW);
 		run(drive);
 		expect(drive.s).toBeGreaterThan(0);
@@ -118,7 +116,7 @@ describe('direction', () => {
 	});
 
 	it('turn mode makes a U-turn in place, then drives left to an earlier stop', () => {
-		const drive = new Drive('contact', PRESETS.b, 'turn', SCENE_LAYERS);
+		const drive = new Drive('contact', PRESETS.b, 'turn', SCENE_LAYERS, STOP_GRID);
 		drive.driveTo('home', PHONE_VIEW);
 		run(drive, TURN_TIME / 2);
 		expect(drive.turning).toBe(true);
@@ -130,7 +128,7 @@ describe('direction', () => {
 	});
 
 	it('turn mode turns back when the stop ahead is clicked again mid-turn', () => {
-		const drive = new Drive('contact', PRESETS.b, 'turn', SCENE_LAYERS);
+		const drive = new Drive('contact', PRESETS.b, 'turn', SCENE_LAYERS, STOP_GRID);
 		drive.driveTo('home', PHONE_VIEW);
 		run(drive, TURN_TIME / 2);
 		drive.driveTo('contact', PHONE_VIEW);
@@ -148,6 +146,34 @@ describe('direction', () => {
 		run(drive);
 		expect(drive.s).toBe(0);
 		expect(drive.targetStop).toBe('home');
+	});
+});
+
+describe('stop grid', () => {
+	const onGrid = (s: number) => Math.abs(s / STOP_GRID - Math.round(s / STOP_GRID)) < 1e-9;
+
+	it('parks at a grid point after every drive, retarget and U-turn', () => {
+		for (const mode of ['forward', 'turn'] as const) {
+			for (const view of [PHONE_VIEW, DESKTOP_VIEW]) {
+				const drive = makeDrive('b', mode);
+				const route: [StopId, number][] = [
+					['projects', 8],
+					['about', 0.4],
+					['contact', 0.9],
+					['home', 8],
+					['contact', 1.6],
+					['about', 8]
+				];
+				for (const [stop, seconds] of route) {
+					drive.driveTo(stop, view);
+					expect(onGrid(drive.targetPlacement.s)).toBe(true);
+					run(drive, seconds);
+				}
+				run(drive);
+				expect(drive.settled).toBe(true);
+				expect(onGrid(drive.s)).toBe(true);
+			}
+		}
 	});
 });
 
@@ -183,7 +209,7 @@ describe('camera dolly', () => {
 		drive.driveTo('about', DESKTOP_VIEW);
 		let peak = 0;
 		run(drive, 8, () => (peak = Math.max(peak, drive.dolly)));
-		expect(peak).toBeGreaterThan(0.9);
+		expect(peak).toBeGreaterThan(0.85);
 		expect(peak).toBeLessThanOrEqual(1.05);
 		expect(drive.settled).toBe(true);
 		expect(drive.dolly).toBe(0);

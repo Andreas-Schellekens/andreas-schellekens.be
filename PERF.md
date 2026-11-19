@@ -2,6 +2,20 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-19: stops on a grid, sign dodges the poles
+
+Images and JS weight unchanged (the manifest gains two numbers; the sign position is set once per placement, nothing per frame). Drive frames, 10 drives per viewport (3 interrupted), 4x CPU, GPU compositing, on mains power:
+
+| Viewport (DPR) | p95 | max | frames > 32 ms |
+|---|---|---|---|
+| 360×800 (3) | 6.3 ms | 169.7 ms | 2 |
+| 390×844 (3) | 6.2 ms | 42.5 ms | 1 |
+| 1440×900 (1.5) | 6.3 ms | 54.5 ms | 1 |
+| 1920×1080 (1) | 6.7 ms | 66.7 ms | 1 |
+
+- The 170 ms frame at 360 came back in two reruns (158 and 164 ms, 4 to 5 frames over 32 ms), so it was checked against the previous commit (`aeec751`, built in a separate worktree). By then the laptop was on battery (BatteryStatus 1, 2.5 GHz), so these runs compare with each other only. Capture at 360: previous commit p95 18.2 and 13.1 ms, max 182 and 580 ms, 32 and 17 frames over 32 ms; this change p95 12.2 ms, max 338 ms, 13 frames. Long-frame log (12 drives, two runs each): previous commit 14 and 11 frames over 32 ms (max 255 and 248 ms), this change 4 and 5 (max 91 and 212 ms). In both, the long frames fall at the start of the first drive (s below 0.4 H): the known first-drive stall, not this change.
+- A drive from a stop is 0.1 s shorter (5.41 H instead of 6), so the loop runs about 0.1 s less per drive.
+
 ## 2026-11-19: camera dolly while driving (depth variant b, 3 m)
 
 Images and JS weight unchanged (transforms only). Drive frames, 10 drives per viewport (3 interrupted), 4x CPU, GPU compositing, on mains power:

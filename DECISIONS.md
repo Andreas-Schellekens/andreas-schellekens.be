@@ -2,6 +2,15 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-19: Stops on a grid, so the front plants leave the sign clear (Andreas: "Eerst het bord")
+
+- Cause: the front plants move 1.48 times the road speed (their parallax factor). A stop 6 H ahead moved them 8.88 H, 0.88 H off their rendered phase in the 4 H tile, and after a few drives or a retarget they could stop at any phase, with the large saplings in front of the sign.
+- Fix: stops sit on a grid of `STOP_GRID` = tile / front factor = 2.70 H. One grid step moves the front plants exactly one tile, so at every stop they stand where the render put them, at the frame edges. A new stop goes to the grid point nearest 6 H ahead, then on by whole grid steps until it is clear of other stops and offscreen. The landing stop is at 0, so it is on the grid too.
+- Cost: a drive from a stop is now 5.41 H instead of 6. With preset b the car arrives at 2.27 s instead of 2.38 s (a: 2.83 s, c: 1.97 s), and the dolly peaks at 0.90 instead of 0.92. CLAUDE.md section 3 says "about 2.4 s"; left as is, since the 0.1 s was part of the proposal Andreas accepted.
+- Side effect, seen on the screenshots: the poles (two per tile, in step with the road) no longer stand at the same place at every stop, and at the first grid stop from Home a pole stood right behind the sign plate. The pole spacing cannot divide the grid (two poles per 4 H tile, grid 100/37 H), so the sign moves instead. The export now writes the pole centres to the manifest (`poles`, measured on the poles layer). `signPost()` puts the post at its default, 0.3 H ahead of the car anchor, or, when a pole is within 0.12 H (half the widest plate, 0.072 H, plus a gap), at the nearest clear spot between 0.1 and 0.42 H: above the car and inside a 360 px frame. The plate is now centred on its post. At the landing stop the sign stays where it was.
+- Verified: unit tests (every drive, retarget and U-turn parks on the grid; at all grid stops within ±40 the post keeps 0.12 H from every pole), a smoke test (after a drive, and after a U-turn with a retarget, the front row's offset equals the landing offset within 0.5 px), and screenshots of a five-stop route at 360, 390, 1440 and 1920. The verge grass is in front of the sign too and is not on the grid; it is low enough to leave the plate readable at any phase.
+- Re-running the export reproduced every image byte for byte (same hashed names); only the manifest gained `poles`.
+
 ## 2026-11-19: Depth: a camera dolly while driving (variant, pending Andreas)
 
 Next in the order agreed after the motion feedback (wheels and turn, then light and landscape, then depth). Andreas said "ga verder met het plan"; read as this step, stated in the report.
@@ -11,7 +20,7 @@ Next in the order agreed after the motion feedback (wheels and turn, then light 
 - `dolly` (0 to 1) lives in the drive model: a target from speed (smoothstep, full at 70% of top speed) through a critically damped spring (stiffness 14, settles in about 1 s). The drive counts as at rest only once the camera has pulled back: with preset b the car stands still at 2.97 s and the camera is back at 4.07 s, a slow reveal of the stop. `snap()` resets it. Two unit tests cover it.
 - Strength as a spike variant, `?depth=off|a|b|c`: 2, 3 (default) or 4 m. At 3 m the car grows 8% and its wheels stay just above the fade into the page; at 4 m they touch its first pixels. For Andreas to try on his phone, like the drive presets.
 - Transforms only (CSS transform-origin per element on the principal point, the translation scaled along). Measured: the long frames, with or without dolly, fall in the first frames of a drive (the known first-drive stall), not while the camera moves.
-- Seen while checking, not caused by the dolly and not fixed yet: the front layer moves 1.48 times the road speed, so it stops at a different place after every drive, and after some drives its large saplings stand in front of the road sign at the stop (seen at Projecten, on phone and desktop).
+- Seen while checking, not caused by the dolly and not fixed yet: the front layer moves 1.48 times the road speed, so it stops at a different place after every drive, and after some drives its large saplings stand in front of the road sign at the stop (seen at Projecten, on phone and desktop). Fixed the same day with the stop grid (entry above).
 
 ## 2026-11-19: Landscape with light, fog and Kempen landmarks (Andreas: "Mist + Kempen")
 

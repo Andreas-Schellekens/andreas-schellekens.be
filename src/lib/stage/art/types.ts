@@ -68,6 +68,8 @@ export interface StopArt {
 	carColumn: number;
 	/** Horizon height from the top of the frame. */
 	horizon: number;
+	/** Centres of the telephone poles, in frame heights from the tile's left edge. Stop scenery dodges them. */
+	poles: number[];
 	layers: ArtLayer[];
 	car: {
 		/** R: near lane, heading right. L: far lane, heading left (right-hand traffic). */

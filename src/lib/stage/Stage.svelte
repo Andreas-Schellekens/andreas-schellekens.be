@@ -7,7 +7,7 @@
 	import { POSES, StageController, TURNS, type PoseElements, type SceneEntry } from './controller';
 	import type { Placement } from './drive';
 	import RoadSign from './RoadSign.svelte';
-	import { ART, SIGN, SKY } from './scene';
+	import { ART, SIGN, SKY, signPost } from './scene';
 	import { initMotion, stageState } from './state.svelte';
 	import { readVariants } from './variants';
 
@@ -209,7 +209,12 @@
 
 		{#if layer.id === 'road'}
 			{#each placements as placement (placement.id)}
-				<div class="scene" style:--hw={SIGN.halfWidth} {@attach attachScene(placement.id, SIGN.factor)}>
+				<div
+					class="scene"
+					style:--hw={SIGN.halfWidth}
+					style:--post={signPost(placement.s)}
+					{@attach attachScene(placement.id, SIGN.factor)}
+				>
 					<RoadSign stop={placement.stop} />
 				</div>
 			{/each}

@@ -14,12 +14,14 @@
 	/*
 	 * Sizes in stage heights (--h), so the sign scales with the render: one frame height is about
 	 * 12.5 m at the far verge, so the post is about 1.6 m and the plate clears the car's roof.
-	 * It stands just ahead of the parked car's nose, inside a phone's frame.
+	 * It stands above the front of the parked car, inside a phone's frame. The scene box is centred on
+	 * the stop; --post (scene.ts, signPost) is where the post stands, the plate centred on it.
 	 */
 	.sign {
 		position: absolute;
 		bottom: 0;
-		left: 69%;
+		left: calc(50% + var(--post) * var(--h));
+		translate: -50% 0;
 		padding: 0 0 calc(0.13 * var(--h));
 		background: linear-gradient(var(--color-den-700), var(--color-den-700)) 50% 100% / calc(0.005 * var(--h)) calc(0.13 * var(--h)) no-repeat;
 	}

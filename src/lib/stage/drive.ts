@@ -8,8 +8,11 @@ import { STOPS, stopIndex, type StopId } from '#lib/stops.ts';
  * covers the same number of car lengths on a phone and on a desktop.
  *
  * The road is virtual. Stops are not at fixed places: when a drive starts, the target stop
- * is placed a constant distance ahead, so every drive takes about the same time. Placements
+ * is placed about a constant distance ahead, so every drive takes about the same time. Placements
  * that are neither the target nor visible are dropped.
+ *
+ * Stops sit on a grid (`grid`, in H) chosen by the scene, so that a layer passing in front of the
+ * stop scenery is back at its rendered phase at every stop (scene.ts, STOP_GRID).
  */
 
 /**
@@ -40,12 +43,13 @@ export type PresetId = 'a' | 'b' | 'c';
 
 /**
  * Three calm feels (Andreas, 2026-11-18: "een rustig ritje, niet snel snel"): unhurried, standard,
- * a little brisker. Gentle pull-away, moderate cruise, long ease-out. Times are for one drive of
- * DRIVE_DISTANCE and are checked by the arrival tests in drive.spec.ts. The earlier, quicker
- * presets (arrival 1.05 to 1.45 s, up to 11 H/s and 38 H/s²) are in DECISIONS.md.
+ * a little brisker. Gentle pull-away, moderate cruise, long ease-out. Times are for one drive from a
+ * stop to the next (two grid steps, 5.4 H) and are checked by the arrival tests in drive.spec.ts; the
+ * camera dolly settles about 1.7 s after arrival. The earlier, quicker presets (arrival 1.05 to
+ * 1.45 s, up to 11 H/s and 38 H/s²) are in DECISIONS.md.
  */
 export const PRESETS: Record<PresetId, DriveParams> = {
-	// Arrival (within 0.01 H) at about 3.0 s, at rest at 3.7 s.
+	// Arrival (within 0.01 H) at about 2.8 s.
 	a: {
 		stiffness: 13,
 		dampingRatio: 1,
@@ -55,7 +59,7 @@ export const PRESETS: Record<PresetId, DriveParams> = {
 		leadTime: 0.04,
 		pitchGain: 0.16
 	},
-	// Arrival at about 2.4 s, at rest at 3.0 s. The default.
+	// Arrival at about 2.3 s. The default.
 	b: {
 		stiffness: 18,
 		dampingRatio: 1,
@@ -65,7 +69,7 @@ export const PRESETS: Record<PresetId, DriveParams> = {
 		leadTime: 0.04,
 		pitchGain: 0.13
 	},
-	// Arrival at about 2.1 s, at rest at 2.6 s.
+	// Arrival at about 2.0 s.
 	c: {
 		stiffness: 30,
 		dampingRatio: 1,
@@ -77,7 +81,7 @@ export const PRESETS: Record<PresetId, DriveParams> = {
 	}
 };
 
-/** Distance to a newly placed stop, in H. */
+/** Distance to a newly placed stop before it moves to the nearest grid point, in H. */
 export const DRIVE_DISTANCE = 6;
 /** Min distance between the centres of two placed stops, in H. */
 const PLACEMENT_SPACING = 3.4;
@@ -144,15 +148,17 @@ export class Drive {
 	mode: DriveMode;
 
 	private sceneLayers: SceneLayer[];
+	private grid: number;
 	private pitchVelocity = 0;
 	private dollyVelocity = 0;
 	private nextId = 1;
 	private pending = 0;
 
-	constructor(stop: StopId, params: DriveParams, mode: DriveMode, sceneLayers: SceneLayer[]) {
+	constructor(stop: StopId, params: DriveParams, mode: DriveMode, sceneLayers: SceneLayer[], grid: number) {
 		this.params = params;
 		this.mode = mode;
 		this.sceneLayers = sceneLayers;
+		this.grid = grid;
 		this.placements = [{ id: 0, stop, s: 0 }];
 	}
 
@@ -356,16 +362,18 @@ export class Drive {
 		return stopIndex(stop) >= stopIndex(reference.stop) ? 1 : -1;
 	}
 
-	/** First position in the given direction that is far enough ahead, clear of other stops and offscreen. */
+	/**
+	 * The grid point nearest DRIVE_DISTANCE ahead in the given direction, moved on by whole grid
+	 * steps until it is clear of the stops ahead and offscreen.
+	 */
 	private freePosition(dir: 1 | -1, view: View): number {
-		let position = this.s + dir * DRIVE_DISTANCE;
-		for (const p of this.placements) {
-			if ((p.s - this.s) * dir >= 0) {
-				const clear = p.s + dir * PLACEMENT_SPACING;
-				position = dir > 0 ? Math.max(position, clear) : Math.min(position, clear);
-			}
-		}
-		for (let i = 0; i < 40 && this.isVisibleAt(position, view); i++) position += dir * 0.5;
-		return position;
+		const blocked = (position: number) =>
+			this.isVisibleAt(position, view) ||
+			this.placements.some(
+				(p) => (p.s - this.s) * dir >= 0 && (position - p.s) * dir < PLACEMENT_SPACING
+			);
+		let index = Math.round((this.s + dir * DRIVE_DISTANCE) / this.grid);
+		for (let i = 0; i < 40 && blocked(index * this.grid); i++) index += dir;
+		return index * this.grid;
 	}
 }

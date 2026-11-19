@@ -358,7 +358,7 @@ mkdirSync(new URL('.', manifestFile), { recursive: true });
 // Sizes come from the graded images themselves; frame.json only supplies the horizon.
 const first = await raw(`graded_${LAYERS[0]}.png`);
 const H = first.height;
-const manifest = { frameHeight: H, tile: TILE, carColumn: first.width / 2 / H, horizon: frame.horizonFromTop, layers: [], car: null };
+const manifest = { frameHeight: H, tile: TILE, carColumn: first.width / 2 / H, horizon: frame.horizonFromTop, poles: [], layers: [], car: null };
 
 const tiles = [];
 const levelled = {};
@@ -376,6 +376,23 @@ function groundRow(img, from) {
 		if (opaque > GROUND * img.width) return Math.floor(y / 2) * 2;
 	}
 	return img.height;
+}
+
+/** Centres of the columns that are opaque over most of rows [y0, y1): the poles, in frame heights. */
+function poleCentres(img, y0, y1) {
+	const centres = [];
+	let start = -1;
+	for (let x = 0; x <= img.width; x++) {
+		let opaque = 0;
+		if (x < img.width) for (let y = y0; y < y1; y++) if (img.data[(y * img.width + x) * 4 + 3] > 128) opaque++;
+		if (opaque > 0.5 * (y1 - y0)) {
+			if (start < 0) start = x;
+		} else if (start >= 0) {
+			centres.push((start + x - 1) / 2 / H);
+			start = -1;
+		}
+	}
+	return centres;
 }
 
 async function exportLayer(id, t, y0, y1, note) {
@@ -400,6 +417,7 @@ for (const [i, id] of LAYERS.entries()) {
 	if (split > y0) {
 		// Two rows of overlap, so a pole crossing the split never shows a hairline gap.
 		await exportLayer(SPLIT[id], t, y0, split + 2, `(split from ${id})`);
+		if (SPLIT[id] === 'poles') manifest.poles = poleCentres(t, y0, split);
 	}
 	await exportLayer(id, t, split, y1, note);
 }

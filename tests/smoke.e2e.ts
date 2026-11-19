@@ -260,6 +260,32 @@ test('the camera moves in while driving and is back at the rendered framing at r
 	expect(result.layersAtRest).toBe(1);
 });
 
+test('after every drive the front plants are back where the render put them', async ({ page }) => {
+	const front = art.layers.findIndex((layer) => layer.id === 'front');
+	const offset = () =>
+		page.evaluate((index) => {
+			const row = document.querySelectorAll('[data-stage] .layer')[index].querySelector<HTMLElement>('.row:not(.blur)')!;
+			return new DOMMatrix(getComputedStyle(row).transform).e;
+		}, front);
+	const drive = async (...paths: string[]) => {
+		for (const [i, path] of paths.entries()) {
+			if (i > 0) await page.waitForTimeout(300);
+			await page.evaluate((href) => document.querySelector<HTMLElement>(`a[href="${href}"]`)!.click(), path);
+		}
+		await page.waitForFunction(() => window.__stage!.running);
+		await page.waitForFunction(() => !window.__stage!.running, null, { timeout: 15_000 });
+	};
+
+	await page.goto('/nl');
+	await hydrated(page);
+	const rendered = await offset();
+	await drive('/nl/projecten');
+	expect(Math.abs((await offset()) - rendered)).toBeLessThan(0.5);
+	// Back (a U-turn), then ahead again mid-turn: a retarget from a position off the grid.
+	await drive('/nl/over-mij', '/nl/contact');
+	expect(Math.abs((await offset()) - rendered)).toBeLessThan(0.5);
+});
+
 test('no drive runs while the stage is scrolled out of view', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 500 });
 	// A band stop: the stage sits at the top there, so the page can scroll it out of view.

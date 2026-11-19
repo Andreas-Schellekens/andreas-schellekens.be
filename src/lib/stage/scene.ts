@@ -41,6 +41,40 @@ export function dollyScale(factor: number, dolly: number): number {
 /** Stop scenery: a place-name sign beside the road, carried by the road layer. Width in H. */
 export const SIGN = { factor: FACTOR.road, halfWidth: 0.6 };
 
+/**
+ * Spacing of the stop grid, in H. The front plants pass in front of the sign at 1.48 times the
+ * road's speed, so after a drive of any length they would stop at a random phase, and the large
+ * saplings could stand in front of the sign. One grid step moves them exactly one tile, so at every
+ * stop they are where the render put them: at the edges, the sign clear. (The verge grass is in
+ * front too, but low enough to leave the sign readable at any phase.)
+ */
+export const STOP_GRID = ART.tile / FACTOR.front;
+
+/** The sign's post, in H right of the car anchor: by default, and the range that keeps the plate above the car and inside a phone's frame. */
+const POST = 0.3;
+const POST_MIN = 0.1;
+const POST_MAX = 0.42;
+/** Min distance from the post to a pole: half the widest plate plus a gap, in H. */
+const POLE_CLEARANCE = 0.12;
+
+/**
+ * Where the sign's post stands at the stop placed at road position `s`. The poles move with the road
+ * but their spacing does not divide the stop grid, so at some stops one would stand right behind the
+ * plate; there the sign moves to the nearest spot clear of the poles.
+ */
+export function signPost(s: number): number {
+	const tile = ART.tile;
+	const poles = ART.poles.map((column) => {
+		const x = (((column - ART.carColumn - s) % tile) + tile) % tile;
+		return x > tile / 2 ? x - tile : x;
+	});
+	const clear = (post: number) => poles.every((pole) => Math.abs(pole - post) >= POLE_CLEARANCE - 1e-9);
+	const spots = [POST, ...poles.flatMap((pole) => [pole - POLE_CLEARANCE, pole + POLE_CLEARANCE])].filter(
+		(post) => post >= POST_MIN && post <= POST_MAX && clear(post)
+	);
+	return spots.sort((a, b) => Math.abs(a - POST) - Math.abs(b - POST))[0] ?? POST;
+}
+
 export const SCENE_LAYERS: SceneLayer[] = [SIGN];
 
 /**

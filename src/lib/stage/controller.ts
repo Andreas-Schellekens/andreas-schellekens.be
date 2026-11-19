@@ -2,7 +2,7 @@ import { STOPS, type StopId } from '#lib/stops.ts';
 import { Drive, PRESETS, type Placement, type View } from './drive';
 import { createLoop } from './loop';
 import { FrameRecorder, type DriveStats } from './perf';
-import { ART, DOLLY, FACTOR, SCENE_LAYERS, dollyScale } from './scene';
+import { ART, DOLLY, FACTOR, SCENE_LAYERS, STOP_GRID, dollyScale } from './scene';
 import type { Variants } from './variants';
 
 export const POSES = ['R', 'L'] as const;
@@ -124,7 +124,7 @@ export class StageController {
 		this.scenes = scenes;
 		this.callbacks = callbacks;
 		this.motion = motion;
-		this.drive = new Drive(stop, PRESETS[variants.preset], variants.mode, SCENE_LAYERS);
+		this.drive = new Drive(stop, PRESETS[variants.preset], variants.mode, SCENE_LAYERS, STOP_GRID);
 		this.dollyMax = DOLLY[variants.depth];
 		this.sky = this.drive.stopWeights();
 
