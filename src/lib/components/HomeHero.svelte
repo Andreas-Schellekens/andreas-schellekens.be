@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { fade } from 'svelte/transition';
-	import { HOME_HERO as copy } from '#lib/content/spike.ts';
+	import type { HomeContent } from '#lib/content/schema.ts';
 	import { stopHref, type Locale } from '#lib/stops.ts';
 
-	let { locale }: { locale: Locale } = $props();
+	let { locale, copy }: { locale: Locale; copy: HomeContent } = $props();
 </script>
 
 <!--

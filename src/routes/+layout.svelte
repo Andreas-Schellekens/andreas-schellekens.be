@@ -6,6 +6,7 @@
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import HomeHero from '#lib/components/HomeHero.svelte';
+	import { stopContent } from '#lib/content/pages.ts';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import PerfHud from '#lib/stage/PerfHud.svelte';
 	import Stage from '#lib/stage/Stage.svelte';
@@ -58,7 +59,7 @@
 
 <main id="inhoud">
 	{#if stop === 'home'}
-		<HomeHero locale="nl" />
+		<HomeHero locale="nl" copy={stopContent('nl', 'home')} />
 	{/if}
 	<div bind:this={below}>
 		{#if stop}

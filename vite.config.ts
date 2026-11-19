@@ -2,9 +2,11 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { markdownContent } from './src/lib/content/markdown.ts';
 
 export default defineConfig({
 	plugins: [
+		markdownContent(),
 		tailwindcss(),
 		sveltekit({
 			compilerOptions: {

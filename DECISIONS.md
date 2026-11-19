@@ -2,6 +2,17 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-19: Milestone 3 starts (Andreas: "Ja, start M3"); content in Markdown with a schema
+
+The M1 exit criterion for a real mid-range phone is still open; Andreas chose to go on, as before M2. Order for M3, risky and load-bearing first: content and schema, English and the UI dictionary, the SEO base, then the route map (with variants for Andreas to pick).
+
+- Content lives in `content/<locale>/<stop>.md`: YAML frontmatter plus a Markdown body. Stop pages need `title`, `description` (at most 160 characters) and `lead`; Home adds the hero's `eyebrow`, `primary` and `secondary`. The case schema comes with the case template in M4, when its first file exists.
+- A small Vite plugin (`src/lib/content/markdown.ts`) compiles each file at build time (and in dev) to a plain object: frontmatter checked against a strict valibot schema, body to HTML with marked. A missing, empty or misspelt field fails the build with the file and the field (checked by renaming `lead` to `laed`: "Invalid key ... at laed"). The parsers and the schema run in Node only; the app imports their types, so none of it reaches the browser.
+- The compiled pages are bundled with the page code (`import.meta.glob`, eager), not loaded as data: a click on a stop never waits for a `__data.json` request (hard UX rule 1). Cost: 0.86 KB gzip for the four Dutch pages; initial JS 55.5 → 56.0 KB gzip. Revisit when case pages arrive (M4): they can be split per case.
+- Unwritten copy is a visible `TODO(andreas): ...` placeholder (CLAUDE.md section 8). `npm run check:launch` lists every one and exits 1 while any is left. The spike's filler paragraphs stay below a TODO line so pages can still scroll the stage out of view (a smoke test needs that). The Home lead is Andreas's own line from the current site and stays.
+- No inline code marks in content: browsers render `<code>` in a monospace face, and the site uses none (Andreas).
+- Dependencies, all dev-only (never shipped): `marked` 18.2.1 (Markdown to HTML; MIT; 592 KB unpacked, no dependencies; released 2026-11-16), `yaml` 2.9.1 (frontmatter; ISC; 686 KB unpacked, no dependencies; 2026-09-11), `valibot` 1.5.0 (frontmatter schema with readable errors and inferred types; MIT; 1.9 MB unpacked, tree-shaken, no dependencies; 2026-09-09). They replace hand-written content objects in `spike.ts`. mdsvex was not needed: no components inside Markdown.
+
 ## 2026-11-19: Andreas approves the stage on his phone
 
 - Andreas tried the build with the landscape, the camera dolly and the stop grid on his Galaxy S26 over the LAN preview: "Ziet en werkt heel goed op gsm". He did not name a depth variant, so the default stays: `?depth=b`, 3 m.

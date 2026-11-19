@@ -2,6 +2,10 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-19: content from Markdown (M3)
+
+Initial JS 56.0 KB gzip (`npm run size`, budget 70 KB), was 55.5 KB: the four compiled Dutch stop pages are one 0.86 KB gzip chunk. Markdown, YAML and schema code: 0 bytes in the browser (build time only). Images, stage and frame times untouched.
+
 ## 2026-11-19: stops on a grid, sign dodges the poles
 
 Images and JS weight unchanged (the manifest gains two numbers; the sign position is set once per placement, nothing per frame). Drive frames, 10 drives per viewport (3 interrupted), 4x CPU, GPU compositing, on mains power:
