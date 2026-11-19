@@ -2,6 +2,12 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-19: Andreas approves the stage on his phone
+
+- Andreas tried the build with the landscape, the camera dolly and the stop grid on his Galaxy S26 over the LAN preview: "Ziet en werkt heel goed op gsm". He did not name a depth variant, so the default stays: `?depth=b`, 3 m.
+- Not a mid-range phone, and no HUD numbers were taken: the M1 exit criterion (section 9 drive numbers on a real mid-range phone) is still open.
+- LAN preview, for next time: the phone could not connect at first. The laptop side checked out (Wi-Fi on the Public profile, Node.js allowed inbound there, NordVPN disconnected); after checking that the phone is on the same Wi-Fi and typing the address with `http://`, it worked. Fallback without the network: USB debugging and port forwarding in `chrome://inspect`.
+
 ## 2026-11-19: Stops on a grid, so the front plants leave the sign clear (Andreas: "Eerst het bord")
 
 - Cause: the front plants move 1.48 times the road speed (their parallax factor). A stop 6 H ahead moved them 8.88 H, 0.88 H off their rendered phase in the 4 H tile, and after a few drives or a retarget they could stop at any phase, with the large saplings in front of the sign.
@@ -11,7 +17,7 @@ Log of choices and why. Newest first. Each research entry lists its sources so t
 - Verified: unit tests (every drive, retarget and U-turn parks on the grid; at all grid stops within ±40 the post keeps 0.12 H from every pole), a smoke test (after a drive, and after a U-turn with a retarget, the front row's offset equals the landing offset within 0.5 px), and screenshots of a five-stop route at 360, 390, 1440 and 1920. The verge grass is in front of the sign too and is not on the grid; it is low enough to leave the plate readable at any phase.
 - Re-running the export reproduced every image byte for byte (same hashed names); only the manifest gained `poles`.
 
-## 2026-11-19: Depth: a camera dolly while driving (variant, pending Andreas)
+## 2026-11-19: Depth: a camera dolly while driving (approved on his phone, default b)
 
 Next in the order agreed after the motion feedback (wheels and turn, then light and landscape, then depth). Andreas said "ga verder met het plan"; read as this step, stated in the report.
 
