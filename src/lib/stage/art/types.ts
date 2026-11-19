@@ -25,6 +25,39 @@ export interface ArtLayer {
 	blur?: Densities[];
 }
 
+/** A sprite placed in the frame: left relative to the car column, top from the frame top, in frame heights. */
+export interface Placed {
+	left: number;
+	top: number;
+	width: number;
+	height: number;
+	/** Pixel size of the 2x image, for width and height attributes. */
+	size: [number, number];
+}
+
+/** The car standing in one lane: body and contact shadow share its box, the wheels roll. */
+export interface CarPose extends Placed {
+	image: Densities;
+	shadow: Densities;
+	wheel: {
+		/** Tyre radius on screen, for rolling without slip on the road image. */
+		radius: number;
+		/** Pixel size of the square 2x sprite; the sprite is centred on the axle. */
+		size: [number, number];
+		/** Axle centres, rear then front: x relative to the car column, y from the frame top. */
+		centres: { x: number; y: number }[];
+		image: Densities;
+		/** Blurred around the axle over one spoke period, for speed. */
+		blur: Densities;
+	};
+}
+
+/** One frame of a U-turn: the whole car, and its shadow as a separate sprite. */
+export interface TurnFrame {
+	car: Placed & { image: Densities };
+	shadow: Placed & { image: Densities };
+}
+
 /** A stop's rendered art, as written by art/scripts/export_stage.mjs. Lengths are in frame heights. */
 export interface StopArt {
 	frameHeight: number;
@@ -35,26 +68,10 @@ export interface StopArt {
 	/** Horizon height from the top of the frame. */
 	horizon: number;
 	layers: ArtLayer[];
-	/** Body, contact shadow and wheels. Body and shadow share this box. */
 	car: {
-		/** Left edge relative to the car column. */
-		left: number;
-		top: number;
-		width: number;
-		height: number;
-		size: [number, number];
-		image: Densities;
-		shadow: Densities;
-		wheel: {
-			/** Tyre radius, for rolling without slip. */
-			radius: number;
-			/** Pixel size of the square 2x sprite; the sprite is centred on the axle. */
-			size: [number, number];
-			/** Axle centres, rear then front: x relative to the car column, y from the frame top. */
-			centres: { x: number; y: number }[];
-			image: Densities;
-			/** Blurred around the axle over one spoke period, for speed. */
-			blur: Densities;
-		};
+		/** R: near lane, heading right. L: far lane, heading left (right-hand traffic). */
+		poses: Record<'R' | 'L', CarPose>;
+		/** U-turns between the poses, in time order: rl from R to L (shows its back), lr from L to R. */
+		turn: Record<'rl' | 'lr', TurnFrame[]>;
 	};
 }

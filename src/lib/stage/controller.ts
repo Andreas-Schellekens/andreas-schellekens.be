@@ -5,21 +5,35 @@ import { FrameRecorder, type DriveStats } from './perf';
 import { ART, FACTOR, SCENE_LAYERS } from './scene';
 import type { Variants } from './variants';
 
-export interface StageElements {
-	root: HTMLElement;
-	car: HTMLElement;
-	/** Turns the car around (body, shadow and wheels). */
-	facing: HTMLElement;
+export const POSES = ['R', 'L'] as const;
+export type PoseId = (typeof POSES)[number];
+export const TURNS = ['rl', 'lr'] as const;
+export type TurnId = (typeof TURNS)[number];
+
+/** One pose of the car (ART.car.poses). */
+export interface PoseElements {
+	/** Shown or hidden as a whole. */
+	el: HTMLElement;
 	/** Pitches and bounces on the springs. */
 	body: HTMLElement;
-	/** One row of tile slices per entry in ART.layers, same order. */
-	rows: HTMLElement[];
-	/** Motion-blurred row per layer that has one (sparse, same index as rows). */
-	blurRows: HTMLElement[];
 	/** Rear and front wheel: the rotating element, and its sharp and blurred sprite. */
 	wheels: HTMLElement[];
 	wheelSharp: HTMLElement[];
 	wheelBlur: HTMLElement[];
+}
+
+export interface StageElements {
+	root: HTMLElement;
+	/** Carries the car's lead. */
+	car: HTMLElement;
+	poses: Record<PoseId, PoseElements>;
+	/** U-turn frames per sequence, same order as ART.car.turn: the car, and its shadow. */
+	turnCars: Record<TurnId, HTMLElement[]>;
+	turnShadows: Record<TurnId, HTMLElement[]>;
+	/** One row of tile slices per entry in ART.layers, same order. */
+	rows: HTMLElement[];
+	/** Motion-blurred row per layer that has one (sparse, same index as rows). */
+	blurRows: HTMLElement[];
 	skies: Record<StopId, HTMLElement>;
 }
 
@@ -58,14 +72,14 @@ const CROSSFADE: ReadonlySet<string> = new Set(['front']);
  * the eye loses track of them (the wagon-wheel effect), so the spin-blurred sprite takes over
  * between 6 and 25 degrees per frame.
  */
-const WHEEL_BLUR = { from: 6 * DEG * 60 * ART.car.wheel.radius, full: 25 * DEG * 60 * ART.car.wheel.radius };
+const WHEEL_RADIUS = ART.car.poses.R.wheel.radius;
+const WHEEL_BLUR = { from: 6 * DEG * 60 * WHEEL_RADIUS, full: 25 * DEG * 60 * WHEEL_RADIUS };
 /** Body bounce on the springs while driving: amplitude in H at speed, two road frequencies in Hz. */
 const BOUNCE = { amplitude: 0.0015, speed: 3, hz: [9.3, 13.1] };
 
-const smooth = (x: number, { from, full }: { from: number; full: number }) => {
-	const t = Math.min(1, Math.max(0, (x - from) / (full - from)));
-	return t * t * (3 - 2 * t);
-};
+const smoothstep = (t: number) => t * t * (3 - 2 * t);
+const smooth = (x: number, { from, full }: { from: number; full: number }) =>
+	smoothstep(Math.min(1, Math.max(0, (x - from) / (full - from))));
 
 /**
  * Connects the drive model to the stage DOM. Writes only `transform` and `opacity`,
@@ -92,6 +106,9 @@ export class StageController {
 	private intersectionObserver: IntersectionObserver;
 	private onVisibility = () => this.updateVisibility();
 	private opacities = new Map<HTMLElement, string>();
+	/** Car elements now shown: a pose, or two turn frames and their shadows. */
+	private carShown: HTMLElement[] = [];
+	private images = new WeakMap<HTMLElement, HTMLImageElement | null>();
 
 	constructor(
 		els: StageElements,
@@ -255,6 +272,59 @@ export class StageController {
 		el.style.opacity = next;
 	}
 
+	/**
+	 * True once the element is there and its image has loaded (deferred images are a 1 px blank
+	 * until then; turn frames mount with the deferred images).
+	 */
+	private loaded(el: HTMLElement | undefined): boolean {
+		if (!el) return false;
+		let img = this.images.get(el);
+		if (img === undefined) {
+			img = el.querySelector('img');
+			this.images.set(el, img);
+		}
+		return !!img && img.complete && img.naturalWidth > 1;
+	}
+
+	/** Shows these car elements at these opacities and hides the ones shown before. */
+	private showCar(shown: HTMLElement[], opacities: number[]): void {
+		for (const el of this.carShown) if (!shown.includes(el)) this.setOpacity(el, 0);
+		shown.forEach((el, k) => this.setOpacity(el, opacities[k]));
+		this.carShown = shown;
+	}
+
+	/**
+	 * Picks what shows of the car: the pose it faces, or, during a U-turn, two neighbouring turn
+	 * frames crossfaded. The later frame lies over the earlier one and fades in over the first half
+	 * of the step; the earlier one fades out over the second half. One of them is always fully
+	 * opaque, so the car never turns see-through, and where their outlines differ the earlier frame
+	 * fades away instead of popping off. The shadows, see-through anyway, crossfade evenly.
+	 * Frames and the far-lane pose load after the page; until they have, the car shows the pose
+	 * that is there. Returns the pose shown, if any.
+	 */
+	private renderCar(): PoseId | null {
+		const { drive, els } = this;
+		const from: PoseId = drive.facing === 1 ? 'R' : 'L';
+		const to: PoseId = from === 'R' ? 'L' : 'R';
+		if (drive.turning) {
+			const sequence: TurnId = from === 'R' ? 'rl' : 'lr';
+			const cars = els.turnCars[sequence];
+			const shadows = els.turnShadows[sequence];
+			const position = smoothstep(drive.turn) * (cars.length - 1);
+			const i = Math.min(cars.length - 2, Math.floor(position));
+			const f = position - i;
+			if (this.loaded(cars[i]) && this.loaded(cars[i + 1])) {
+				const next = Math.min(1, 2 * f);
+				const previous = Math.min(1, 2 - 2 * f);
+				this.showCar([cars[i], cars[i + 1], shadows[i], shadows[i + 1]], [previous, next, 1 - f, f]);
+				return null;
+			}
+		}
+		const pose = this.loaded(els.poses[from].body) || !this.loaded(els.poses[to].body) ? from : to;
+		this.showCar([els.poses[pose].el], [1]);
+		return pose;
+	}
+
 	private sceneTransform(placement: Placement, factor: number): string {
 		const x = (placement.s - this.drive.camera) * factor * this.height;
 		return `translate3d(${x.toFixed(2)}px,0,0)`;
@@ -289,22 +359,28 @@ export class StageController {
 		}
 
 		els.car.style.transform = `translate3d(${(drive.lead * height).toFixed(2)}px,0,0)`;
-		els.facing.style.transform = `scaleX(${drive.facing})`;
 
-		const t = performance.now() / 1000;
-		const road = BOUNCE.hz.reduce((sum, hz, k) => sum + Math.sin(TWO_PI * hz * t + k * 1.3), 0) / BOUNCE.hz.length;
-		const bounce = road * BOUNCE.amplitude * height * Math.min(1, speed / BOUNCE.speed);
-		els.body.style.transform = `translate3d(0,${bounce.toFixed(2)}px,0) rotate(${(-drive.pitch).toFixed(3)}deg)`;
+		const pose = this.renderCar();
+		if (pose) {
+			const { body, wheels, wheelSharp, wheelBlur } = els.poses[pose];
+			const t = performance.now() / 1000;
+			const road = BOUNCE.hz.reduce((sum, hz, k) => sum + Math.sin(TWO_PI * hz * t + k * 1.3), 0) / BOUNCE.hz.length;
+			const bounce = road * BOUNCE.amplitude * height * Math.min(1, speed / BOUNCE.speed);
+			// Nose up is counter-clockwise on screen when the car faces right, clockwise when it faces left.
+			const pitch = pose === 'R' ? -drive.pitch : drive.pitch;
+			body.style.transform = `translate3d(0,${bounce.toFixed(2)}px,0) rotate(${pitch.toFixed(3)}deg)`;
 
-		// Rolling without slip. Inside the mirrored car (facing -1) the turn is mirrored too, so the
-		// angle takes the facing's sign to keep the wheels rolling the way the car moves.
-		const angle = ((drive.s / ART.car.wheel.radius) * drive.facing) % TWO_PI;
-		const blur = smooth(speed, WHEEL_BLUR);
-		els.wheels.forEach((wheel, k) => {
-			wheel.style.transform = `rotate(${angle.toFixed(4)}rad)`;
-			this.setOpacity(els.wheelSharp[k], 1 - blur);
-			this.setOpacity(els.wheelBlur[k], blur);
-		});
+			// Rolling without slip on the road image under the wheel, which moves by s whichever lane
+			// the car is in: angle is distance over the pose's own on-screen radius. Driving left, s
+			// falls and the wheels turn anticlockwise, as they should.
+			const angle = (drive.s / ART.car.poses[pose].wheel.radius) % TWO_PI;
+			const blur = smooth(speed, WHEEL_BLUR);
+			wheels.forEach((wheel, k) => {
+				wheel.style.transform = `rotate(${angle.toFixed(4)}rad)`;
+				this.setOpacity(wheelSharp[k], 1 - blur);
+				this.setOpacity(wheelBlur[k], blur);
+			});
+		}
 
 		for (const stop of STOPS) els.skies[stop].style.opacity = this.sky[stop].toFixed(3);
 	}

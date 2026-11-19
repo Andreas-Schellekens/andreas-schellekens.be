@@ -4,7 +4,7 @@
 	import { page } from '$app/state';
 	import { STOPS, stopFromPath, type StopId } from '#lib/stops.ts';
 	import type { Densities } from './art/types';
-	import { StageController, type SceneEntry } from './controller';
+	import { POSES, StageController, TURNS, type PoseElements, type SceneEntry } from './controller';
 	import type { Placement } from './drive';
 	import RoadSign from './RoadSign.svelte';
 	import { ART, SIGN, SKY } from './scene';
@@ -18,13 +18,14 @@
 
 	let root = $state<HTMLElement>();
 	let car = $state<HTMLElement>();
-	let facing = $state<HTMLElement>();
-	let body = $state<HTMLElement>();
 	const rows: HTMLElement[] = [];
 	const blurRows: HTMLElement[] = [];
-	const wheels: HTMLElement[] = [];
-	const wheelSharp: HTMLElement[] = [];
-	const wheelBlur: HTMLElement[] = [];
+	const pose = (): PoseElements => ({ el: null!, body: null!, wheels: [], wheelSharp: [], wheelBlur: [] });
+	const poses = { R: pose(), L: pose() };
+	const turnCars = { rl: [] as HTMLElement[], lr: [] as HTMLElement[] };
+	const turnShadows = { rl: [] as HTMLElement[], lr: [] as HTMLElement[] };
+	/** The U-turn frames (96 images) only work with JS, so they mount with the deferred images. */
+	let turnFrames = $state(false);
 	const skies = {} as Record<StopId, HTMLElement>;
 	const scenes = new Map<number, SceneEntry[]>();
 	let controller: StageController | undefined;
@@ -45,13 +46,11 @@
 	const phoneFirstView = (slice: number) =>
 		slice >= Math.floor(ART.carColumn - 0.68) && slice <= Math.floor(ART.carColumn + 0.68);
 
-	/** Wheel sprite size, in frame heights. */
-	const WHEEL = ART.car.wheel.size[0] / ART.frameHeight;
-
 	/**
 	 * Lets the deferred images load, and decodes each one as soon as it has loaded. Left to the
 	 * browser, they decode the first time a drive shows them, which stalled that frame by up to
-	 * 85 ms (PERF.md).
+	 * 85 ms (PERF.md). Runs at the load event, or at the first drive if that comes sooner (a drive
+	 * may need the far-lane pose and the U-turn frames).
 	 */
 	function loadDeferred() {
 		for (const source of root?.querySelectorAll('source[data-deferred]') ?? []) {
@@ -59,6 +58,16 @@
 			img?.addEventListener('load', () => img.decode().catch(() => {}), { once: true });
 			source.remove();
 		}
+		turnFrames = true;
+	}
+
+	/** Decodes a turn frame's image as soon as it has loaded (see loadDeferred). */
+	function decodeOnLoad(el: HTMLElement) {
+		const img = el.querySelector('img');
+		if (!img) return;
+		const decode = () => img.decode().catch(() => {});
+		if (img.complete) decode();
+		else img.addEventListener('load', decode, { once: true });
 	}
 
 	function attachScene(id: number, factor: number) {
@@ -78,9 +87,9 @@
 		initMotion();
 		const variants = readVariants();
 		stageState.variants = variants;
-		if (!root || !car || !facing || !body) return;
+		if (!root || !car) return;
 		controller = new StageController(
-			{ root, car, facing, body, rows, blurRows, wheels, wheelSharp, wheelBlur, skies },
+			{ root, car, poses, turnCars, turnShadows, rows, blurRows, skies },
 			scenes,
 			initialStop,
 			variants,
@@ -99,8 +108,8 @@
 				return active.running;
 			},
 			get state() {
-				const { s, v, facing, targetStop, placements } = active.drive;
-				return { s, v, facing, targetStop, placements: placements.map((p) => ({ ...p })) };
+				const { s, v, facing, turning, turn, targetStop, placements } = active.drive;
+				return { s, v, facing, turning, turn, targetStop, placements: placements.map((p) => ({ ...p })) };
 			},
 			get drives() {
 				return $state.snapshot(stageState.drives);
@@ -124,6 +133,7 @@
 		const stop = stopFromPath(navigation.to.url.pathname);
 		if (!stop) return;
 		// Start at the click, in parallel with loading the page. Never wait for the drive.
+		loadDeferred();
 		controller?.driveTo(stop);
 		navigation.complete.catch(() => {
 			const back = stopFromPath(page.url.pathname);
@@ -203,39 +213,88 @@
 				</div>
 			{/each}
 
-			<div
-				class="car"
-				bind:this={car}
-				style:--left={ART.car.left}
-				style:top={pct(ART.car.top)}
-				style:--w={ART.car.width}
-				style:--ht={ART.car.height}
-			>
-				<!-- Turns the whole car around the car column; inside it the body pitches and bounces on its
-				     springs while the shadow stays on the road and the wheels roll. -->
-				<div class="facing" bind:this={facing} style:transform-origin="{pct(-ART.car.left / ART.car.width)} 50%">
-					<div class="sprite">{@render image(ART.car.shadow, ART.car.size)}</div>
-					<div class="sprite body" bind:this={body} style:transform-origin="{pct(-ART.car.left / ART.car.width)} 92%">
-						{@render image(ART.car.image, ART.car.size)}
-					</div>
-					{#each ART.car.wheel.centres as centre, k (k)}
+			<!-- The car column, translated with the car's lead. Everything in it is placed in frame heights
+			     from the column (left) and the frame top. -->
+			<div class="car" bind:this={car}>
+				<!-- Each pose: the body pitches and bounces on its springs while the shadow stays on the
+				     road and the wheels roll. The far-lane pose (L) only shows after a U-turn. -->
+				{#each POSES as id (id)}
+					{@const p = ART.car.poses[id]}
+					{@const defer = id === 'R' ? null : 'always'}
+					{@const wheel = p.wheel.size[0] / ART.frameHeight}
+					{@const pivot = (p.wheel.centres[0].x + p.wheel.centres[1].x) / 2}
+					<div
+						class="placed"
+						data-pose={id}
+						bind:this={poses[id].el}
+						style:--x={p.left}
+						style:--y={p.top}
+						style:--w={p.width}
+						style:--ht={p.height}
+						style:opacity={id === 'R' ? 1 : 0}
+					>
+						<div class="sprite">{@render image(p.shadow, p.size, defer)}</div>
 						<div
-							class="wheel"
-							style:left={pct((centre.x - ART.car.left - WHEEL / 2) / ART.car.width)}
-							style:top={pct((centre.y - ART.car.top - WHEEL / 2) / ART.car.height)}
-							style:--size={WHEEL}
+							class="sprite body"
+							bind:this={poses[id].body}
+							style:transform-origin="{pct((pivot - p.left) / p.width)} 92%"
 						>
-							<div class="spin" bind:this={wheels[k]}>
-								<div class="sprite" bind:this={wheelSharp[k]}>
-									{@render image(ART.car.wheel.image, ART.car.wheel.size)}
-								</div>
-								<div class="sprite" bind:this={wheelBlur[k]} style:opacity="0">
-									{@render image(ART.car.wheel.blur, ART.car.wheel.size, 'always')}
+							{@render image(p.image, p.size, defer)}
+						</div>
+						{#each p.wheel.centres as centre, k (k)}
+							<div
+								class="wheel"
+								style:left={pct((centre.x - p.left - wheel / 2) / p.width)}
+								style:top={pct((centre.y - p.top - wheel / 2) / p.height)}
+								style:--size={wheel}
+							>
+								<div class="spin" bind:this={poses[id].wheels[k]}>
+									<div class="sprite" bind:this={poses[id].wheelSharp[k]}>
+										{@render image(p.wheel.image, p.wheel.size, defer)}
+									</div>
+									<div class="sprite" bind:this={poses[id].wheelBlur[k]} style:opacity="0">
+										{@render image(p.wheel.blur, p.wheel.size, 'always')}
+									</div>
 								</div>
 							</div>
-						</div>
+						{/each}
+					</div>
+				{/each}
+
+				<!-- U-turn frames, crossfaded in pairs by the controller: all shadows under all cars, and
+				     each car frame above the one before it. Mounted with the deferred images. -->
+				{#if turnFrames}
+					{#each TURNS as seq (seq)}
+						{#each ART.car.turn[seq] as frame, k (k)}
+							<div
+								class="placed frame"
+								bind:this={turnShadows[seq][k]}
+								{@attach decodeOnLoad}
+								style:--x={frame.shadow.left}
+								style:--y={frame.shadow.top}
+								style:--w={frame.shadow.width}
+								style:--ht={frame.shadow.height}
+							>
+								{@render image(frame.shadow.image, frame.shadow.size)}
+							</div>
+						{/each}
 					{/each}
-				</div>
+					{#each TURNS as seq (seq)}
+						{#each ART.car.turn[seq] as frame, k (k)}
+							<div
+								class="placed frame"
+								bind:this={turnCars[seq][k]}
+								{@attach decodeOnLoad}
+								style:--x={frame.car.left}
+								style:--y={frame.car.top}
+								style:--w={frame.car.width}
+								style:--ht={frame.car.height}
+							>
+								{@render image(frame.car.image, frame.car.size)}
+							</div>
+						{/each}
+					{/each}
+				{/if}
 			</div>
 		{/if}
 	{/each}
@@ -313,19 +372,29 @@
 	.car {
 		position: absolute;
 		left: var(--anchor);
-		margin-left: calc(var(--left) * var(--h));
-		width: calc(var(--w) * var(--h));
-		height: calc(var(--ht) * var(--h));
+		top: 0;
+		width: 0;
+		height: 100%;
 		will-change: transform;
 	}
 
-	.facing,
+	.placed {
+		position: absolute;
+		left: calc(var(--x) * var(--h));
+		top: calc(var(--y) * var(--h));
+		width: calc(var(--w) * var(--h));
+		height: calc(var(--ht) * var(--h));
+	}
+
+	.frame {
+		opacity: 0;
+	}
+
 	.sprite {
 		position: absolute;
 		inset: 0;
 	}
 
-	.facing,
 	.body,
 	.spin {
 		will-change: transform;

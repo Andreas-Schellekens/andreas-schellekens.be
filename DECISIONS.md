@@ -2,6 +2,21 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-19: A real U-turn (Andreas: "Echte keerbeweging")
+
+Andreas noticed the car flipping round in one frame when driving back (mode `turn` mirrored the sprite). Of the two options (always drive forward, or a rendered U-turn) he picked the U-turn.
+
+- Right-hand traffic: heading right the car drives in the near lane, heading left in the far lane, 3.5 m further from the camera. A mirrored sprite would have put the sun on the wrong side; the far-lane pose (L) is its own render, the car's left side lit by the same sun.
+- The U-turn is a half circle across the road (radius 1.75 m), rendered as 24 frames each way: R to L shows the car's back at mid-turn, L to R its front. Each frame is the whole car (the wheels do not spin during the turn: small, and gone in a second) with its shadow as a separate pass. A shadow baked into the car frames would have darkened wherever two frames overlap, flickering at the frame rate.
+- Crossfade between neighbouring frames: the later frame lies over the earlier one and fades in over the first half of each step, the earlier one fades out over the second half. One of the two is always fully opaque, so the car never turns see-through. The first try kept the earlier frame at full opacity until the switch: frozen frames showed a hard double outline (two rear wheels, two tail lights) wherever the outlines differ. What is left is a soft ghost at the ends of the car on the biggest steps (7.8 degrees per frame, about 10 CSS px at the tail on a phone, each step about 50 ms), which reads as motion blur in motion. If Andreas finds it visible on his phone: 48 frames per side halves it (about 20 min of render, about 190 KB more after load).
+- Drive model (`drive.ts`): in turn mode a target behind the car makes it brake to a stop, turn for 1.3 s (`TURN_TIME`, eased in and out) and drive on; it never reverses. A click back the way it came, mid-turn, turns it back from where it is. `snap()` (tab hidden, motion off) lands as if the turn had been made. Unit tests cover the turn, driving on after it, and turning back.
+- Rolling without slip uses each pose's own on-screen wheel radius: the road image moves by the same distance under both lanes. No more mirroring, so no more sign trick on the wheel angle; driving left, the wheels turn anticlockwise because the distance falls.
+- Body pitch: nose-up is anticlockwise on screen facing right, clockwise facing left.
+- The far-lane pose and the turn frames load after the page (like the motion-blurred copies), or at the first click if that comes sooner. Until they have loaded the car shows the pose it has, so it never disappears. The turn frames (96 images) also only mount then: in the prerendered page they made every page's HTML 139 KB (11 KB gzip) instead of 63 KB (6 KB), for something that needs JS anyway.
+- Weight: car frames about 2.9 KB each at 1x (AVIF), shadows about 1 KB; 187 KB at 1x for both turns, all after load. First-view weight unchanged (phones 235 KB, 1440@2x 677 KB, 1920@1x 560 KB). High-density turn frames are 0.75 of the render: each shows for a fraction of a second, in motion.
+- Not done: the spoke angle jumps when the parked pose hands over to the first turn frame (the turn frames' wheels are at their rendered angle); the wheels are small and it lasts one frame.
+- Grading: the look now lives in `art/scripts/grade.mjs`. `composite.mjs` still grades the landscape in a canvas; `export_stage.mjs` grades the car sprites in Node (96 small turn images would not fit one browser page). Checked: the Node grade matches the canvas grade to within 1 of 255 on the car.
+
 ## 2026-11-18: A calm ride (Andreas)
 
 - Andreas, after the rolling wheels: it feels much better, but too fast; he wants "een rustig ritje, niet snel snel". CLAUDE.md section 3 said 1.0 to 1.5 s per drive; changed there to about 2.4 s on his call. Navigation still never waits and the drive stays interruptible, so a longer drive costs nothing in UX terms.

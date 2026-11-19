@@ -2,7 +2,8 @@
 // AVIF and WebP, plus a typed manifest the stage reads.
 // Usage: node art/scripts/export_stage.mjs [stop]   (run composite.mjs first)
 //
-// In:  art/renders/<stop>/graded_<layer>.png, graded_car|shadow|wheel.png, frame.json
+// In:  art/renders/<stop>/graded_<layer>.png, the raw car passes (layer_car|shadow|wheel[_L].png,
+//      layer_turn[shadow]_<rl|lr>_<k>.png, graded here with grade.mjs) and frame.json
 // Out: static/stage/<stop>/*.avif|webp (content-hashed names) and src/lib/stage/art/<stop>.ts
 //
 // Tiling: the frame is TILE + overlap frame heights wide. The tile keeps columns [0, TILE)
@@ -13,10 +14,13 @@
 // section 6) and cropped vertically to the layer's opaque rows.
 // Motion: the near layers also get a horizontally blurred copy for the cruise, and the wheel a
 // copy blurred around its axle, which the stage fades in with speed (CLAUDE.md section 4).
+// Car: two poses (R near lane heading right, L far lane heading left), each with body, shadow
+// and wheel, and the two U-turn sequences between them, each frame a whole car plus its shadow.
 import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { grade } from './grade.mjs';
 
 const stop = process.argv[2] ?? 'home';
 const renders = new URL(`../renders/${stop}/`, import.meta.url);
@@ -32,7 +36,8 @@ const AVIF = { x1: { quality: 50, effort: 6, chromaSubsampling: '4:2:0' }, x2: {
 const WEBP = { x1: { quality: 76, alphaQuality: 85, effort: 5 }, x2: { quality: 66, alphaQuality: 80, effort: 5 } };
 // Scale of the high-density copy relative to the render (null: the 1x copy serves every screen).
 // Far layers are soft with haze, so extra pixels buy nothing (PERF.md, M2 image weight).
-const HIDPI_SCALE = { ridge: null, hills: null, trees: 0.75, road: 1, grass: 0.75, front: 0.85, car: 1, shadow: null, wheel: 1 };
+// Turn frames show for a fraction of a second each, in motion: 0.75 is plenty there.
+const HIDPI_SCALE = { ridge: null, hills: null, trees: 0.75, road: 1, grass: 0.75, front: 0.85, car: 1, shadow: null, wheel: 1, turn: 0.75 };
 // Motion blur per layer, as a box in frame heights: about half of what the layer moves in one
 // 60 Hz frame at the default preset's top speed (5.5 H/s times its parallax factor), like a 180
 // degree shutter. The trees (factor 0.3) move about 0.03 H per frame at that speed: too little
@@ -299,56 +304,95 @@ for (const [i, id] of LAYERS.entries()) {
 	console.log(id, 'rows', y0, y1, `(opaque to ${opaqueEnd})`, layer.blur ? `blur ${Math.round(BLUR[id] * H)} px` : '');
 }
 
-// Car: body and shadow share one box around the car, so they line up in the stage.
-const car = await raw('graded_car.png');
-const shadow = await raw('graded_shadow.png');
-for (let i = 3; i < shadow.data.length; i += 4) {
-	shadow.data[i] = Math.max(0, Math.round(((shadow.data[i] - SHADOW_BASE) * 255) / (255 - SHADOW_BASE)));
+const pad = Math.round(0.01 * H);
+const even = (v) => Math.round(v / 2) * 2;
+const carColumnPx = manifest.carColumn * H;
+
+/** A car pass, graded. Shadow passes lose the catcher's baseline alpha. */
+async function carPass(file, shadow = false) {
+	const img = await raw(file);
+	grade(img.data);
+	if (shadow) {
+		for (let i = 3; i < img.data.length; i += 4) {
+			img.data[i] = Math.max(0, Math.round(((img.data[i] - SHADOW_BASE) * 255) / (255 - SHADOW_BASE)));
+		}
+	}
+	return img;
 }
-const centre = (frame.wheels.front.x + frame.wheels.rear.x) / 2;
-let bx0 = Infinity;
-let bx1 = -Infinity;
-let by0 = Infinity;
-let by1 = -Infinity;
-for (const img of [car, shadow]) {
-	for (let y = Math.round(0.55 * H); y < H; y++) {
-		for (let x = Math.round(centre - 0.45 * H); x < Math.round(centre + 0.45 * H); x++) {
-			if (img.data[(y * img.width + x) * 4 + 3] > 24) {
-				bx0 = Math.min(bx0, x);
-				bx1 = Math.max(bx1, x + 1);
-				by0 = Math.min(by0, y);
-				by1 = Math.max(by1, y + 1);
+
+/** Even pixel box [l, t, r, b] around the visible pixels of the images, padded, within columns [x0, x1). */
+function box(imgs, x0 = 0, x1 = H * 99, threshold = 24) {
+	let bx0 = Infinity;
+	let bx1 = -Infinity;
+	let by0 = Infinity;
+	let by1 = -Infinity;
+	for (const img of imgs) {
+		for (let y = Math.round(0.5 * H); y < H; y++) {
+			for (let x = Math.max(0, Math.round(x0)); x < Math.min(img.width, Math.round(x1)); x++) {
+				if (img.data[(y * img.width + x) * 4 + 3] > threshold) {
+					bx0 = Math.min(bx0, x);
+					bx1 = Math.max(bx1, x + 1);
+					by0 = Math.min(by0, y);
+					by1 = Math.max(by1, y + 1);
+				}
 			}
 		}
 	}
+	return [even(bx0 - pad), even(by0 - pad), even(bx1 + pad), Math.min(H, even(by1 + pad))];
 }
-const pad = Math.round(0.01 * H);
-const even = (v) => Math.round(v / 2) * 2;
-const [l, t, r, b] = [even(bx0 - pad), even(by0 - pad), even(bx1 + pad), Math.min(H, even(by1 + pad))];
-const carColumnPx = manifest.carColumn * H;
 
-// Wheel: the front near wheel, centred exactly; the rear wheel reuses it at its own centre.
-const wheelImg = await raw('graded_wheel.png');
-const { front, rear } = frame.wheels;
-const S = even(2 * Math.ceil(front.r + 0.006 * H));
-const wheel = {
-	radius: front.r / H,
-	size: [S, S],
-	centres: [rear, front].map((w) => ({ x: (w.x - carColumnPx) / H, y: w.y / H })),
-	image: await densities('wheel', wheelCrop(wheelImg, front.x, front.y, S), 0, 0, S, S, HIDPI_SCALE.wheel),
-	blur: await densities('wheel-blur', wheelCrop(wheelImg, front.x, front.y, S, SPOKE_PERIOD), 0, 0, S, S, null)
-};
+/** Placement of a box in the stage: left relative to the car column, all in frame heights. */
+const place = ([l, t, r, b]) => ({ left: (l - carColumnPx) / H, top: t / H, width: (r - l) / H, height: (b - t) / H, size: [r - l, b - t] });
 
-manifest.car = {
-	left: l / H - manifest.carColumn,
-	top: t / H,
-	width: (r - l) / H,
-	height: (b - t) / H,
-	size: [r - l, b - t],
-	image: await densities('car', car, l, t, r - l, b - t, HIDPI_SCALE.car),
-	shadow: await densities('shadow', shadow, l, t, r - l, b - t, HIDPI_SCALE.shadow),
-	wheel
-};
+/** One pose: body and shadow share one box, so they line up; the wheels roll on their own. */
+async function pose(id) {
+	const suffix = id === 'R' ? '' : `_${id}`;
+	const name = (part) => (id === 'R' ? part : `${part}-${id}`);
+	const car = await carPass(`layer_car${suffix}.png`);
+	const shadow = await carPass(`layer_shadow${suffix}.png`, true);
+	const { front, rear } = frame.poses[id];
+	const centre = (front.x + rear.x) / 2;
+	const bounds = box([car, shadow], centre - 0.45 * H, centre + 0.45 * H);
+	const [l, t, r, b] = bounds;
+
+	// Wheel: the front near wheel, centred exactly; the rear wheel reuses it at its own centre.
+	const wheelImg = await carPass(`layer_wheel${suffix}.png`);
+	const S = even(2 * Math.ceil(front.r + 0.006 * H));
+	return {
+		...place(bounds),
+		image: await densities(name('car'), car, l, t, r - l, b - t, HIDPI_SCALE.car),
+		shadow: await densities(name('shadow'), shadow, l, t, r - l, b - t, HIDPI_SCALE.shadow),
+		wheel: {
+			radius: front.r / H,
+			size: [S, S],
+			centres: [rear, front].map((w) => ({ x: (w.x - carColumnPx) / H, y: w.y / H })),
+			image: await densities(name('wheel'), wheelCrop(wheelImg, front.x, front.y, S), 0, 0, S, S, HIDPI_SCALE.wheel),
+			blur: await densities(name('wheel-blur'), wheelCrop(wheelImg, front.x, front.y, S, SPOKE_PERIOD), 0, 0, S, S, null)
+		}
+	};
+}
+
+/** A U-turn: every frame cropped to its own car and its own shadow. */
+async function turn(sequence) {
+	const frames = [];
+	for (let k = 0; k < frame.turnFrames; k++) {
+		const n = String(k).padStart(2, '0');
+		const car = await carPass(`layer_turn_${sequence}_${n}.png`);
+		const shadow = await carPass(`layer_turnshadow_${sequence}_${n}.png`, true);
+		const carBox = box([car], 0, H * 99, 2);
+		const shadowBox = box([shadow]);
+		frames.push({
+			car: { ...place(carBox), image: await densities(`turn-${sequence}-${n}`, car, carBox[0], carBox[1], carBox[2] - carBox[0], carBox[3] - carBox[1], HIDPI_SCALE.turn) },
+			shadow: {
+				...place(shadowBox),
+				image: await densities(`turnshadow-${sequence}-${n}`, shadow, shadowBox[0], shadowBox[1], shadowBox[2] - shadowBox[0], shadowBox[3] - shadowBox[1], null)
+			}
+		});
+	}
+	return frames;
+}
+
+manifest.car = { poses: { R: await pose('R'), L: await pose('L') }, turn: { rl: await turn('rl'), lr: await turn('lr') } };
 
 const banner = `// Generated by art/scripts/export_stage.mjs from the ${stop} renders. Do not edit by hand.\n`;
 writeFileSync(
@@ -358,8 +402,8 @@ writeFileSync(
 const kb = (n) => `${(n / 1024).toFixed(0)} KB`;
 const total = (test) => kb(written.filter((w) => w.file.endsWith('.avif') && test(w.file)).reduce((n, w) => n + w.bytes, 0));
 console.log('files', written.length);
-for (const id of [...LAYERS, 'car', 'shadow', 'wheel']) {
-	const own = (f) => f.startsWith(`${id}-`) || f.startsWith(`${id}@`);
+for (const id of [...LAYERS, 'car', 'shadow', 'wheel', 'car-L', 'shadow-L', 'wheel-L', 'turn', 'turnshadow']) {
+	const own = (f) => f.split('@')[0].replace('-blur', '').replace(/-(rl|lr)-\d+$/, '').replace(/-\d+$/, '') === id;
 	console.log(
 		id.padEnd(6),
 		`1x avif ${total((f) => own(f) && !f.includes('blur') && f.includes('@1x.'))},`,
@@ -367,5 +411,7 @@ for (const id of [...LAYERS, 'car', 'shadow', 'wheel']) {
 		`blur avif ${total((f) => own(f) && f.includes('blur'))}`
 	);
 }
-const sharpOnly = (d) => (f) => !f.includes('blur') && f.includes(`@${d}.`);
-console.log(`sharp 1x avif ${total(sharpOnly('1x'))}, sharp 2x avif ${total(sharpOnly('2x'))}, blurred avif ${total((f) => f.includes('blur'))}`);
+// First view: everything but the images the stage defers until after load (blurred copies, pose L, turn frames).
+const deferred = (f) => f.includes('blur') || f.includes('-L') || f.startsWith('turn');
+const firstView = (d) => (f) => !deferred(f) && f.includes(`@${d}.`);
+console.log(`first view 1x avif ${total(firstView('1x'))}, 2x avif ${total(firstView('2x'))}; deferred 1x avif ${total((f) => deferred(f) && f.includes('@1x.'))}`);

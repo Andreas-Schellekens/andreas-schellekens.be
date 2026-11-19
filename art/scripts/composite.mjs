@@ -5,12 +5,12 @@
 // Out: graded_<name>.png per layer (haze, then the shared grade; transparent where the
 //      pass is) and composite.png (sky gradient plus all graded layers) for review.
 //
-// The grade maps luminance onto the Den ramp and blends it with the original. It is an
-// affine colour map, so grading each layer and then compositing gives the same result as
-// grading the flattened image, which keeps the layers usable on their own in the stage.
-// The sky is never graded: it is drawn from the tokens so it meets the page without a seam.
+// The look is defined once in grade.mjs; this applies it in a canvas. The stage's car sprites
+// are graded by export_stage.mjs from the raw passes; here the car (pose R) only joins the review
+// composite.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
+import { GRADE, HAZE_K, SKY } from './grade.mjs';
 
 const stop = process.argv[2] ?? 'home';
 const dir = new URL(`../renders/${stop}/`, import.meta.url);
@@ -30,10 +30,6 @@ const LAYERS = [
 	['grass', 0],
 	['front', 0]
 ];
-const HAZE_K = 1100; // haze = 1 - exp(-d / k)
-// The Den look (DECISIONS.md, colour system). Sky and horizon are page tokens.
-const GRADE = { dark: '#0E1D19', light: '#E2ECE8', haze: '#CCDBD6', strength: 0.4 };
-export const SKY = { top: '#EEF5F3', horizon: '#DAE6E1' };
 
 const layers = Object.fromEntries(LAYERS.map(([n]) => [n, png(`layer_${n}.png`)]));
 

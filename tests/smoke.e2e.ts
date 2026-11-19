@@ -31,6 +31,9 @@ test.describe('without JavaScript', () => {
 			await expect(nav(page).getByRole('link', { name: stop.nav })).toHaveAttribute('aria-current', 'page');
 			await expect(page.locator('[data-stage]')).toBeVisible();
 			await expect(page.locator('[data-stage] .sign', { hasText: stop.nav })).toBeVisible();
+			await expect(page.locator('[data-stage] [data-pose="R"]')).toBeVisible();
+			// The U-turn frames only work with JS: they are not in the prerendered page.
+			await expect(page.locator('[data-stage] .frame')).toHaveCount(0);
 			await expect(page.getByRole('button', { name: 'Beweging' })).toBeHidden();
 		});
 	}
@@ -134,7 +137,7 @@ test('landing directly on a stop shows the car parked and runs no animation', as
 		const box = stage.getBoundingClientRect();
 		return box.x + (parseFloat(getComputedStyle(stage).getPropertyValue('--anchor')) / 100) * box.width;
 	});
-	const car = await page.locator('[data-stage] .car').boundingBox();
+	const car = await page.locator('[data-stage] [data-pose="R"]').boundingBox();
 	const sign = await page.locator('[data-stage] .scene', { hasText: 'Contact' }).boundingBox();
 	expect(car && sign).toBeTruthy();
 	expect(Math.abs(sign!.x + sign!.width / 2 - anchor)).toBeLessThan(1);
@@ -170,11 +173,62 @@ test('the wheels roll with the road and blur at speed', async ({ page }) => {
 			})
 	);
 	// Rolling without slip: the wheel has turned by distance over radius.
-	const expected = Math.atan2(Math.sin(result.s / art.car.wheel.radius), Math.cos(result.s / art.car.wheel.radius));
+	const radius = art.car.poses.R.wheel.radius;
+	const expected = Math.atan2(Math.sin(result.s / radius), Math.cos(result.s / radius));
 	expect(Math.abs(Math.atan2(Math.sin(result.angle - expected), Math.cos(result.angle - expected)))).toBeLessThan(0.01);
 	expect(result.peakBlur).toBeGreaterThan(0.95);
 	expect(result.blur).toBe(0);
 	expect(result.sharp).toBe(1);
+});
+
+test('driving back makes a rendered U-turn, then shows the far-lane pose', async ({ page }) => {
+	await page.goto('/nl/contact');
+	await hydrated(page);
+	// The turn frames mount and load after the page; the test is about showing them, so wait.
+	await page.waitForFunction(() => {
+		const images = [...document.querySelectorAll<HTMLImageElement>('[data-stage] .frame img')];
+		return images.length > 0 && images.every((i) => i.complete && i.naturalWidth > 1);
+	});
+	const result = await page.evaluate(
+		() =>
+			new Promise<{ turnFrames: number; posesDuringTurn: number; facing: number; r: number; l: number; framesAfter: number }>(
+				(resolve) => {
+					const stage = document.querySelector('[data-stage]')!;
+					const r = stage.querySelector<HTMLElement>('[data-pose="R"]')!;
+					const l = stage.querySelector<HTMLElement>('[data-pose="L"]')!;
+					const frames = [...stage.querySelectorAll<HTMLElement>('.frame')];
+					const opacity = (el: HTMLElement) => Number(el.style.opacity || getComputedStyle(el).opacity);
+					const shownFrames = () => frames.filter((f) => opacity(f) > 0).length;
+					let turnFrames = 0;
+					let posesDuringTurn = 0;
+					let started = false;
+					document.querySelector<HTMLElement>('a[href="/nl"]')!.click();
+					const tick = () => {
+						started ||= window.__stage!.running;
+						if (window.__stage!.state.turning) {
+							turnFrames += shownFrames() > 0 ? 1 : 0;
+							posesDuringTurn += opacity(r) + opacity(l);
+						}
+						if (!started || window.__stage!.running) return requestAnimationFrame(tick);
+						resolve({
+							turnFrames,
+							posesDuringTurn,
+							facing: window.__stage!.state.facing,
+							r: opacity(r),
+							l: opacity(l),
+							framesAfter: shownFrames()
+						});
+					};
+					requestAnimationFrame(tick);
+				}
+			)
+	);
+	expect(result.turnFrames).toBeGreaterThan(10);
+	expect(result.posesDuringTurn).toBe(0);
+	expect(result.facing).toBe(-1);
+	expect(result.l).toBe(1);
+	expect(result.r).toBe(0);
+	expect(result.framesAfter).toBe(0);
 });
 
 test('no drive runs while the stage is scrolled out of view', async ({ page }) => {

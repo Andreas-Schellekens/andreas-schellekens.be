@@ -23,8 +23,10 @@ The car has two poses: R, in the near lane heading right, and L, in the far lane
 heading left after a U-turn (right-hand traffic; the camera then sees the car's
 left side, lit correctly, never a mirrored sprite). Between them it turns in a
 half circle across the road: turn_rl shows its back at mid-turn, turn_lr its
-front. Turn frames hold the whole car with its shadow, since nothing on the car
-moves on its own while it turns.
+front. A turn frame holds the whole car, wheels included (they are too small and
+brief to spin while it turns), with its shadow in a separate pass: the stage
+crossfades neighbouring frames, and a shadow baked into the car would darken
+wherever two frames overlap.
 """
 
 import json
@@ -150,9 +152,9 @@ def catch_on_asphalt(enabled):
         bpy.data.objects[name].visible_camera = enabled
 
 
-def render_car(path, pose):
-    """Body, far wheels and brakes; the near tyres and rims are left out."""
-    hidden = wheel_parts(pose, "front") + wheel_parts(pose, "rear")
+def render_car(path, pose=None):
+    """Body, far wheels and brakes; the near tyres and rims of the pose are left out (all kept without a pose)."""
+    hidden = wheel_parts(pose, "front") + wheel_parts(pose, "rear") if pose else []
     for ob in hidden:
         ob.visible_camera = False
     car_border()
@@ -189,18 +191,6 @@ def render_wheel(path, pose, wheel):
     t = render(path)
     for ob in car_meshes():
         ob.visible_camera = True
-    scene.render.use_border = False
-    return t
-
-
-def render_turn(path):
-    """The whole car with its shadow on the asphalt, wherever it is placed."""
-    only_car_casts(True)
-    catch_on_asphalt(True)
-    car_border()
-    t = render(path)
-    catch_on_asphalt(False)
-    only_car_casts(False)
     scene.render.use_border = False
     return t
 
@@ -279,7 +269,8 @@ if not ONLY or "turn" in ONLY:
     for sequence in ("rl", "lr"):
         for k in range(TURN_FRAMES):
             place_car(*turn_placement(sequence, k))
-            render_turn(out_dir + f"layer_turn_{sequence}_{k:02d}.png")
+            render_car(out_dir + f"layer_turn_{sequence}_{k:02d}.png")
+            render_shadow(out_dir + f"layer_turnshadow_{sequence}_{k:02d}.png")
     place_car(0.0, 0.0, 0.0)
     timings["turn"] = time.time() - start
 

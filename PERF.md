@@ -2,6 +2,22 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-19: rendered U-turn (far-lane pose, 2 x 24 turn frames)
+
+First view unchanged: images 235 KB on phones (15 files), 677 KB at 1440@2x, 560 KB at 1920@1x. After load, phones warm 596 KB (pose L, 96 turn sprites, blurred copies, off-screen slices). Turn sprites: 187 KB at 1x. HTML 63 KB (6 KB gzip); with the turn frames prerendered it was 139 KB (11 KB gzip), so they mount after load.
+
+Drive frames, 10 drives per viewport (3 interrupted; the drives back now include U-turns), 4x CPU:
+
+| Viewport (DPR) | GPU: p95 | GPU: max | GPU: frames > 32 ms | Software: mean fps | Software: frames > 32 ms |
+|---|---|---|---|---|---|
+| 360×800 (3) | 6.2 ms | 36.3 ms | 1 | 60.1 | 0 |
+| 390×844 (3) | 6.2 ms | 42.4 ms | 1 | 60.0 | 1 |
+| 1440×900 (1.5) | 6.4 ms | 36.3 ms | 1 | 56.3 | 134 |
+| 1920×1080 (1) | 6.2 ms | 36.3 ms | 1 | 47.7 | 433 |
+
+- The U-turn costs nothing measurable: two small frames crossfade while the landscape stands still. Software compositing scores better than on 2026-11-18 because the car stands still for 1.3 s on each drive back.
+- The 248 ms first-drive frame at 360x800 did not show up in this run (max 36 ms). Not proof that it is gone; still to check on a real mid-range phone.
+
 ## 2026-11-18: calm ride (preset b: 5.5 H/s, arrival 2.4 s)
 
 Images unchanged except the blurred copies (79 KB, was 148 KB; no blurred tree layer).
