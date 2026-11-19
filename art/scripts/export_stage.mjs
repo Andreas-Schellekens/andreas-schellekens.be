@@ -6,7 +6,8 @@
 //      layer_turn[shadow]_<rl|lr>_<k>.png, graded here with grade.mjs) and frame.json
 // Out: static/stage/<stop>/*.avif|webp (content-hashed names) and src/lib/stage/art/<stop>.ts
 //
-// Tiling: the frame is TILE + overlap frame heights wide. The tile keeps columns [0, TILE)
+// Tiling: the frame is TILE + overlap frame heights wide. Each layer is first levelled (see level())
+// so its two ends match in overall brightness. The tile keeps columns [0, TILE)
 // and replaces the first `overlap` columns by a blend of the image there and the image one
 // tile further right, cut along the vertical path where the two differ least (minimum
 // error boundary cut), with a short feather. Column TILE then continues into column 0.
@@ -37,12 +38,18 @@ const WEBP = { x1: { quality: 76, alphaQuality: 85, effort: 5 }, x2: { quality: 
 // Scale of the high-density copy relative to the render (null: the 1x copy serves every screen).
 // Far layers are soft with haze, so extra pixels buy nothing (PERF.md, M2 image weight).
 // Turn frames show for a fraction of a second each, in motion: 0.75 is plenty there.
-const HIDPI_SCALE = { ridge: null, hills: null, trees: 0.75, road: 1, grass: 0.75, front: 0.85, car: 1, shadow: null, wheel: 1, turn: 0.75 };
+const HIDPI_SCALE = { ridge: null, hills: null, trees: 0.65, poles: 1, road: 1, grass: 0.75, front: 0.85, car: 1, shadow: null, wheel: 1, turn: 0.75 };
 // Motion blur per layer, as a box in frame heights: about half of what the layer moves in one
 // 60 Hz frame at the default preset's top speed (5.5 H/s times its parallax factor), like a 180
 // degree shutter. The trees (factor 0.3) move about 0.03 H per frame at that speed: too little
 // blur to pay for another large layer, so only the near layers get a copy. 1x only.
-const BLUR = { road: 0.045, grass: 0.045, front: 0.065 };
+const BLUR = { poles: 0.045, road: 0.045, grass: 0.045, front: 0.065 };
+// The road layer's rows above the verge hold only the telephone poles and wires. They are exported
+// as a layer of their own ("poles", same parallax), which the stage crossfades to its blurred copy
+// like the front plants; the ground below keeps its sharp copy under the blurred one. Kept as one
+// layer, the sharp poles showed through the blur and jumped from frame to frame at speed.
+const SPLIT = { road: 'poles' };
+const GROUND = 0.3; // a row is ground once this share of its pixels is opaque
 const SPOKE_PERIOD = Math.PI / 3; // the rim has six spokes, so a 60 degree spin blur evens it out
 // The shadow catcher leaves this alpha on the whole asphalt, far from the car too. Without
 // subtracting it, a faint rectangle would travel with the car.
@@ -54,6 +61,74 @@ async function raw(file) {
 		.raw()
 		.toBuffer({ resolveWithObject: true });
 	return { data, width: info.width, height: info.height };
+}
+
+/**
+ * Levels the large-scale brightness slope across a layer so the two ends of the tile match where
+ * it wraps. The frame is about 72 degrees wide, so light that depends on the viewing angle (glare,
+ * sheen, fog glowing toward a low sun) differs from one end to the other; the seam cut can only
+ * hide local differences. Per row (averaged over LEVEL_ROWS rows each side) and per channel, a
+ * straight line is fitted to the colour across the whole frame width, weighted by alpha; over
+ * 6000 px the content averages out and the line is the light's slope. Colour is then divided by
+ * that line and multiplied by its value in the middle, so the middle of the frame stays as it was.
+ * Only for layers with continuous ground (LEVEL); rows the layer hardly covers are left alone.
+ * In place; returns the image, with the largest factor applied in `levelled`.
+ */
+const LEVEL = new Set(['hills', 'trees', 'road', 'grass']);
+const LEVEL_ROWS = 1 / 40; // of the frame height, each side of a row
+const LEVEL_LIMIT = 0.25; // never scale by more than this
+function level(img, id) {
+	img.levelled = 0;
+	if (!LEVEL.has(id)) return img;
+	const { data, width: W, height: H } = img;
+	// Per row: sum a, a*x, a*x^2, and per channel a*c, a*x*c (x centred on the frame, in frame widths).
+	const sums = new Float64Array(H * 9);
+	for (let y = 0; y < H; y++) {
+		const o = y * 9;
+		for (let x = 0; x < W; x++) {
+			const i = (y * W + x) * 4;
+			const a = data[i + 3] / 255;
+			if (a === 0) continue;
+			const u = x / W - 0.5;
+			sums[o] += a;
+			sums[o + 1] += a * u;
+			sums[o + 2] += a * u * u;
+			for (let c = 0; c < 3; c++) {
+				sums[o + 3 + c] += a * data[i + c];
+				sums[o + 6 + c] += a * u * data[i + c];
+			}
+		}
+	}
+	const r = Math.max(1, Math.round(LEVEL_ROWS * H));
+	const acc = new Float64Array(9);
+	for (let y = 0; y < H; y++) {
+		acc.fill(0);
+		const y0 = Math.max(0, y - r);
+		const y1 = Math.min(H - 1, y + r);
+		for (let yy = y0; yy <= y1; yy++) for (let k = 0; k < 9; k++) acc[k] += sums[yy * 9 + k];
+		const [S, Su, Suu] = acc;
+		const det = S * Suu - Su * Su;
+		if (S < 0.2 * W * (y1 - y0 + 1) || det <= 0) continue;
+		const lines = [0, 1, 2].map((c) => {
+			const slope = (S * acc[6 + c] - Su * acc[3 + c]) / det;
+			const mid = (acc[3 + c] - slope * Su) / S; // the line's value in the middle (u = 0)
+			return { slope, mid };
+		});
+		for (let x = 0; x < W; x++) {
+			const i = (y * W + x) * 4;
+			if (data[i + 3] === 0) continue;
+			const u = x / W - 0.5;
+			for (let c = 0; c < 3; c++) {
+				const { slope, mid } = lines[c];
+				const line = mid + slope * u;
+				if (mid <= 1 || line <= 1) continue;
+				const f = Math.min(1 + LEVEL_LIMIT, Math.max(1 - LEVEL_LIMIT, mid / line));
+				if (x === 0 || x === W - 1) img.levelled = Math.max(img.levelled, Math.abs(f - 1));
+				data[i + c] = Math.min(255, Math.round(data[i + c] * f));
+			}
+		}
+	}
+	return img;
 }
 
 /** Seamless tile of width T from an image of width T + overlap. Premultiplied blend. */
@@ -286,13 +361,24 @@ const H = first.height;
 const manifest = { frameHeight: H, tile: TILE, carColumn: first.width / 2 / H, horizon: frame.horizonFromTop, layers: [], car: null };
 
 const tiles = [];
-for (const id of LAYERS) tiles.push(tile(id === LAYERS[0] ? first : await raw(`graded_${id}.png`)));
+const levelled = {};
+for (const id of LAYERS) {
+	const img = level(id === LAYERS[0] ? first : await raw(`graded_${id}.png`), id);
+	levelled[id] = img.levelled;
+	tiles.push(tile(img));
+}
 
-for (const [i, id] of LAYERS.entries()) {
-	const t = tiles[i];
-	const [y0, opaqueEnd] = rows(t);
-	// Rows always covered by nearer layers carry nothing visible: drop them (plus a small overlap).
-	const y1 = Math.min(opaqueEnd, Math.ceil((hiddenFrom(tiles.slice(i + 1)) + 0.004 * H) / 2) * 2);
+/** First row (even) from which a row is mostly opaque: where the ground starts. */
+function groundRow(img, from) {
+	for (let y = from; y < img.height; y++) {
+		let opaque = 0;
+		for (let x = 0; x < img.width; x++) if (img.data[(y * img.width + x) * 4 + 3] > 200) opaque++;
+		if (opaque > GROUND * img.width) return Math.floor(y / 2) * 2;
+	}
+	return img.height;
+}
+
+async function exportLayer(id, t, y0, y1, note) {
 	const crop = async (img, name, scale) => {
 		const slices = [];
 		for (let j = 0; j < TILE; j++) slices.push(await densities(`${name}-${j}`, img, j * H, y0, H, y1 - y0, scale));
@@ -301,7 +387,21 @@ for (const [i, id] of LAYERS.entries()) {
 	const layer = { id, top: y0 / H, height: (y1 - y0) / H, size: [H, y1 - y0], slices: await crop(t, id, HIDPI_SCALE[id]) };
 	if (BLUR[id]) layer.blur = await crop(motionBlur(t, BLUR[id] * H), `${id}-blur`, null);
 	manifest.layers.push(layer);
-	console.log(id, 'rows', y0, y1, `(opaque to ${opaqueEnd})`, layer.blur ? `blur ${Math.round(BLUR[id] * H)} px` : '');
+	console.log(id, 'rows', y0, y1, note, layer.blur ? `blur ${Math.round(BLUR[id] * H)} px` : '');
+}
+
+for (const [i, id] of LAYERS.entries()) {
+	const t = tiles[i];
+	const [y0, opaqueEnd] = rows(t);
+	// Rows always covered by nearer layers carry nothing visible: drop them (plus a small overlap).
+	const y1 = Math.min(opaqueEnd, Math.ceil((hiddenFrom(tiles.slice(i + 1)) + 0.004 * H) / 2) * 2);
+	const note = `(opaque to ${opaqueEnd}) levelled up to ${(levelled[id] * 100).toFixed(1)}%`;
+	const split = SPLIT[id] ? groundRow(t, y0) : y0;
+	if (split > y0) {
+		// Two rows of overlap, so a pole crossing the split never shows a hairline gap.
+		await exportLayer(SPLIT[id], t, y0, split + 2, `(split from ${id})`);
+	}
+	await exportLayer(id, t, split, y1, note);
 }
 
 const pad = Math.round(0.01 * H);
@@ -402,7 +502,7 @@ writeFileSync(
 const kb = (n) => `${(n / 1024).toFixed(0)} KB`;
 const total = (test) => kb(written.filter((w) => w.file.endsWith('.avif') && test(w.file)).reduce((n, w) => n + w.bytes, 0));
 console.log('files', written.length);
-for (const id of [...LAYERS, 'car', 'shadow', 'wheel', 'car-L', 'shadow-L', 'wheel-L', 'turn', 'turnshadow']) {
+for (const id of ['ridge', 'hills', 'trees', 'poles', 'road', 'grass', 'front', 'car', 'shadow', 'wheel', 'car-L', 'shadow-L', 'wheel-L', 'turn', 'turnshadow']) {
 	const own = (f) => f.split('@')[0].replace('-blur', '').replace(/-(rl|lr)-\d+$/, '').replace(/-\d+$/, '') === id;
 	console.log(
 		id.padEnd(6),

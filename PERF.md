@@ -2,6 +2,26 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-19: landscape with backlight, ground fog, poles, poplars and a church
+
+First view (images): phones 263 KB of 350 (17 files, was 235 KB), 1440@2x 662 KB of 700 (31 files, was 677 KB), 1920@1x 598 KB of 700 (was 560 KB). Phone LCP 1.5 to 1.7 s (throttled like Lighthouse mobile; the LCP element is now a road or poles slice).
+
+- Over budget on the first export: 1440@2x took 725 KB. Two causes, both fixed: the ground fog drew a faint veil over the whole sky near the camera, which stretched the tree layer to the top of the frame (fog box capped at 9 m: tree layer 1x 313 to 226 KB), and the tree layer's high-density copy (now 0.65 of the render instead of 0.75; the fog softens that layer anyway: 2x 259 to 202 KB).
+- Per layer, 1x AVIF, all slices: trees 226 KB (was 207), poles 36 KB and road 25 KB (road was 48 KB as one layer), hills 67 KB (was 51; the church spire adds rows). Turn sprites after load: 187 KB, unchanged.
+- Decoded memory at 1x (phones, 1920@1x), sharp plus blurred copies: 28.3 MiB (was 21.9). The poles and wires make the rows above the verge a layer of their own (6.6 MiB with its blurred copy); the rest is unchanged within 0.6 MiB.
+
+Drive frames, 4x CPU, GPU compositing:
+
+| Run | Viewport | p95 | max | frames > 32 ms |
+|---|---|---|---|---|
+| New landscape, before the poles split (probably on mains power) | 360 / 390 / 1440 / 1920 | 6.2 ms everywhere | 30.2 / 30.3 / 30.4 / 42.3 ms | 0 / 0 / 0 / 1 |
+| New landscape, final (on battery) | 360 / 390 / 1440 / 1920 | 12.1 to 12.2 ms | 60.7 / 66.6 / 66.7 / 66.7 ms | 2 / 3 / 4 / 4 |
+| Same run without the poles split (on battery) | 390 | 12.2 ms | 163.5 ms | 8 |
+| Previous landscape, commit 71d7606 (on battery) | 390 | 12.2 ms | 181.8 ms | 7 |
+
+- The jump between the first two rows came from the laptop running on battery (56%, Balanced plan, CPU at 2.5 of 3.8 GHz), not from the new art: measured on battery the same day, the previous landscape is as fast or slower. Measure on mains power for the PERF baseline; the battery numbers are a fair A/B between themselves only.
+- Software compositing (before the poles split): 360 60.1 fps, 390 60.0, 1440 51.1 (314 frames > 32 ms), 1920 30.2 (546). Worse than the previous landscape (1440 56.3 fps, 1920 47.7): more of the frame is semi-transparent fog. Real browsers composite on the GPU.
+
 ## 2026-11-19: rendered U-turn (far-lane pose, 2 x 24 turn frames)
 
 First view unchanged: images 235 KB on phones (15 files), 677 KB at 1440@2x, 560 KB at 1920@1x. After load, phones warm 596 KB (pose L, 96 turn sprites, blurred copies, off-screen slices). Turn sprites: 187 KB at 1x. HTML 63 KB (6 KB gzip); with the turn frames prerendered it was 139 KB (11 KB gzip), so they mount after load.

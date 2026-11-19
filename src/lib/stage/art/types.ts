@@ -15,7 +15,8 @@ export interface Densities {
  * Vertical placement is in frame heights from the top of the frame.
  */
 export interface ArtLayer {
-	id: 'ridge' | 'hills' | 'trees' | 'road' | 'grass' | 'front';
+	/** 'poles': the upper rows of the road layer (telephone poles and wires), split off so they can crossfade to their blur. */
+	id: 'ridge' | 'hills' | 'trees' | 'poles' | 'road' | 'grass' | 'front';
 	top: number;
 	height: number;
 	/** Pixel size of one 2x slice, for width and height attributes. */

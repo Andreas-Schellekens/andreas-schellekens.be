@@ -23,7 +23,9 @@ The car has two poses: R, in the near lane heading right, and L, in the far lane
 heading left after a U-turn (right-hand traffic; the camera then sees the car's
 left side, lit correctly, never a mirrored sprite). Between them it turns in a
 half circle across the road: turn_rl shows its back at mid-turn, turn_lr its
-front. A turn frame holds the whole car, wheels included (they are too small and
+front. Landscape that moves past the car (the telephone poles) casts no shadow
+in the car passes: a shadow baked into a sprite would travel with the car. A
+turn frame holds the whole car, wheels included (they are too small and
 brief to spin while it turns), with its shadow in a separate pass: the stage
 crossfades neighbouring frames, and a shadow baked into the car would darken
 wherever two frames overlap.
@@ -49,6 +51,8 @@ POSES = {
     # Far lane heading left: near wheels are the car's left ones; "front" is at screen left.
     "L": {"x": -LANE_GAP, "heading": math.pi, "wheels": {"front": "wheel FL_wheel ", "rear": "wheel RL_wheel "}},
 }
+# Landscape whose shadow must not be baked into the car sprites: it moves past the car in the stage.
+NOT_ON_CAR = ["kempen_poles"]
 TURN_FRAMES = int(os.environ.get("TURN_FRAMES", "24"))
 SAMPLES = int(os.environ.get("LAYER_SAMPLES", "96"))
 PERCENT = int(os.environ.get("LAYER_PERCENT", "100"))  # lower for a quick look
@@ -139,11 +143,26 @@ def car_border():
     set_border(x - 0.45 * h, 0.5 * h, x + 0.45 * h, h)
 
 
+CASTS = {}
+
+
 def only_car_casts(enabled):
-    """With True, nothing but the car casts shadows (so catchers record the car's shadow only)."""
+    """With True, nothing but the car casts shadows (so catchers record the car's shadow only).
+    With False, every landscape object casts as it did before (fog volumes, for one, never do)."""
     for name in LAYERS:
         for ob in layer_objects(name):
-            ob.visible_shadow = not enabled
+            if enabled:
+                CASTS.setdefault(ob.name, ob.visible_shadow)
+                ob.visible_shadow = False
+            else:
+                ob.visible_shadow = CASTS.pop(ob.name, ob.visible_shadow)
+
+
+def moving_landscape_casts(enabled):
+    for name in NOT_ON_CAR:
+        col = bpy.data.collections.get(name)
+        for ob in col.all_objects if col else []:
+            ob.visible_shadow = enabled
 
 
 def catch_on_asphalt(enabled):
@@ -157,8 +176,10 @@ def render_car(path, pose=None):
     hidden = wheel_parts(pose, "front") + wheel_parts(pose, "rear") if pose else []
     for ob in hidden:
         ob.visible_camera = False
+    moving_landscape_casts(False)
     car_border()
     t = render(path)
+    moving_landscape_casts(True)
     for ob in hidden:
         ob.visible_camera = True
     scene.render.use_border = False
@@ -188,7 +209,9 @@ def render_wheel(path, pose, wheel):
         ob.visible_camera = ob in own
     pad = wheel["r"] * 1.5
     set_border(wheel["x"] - pad, wheel["y"] - pad, wheel["x"] + pad, wheel["y"] + pad)
+    moving_landscape_casts(False)
     t = render(path)
+    moving_landscape_casts(True)
     for ob in car_meshes():
         ob.visible_camera = True
     scene.render.use_border = False

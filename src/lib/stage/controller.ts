@@ -62,11 +62,11 @@ const DEG = Math.PI / 180;
  */
 const LAYER_BLUR = { from: 0.8, full: 4 };
 /**
- * The front layer swaps sharp for blurred (thin plants go see-through when blurred, as on film).
- * The others keep the sharp copy under the blurred one: their ground is opaque, and a
- * crossfade would let the layer behind show through halfway.
+ * The front plants and the telephone poles swap sharp for blurred (thin things go see-through
+ * when blurred, as on film). The others keep the sharp copy under the blurred one: their ground is
+ * opaque, and a crossfade would let the layer behind show through halfway.
  */
-const CROSSFADE: ReadonlySet<string> = new Set(['front']);
+const CROSSFADE: ReadonlySet<string> = new Set(['front', 'poles']);
 /**
  * The rim has six spokes, 60 degrees apart. Above about 25 degrees of turn per 60 Hz frame
  * the eye loses track of them (the wagon-wheel effect), so the spin-blurred sprite takes over
