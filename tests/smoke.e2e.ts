@@ -231,6 +231,35 @@ test('driving back makes a rendered U-turn, then shows the far-lane pose', async
 	expect(result.framesAfter).toBe(0);
 });
 
+test('the camera moves in while driving and is back at the rendered framing at rest', async ({ page }) => {
+	await page.goto('/nl');
+	await hydrated(page);
+	const result = await page.evaluate(
+		() =>
+			new Promise<{ peak: number; rest: number; layersAtRest: number }>((resolve) => {
+				const stage = document.querySelector('[data-stage]')!;
+				const car = stage.querySelector<HTMLElement>('.car')!;
+				const scale = (el: HTMLElement) => new DOMMatrix(getComputedStyle(el).transform).a;
+				let peak = 1;
+				let started = false;
+				document.querySelector<HTMLElement>('a[href="/nl/over-mij"]')!.click();
+				const frame = () => {
+					peak = Math.max(peak, scale(car));
+					started ||= window.__stage!.running;
+					if (!started || window.__stage!.running) return requestAnimationFrame(frame);
+					const rows = [...stage.querySelectorAll<HTMLElement>('.row')];
+					resolve({ peak, rest: scale(car), layersAtRest: Math.max(...rows.map(scale)) });
+				};
+				requestAnimationFrame(frame);
+			})
+	);
+	// Default depth variant: 3 m in at speed, so the road layer and the car grow by up to 40 / 37.
+	expect(result.peak).toBeGreaterThan(1.05);
+	expect(result.peak).toBeLessThan(40 / 37 + 0.001);
+	expect(result.rest).toBe(1);
+	expect(result.layersAtRest).toBe(1);
+});
+
 test('no drive runs while the stage is scrolled out of view', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 500 });
 	// A band stop: the stage sits at the top there, so the page can scroll it out of view.

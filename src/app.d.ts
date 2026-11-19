@@ -16,6 +16,9 @@ declare global {
 				s: number;
 				v: number;
 				facing: 1 | -1;
+				turning: boolean;
+				turn: number;
+				dolly: number;
 				targetStop: StopId;
 				placements: Placement[];
 			};

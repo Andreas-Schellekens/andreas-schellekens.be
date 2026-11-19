@@ -2,7 +2,7 @@ import { STOPS, type StopId } from '#lib/stops.ts';
 import { Drive, PRESETS, type Placement, type View } from './drive';
 import { createLoop } from './loop';
 import { FrameRecorder, type DriveStats } from './perf';
-import { ART, FACTOR, SCENE_LAYERS } from './scene';
+import { ART, DOLLY, FACTOR, SCENE_LAYERS, dollyScale } from './scene';
 import type { Variants } from './variants';
 
 export const POSES = ['R', 'L'] as const;
@@ -106,6 +106,8 @@ export class StageController {
 	private intersectionObserver: IntersectionObserver;
 	private onVisibility = () => this.updateVisibility();
 	private opacities = new Map<HTMLElement, string>();
+	/** How far the camera moves in at full dolly, in metres (variant `depth`). */
+	private dollyMax: number;
 	/** Car elements now shown: a pose, or two turn frames and their shadows. */
 	private carShown: HTMLElement[] = [];
 	private images = new WeakMap<HTMLElement, HTMLImageElement | null>();
@@ -123,6 +125,7 @@ export class StageController {
 		this.callbacks = callbacks;
 		this.motion = motion;
 		this.drive = new Drive(stop, PRESETS[variants.preset], variants.mode, SCENE_LAYERS);
+		this.dollyMax = DOLLY[variants.depth];
 		this.sky = this.drive.stopWeights();
 
 		this.resizeObserver = new ResizeObserver(() => {
@@ -325,9 +328,18 @@ export class StageController {
 		return pose;
 	}
 
+	/**
+	 * Translation and camera-dolly scale for an element moving with a layer of this factor. CSS puts
+	 * each element's transform origin on the horizon at the car anchor (the camera's principal
+	 * point), so scaling there is what moving the camera in does; the translation scales along.
+	 */
+	private layerTransform(x: number, factor: number): string {
+		const k = dollyScale(factor, this.dollyMax * this.drive.dolly);
+		return `translate3d(${(k * x).toFixed(2)}px,0,0) scale(${k.toFixed(4)})`;
+	}
+
 	private sceneTransform(placement: Placement, factor: number): string {
-		const x = (placement.s - this.drive.camera) * factor * this.height;
-		return `translate3d(${x.toFixed(2)}px,0,0)`;
+		return this.layerTransform((placement.s - this.drive.camera) * factor * this.height, factor);
 	}
 
 	private render(): void {
@@ -342,7 +354,7 @@ export class StageController {
 		ART.layers.forEach((layer, i) => {
 			const x = base - camera * FACTOR[layer.id] * height;
 			const left = (((x % tile) + tile) % tile) - tile;
-			const transform = `translate3d(${(left - base).toFixed(2)}px,0,0)`;
+			const transform = this.layerTransform(left - base, FACTOR[layer.id]);
 			els.rows[i].style.transform = transform;
 			const blurred = els.blurRows[i];
 			if (!blurred) return;
@@ -358,7 +370,8 @@ export class StageController {
 			}
 		}
 
-		els.car.style.transform = `translate3d(${(drive.lead * height).toFixed(2)}px,0,0)`;
+		// The car stays on the road layer: same factor, same dolly scale.
+		els.car.style.transform = this.layerTransform(drive.lead * height, FACTOR.road);
 
 		const pose = this.renderCar();
 		if (pose) {

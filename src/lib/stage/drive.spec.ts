@@ -175,3 +175,33 @@ describe('frame-rate independence', () => {
 		expect(Math.abs(results[1] - results[2])).toBeLessThan(0.02);
 	});
 });
+
+describe('camera dolly', () => {
+	it('moves in while driving and is back at the rendered framing at rest', () => {
+		const drive = makeDrive();
+		expect(drive.dolly).toBe(0);
+		drive.driveTo('about', DESKTOP_VIEW);
+		let peak = 0;
+		run(drive, 8, () => (peak = Math.max(peak, drive.dolly)));
+		expect(peak).toBeGreaterThan(0.9);
+		expect(peak).toBeLessThanOrEqual(1.05);
+		expect(drive.settled).toBe(true);
+		expect(drive.dolly).toBe(0);
+	});
+
+	it('keeps running after the car stops until the camera has pulled back', () => {
+		const drive = makeDrive();
+		drive.driveTo('about', DESKTOP_VIEW);
+		const target = drive.targetPlacement.s;
+		let stoppedWithDolly = false;
+		run(drive, 8, () => {
+			const parked = Math.abs(drive.s - target) < 1e-3 && Math.abs(drive.v) < 1e-2;
+			if (parked && drive.dolly > 0.01) {
+				stoppedWithDolly = true;
+				expect(drive.settled).toBe(false);
+			}
+		});
+		expect(stoppedWithDolly).toBe(true);
+		expect(drive.settled).toBe(true);
+	});
+});

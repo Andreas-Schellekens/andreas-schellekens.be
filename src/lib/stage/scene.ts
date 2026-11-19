@@ -20,6 +20,24 @@ export const FACTOR: Record<ArtLayer['id'], number> = {
 	front: 1.48
 };
 
+/** Camera distance to the car and the road layer, in metres. A layer's distance is this over its factor. */
+export const CAR_DISTANCE = 40;
+
+export type DepthId = 'off' | 'a' | 'b' | 'c';
+/**
+ * How far the camera moves in toward the scene at speed, in metres, per depth variant. Each layer
+ * then scales about the horizon by distance / (distance - dolly): the front plants (27 m) the most,
+ * the ridge (2 km) not visibly. At 3 m the car grows 8% and its wheels stay just above the fade into
+ * the page; at 4 m they reach its first few pixels.
+ */
+export const DOLLY: Record<DepthId, number> = { off: 0, a: 2, b: 3, c: 4 };
+
+/** Scale of a layer with this parallax factor when the camera has moved in by `dolly` metres. */
+export function dollyScale(factor: number, dolly: number): number {
+	const distance = CAR_DISTANCE / factor;
+	return distance / Math.max(1, distance - dolly);
+}
+
 /** Stop scenery: a place-name sign beside the road, carried by the road layer. Width in H. */
 export const SIGN = { factor: FACTOR.road, halfWidth: 0.6 };
 

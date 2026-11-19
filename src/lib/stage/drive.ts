@@ -90,6 +90,13 @@ export const TURN_TIME = 1.3;
 const STOP_SPEED = 0.05;
 /** A target closer than this (H) is neither ahead nor behind. */
 const AT_TARGET = 0.01;
+/**
+ * Camera dolly: while the car drives, the camera moves in toward the scene; at rest it is back at
+ * the rendered framing. `dolly` follows a target set by speed (full from DOLLY_SPEED of top speed)
+ * through a critically damped spring, slow enough to read as a camera move (settles in about 1 s).
+ */
+const DOLLY_SPEED = 0.7;
+const DOLLY_STIFFNESS = 14;
 const PITCH_STIFFNESS = 150;
 const PITCH_DAMPING = 2 * 0.45 * Math.sqrt(PITCH_STIFFNESS);
 
@@ -128,6 +135,8 @@ export class Drive {
 	/** U-turn progress, 0 (facing `facing`) to 1 (turned), while `turning`. */
 	turn = 0;
 	turning = false;
+	/** Camera dolly toward the scene, 0 (the rendered framing, at rest) to 1 (closest, at speed). */
+	dolly = 0;
 	placements: Placement[];
 	targetId = 0;
 
@@ -136,6 +145,7 @@ export class Drive {
 
 	private sceneLayers: SceneLayer[];
 	private pitchVelocity = 0;
+	private dollyVelocity = 0;
 	private nextId = 1;
 	private pending = 0;
 
@@ -171,7 +181,9 @@ export class Drive {
 			Math.abs(this.s - this.targetPlacement.s) < 1e-3 &&
 			Math.abs(this.v) < 1e-2 &&
 			Math.abs(this.pitch) < 0.02 &&
-			Math.abs(this.pitchVelocity) < 0.05
+			Math.abs(this.pitchVelocity) < 0.05 &&
+			this.dolly < 1e-3 &&
+			Math.abs(this.dollyVelocity) < 1e-2
 		);
 	}
 
@@ -215,6 +227,8 @@ export class Drive {
 		this.a = 0;
 		this.pitch = 0;
 		this.pitchVelocity = 0;
+		this.dolly = 0;
+		this.dollyVelocity = 0;
 		this.pending = 0;
 	}
 
@@ -308,6 +322,13 @@ export class Drive {
 			-PITCH_STIFFNESS * (this.pitch - pitchTarget) - PITCH_DAMPING * this.pitchVelocity;
 		this.pitchVelocity += pitchAccel * h;
 		this.pitch += this.pitchVelocity * h;
+
+		const speed = clamp(Math.abs(this.v) / (DOLLY_SPEED * maxSpeed), 0, 1);
+		const dollyTarget = speed * speed * (3 - 2 * speed);
+		const dollyAccel =
+			DOLLY_STIFFNESS * (dollyTarget - this.dolly) - 2 * Math.sqrt(DOLLY_STIFFNESS) * this.dollyVelocity;
+		this.dollyVelocity += dollyAccel * h;
+		this.dolly = Math.max(0, this.dolly + this.dollyVelocity * h);
 	}
 
 	/** True when the target lies behind the way the car faces. */

@@ -2,6 +2,17 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-19: Depth: a camera dolly while driving (variant, pending Andreas)
+
+Next in the order agreed after the motion feedback (wheels and turn, then light and landscape, then depth). Andreas said "ga verder met het plan"; read as this step, stated in the report.
+
+- While the car drives, the camera moves in toward the scene; at rest it is back at the rendered framing. Every layer scales about the horizon at the car anchor (the camera's principal point) by distance / (distance - dolly), with each layer's distance taken as 40 m over its parallax factor: the front plants grow most, the ridge not visibly. That difference is the depth. The car and the road signs scale with the road layer, so they stay on the road.
+- The reverse of the first idea (zoom in on arrival): with the camera back at the rendered framing at rest, the image people look at is the sharp render at its own size, and landing on a page or running without JS needs no scaling at all, so nothing can jump at load.
+- `dolly` (0 to 1) lives in the drive model: a target from speed (smoothstep, full at 70% of top speed) through a critically damped spring (stiffness 14, settles in about 1 s). The drive counts as at rest only once the camera has pulled back: with preset b the car stands still at 2.97 s and the camera is back at 4.07 s, a slow reveal of the stop. `snap()` resets it. Two unit tests cover it.
+- Strength as a spike variant, `?depth=off|a|b|c`: 2, 3 (default) or 4 m. At 3 m the car grows 8% and its wheels stay just above the fade into the page; at 4 m they touch its first pixels. For Andreas to try on his phone, like the drive presets.
+- Transforms only (CSS transform-origin per element on the principal point, the translation scaled along). Measured: the long frames, with or without dolly, fall in the first frames of a drive (the known first-drive stall), not while the camera moves.
+- Seen while checking, not caused by the dolly and not fixed yet: the front layer moves 1.48 times the road speed, so it stops at a different place after every drive, and after some drives its large saplings stand in front of the road sign at the stop (seen at Projecten, on phone and desktop).
+
 ## 2026-11-19: Landscape with light, fog and Kempen landmarks (Andreas: "Mist + Kempen")
 
 Andreas found the landscape monotonous. Looked at first (CLAUDE.md 10.3): the backlit valley photo in `/references` (borrowed: light from behind the scene, glowing haze) and the misty forest photo (borrowed: fog lying between rows of trees, separating the depth planes).

@@ -108,8 +108,8 @@
 				return active.running;
 			},
 			get state() {
-				const { s, v, facing, turning, turn, targetStop, placements } = active.drive;
-				return { s, v, facing, turning, turn, targetStop, placements: placements.map((p) => ({ ...p })) };
+				const { s, v, facing, turning, turn, dolly, targetStop, placements } = active.drive;
+				return { s, v, facing, turning, turn, dolly, targetStop, placements: placements.map((p) => ({ ...p })) };
 			},
 			get drives() {
 				return $state.snapshot(stageState.drives);
@@ -174,6 +174,7 @@
 	aria-hidden="true"
 	style:--car-col={ART.carColumn}
 	style:--horizon={pct(ART.horizon)}
+	style:--hz={ART.horizon}
 >
 	{#each STOPS as stop (stop)}
 		<div
@@ -185,7 +186,7 @@
 	{/each}
 
 	{#each ART.layers as layer, i (layer.id)}
-		<div class="layer" style:top={pct(layer.top)} style:height={pct(layer.height)}>
+		<div class="layer" style:top={pct(layer.top)} style:height={pct(layer.height)} style:--top={layer.top}>
 			<!-- Two copies of the tile, so a row shifted by up to one tile still covers the frame. -->
 			<div class="row" bind:this={rows[i]} style:--slices={layer.slices.length * 2}>
 				{#each [0, 1] as copy (copy)}
@@ -339,6 +340,8 @@
 		display: flex;
 		width: calc(var(--slices) * var(--h));
 		will-change: transform;
+		/* The camera dolly scales about the horizon at the car anchor (see controller layerTransform). */
+		transform-origin: calc(var(--car-col) * var(--h)) calc((var(--hz) - var(--top)) * var(--h));
 	}
 
 	.blur {
@@ -367,6 +370,7 @@
 		height: 84%; /* bottom edge on the far verge, just behind the asphalt */
 		margin-left: calc(-1 * var(--hw) * var(--h));
 		will-change: transform;
+		transform-origin: calc(var(--hw) * var(--h)) calc(var(--hz) * var(--h));
 	}
 
 	.car {
@@ -376,6 +380,7 @@
 		width: 0;
 		height: 100%;
 		will-change: transform;
+		transform-origin: 0 calc(var(--hz) * var(--h));
 	}
 
 	.placed {

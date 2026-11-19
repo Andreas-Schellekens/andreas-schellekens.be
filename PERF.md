@@ -2,6 +2,21 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-19: camera dolly while driving (depth variant b, 3 m)
+
+Images and JS weight unchanged (transforms only). Drive frames, 10 drives per viewport (3 interrupted), 4x CPU, GPU compositing, on mains power:
+
+| Viewport (DPR) | p95 | max | frames > 32 ms |
+|---|---|---|---|
+| 360×800 (3) | 6.2 ms | 42.4 ms | 1 |
+| 390×844 (3) | 6.2 ms | 48.5 ms | 1 |
+| 1440×900 (1.5) | 6.5 ms | 42.4 ms | 1 |
+| 1920×1080 (1) | 12.2 ms | 48.6 ms | 5 |
+
+- 1920 A/B, two runs each: dolly off p95 6.4 and 12.1 ms, dolly on 11.9 and 12.1 ms. The capture browser runs at 166 Hz, so p95 snaps to one (6 ms) or two (12 ms) refreshes; at 1920 it lands on either, with or without the dolly. Both are under a 60 Hz frame (16.7 ms). No measurable cost from the dolly.
+- Long frames logged with the drive state (390x844, 12 drives each): with the dolly 6 frames over 32 ms (max 109 ms), without 3 (max 103 ms). All but one fall in the first frames of a drive at speed 0.35 to 1.6 H/s and dolly 0.00 to 0.01: the known first-drive stall, not the camera move. One single 439 ms frame in a dolly run did not reproduce.
+- The loop runs about 1.1 s longer per drive (preset b: car still at 2.97 s, camera back at 4.07 s).
+
 ## 2026-11-19: landscape with backlight, ground fog, poles, poplars and a church
 
 First view (images): phones 263 KB of 350 (17 files, was 235 KB), 1440@2x 662 KB of 700 (31 files, was 677 KB), 1920@1x 598 KB of 700 (was 560 KB). Phone LCP 1.5 to 1.7 s (throttled like Lighthouse mobile; the LCP element is now a road or poles slice).
