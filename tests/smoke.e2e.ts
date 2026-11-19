@@ -108,6 +108,63 @@ test.describe('English', () => {
 	});
 });
 
+test.describe('search and sharing', () => {
+	const SITE = 'https://andreas-schellekens.be';
+	const PAGES = ['/nl', '/nl/over-mij', '/nl/projecten', '/nl/contact', '/en', '/en/about', '/en/projects', '/en/contact'];
+
+	test.describe('without JavaScript', () => {
+		test.use({ javaScriptEnabled: false });
+
+		test('every page has its own title and description, a canonical URL and Open Graph', async ({ page }) => {
+			// Titles are unique within a language; across languages "Contact" is the same word.
+			const titles = new Set<string>();
+			const descriptions = new Set<string>();
+			for (const path of PAGES) {
+				await page.goto(path);
+				const title = await page.title();
+				const description = await page.locator('meta[name="description"]').getAttribute('content');
+				expect(description?.trim()).toBeTruthy();
+				titles.add(`${path.slice(1, 3)} ${title}`);
+				descriptions.add(description!);
+				await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+				await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', SITE + path);
+				await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', SITE + path);
+				await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', title);
+				const people = page.locator('script[type="application/ld+json"]');
+				if (path === '/nl' || path === '/en') {
+					const person = JSON.parse((await people.textContent())!);
+					expect(person).toMatchObject({ '@type': 'Person', name: 'Andreas Schellekens', url: SITE + path });
+				} else {
+					await expect(people).toHaveCount(0);
+				}
+			}
+			expect(titles.size).toBe(PAGES.length);
+			expect(descriptions.size).toBe(PAGES.length);
+		});
+	});
+
+	test('the sitemap lists every page with its alternates, and robots.txt points to it', async ({ request }) => {
+		const sitemap = await (await request.get('/sitemap.xml')).text();
+		const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+		expect(locs.sort()).toEqual(PAGES.map((path) => SITE + path).sort());
+		expect(sitemap.match(/<xhtml:link rel="alternate"/g)).toHaveLength(PAGES.length * 3);
+		const robots = await (await request.get('/robots.txt')).text();
+		expect(robots).toContain(`Sitemap: ${SITE}/sitemap.xml`);
+	});
+
+	test('the head follows client-side navigation', async ({ page }) => {
+		await page.goto('/nl');
+		await hydrated(page);
+		await nav(page).getByRole('link', { name: 'Over mij' }).click();
+		await expect(heading(page)).toHaveText('Over mij');
+		await expect(page).toHaveTitle('Over mij · Andreas Schellekens');
+		await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}/nl/over-mij`);
+		await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', `${SITE}/en/about`);
+		await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
+	});
+});
+
 test('the stage survives client-side navigation', async ({ page }) => {
 	await page.goto('/nl');
 	await hydrated(page);

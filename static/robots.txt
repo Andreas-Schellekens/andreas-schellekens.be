@@ -1,3 +1,5 @@
-# allow crawling everything by default
+# Allow crawling everything; the sitemap lists every page in both languages.
 User-agent: *
 Disallow:
+
+Sitemap: https://andreas-schellekens.be/sitemap.xml

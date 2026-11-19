@@ -2,6 +2,14 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-19: SEO base (M3)
+
+- One component per page head (`PageMeta.svelte`): title, meta description, canonical, the `hreflang` alternates (moved from the layout), Open Graph (type, site name, title, description, URL), and on Home a schema.org `Person`. All URLs absolute from `SITE_URL`. The head follows client-side navigation (smoke test: one canonical, the new title, no Person after leaving Home).
+- "Unique title and description per page and language" (CLAUDE.md section 9) is read as: no two pages of one language share a title, and no two pages share a description. Across languages a title may repeat when the words are the same ("Contact · Andreas Schellekens"); `hreflang` ties the two together. The placeholder descriptions name their page, so they are unique too.
+- The `Person` holds only what the repo backs up: name and URL. Profile links (`sameAs`) and a job title wait for Andreas.
+- `sitemap.xml`: a prerendered endpoint listing every stop in both languages, each with its alternates (nl, en, x-default). Case pages join it with the case template in M4, from their content files, so a new case still needs no code change. `robots.txt` allows everything and names the sitemap.
+- Not done here: the Open Graph image (one per stop, from the Tier 0 posters) is a launch item (M7). Not measured: Lighthouse SEO, which needs a deployed or served build and the Lighthouse tool (not installed); run it at the M3 exit.
+
 ## 2026-11-19: English, the UI dictionary and the language switch (M3)
 
 - Routes `/en`, `/en/about`, `/en/projects`, `/en/contact` (CLAUDE.md section 2), from the same `[locale]/[[stop]]` route with per-locale slugs in `stops.ts`. The page's `entries` lists every locale and stop, so pages no link reaches yet are prerendered too.

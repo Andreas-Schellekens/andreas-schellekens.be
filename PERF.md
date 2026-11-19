@@ -2,6 +2,10 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-19: SEO base (M3)
+
+Initial JS 57.3 KB gzip for `/nl` (budget 70 KB), was 56.8 KB: the page head component (canonical, alternates, Open Graph, JSON-LD) that keeps the head in step on client-side navigation. HTML per page about 0.9 KB larger. Images, stage and frame times untouched.
+
 ## 2026-11-19: English and the UI dictionary (M3)
 
 Initial JS 56.8 KB gzip for `/nl` (budget 70 KB), was 56.0 KB: the English stop pages join the content chunk, plus the dictionary and the language switch. Images, stage and frame times untouched.

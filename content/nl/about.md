@@ -1,6 +1,6 @@
 ---
 title: Over mij
-description: "TODO(andreas): één zin over deze pagina, voor zoekresultaten en gedeelde links."
+description: "TODO(andreas): één zin over Over mij, voor zoekresultaten en gedeelde links."
 lead: "TODO(andreas): de zin onder de titel."
 ---
 

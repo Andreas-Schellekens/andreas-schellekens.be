@@ -1,16 +1,11 @@
 <script lang="ts">
+	import PageMeta from '#lib/components/PageMeta.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
-
-	const title = $derived(
-		data.stop === 'home' ? data.content.title : `${data.content.title} · Andreas Schellekens`
-	);
 </script>
 
-<svelte:head>
-	<title>{title}</title>
-</svelte:head>
+<PageMeta locale={data.locale} stop={data.stop} content={data.content} />
 
 <!-- Home's heading lives in the hero above the stage (presentation C); the other stops start under it. -->
 {#if data.stop !== 'home'}

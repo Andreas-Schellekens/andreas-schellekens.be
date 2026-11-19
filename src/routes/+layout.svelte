@@ -9,11 +9,10 @@
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import { stopContent } from '#lib/content/pages.ts';
 	import { DICTIONARY } from '#lib/i18n.ts';
-	import { SITE_URL } from '#lib/site.ts';
 	import PerfHud from '#lib/stage/PerfHud.svelte';
 	import Stage from '#lib/stage/Stage.svelte';
 	import { stageState } from '#lib/stage/state.svelte.ts';
-	import { LOCALES, localeFromPath, stopFromPath, stopHref } from '#lib/stops.ts';
+	import { localeFromPath, stopFromPath } from '#lib/stops.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -54,12 +53,6 @@
 <svelte:head>
 	<link rel="preload" as="font" type="font/woff2" href={textFont} crossorigin="anonymous" />
 	<link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin="anonymous" />
-	{#if stop}
-		{#each LOCALES as alternate (alternate)}
-			<link rel="alternate" hreflang={DICTIONARY[alternate].lang} href={SITE_URL + stopHref(alternate, stop)} />
-		{/each}
-		<link rel="alternate" hreflang="x-default" href={SITE_URL + stopHref('nl', stop)} />
-	{/if}
 </svelte:head>
 
 {#if stop}
