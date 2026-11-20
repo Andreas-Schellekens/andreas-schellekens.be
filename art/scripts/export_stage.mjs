@@ -18,10 +18,12 @@
 // section 6) and cropped vertically to the layer's opaque rows.
 // Motion: the near layers also get a horizontally blurred copy for the cruise, and the wheel a
 // copy blurred around its axle, which the stage fades in with speed (CLAUDE.md section 4).
+// Scenery: a stop's landmark (layer_station.png, if the stop has one), graded and cropped to one
+// sprite. The stage places it at the stop, over the road layer and at that layer's speed.
 // Car: two poses (R near lane heading right, L far lane heading left), each with body, shadow
 // and wheel, and the two U-turn sequences between them, each frame a whole car plus its shadow.
 import { createHash } from 'node:crypto';
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { grade } from './grade.mjs';
@@ -483,6 +485,32 @@ async function poseParts(id) {
 	return { car, shadow, wheel, bounds, front, rear, S };
 }
 
+/** Even pixel box [l, t, r, b] around every visible pixel of an image. */
+function bounds(img, threshold = 2) {
+	let x0 = img.width;
+	let x1 = 0;
+	let y0 = img.height;
+	let y1 = 0;
+	for (let y = 0; y < img.height; y++) {
+		for (let x = 0; x < img.width; x++) {
+			if (img.data[(y * img.width + x) * 4 + 3] <= threshold) continue;
+			x0 = Math.min(x0, x);
+			x1 = Math.max(x1, x + 1);
+			y0 = Math.min(y0, y);
+			y1 = Math.max(y1, y + 1);
+		}
+	}
+	return [Math.floor(x0 / 2) * 2, Math.floor(y0 / 2) * 2, Math.min(img.width, Math.ceil(x1 / 2) * 2), Math.min(img.height, Math.ceil(y1 / 2) * 2)];
+}
+
+if (existsSync(new URL('layer_station.png', renders))) {
+	const img = await raw('layer_station.png');
+	grade(img.data);
+	const [l, t, r, b] = bounds(img);
+	manifest.scenery = { ...place([l, t, r, b]), image: await densities('station', img, l, t, r - l, b - t, 1) };
+	console.log('scenery', l, t, r, b);
+}
+
 /** One pose as stage sprites; the wheels roll on their own. */
 async function pose(id) {
 	const name = (part) => (id === 'R' ? part : `${part}-${id}`);
@@ -608,7 +636,7 @@ writeFileSync(
 const kb = (n) => `${(n / 1024).toFixed(0)} KB`;
 const total = (test) => kb(written.filter((w) => w.file.endsWith('.avif') && test(w.file)).reduce((n, w) => n + w.bytes, 0));
 console.log('files', written.length);
-for (const id of ['ridge', 'hills', 'trees', 'poles', 'road', 'grass', 'front', 'car', 'shadow', 'wheel', 'car-L', 'shadow-L', 'wheel-L', 'turn', 'turnshadow']) {
+for (const id of ['ridge', 'hills', 'trees', 'poles', 'road', 'grass', 'front', 'station', 'car', 'shadow', 'wheel', 'car-L', 'shadow-L', 'wheel-L', 'turn', 'turnshadow']) {
 	const own = (f) => f.split('@')[0].replace('-blur', '').replace(/-(rl|lr)-\d+$/, '').replace(/-\d+$/, '') === id;
 	console.log(
 		id.padEnd(6),

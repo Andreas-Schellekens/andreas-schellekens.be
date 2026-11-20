@@ -7,7 +7,7 @@
 	import { POSES, StageController, TURNS, type PoseElements, type SceneEntry, type StackElements } from './controller';
 	import type { Placement } from './drive';
 	import RoadSign from './RoadSign.svelte';
-	import { ARTS, ART_IDS, CAR, FRAME, SIGN, SKY, STOP_ART, signPost, type ArtId } from './scene';
+	import { ARTS, ART_IDS, CAR, FRAME, LANDMARK, SIGN, SKY, STOP_ART, signPost, type ArtId } from './scene';
 	import { initMotion, stageState } from './state.svelte';
 	import { readVariants } from './variants';
 
@@ -24,6 +24,17 @@
 	 * faded out is removed, so its images leave memory.
 	 */
 	let mounted = $state.raw<ArtId[]>([initialArt]);
+	/**
+	 * Creating an art set's elements takes a few milliseconds of main-thread time. A click must
+	 * change the page first (CLAUDE.md, hard UX rule 1), so while a navigation is under way the
+	 * controller's wish waits, and is applied once the new page is in.
+	 */
+	let wanted: ArtId[] = [initialArt];
+	let navigating = 0;
+	function setArts(next: ArtId[]) {
+		wanted = next;
+		if (!navigating) mounted = next;
+	}
 
 	let root = $state<HTMLElement>();
 	let car = $state<HTMLElement>();
@@ -219,7 +230,7 @@
 			stageState.motion,
 			{
 				placements: (next) => (placements = next),
-				arts: (next) => (mounted = next),
+				arts: setArts,
 				driveEnd: (stats) => stageState.drives.push(stats)
 			}
 		);
@@ -264,6 +275,7 @@
 		if (navigation.willUnload || !navigation.to) return;
 		const stop = stopFromPath(navigation.to.url.pathname);
 		if (!stop) return;
+		navigating++;
 		// Start at the click, in parallel with loading the page. Never wait for the drive.
 		const drive = () => {
 			loadDeferred();
@@ -272,10 +284,14 @@
 		};
 		if (controller) drive();
 		else mountLayers().then(drive);
-		navigation.complete.catch(() => {
-			const back = stopFromPath(page.url.pathname);
-			if (back) controller?.driveTo(back);
-		});
+		navigation.complete
+			.catch(() => {
+				const back = stopFromPath(page.url.pathname);
+				if (back) controller?.driveTo(back);
+			})
+			.then(() => {
+				if (--navigating === 0) mounted = wanted;
+			});
 	});
 </script>
 
@@ -338,7 +354,7 @@
 
 <!-- One layer: its tile twice (so a row shifted by up to one tile still covers the frame), and its blurred copy. -->
 {#snippet layerRows(id: ArtId, layer: ArtLayer, i: number)}
-	<div class="layer" style:top={pct(layer.top)} style:height={pct(layer.height)} style:--top={layer.top}>
+	<div class="layer" data-layer={layer.id} style:top={pct(layer.top)} style:height={pct(layer.height)} style:--top={layer.top}>
 		<div class="row" bind:this={stackEls[id].rows[i]} style:--slices={layer.slices.length * 2}>
 			{#each [0, 1] as copy (copy)}
 				{#each layer.slices as slice, j (j)}
@@ -384,13 +400,27 @@
 	{/each}
 
 	{#each placements as placement (placement.id)}
+		{@const landmark = LANDMARK[placement.stop]}
 		<div
 			class="scene"
 			style:--hw={SIGN.halfWidth}
 			style:--post={signPost(placement.s, ARTS[STOP_ART[placement.stop]])}
 			{@attach attachScene(placement.id, SIGN.factor)}
 		>
-			<RoadSign stop={placement.stop} {locale} />
+			{#if landmark}
+				<!-- The stop's landmark carries its name: no sign beside it. -->
+				<div
+					class="landmark"
+					style:--x={landmark.left}
+					style:--y={landmark.top}
+					style:--w={landmark.width}
+					style:--ht={landmark.height}
+				>
+					{@render image(landmark.image, landmark.size)}
+				</div>
+			{:else}
+				<RoadSign stop={placement.stop} {locale} />
+			{/if}
 		</div>
 	{/each}
 
@@ -568,7 +598,17 @@
 		opacity: 0;
 	}
 
+	/* Placed from the stop's centre (the middle of the scene box) and the frame top, in frame heights. */
+	.landmark {
+		position: absolute;
+		left: calc((var(--hw) + var(--x)) * var(--h));
+		top: calc(var(--y) * var(--h));
+		width: calc(var(--w) * var(--h));
+		height: calc(var(--ht) * var(--h));
+	}
+
 	.row :global(img),
+	.landmark :global(img),
 	.car :global(img) {
 		display: block;
 		width: 100%;
@@ -625,6 +665,7 @@
 		will-change: transform;
 	}
 
+	.landmark :global(picture),
 	.car :global(picture) {
 		display: block;
 		width: 100%;

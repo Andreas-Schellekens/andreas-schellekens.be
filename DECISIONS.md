@@ -2,7 +2,17 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
-## 2026-11-20: Binderbase station, three rough variants (Andreas: "Eerst het station"; waiting for his pick)
+## 2026-11-20: The Topobinder station is in the stage (Andreas: "B is een goede optie ja")
+
+- **Name**: Binderbase no longer exists; the product is Topobinder, topobinder.com (Andreas, same day). CLAUDE.md and the scripts use the new name; older entries in this log keep the old one. The lettering on the building is "TOPOBINDER" in capitals; how Andreas writes the name in running text is his to confirm.
+- **Picked: b, the filling station.** `art/scripts/station.py` now builds only that one, less roughly (canopy with fascia and lit underside, two pumps on an island, a kiosk with a shop window) and renders `layer_station.png`. The variant code and `station_review.mjs` are gone (commit `ef3f177` has them).
+- **Stop scenery, not tile.** `export_stage.mjs` turns `layer_station.png` into one sprite (`scenery` in the manifest, 5 to 6 KB AVIF); `LANDMARK` in `scene.ts` gives a stop its landmark. The stage places it per placed stop where the road sign goes: over the road layer, under the car, moving and scaling with the road layer. At a stop with a landmark there is no sign: the building carries the name. The server renders it between the two poster parts, so it is there without JS.
+- **A forecourt, and no poles at Projecten.** Scenery is drawn over the road layer, and that layer stops at a different phase at every stop (the stop grid does not divide the tile for a factor-1 layer). So nothing of the road layer may show in front of or through the building. The first variants held the building out behind the verge grass and stood between two poles; that only holds at one phase. Now the station stands on its own concrete slab from the asphalt back past the kiosk, which covers the verge, and catches the building's shadow so the shadow travels with the sprite (the part that would fall past the slab's left edge is lost). The Projecten scene has no telephone poles (`stop_projects.py`): a pole stands in front of the building in the world but would be drawn behind it. Its `poles` layer is now only the tips of the verge grass.
+- Scenery is 1.46 H wide, so a stop counts as on screen within 0.85 H of its centre (`SIGN.halfWidth`, was 0.6). The art fade starts when the stop left behind is off screen, so it starts a little later when leaving Projecten.
+- **Mounting waits for the page.** With the station in, the smoke test "content changes at once" measured 110 ms from click to new heading (limit 100): creating the next art set's elements ran inside the click. `Stage.svelte` now applies the controller's list of art sets only after the navigation has completed (hard UX rule 1: content first). The cost is the same, it lands a few frames into the drive instead of in frame 1 (PERF.md). Preloading on hover, focus or touch remains the fix for both.
+- Still rough: flat materials, Blender's default lettering (the site's Syne would fit; it needs a .ttf), the slab's front edge reads as a raised kerb with a dark line under it, Home's morning car in afternoon light, and the sky.
+
+## 2026-11-20: Binderbase station, three rough variants (Andreas: "Eerst het station"; he picked b, entry above)
 
 Looked at first (CLAUDE.md 10.3): the misty forest road photo in `/references` (borrowed: one man-made thing small against a long tree line) and Rivian's landscape pages (borrowed: the object sits low in the frame and the landscape stays the subject).
 

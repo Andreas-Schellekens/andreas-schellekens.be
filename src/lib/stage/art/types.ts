@@ -73,6 +73,8 @@ export interface StopArt {
 	/** Centres of the telephone poles, in frame heights from the tile's left edge. Stop scenery dodges them. */
 	poles: number[];
 	layers: ArtLayer[];
+	/** The stop's landmark, one sprite placed at the stop (over the road layer, at its speed). */
+	scenery?: Placed & { image: Densities };
 	/** Tier 0 poster: the parked frame in two images, behind and in front of the stop's sign. */
 	poster: Poster;
 }

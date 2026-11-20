@@ -1,4 +1,4 @@
-"""Derive the rough Projecten stop from the Home scene: afternoon light, no church. Rough on purpose.
+"""Derive the rough Projecten stop from the Home scene: afternoon light, no church, no poles. Rough on purpose.
 
 Run headless; writes art/projects/projects.blend (not in git) and leaves home.blend untouched:
     blender -b art/home/home.blend --python art/scripts/stop_projects.py
@@ -6,7 +6,8 @@ Run headless; writes art/projects/projects.blend (not in git) and leaves home.bl
 The camera, the road and the layer collections stay as they are, so the frame, the tile and the
 parallax factors match Home by construction (the stage relies on that, see scene.ts FRAME).
 Milestone 4, step 1: this stop only has to differ visibly from Home, to prove a drive between two
-art sets. Its real look (the Binderbase station) is a later visual choice.
+art sets. Its landmark, the Topobinder station, is built and rendered by station.py as stop scenery;
+the telephone poles go because one would end up behind that sprite while standing in front of it.
 """
 
 import math
@@ -20,7 +21,7 @@ from mathutils import Vector
 SUN = {"azimuth": -75.0, "elevation": 34.0, "energy": 4.0, "angle": 1.5}
 WORLD_STRENGTH = 0.6
 FOG_DENSITY = 0.35  # of Home's morning fog
-HIDDEN = ["kempen_church"]  # Home's landmark
+HIDDEN = ["kempen_church", "kempen_poles"]  # Home's landmark; the poles, see above
 
 scene = bpy.context.scene
 scene.name = "projects"

@@ -2,6 +2,18 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-20: Topobinder station as stop scenery; art sets mount after the page change
+
+- Station sprite: 5.4 KB (1x AVIF), 6.3 KB (2x); in the first view of `/nl/projecten` and `/en/projects` only. Initial JS 62.0 KB gzip (was 61.9).
+- Decoded image memory (as in the entry below): parked at Home 38.1 MB, peak 61.5 MB, parked at Projecten 33.3 MB at 1x; 71.4, 115.7 and 60.9 MB at 2x. Projecten is lighter than before because its scene has no poles.
+- Click to new heading (smoke test, limit 100 ms): 110 ms with the art set created inside the click; under 100 ms with it created after the navigation completes.
+- **Drive frames were measured on battery (BatteryStatus 1), so they do not compare with the entry below.** A/B on battery at 390x844 (10 drives, 4x CPU, GPU compositing), slowest frame of each drive to other art and the frame it fell on:
+  - created inside the click: 75 to 135 ms, at frame 1 (the car has not moved);
+  - created after the navigation (shipped): 107 to 128 ms, at frames 5 to 10 (the car is pulling away); one first drive 246 ms.
+  - Drives between stops that share art: 30 ms in both.
+  - Same cost, moved. On mains that frame was 36 ms (entry below). To do on mains: re-run `npm run capture:gpu`. The fix for the frame itself is preloading the target's art before the click.
+- Not re-run: Lighthouse, `npm run first-view`.
+
 ## 2026-11-20: two art sets in one drive (M4 step 1, rough Projecten stop)
 
 `npm run capture:gpu`, on mains (BatteryStatus 2). Home and Projecten have their own art; Over mij and Contact share Home's.

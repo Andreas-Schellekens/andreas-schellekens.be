@@ -53,8 +53,13 @@ export function dollyScale(factor: number, dolly: number): number {
 	return distance / Math.max(1, distance - dolly);
 }
 
-/** Stop scenery: a place-name sign beside the road, carried by the road layer. Width in H. */
-export const SIGN = { factor: FACTOR.road, halfWidth: 0.6 };
+/**
+ * Stop scenery stands on the far verge, so it moves with the road layer. A stop has either its own
+ * landmark (a rendered sprite) or a place-name sign. Half the width of the widest scenery, in H:
+ * a stop counts as on screen while this box is.
+ */
+export const SIGN = { factor: FACTOR.road, halfWidth: 0.85 };
+export const LANDMARK: Partial<Record<StopId, NonNullable<StopArt['scenery']>>> = { projects: projects.scenery };
 
 /**
  * Spacing of the stop grid, in H. The front plants pass in front of the sign at 1.48 times the

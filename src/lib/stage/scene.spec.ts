@@ -13,12 +13,10 @@ function poleGap(art: StopArt, s: number, post: number): number {
 }
 
 describe('art sets', () => {
-	it('share one frame: same size, tile, car column and horizon, and the same layers in the same order', () => {
-		const layers = ARTS.home.layers.map((layer) => layer.id);
+	it('share one frame: same size, tile, car column and horizon', () => {
 		for (const id of ART_IDS) {
 			const { frameHeight, tile, carColumn, horizon } = ARTS[id];
 			expect({ frameHeight, tile, carColumn, horizon }).toEqual(FRAME);
-			expect(ARTS[id].layers.map((layer) => layer.id)).toEqual(layers);
 		}
 	});
 });

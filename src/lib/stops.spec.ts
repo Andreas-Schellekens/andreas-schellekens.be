@@ -9,7 +9,7 @@ describe('stop URLs', () => {
 		expect(stopFromPath('/en/contact')).toBe('contact');
 		expect(stopFromPath('/nl/about')).toBeUndefined();
 		expect(stopFromPath('/en/over-mij')).toBeUndefined();
-		expect(stopFromPath('/en/projects/binderbase')).toBeUndefined();
+		expect(stopFromPath('/en/projects/topobinder')).toBeUndefined();
 	});
 
 	it('build hrefs per locale', () => {

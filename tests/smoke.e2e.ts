@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { art, car } from '../src/lib/stage/art/home';
+import { car } from '../src/lib/stage/art/home';
 import { PRESETS } from '../src/lib/stage/drive';
 
 const STOPS = [
@@ -30,7 +30,9 @@ test.describe('without JavaScript', () => {
 			await expect(nav(page).getByRole('link')).toHaveCount(4);
 			await expect(nav(page).getByRole('link', { name: stop.nav })).toHaveAttribute('aria-current', 'page');
 			await expect(page.locator('[data-stage]')).toBeVisible();
-			await expect(page.locator('[data-stage] .sign', { hasText: stop.nav })).toBeVisible();
+			// Each stop has its scenery: a place-name sign, or at Projecten the Topobinder station.
+			if (stop.id === 'projects') await expect(page.locator('[data-stage] .landmark img')).toBeVisible();
+			else await expect(page.locator('[data-stage] .sign', { hasText: stop.nav })).toBeVisible();
 			// Without JS the stage is the Tier 0 poster; the layers, the car sprites and the U-turn frames
 			// only work with JS and are not in the prerendered page.
 			await expect(page.locator('[data-stage] .poster img').first()).toBeVisible();
@@ -70,7 +72,8 @@ test.describe('English', () => {
 				await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 				await expect(heading(page)).toHaveText(stop.heading);
 				await expect(enNav(page).getByRole('link', { name: stop.nav })).toHaveAttribute('aria-current', 'page');
-				await expect(page.locator('[data-stage] .sign', { hasText: stop.nav })).toBeVisible();
+				if (stop.path === '/en/projects') await expect(page.locator('[data-stage] .landmark img')).toBeVisible();
+				else await expect(page.locator('[data-stage] .sign', { hasText: stop.nav })).toBeVisible();
 				const alternate = (lang: string) => page.locator(`link[rel="alternate"][hreflang="${lang}"]`);
 				await expect(alternate('en')).toHaveAttribute('href', `https://andreas-schellekens.be${stop.path}`);
 				await expect(alternate('nl')).toHaveAttribute('href', `https://andreas-schellekens.be${stop.nl}`);
@@ -499,12 +502,11 @@ test('the camera moves in while driving and is back at the rendered framing at r
 });
 
 test('after every drive the front plants are back where the render put them', async ({ page }) => {
-	const front = art.layers.findIndex((layer) => layer.id === 'front');
 	const offset = () =>
-		page.evaluate((index) => {
-			const row = document.querySelectorAll('[data-stage] .layer')[index].querySelector<HTMLElement>('.row:not(.blur)')!;
+		page.evaluate(() => {
+			const row = document.querySelector<HTMLElement>('[data-stage] .layer[data-layer="front"] .row:not(.blur)')!;
 			return new DOMMatrix(getComputedStyle(row).transform).e;
-		}, front);
+		});
 	const drive = async (...paths: string[]) => {
 		for (const [i, path] of paths.entries()) {
 			if (i > 0) await page.waitForTimeout(300);

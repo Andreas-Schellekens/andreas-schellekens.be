@@ -30,7 +30,7 @@ Mistakes of the old site that must not return:
 - Stops and URLs (Dutch default, English alternate, both prefixed):
   - Home: `/nl`, `/en`
   - Over mij: `/nl/over-mij`, `/en/about`
-  - Projecten: `/nl/projecten`, `/en/projects` (Binderbase is the big "station")
+  - Projecten: `/nl/projecten`, `/en/projects` (Topobinder is the big "station")
   - Contact: `/nl/contact`, `/en/contact` (final destination)
 - Case pages (`/nl/projecten/<slug>`) belong to the Projecten stop. The car stays parked; only content transitions. No drive for sub-pages.
 - The journey doubles as a day: light progresses from early morning at Home to golden hour or dusk at Contact. This is done with lightness and warmth inside the palette, not with new hues. It gives every stop its own mood for free.
@@ -85,7 +85,7 @@ The site must be excellent at Tier 1. Tier 2 is a bonus that may never ship.
 
 - Tier 0: static poster per stop (AVIF, with WebP fallback) plus plain navigation. Used for no JS, reduced motion, motion toggle off, save-data, and as the instant first paint for everyone.
 - Tier 1 (the product): layered parallax built with plain DOM elements and CSS transforms on the compositor, plus the car as composited sprites. No Three.js, no WebGL, no canvas required. This keeps Tier 1 JS tiny and is why it runs on cheap phones.
-- Tier 2 (optional, after launch quality is reached): one Gaussian splat scene at one stop (the Binderbase station), rendered with Spark on Three.js via Threlte, loaded lazily on capable devices after idle, with a splat budget per device class and silent fallback to Tier 1. Splats only earn their cost if the camera actually moves in 3D (a slow orbit or dolly at the station). If the result is not clearly better than Tier 1, cut it.
+- Tier 2 (optional, after launch quality is reached): one Gaussian splat scene at one stop (the Topobinder station), rendered with Spark on Three.js via Threlte, loaded lazily on capable devices after idle, with a splat budget per device class and silent fallback to Tier 1. Splats only earn their cost if the camera actually moves in 3D (a slow orbit or dolly at the station). If the result is not clearly better than Tier 1, cut it.
 - Capability check: `deviceMemory`, `hardwareConcurrency`, `connection.saveData` and `effectiveType`, viewport size, a short frame-time probe. Plus a manual quality toggle. Never trust user agent strings.
 - Handle WebGL context loss in Tier 2 by falling back to Tier 1, not by showing an error.
 
@@ -127,7 +127,7 @@ Case frontmatter (required unless marked optional): `title`, `slug`, `year`, `st
 - Every case page answers, above the fold: what is it, what did Andreas do, with what, and what came out of it.
 - Never invent metrics, quotes, client names or outcomes. Missing data becomes a visible `TODO(andreas): ...` placeholder that also fails a pre-launch check.
 - Copy is written by Andreas in Dutch first. Then an unslop pass, then a manual Dutch read-through. English follows the final Dutch.
-- Known candidate cases: Binderbase (certain; the Rust + Svelte rebuild and its speed are the story), spuddy.be, Poutrel, client work via Schellekens Digital once clients agree. The final selection is an open decision.
+- Known candidate cases: Topobinder, topobinder.com (certain; it was called Binderbase until Andreas renamed it, 2026-11-20; the Rust + Svelte rebuild and its speed are the story), spuddy.be, Poutrel, client work via Schellekens Digital once clients agree. The final selection is an open decision.
 
 ## 9. Budgets and quality gates
 
@@ -212,7 +212,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
 - Stage proportions on mobile and desktop, after the motion spike. DECIDED 2026-11-17: presentation C on Home (hero above a landscape frame, one screen tall), the seamless band B on the other stops; see `DECISIONS.md`.
 - Car: which car, and confirmation of composited sprites after the visual spike. Real-time 3D only if sprites fail. DECIDED 2026-11-17: debadged Volvo V60 (CC BY, see `ASSETS.md`), composited render passes confirmed by Andreas.
 - Whether Tier 2 is attempted at all, and for which stop.
-- Which 3 to 4 cases besides Binderbase. Needed per case: four sentences (problem, role, tech, result), real numbers with a source, screenshots or screen recordings, and for client work written permission.
+- Which 3 to 4 cases besides Topobinder. Needed per case: four sentences (problem, role, tech, result), real numbers with a source, screenshots or screen recordings, and for client work written permission.
 - Hosting, contact approach (form endpoint or mailto), and whether analytics are wanted.
 
 ## 13. Status and where to pick up (updated 2026-11-20, evening)
@@ -227,8 +227,8 @@ Do them in order. Do not start the next one before the exit criteria are met and
   - Performance 98 locally (LCP 2.42 s), and 99 to 100 over HTTP/2 with brotli (LCP 1.8 s).
   - Accessibility, Best Practices and SEO: 100.
   - Initial JS is 59.3 KB gzip. First-view images are 77 KB on phones and 205 KB on desktop.
-- Home and Projecten have their own art (Projecten's is a rough stand-in derived from Home: afternoon light, no church). Over mij and Contact still borrow Home's renders and are told apart by the road sign and the page content. A drive between two art sets crossfades them at speed; see `DECISIONS.md` (2026-11-20, M4 step 1).
-- Initial JS is now 61.9 KB gzip (budget 70). Lighthouse has not been re-run since the M3 numbers above.
+- Home and Projecten have their own art (Projecten's is a rough stand-in derived from Home: afternoon light, no church, no poles) and Projecten has its landmark, the Topobinder station. Over mij and Contact still borrow Home's renders and are told apart by the road sign and the page content. A drive between two art sets crossfades them at speed; see `DECISIONS.md` (2026-11-20, M4 step 1).
+- Initial JS is now 62.0 KB gzip (budget 70). Lighthouse has not been re-run since the M3 numbers above.
 - All code is on branch `m1-motion-spike`. `main` holds only the first commit, and there is no remote. Merging and adding a remote are Andreas's call; ask first.
 - The Blender scenes (`art/home/*.blend` and `art/projects/projects.blend`, about 380 MB each) and the source assets in `art/assets/` are gitignored. They exist only on this laptop, with no backup. `ASSETS.md` records where every source came from.
 
@@ -237,7 +237,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
   - `drive.ts`: a spring on a virtual road with retargeting. Pure TS, with unit tests.
   - `controller.ts`: writes the transforms per frame, handles the car poses and the U-turn, and crossfades the art sets (which are mounted, their weights, when one may fade in).
   - `loop.ts`: the one rAF loop.
-  - `scene.ts`: which art each stop shows (`STOP_ART`), the frame all art sets share (`FRAME`), parallax factors, the stop grid, the sign position that dodges the poles, and the dolly.
+  - `scene.ts`: which art each stop shows (`STOP_ART`), which stop has a landmark instead of a sign (`LANDMARK`), the frame all art sets share (`FRAME`), parallax factors, the stop grid, the sign position that dodges the poles, and the dolly.
   - `route.ts`: the car's position on the route map.
   - `Stage.svelte`: the server renders only the sky, the poster and the sign. The layers mount after the poster is presented. Each art set is two groups (behind and in front of the car); a second set mounts for a drive to other art and the one left behind is removed.
   - `variants.ts`: spike switches in the URL, kept for the session: `?perf`, `?drive=a|b|c`, `?dir=turn|forward`, `?depth=off|a|b|c`.
@@ -248,6 +248,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
   - `enrich_landscape.py`: the landscape dressing.
   - `grade.mjs` and `composite.mjs`: look-dev.
   - `export_stage.mjs <stop> [--car=<stop>]`: tiles, slices, pole centres, the poster and the manifest. It writes to `static/stage/<stop>/` and `src/lib/stage/art/<stop>.ts`. `--car=home` is for a stop without its own car passes.
+  - `station.py`: builds the Topobinder station in the Projecten scene and renders `layer_station.png`, headless; the export picks it up as the stop's scenery.
   - `stop_projects.py`: derives the rough Projecten scene from `home.blend`, headless. Then `render_layers.py` with `LAYER_ONLY=ridge,hills,trees,road,grass,front` (about 15 minutes), `composite.mjs projects --car=home`, `export_stage.mjs projects --car=home`.
 - **Content**:
   - Pages live in `content/{nl,en}/{home,about,projects,contact}.md`.
@@ -289,7 +290,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
 
 ### Waiting on Andreas
 - Section 12 decisions:
-  - The 3 to 4 cases besides Binderbase. Per case: four sentences, real numbers with a source, screenshots, and written permission for client work.
+  - The 3 to 4 cases besides Topobinder. Per case: four sentences, real numbers with a source, screenshots, and written permission for client work.
   - Hosting, the contact approach, and analytics.
 - Real Dutch copy for every page (section 8: Dutch first, then an unslop pass, then English).
 
@@ -300,13 +301,14 @@ Do them in order. Do not start the next one before the exit criteria are met and
      - The first frame of a drive to other art is long (36 ms at 4x CPU; 7 to 12 frames over 32 ms per 10 drives, was 1). Proposed fix: mount and decode the target's art on hover, focus or touch of a nav link (section 6).
      - Load the other stops' manifests on demand (each adds 2.6 KB gzip to the initial JS).
      - Re-run Lighthouse.
-   - The station: three rough variants are rendered and logged in `DECISIONS.md` (2026-11-20, workshop, filling station, railway halt; b recommended). **Waiting for Andreas's pick.** Then: model the pick properly, export it as stop scenery placed at the stop (it cannot be in the tile, which repeats every 4 H), with its shadow, and let its name replace the road sign there. Run Blender scene changes headless (the MCP session crashed on the 380 MB file).
+   - The Topobinder station (Andreas picked the filling station) is in the stage as stop scenery at Projecten, in place of the road sign: `station.py` renders it on its own forecourt, `export_stage.mjs` makes it one sprite, `LANDMARK` in `scene.ts` places it. See `DECISIONS.md` (2026-11-20). Still rough: materials, lettering, the sky, and Home's morning car.
+     - Art sets now mount after the page change (content first), so the long frame falls a few frames into the drive instead of in frame 1. The last frame-time run was on battery: re-run `npm run capture:gpu` on mains.
 2. **Full art for Projecten, Over mij and Contact**, with the day running from morning to dusk (section 2), and headlights on at the dusk stops.
 3. **The case model.**
    - The case frontmatter schema (section 8).
    - The routes `/nl/projecten/<slug>` and `/en/projects/<slug>`. The car stays parked and only the content transitions.
    - A template that answers the four questions above the fold.
    - `CreativeWork` JSON-LD and sitemap entries.
-   - Binderbase first, with `TODO(andreas)` wherever facts are missing.
+   - Topobinder first, with `TODO(andreas)` wherever facts are missing.
    - It shares no files with steps 1 and 2, so it can run in parallel.
 4. **Then**: real copy, carried-over items 3 and 4, and the M4 screen reader pass.
