@@ -2,6 +2,55 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-20: Tier 0 poster (M3 exit, second run)
+
+Same Lighthouse setup as the entry below (13.6.0, mobile preset, headless Chromium 1255, on mains).
+
+| Server | Runs | Performance | LCP | TBT | Accessibility / Best Practices / SEO |
+|---|---|---|---|---|---|
+| `vite preview`, HTTP/1.1, local | 12 | 98 in all 12 | 2.415 to 2.44 s | 23 to 47 ms | 100 / 100 / 100 |
+| Node `http2` with brotli | two pages | 99 to 100 | 1.80 s | | 100 / 100 / 100 |
+| Desktop preset | | 100 | | | 100 / 100 / 100 |
+
+Before the poster, on the same local server: 78 to 80, LCP 5.3 to 6.1 s. The LCP element is now the back poster. Its request starts only once the HTML has arrived and shares the line with the JS and fonts, so the local margin is small.
+
+Correction to the entry below: its HTTP/2 server sent no compression. It now sends brotli for text, as any real host does.
+
+### First view (`npm run first-view`; phones throttled like Lighthouse mobile, desktops not)
+
+| Viewport (DPR) | Images | Fonts | JS (raw) | CSS | HTML | Loaded after the load event | LCP (own script) |
+|---|---|---|---|---|---|---|---|
+| 360×800 (3) | 77 KB (2 files) | 63 KB | 178 KB | 24 KB | 12 to 13 KB | 686 KB | 1.60 to 1.68 s |
+| 390×844 (3) | 77 KB (2 files) | 63 KB | 178 KB | 24 KB | 12 to 13 KB | 674 to 686 KB | 1.58 to 1.59 s |
+| 1440×900 (2) | 205 KB (2 files) | 63 KB | 178 KB | 24 KB | 12 to 13 KB | 941 KB | 76 to 108 ms |
+| 1920×1080 (1) | 205 KB (2 files) | 63 KB | 178 KB | 24 KB | 12 to 13 KB | 880 KB | 120 ms |
+
+Budgets: 350 KB of first-view images on mobile, 700 KB on desktop. Initial JS 59.3 KB gzip for `/nl` (`npm run size`; budget 70 KB, was 58.6 KB).
+
+### The swap from poster to layers
+
+Layer images held back, the stage captured with the poster, then again after the swap; per pixel the largest channel difference (0 to 255):
+
+| Viewport (DPR), page | Mean | p95 | p99 | Max |
+|---|---|---|---|---|
+| 360×800 (2), /nl | 3.68 | 12 | 20 | 120 |
+| 390×844 (3), /nl/over-mij | 4.32 | 15 | 26 | 124 |
+| 1440×900 (2), /nl/over-mij | 3.93 | 13 | 21 | 114 |
+| 1920×1080 (1), /nl | 3.30 | 10 | 16 | 64 |
+
+No shift, and side by side no visible change.
+
+### Drive frames (`npm run capture:gpu`: 10 drives per viewport, 3 interrupted, 4x CPU, GPU compositing, on mains)
+
+| Viewport | p95 | Max | Frames > 32 ms | Slowest interaction |
+|---|---|---|---|---|
+| 360×800 | 6.2 ms | 151.5 ms | 2 | 16 ms |
+| 390×844 | 6.2 ms | 36.5 ms | 1 | 16 ms |
+| 1440×900 | 6.2 ms | 90.8 ms | 5 | 24 ms |
+| 1920×1080 | 6.3 ms | 36.4 ms | 2 | 24 ms |
+
+Same p95 as before the poster. The long frames are the known first-drive stall; 1440 had 1 to 4 in earlier runs.
+
 ## 2026-11-20: M3 exit check: Lighthouse, keyboard, fallbacks
 
 Lighthouse 13.6.0, mobile preset (simulated throttling: 150 ms RTT, 1.6 Mbit/s, 4x CPU), headless Chromium 1255, on mains. Command: `CHROME_PATH=<chromium> npx lighthouse <url> --only-categories=performance,accessibility,best-practices,seo`.
@@ -15,7 +64,7 @@ Over HTTP/1.1 (`vite preview`, local):
 | /en/about | 78 | 100 | 100 | 100 | 6.1 s | 0 | 20 ms |
 | /nl/contact | 79 | 100 | 100 | 100 | 5.8 s | 0 | 22 ms |
 
-Over HTTP/2 (the same build from a 40-line Node `http2` server with a self-signed certificate, closer to any real host), Performance only, three runs per page: /nl 89, 89, 89 (LCP 3.75 s); /nl/over-mij 96, 88, 89 (LCP 2.68 to 3.81 s); /en/about 89, 89, 97 (LCP 2.55 to 3.75 s). FCP 1.2 to 1.3 s throughout.
+Over HTTP/2 (the same build from a 40-line Node `http2` server with a self-signed certificate, closer to any real host, but without compression: see the poster entry above), Performance only, three runs per page: /nl 89, 89, 89 (LCP 3.75 s); /nl/over-mij 96, 88, 89 (LCP 2.68 to 3.81 s); /en/about 89, 89, 97 (LCP 2.55 to 3.75 s). FCP 1.2 to 1.3 s throughout.
 
 - **Over budget** (CLAUDE.md section 9: LCP under 2.5 s, Performance 90+). The LCP element is a stage image: a nearly empty slice of the front plants (`front-2@1x`, 1 KB, 346 × 224 px on screen), the last of the 17 first-view images in document order. In the simulation it finishes only after the other 16 images, the fonts and the JS. Our own first-view script measured phone LCP at 1.4 to 2.2 s because it throttles each request rather than simulating the page as a whole; Lighthouse is the stricter, and the one recruiters run.
 - Tried, not kept: `fetchpriority="high"` on the two visible front slices (HTTP/2: 88 and 89, LCP 3.8 s; no better).

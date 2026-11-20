@@ -320,7 +320,6 @@ export class StageController {
 	private renderCar(): PoseId | null {
 		const { drive, els } = this;
 		const from: PoseId = drive.facing === 1 ? 'R' : 'L';
-		const to: PoseId = from === 'R' ? 'L' : 'R';
 		if (drive.turning) {
 			const sequence: TurnId = from === 'R' ? 'rl' : 'lr';
 			const cars = els.turnCars[sequence];
@@ -335,7 +334,10 @@ export class StageController {
 				return null;
 			}
 		}
-		const pose = this.loaded(els.poses[from].body) || !this.loaded(els.poses[to].body) ? from : to;
+		// The far-lane pose loads after the load event: until it has, a car that has turned stays in
+		// the near-lane pose. Never the other way round: the near-lane pose is the parked car, and
+		// showing the far-lane one because it happened to load first would put the car in the wrong lane.
+		const pose = from === 'L' && !this.loaded(els.poses.L.body) ? 'R' : from;
 		this.showCar([els.poses[pose].el], [1]);
 		return pose;
 	}

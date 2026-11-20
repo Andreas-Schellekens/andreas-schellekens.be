@@ -2696,5 +2696,55 @@ export const art: StopArt = {
 				}
 			]
 		}
+	},
+	"poster": {
+		"back": {
+			"top": 0.14307692307692307,
+			"height": 0.8569230769230769
+		},
+		"front": {
+			"top": 0.3523076923076923,
+			"height": 0.6476923076923077
+		},
+		"phone": {
+			"left": -0.6999999999999996,
+			"width": 1.4,
+			"back": {
+				"avif": "/stage/home/poster-back-phone@1x.ebe61da7.avif",
+				"webp": "/stage/home/poster-back-phone@1x.12c85138.webp",
+				"size": [
+					910,
+					557
+				]
+			},
+			"front": {
+				"avif": "/stage/home/poster-front-phone@1x.9b8ef2e8.avif",
+				"webp": "/stage/home/poster-front-phone@1x.407ff8a7.webp",
+				"size": [
+					910,
+					421
+				]
+			}
+		},
+		"desktop": {
+			"left": -1.7507692307692304,
+			"width": 3.1507692307692308,
+			"back": {
+				"avif": "/stage/home/poster-back-desktop@1x.62926c31.avif",
+				"webp": "/stage/home/poster-back-desktop@1x.efe7fa61.webp",
+				"size": [
+					2048,
+					557
+				]
+			},
+			"front": {
+				"avif": "/stage/home/poster-front-desktop@1x.c40dd5fd.avif",
+				"webp": "/stage/home/poster-front-desktop@1x.98e6de96.webp",
+				"size": [
+					2048,
+					421
+				]
+			}
+		}
 	}
 };

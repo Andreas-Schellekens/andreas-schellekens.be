@@ -31,9 +31,10 @@ test.describe('without JavaScript', () => {
 			await expect(nav(page).getByRole('link', { name: stop.nav })).toHaveAttribute('aria-current', 'page');
 			await expect(page.locator('[data-stage]')).toBeVisible();
 			await expect(page.locator('[data-stage] .sign', { hasText: stop.nav })).toBeVisible();
-			await expect(page.locator('[data-stage] [data-pose="R"]')).toBeVisible();
-			// The U-turn frames only work with JS: they are not in the prerendered page.
-			await expect(page.locator('[data-stage] .frame')).toHaveCount(0);
+			// Without JS the stage is the Tier 0 poster; the layers, the car sprites and the U-turn frames
+			// only work with JS and are not in the prerendered page.
+			await expect(page.locator('[data-stage] .poster img').first()).toBeVisible();
+			await expect(page.locator('[data-stage] .row, [data-stage] [data-pose], [data-stage] .frame')).toHaveCount(0);
 			await expect(page.getByRole('button', { name: 'Beweging' })).toBeHidden();
 		});
 	}
@@ -162,6 +163,79 @@ test.describe('search and sharing', () => {
 		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}/nl/over-mij`);
 		await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', `${SITE}/en/about`);
 		await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
+	});
+});
+
+test.describe('Tier 0 poster', () => {
+	const LAYER_FILE = /\/stage\/home\/(?!poster-)/;
+
+	test.describe('without JavaScript', () => {
+		test.use({ javaScriptEnabled: false });
+
+		test('the poster is the whole stage, and no layer image is fetched', async ({ page }) => {
+			const fetched: string[] = [];
+			page.on('request', (request) => fetched.push(request.url()));
+			await page.goto('/nl/over-mij');
+			await page.waitForLoadState('load');
+			const posters = page.locator('[data-stage] .poster img');
+			await expect(posters).toHaveCount(2);
+			for (const img of await posters.all()) {
+				await expect(img).toBeVisible();
+				expect(await img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(1);
+			}
+			expect(fetched.filter((url) => LAYER_FILE.test(url))).toEqual([]);
+			await expect(page.locator('[data-stage] .sign')).toHaveText('Over mij');
+		});
+	});
+
+	test('the poster is the first paint and the LCP element, and makes way for the layers unseen', async ({ page }) => {
+		const sharp = (await import('sharp')).default;
+		await page.setViewportSize({ width: 390, height: 844 });
+		let release = () => {};
+		const gate = new Promise<void>((resolve) => (release = resolve));
+		await page.route(LAYER_FILE, async (route) => {
+			await gate;
+			await route.continue();
+		});
+		await page.goto('/nl/over-mij', { waitUntil: 'commit' });
+		await page.waitForFunction(() =>
+			[...document.querySelectorAll<HTMLImageElement>('.poster img')].every((img) => img.complete && img.naturalWidth > 1)
+		);
+		await hydrated(page);
+		const stage = page.locator('[data-stage]');
+		const withPoster = await stage.screenshot();
+
+		release();
+		await expect(page.locator('[data-stage] .poster')).toHaveCount(0, { timeout: 15_000 });
+		await page.waitForTimeout(200);
+		const withLayers = await stage.screenshot();
+
+		// The parked car is the near-lane pose; the far-lane one stays hidden.
+		await expect(page.locator('[data-pose="R"]')).toHaveCSS('opacity', '1');
+		await expect(page.locator('[data-pose="L"]')).toHaveCSS('opacity', '0');
+
+		const lcp = await page.evaluate(
+			() =>
+				new Promise<string>((resolve) =>
+					// The element itself is gone by now (removed with the poster); its image URL tells.
+					new PerformanceObserver((list) => resolve((list.getEntries().at(-1) as PerformanceEntry & { url: string }).url)).observe({
+						type: 'largest-contentful-paint',
+						buffered: true
+					})
+				)
+		);
+		expect(lcp).toMatch(/\/stage\/home\/poster-(back|front)-phone@1x\.[0-9a-f]+\.avif$/);
+
+		// Same frame: the difference is compression and resampling, no shift (measured: mean 4.3, p99 26 of 255).
+		const a = await sharp(withPoster).raw().toBuffer({ resolveWithObject: true });
+		const b = await sharp(withLayers).raw().toBuffer();
+		const diffs: number[] = [];
+		for (let i = 0; i < b.length; i += a.info.channels) {
+			diffs.push(Math.max(...[0, 1, 2].map((k) => Math.abs(a.data[i + k] - b[i + k]))));
+		}
+		diffs.sort((x, y) => x - y);
+		expect(diffs.reduce((sum, d) => sum + d, 0) / diffs.length).toBeLessThan(7);
+		expect(diffs[Math.floor(0.99 * diffs.length)]).toBeLessThan(45);
 	});
 });
 

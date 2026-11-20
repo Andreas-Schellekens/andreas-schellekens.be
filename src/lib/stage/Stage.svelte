@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { beforeNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { STOPS, stopFromPath, type Locale, type StopId } from '#lib/stops.ts';
@@ -49,10 +49,90 @@
 		slice >= Math.floor(ART.carColumn - 0.68) && slice <= Math.floor(ART.carColumn + 0.68);
 
 	/**
+	 * Tier 0 poster first (CLAUDE.md section 5). The server renders only what the parked frame needs
+	 * without JS: the sky, the poster (two parts, behind and in front of the sign) and the sign. The
+	 * layered stage (layers, car, turn frames) mounts once the poster has loaded and been painted, so
+	 * the first paint is the poster, quick and on its own (the page's LCP element), and hydration has
+	 * little to do. Once the layered frame's images have loaded and decoded, the poster goes: it is the
+	 * same frame, so nothing visibly changes. A drive to another stop before that mounts the layers and
+	 * removes the poster at once.
+	 * "Shown" means on screen, not just painted: frames can be drawn for a while before the first one
+	 * is presented (seen in Lighthouse runs: the poster painted at 61 ms, the first frame presented at
+	 * 400 ms, by which time the layers had replaced it). Mounting before that would mean the page never
+	 * showed the poster, nor counted it as its largest paint. See posterShown.
+	 */
+	const POSTER = ART.poster;
+	const ROAD = ART.layers.findIndex((layer) => layer.id === 'road');
+	const LAYERS = ART.layers.map((layer, i) => ({ layer, i }));
+	/** Layers behind the road sign, and in front of it (the car goes between). */
+	const BACK = LAYERS.filter(({ i }) => i <= ROAD);
+	const FRONT = LAYERS.filter(({ i }) => i > ROAD);
+	let layered = $state(false);
+	let posterGone = $state(false);
+	let mounting: Promise<void> | undefined;
+
+	const settled = (img: HTMLImageElement) =>
+		img.complete
+			? Promise.resolve()
+			: new Promise<void>((resolve) => {
+					img.addEventListener('load', () => resolve(), { once: true });
+					img.addEventListener('error', () => resolve(), { once: true });
+				});
+
+	/**
+	 * Resolves once the poster is on screen. Element Timing (Chromium) reports exactly that; elsewhere,
+	 * two frames after the first contentful paint, which is also presentation time. Never later than
+	 * POSTER_WAIT: the layers must come, even if no signal does.
+	 */
+	const POSTER_WAIT = 3000;
+	function posterShown(): Promise<void> {
+		return new Promise((resolve) => {
+			let observer: PerformanceObserver | undefined;
+			const done = () => {
+				observer?.disconnect();
+				resolve();
+			};
+			const after = () => requestAnimationFrame(() => requestAnimationFrame(done));
+			const types = PerformanceObserver.supportedEntryTypes ?? [];
+			if (types.includes('element')) {
+				observer = new PerformanceObserver((list) => {
+					if (list.getEntries().some((entry) => (entry as PerformanceEntry & { identifier: string }).identifier === 'poster')) done();
+				});
+				observer.observe({ type: 'element', buffered: true });
+			} else if (types.includes('paint')) {
+				observer = new PerformanceObserver((list) => {
+					if (list.getEntriesByName('first-contentful-paint').length) after();
+				});
+				observer.observe({ type: 'paint', buffered: true });
+			} else {
+				after();
+			}
+			setTimeout(done, POSTER_WAIT);
+		});
+	}
+
+	/** Mounts the layered stage and starts the controller; resolves once it can drive. */
+	function mountLayers(): Promise<void> {
+		mounting ??= (async () => {
+			layered = true;
+			await tick();
+			startController();
+			const shown = [...(root?.querySelectorAll<HTMLImageElement>('.row:not(.blur) img, [data-pose="R"] img') ?? [])];
+			Promise.all(shown.map((img) => settled(img).then(() => img.decode().catch(() => {})))).then(() =>
+				requestAnimationFrame(() => {
+					posterGone = true;
+					loadDeferred();
+				})
+			);
+		})();
+		return mounting;
+	}
+
+	/**
 	 * Lets the deferred images load, and decodes each one as soon as it has loaded. Left to the
 	 * browser, they decode the first time a drive shows them, which stalled that frame by up to
-	 * 85 ms (PERF.md). Runs at the load event, or at the first drive if that comes sooner (a drive
-	 * may need the far-lane pose and the U-turn frames).
+	 * 85 ms (PERF.md). Runs once the parked frame is complete, or at the first drive if that comes
+	 * sooner (a drive may need the far-lane pose and the U-turn frames).
 	 */
 	function loadDeferred() {
 		for (const source of root?.querySelectorAll('source[data-deferred]') ?? []) {
@@ -85,11 +165,9 @@
 		};
 	}
 
-	onMount(() => {
-		initMotion();
-		const variants = readVariants();
-		stageState.variants = variants;
-		if (!root || !car) return;
+	function startController() {
+		const variants = stageState.variants;
+		if (!root || !car || !variants) return;
 		controller = new StageController(
 			{ root, car, poses, turnCars, turnShadows, rows, blurRows, skies },
 			scenes,
@@ -118,12 +196,17 @@
 			},
 			variants
 		};
-		if (document.readyState === 'complete') loadDeferred();
-		else addEventListener('load', loadDeferred, { once: true });
-		return () => {
-			removeEventListener('load', loadDeferred);
-			controller?.destroy();
-		};
+	}
+
+	onMount(() => {
+		initMotion();
+		stageState.variants = readVariants();
+		const posters = [...(root?.querySelectorAll<HTMLImageElement>('.poster img') ?? [])];
+		const decoded = (img: HTMLImageElement) => settled(img).then(() => img.decode().catch(() => {}));
+		Promise.all(posters.map(decoded))
+			.then(posterShown)
+			.then(() => void mountLayers());
+		return () => controller?.destroy();
 	});
 
 	$effect(() => {
@@ -135,8 +218,13 @@
 		const stop = stopFromPath(navigation.to.url.pathname);
 		if (!stop) return;
 		// Start at the click, in parallel with loading the page. Never wait for the drive.
-		loadDeferred();
-		controller?.driveTo(stop);
+		const drive = () => {
+			loadDeferred();
+			if (stop !== controller?.drive.targetStop) posterGone = true;
+			controller?.driveTo(stop);
+		};
+		if (controller) drive();
+		else mountLayers().then(drive);
 		navigation.complete.catch(() => {
 			const back = stopFromPath(page.url.pathname);
 			if (back) controller?.driveTo(back);
@@ -169,6 +257,59 @@
 	</picture>
 {/snippet}
 
+<!-- One poster part, cropped for portrait phones or for everything else (the crops differ in width). -->
+{#snippet poster(part: 'back' | 'front')}
+	{#if !posterGone}
+		<div
+			class="poster"
+			style:top={pct(POSTER[part].top)}
+			style:height={pct(POSTER[part].height)}
+			style:--pl={POSTER.phone.left}
+			style:--pw={POSTER.phone.width}
+			style:--dl={POSTER.desktop.left}
+			style:--dw={POSTER.desktop.width}
+		>
+			<picture>
+				<source media={PHONE_VIEW} type="image/avif" srcset={POSTER.phone[part].avif} />
+				<source media={PHONE_VIEW} type="image/webp" srcset={POSTER.phone[part].webp} />
+				<source type="image/avif" srcset={POSTER.desktop[part].avif} />
+				<img
+					src={POSTER.desktop[part].webp}
+					alt=""
+					width={POSTER.desktop[part].size[0]}
+					height={POSTER.desktop[part].size[1]}
+					fetchpriority={part === 'back' ? 'high' : 'auto'}
+					elementtiming="poster"
+					draggable="false"
+				/>
+			</picture>
+		</div>
+	{/if}
+{/snippet}
+
+<!-- One layer: its tile twice (so a row shifted by up to one tile still covers the frame), and its blurred copy. -->
+{#snippet layerRows(layer: (typeof ART.layers)[number], i: number)}
+	<div class="layer" style:top={pct(layer.top)} style:height={pct(layer.height)} style:--top={layer.top}>
+		<div class="row" bind:this={rows[i]} style:--slices={layer.slices.length * 2}>
+			{#each [0, 1] as copy (copy)}
+				{#each layer.slices as slice, j (j)}
+					{@render image(slice, layer.size, phoneFirstView(j) ? null : 'phone')}
+				{/each}
+			{/each}
+		</div>
+		{#if layer.blur}
+			<!-- Motion-blurred copy, faded in with speed by the controller. -->
+			<div class="row blur" bind:this={blurRows[i]} style:--slices={layer.blur.length * 2}>
+				{#each [0, 1] as copy (copy)}
+					{#each layer.blur as slice, j (j)}
+						{@render image(slice, layer.size, 'always')}
+					{/each}
+				{/each}
+			</div>
+		{/if}
+	</div>
+{/snippet}
+
 <div
 	class="stage"
 	bind:this={root}
@@ -187,126 +328,116 @@
 		></div>
 	{/each}
 
-	{#each ART.layers as layer, i (layer.id)}
-		<div class="layer" style:top={pct(layer.top)} style:height={pct(layer.height)} style:--top={layer.top}>
-			<!-- Two copies of the tile, so a row shifted by up to one tile still covers the frame. -->
-			<div class="row" bind:this={rows[i]} style:--slices={layer.slices.length * 2}>
-				{#each [0, 1] as copy (copy)}
-					{#each layer.slices as slice, j (j)}
-						{@render image(slice, layer.size, phoneFirstView(j) ? null : 'phone')}
-					{/each}
-				{/each}
-			</div>
-			{#if layer.blur}
-				<!-- Motion-blurred copy, faded in with speed by the controller. -->
-				<div class="row blur" bind:this={blurRows[i]} style:--slices={layer.blur.length * 2}>
-					{#each [0, 1] as copy (copy)}
-						{#each layer.blur as slice, j (j)}
-							{@render image(slice, layer.size, 'always')}
-						{/each}
-					{/each}
-				</div>
-			{/if}
-		</div>
+	{@render poster('back')}
 
-		{#if layer.id === 'road'}
-			{#each placements as placement (placement.id)}
+	{#if layered}
+		{#each BACK as { layer, i } (layer.id)}
+			{@render layerRows(layer, i)}
+		{/each}
+	{/if}
+
+	{#each placements as placement (placement.id)}
+		<div
+			class="scene"
+			style:--hw={SIGN.halfWidth}
+			style:--post={signPost(placement.s)}
+			{@attach attachScene(placement.id, SIGN.factor)}
+		>
+			<RoadSign stop={placement.stop} {locale} />
+		</div>
+	{/each}
+
+	{#if layered}
+		<!-- The car column, translated with the car's lead. Everything in it is placed in frame heights
+		     from the column (left) and the frame top. -->
+		<div class="car" bind:this={car}>
+			<!-- Each pose: the body pitches and bounces on its springs while the shadow stays on the
+			     road and the wheels roll. The far-lane pose (L) only shows after a U-turn. -->
+			{#each POSES as id (id)}
+				{@const p = ART.car.poses[id]}
+				{@const defer = id === 'R' ? null : 'always'}
+				{@const wheel = p.wheel.size[0] / ART.frameHeight}
+				{@const pivot = (p.wheel.centres[0].x + p.wheel.centres[1].x) / 2}
 				<div
-					class="scene"
-					style:--hw={SIGN.halfWidth}
-					style:--post={signPost(placement.s)}
-					{@attach attachScene(placement.id, SIGN.factor)}
+					class="placed"
+					data-pose={id}
+					bind:this={poses[id].el}
+					style:--x={p.left}
+					style:--y={p.top}
+					style:--w={p.width}
+					style:--ht={p.height}
+					style:opacity={id === 'R' ? 1 : 0}
 				>
-					<RoadSign stop={placement.stop} {locale} />
+					<div class="sprite">{@render image(p.shadow, p.size, defer)}</div>
+					<div
+						class="sprite body"
+						bind:this={poses[id].body}
+						style:transform-origin="{pct((pivot - p.left) / p.width)} 92%"
+					>
+						{@render image(p.image, p.size, defer)}
+					</div>
+					{#each p.wheel.centres as centre, k (k)}
+						<div
+							class="wheel"
+							style:left={pct((centre.x - p.left - wheel / 2) / p.width)}
+							style:top={pct((centre.y - p.top - wheel / 2) / p.height)}
+							style:--size={wheel}
+						>
+							<div class="spin" bind:this={poses[id].wheels[k]}>
+								<div class="sprite" bind:this={poses[id].wheelSharp[k]}>
+									{@render image(p.wheel.image, p.wheel.size, defer)}
+								</div>
+								<div class="sprite" bind:this={poses[id].wheelBlur[k]} style:opacity="0">
+									{@render image(p.wheel.blur, p.wheel.size, 'always')}
+								</div>
+							</div>
+						</div>
+					{/each}
 				</div>
 			{/each}
 
-			<!-- The car column, translated with the car's lead. Everything in it is placed in frame heights
-			     from the column (left) and the frame top. -->
-			<div class="car" bind:this={car}>
-				<!-- Each pose: the body pitches and bounces on its springs while the shadow stays on the
-				     road and the wheels roll. The far-lane pose (L) only shows after a U-turn. -->
-				{#each POSES as id (id)}
-					{@const p = ART.car.poses[id]}
-					{@const defer = id === 'R' ? null : 'always'}
-					{@const wheel = p.wheel.size[0] / ART.frameHeight}
-					{@const pivot = (p.wheel.centres[0].x + p.wheel.centres[1].x) / 2}
-					<div
-						class="placed"
-						data-pose={id}
-						bind:this={poses[id].el}
-						style:--x={p.left}
-						style:--y={p.top}
-						style:--w={p.width}
-						style:--ht={p.height}
-						style:opacity={id === 'R' ? 1 : 0}
-					>
-						<div class="sprite">{@render image(p.shadow, p.size, defer)}</div>
+			<!-- U-turn frames, crossfaded in pairs by the controller: all shadows under all cars, and
+			     each car frame above the one before it. Mounted with the deferred images. -->
+			{#if turnFrames}
+				{#each TURNS as seq (seq)}
+					{#each ART.car.turn[seq] as frame, k (k)}
 						<div
-							class="sprite body"
-							bind:this={poses[id].body}
-							style:transform-origin="{pct((pivot - p.left) / p.width)} 92%"
+							class="placed frame"
+							bind:this={turnShadows[seq][k]}
+							{@attach decodeOnLoad}
+							style:--x={frame.shadow.left}
+							style:--y={frame.shadow.top}
+							style:--w={frame.shadow.width}
+							style:--ht={frame.shadow.height}
 						>
-							{@render image(p.image, p.size, defer)}
+							{@render image(frame.shadow.image, frame.shadow.size)}
 						</div>
-						{#each p.wheel.centres as centre, k (k)}
-							<div
-								class="wheel"
-								style:left={pct((centre.x - p.left - wheel / 2) / p.width)}
-								style:top={pct((centre.y - p.top - wheel / 2) / p.height)}
-								style:--size={wheel}
-							>
-								<div class="spin" bind:this={poses[id].wheels[k]}>
-									<div class="sprite" bind:this={poses[id].wheelSharp[k]}>
-										{@render image(p.wheel.image, p.wheel.size, defer)}
-									</div>
-									<div class="sprite" bind:this={poses[id].wheelBlur[k]} style:opacity="0">
-										{@render image(p.wheel.blur, p.wheel.size, 'always')}
-									</div>
-								</div>
-							</div>
-						{/each}
-					</div>
+					{/each}
 				{/each}
-
-				<!-- U-turn frames, crossfaded in pairs by the controller: all shadows under all cars, and
-				     each car frame above the one before it. Mounted with the deferred images. -->
-				{#if turnFrames}
-					{#each TURNS as seq (seq)}
-						{#each ART.car.turn[seq] as frame, k (k)}
-							<div
-								class="placed frame"
-								bind:this={turnShadows[seq][k]}
-								{@attach decodeOnLoad}
-								style:--x={frame.shadow.left}
-								style:--y={frame.shadow.top}
-								style:--w={frame.shadow.width}
-								style:--ht={frame.shadow.height}
-							>
-								{@render image(frame.shadow.image, frame.shadow.size)}
-							</div>
-						{/each}
+				{#each TURNS as seq (seq)}
+					{#each ART.car.turn[seq] as frame, k (k)}
+						<div
+							class="placed frame"
+							bind:this={turnCars[seq][k]}
+							{@attach decodeOnLoad}
+							style:--x={frame.car.left}
+							style:--y={frame.car.top}
+							style:--w={frame.car.width}
+							style:--ht={frame.car.height}
+						>
+							{@render image(frame.car.image, frame.car.size)}
+						</div>
 					{/each}
-					{#each TURNS as seq (seq)}
-						{#each ART.car.turn[seq] as frame, k (k)}
-							<div
-								class="placed frame"
-								bind:this={turnCars[seq][k]}
-								{@attach decodeOnLoad}
-								style:--x={frame.car.left}
-								style:--y={frame.car.top}
-								style:--w={frame.car.width}
-								style:--ht={frame.car.height}
-							>
-								{@render image(frame.car.image, frame.car.size)}
-							</div>
-						{/each}
-					{/each}
-				{/if}
-			</div>
-		{/if}
-	{/each}
+				{/each}
+			{/if}
+		</div>
 
+		{#each FRONT as { layer, i } (layer.id)}
+			{@render layerRows(layer, i)}
+		{/each}
+	{/if}
+
+	{@render poster('front')}
 	<div class="fade"></div>
 </div>
 
@@ -330,6 +461,27 @@
 	.fade {
 		position: absolute;
 		inset: 0;
+	}
+
+	/* Placed like the rows: the crop's car column under the anchor. */
+	.poster {
+		position: absolute;
+		left: calc(var(--anchor) + var(--dl) * var(--h));
+		width: calc(var(--dw) * var(--h));
+		pointer-events: none;
+	}
+
+	@media (max-width: 767px) and (max-aspect-ratio: 4/7) {
+		.poster {
+			left: calc(var(--anchor) + var(--pl) * var(--h));
+			width: calc(var(--pw) * var(--h));
+		}
+	}
+
+	.poster img {
+		display: block;
+		width: 100%;
+		height: 100%;
 	}
 
 	.layer {

@@ -77,4 +77,30 @@ export interface StopArt {
 		/** U-turns between the poses, in time order: rl from R to L (shows its back), lr from L to R. */
 		turn: Record<'rl' | 'lr', TurnFrame[]>;
 	};
+	/** Tier 0 poster: the parked frame in two images, behind and in front of the stop's sign. */
+	poster: Poster;
+}
+
+/** One poster image at 1x: its files and pixel size. */
+export interface PosterImage {
+	avif: string;
+	webp: string;
+	size: [number, number];
+}
+
+/** A poster crop: its left edge relative to the car column and its width, in frame heights. */
+export interface PosterCrop {
+	left: number;
+	width: number;
+	back: PosterImage;
+	front: PosterImage;
+}
+
+export interface Poster {
+	/** Rows of each part, in frame heights from the frame top. */
+	back: { top: number; height: number };
+	front: { top: number; height: number };
+	/** Portrait phones (the stage's PHONE_VIEW) and everything else. */
+	phone: PosterCrop;
+	desktop: PosterCrop;
 }
