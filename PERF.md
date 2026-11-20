@@ -2,6 +2,28 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-20: M3 exit check: Lighthouse, keyboard, fallbacks
+
+Lighthouse 13.6.0, mobile preset (simulated throttling: 150 ms RTT, 1.6 Mbit/s, 4x CPU), headless Chromium 1255, on mains. Command: `CHROME_PATH=<chromium> npx lighthouse <url> --only-categories=performance,accessibility,best-practices,seo`.
+
+Over HTTP/1.1 (`vite preview`, local):
+
+| Page | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| /nl | 79 | 100 | 100 | 100 | 5.9 s | 0 | 28 ms |
+| /nl/over-mij | 80 | 100 | 100 | 100 | 5.3 s | 0 | 37 ms |
+| /en/about | 78 | 100 | 100 | 100 | 6.1 s | 0 | 20 ms |
+| /nl/contact | 79 | 100 | 100 | 100 | 5.8 s | 0 | 22 ms |
+
+Over HTTP/2 (the same build from a 40-line Node `http2` server with a self-signed certificate, closer to any real host), Performance only, three runs per page: /nl 89, 89, 89 (LCP 3.75 s); /nl/over-mij 96, 88, 89 (LCP 2.68 to 3.81 s); /en/about 89, 89, 97 (LCP 2.55 to 3.75 s). FCP 1.2 to 1.3 s throughout.
+
+- **Over budget** (CLAUDE.md section 9: LCP under 2.5 s, Performance 90+). The LCP element is a stage image: a nearly empty slice of the front plants (`front-2@1x`, 1 KB, 346 × 224 px on screen), the last of the 17 first-view images in document order. In the simulation it finishes only after the other 16 images, the fonts and the JS. Our own first-view script measured phone LCP at 1.4 to 2.2 s because it throttles each request rather than simulating the page as a whole; Lighthouse is the stricter, and the one recruiters run.
+- Tried, not kept: `fetchpriority="high"` on the two visible front slices (HTTP/2: 88 and 89, LCP 3.8 s; no better).
+- Accessibility 100 everywhere; Best Practices 100; SEO 100. CLS 0. TBT under 40 ms.
+- Keyboard (390 and 1440, `/nl` and `/en/about`): skip link, wordmark, the four stops, the language link, the motion toggle and the hero's two links, each with the 2 px ember ring; nothing inside the stage takes focus (`aria-hidden`), one `h1`, landmarks `header`, `nav` (named), `main`. On phones the order runs wordmark, route (second row), then language and motion (first row): the controls sit after the route in the source, which matches the desktop row.
+- Fallbacks (390 and 1440): without JS the route shows the current stop lit and no road, the car parked, the sign, the language link (the motion toggle is hidden); with reduced motion and with the toggle off a click swaps the stop in place (0 frames), the route marker and the sign jump.
+- Not done: a screen reader pass (needs a person; checklist in `docs/A11Y-CHECK.md`), and a real mid-range phone.
+
 ## 2026-11-20: route map, the winding road only (M3)
 
 Initial JS 58.6 KB gzip for `/nl` (budget 70 KB), was 59.5 KB with all three variants. Per frame unchanged from the variant run below (one marker transform).

@@ -2,6 +2,14 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-20: M3 exit check (Andreas: "Ja, sluit M3 af"): a performance budget fails
+
+- Built: content and schema, English and the dictionary, the SEO base, the route map; tokens, type, layout and smoke tests were already in place. Accessibility, Best Practices and SEO score 100 in Lighthouse mobile, CLS is 0, the keyboard path and the three fallbacks check out (`PERF.md`, M3 exit check).
+- Not met: LCP under 2.5 s and Performance 90+ (CLAUDE.md section 9). Lighthouse mobile gives 78 to 80 (LCP 5.3 to 6.1 s) on the local HTTP/1.1 preview and mostly 88 to 89 (LCP 3.75 s) over HTTP/2. The LCP element is a stage image, a nearly empty front-plant slice that loads last of the 17 first-view images. This is a stop condition (CLAUDE.md 10.1), so M3 is not marked done; options go to Andreas.
+- Options: (1) the Tier 0 poster that CLAUDE.md section 5 already asks for as everyone's first paint: one composited image per stop, at high priority and the only stage image in the first view, with the layers loading right after it and swapping in unseen once decoded; (2) on phones, load only the two or three largest visible slices up front and the rest after load, which keeps a slice as the LCP element, still competing with fonts and JS; (3) wait for the real host, which HTTP/2 shows is not enough. Recommended: (1).
+- Also open for the exit: a screen reader pass by Andreas (`docs/A11Y-CHECK.md`) and, as since M1, a real mid-range phone.
+- Dependency, dev-only: `lighthouse` 13.6.0, pinned (the M3 exit measurement; Apache-2.0; 19 MB unpacked, 22 dependencies; released 2026-10-27, the newest stable release older than two weeks). Replaces nothing: Lighthouse had not been run before.
+
 ## 2026-11-20: Route map: the winding road (Andreas: "c, kronkelweg")
 
 - Picked from the three variants below, on the recommendation: a straight line read like any template's stepper; the winding road carries the road trip into the menu at no extra cost. Variants a and b and the `?map` switch are gone; the route is always the small winding road.
