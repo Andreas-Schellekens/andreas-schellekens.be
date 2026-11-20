@@ -2,6 +2,19 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-20: Binderbase station, three rough variants (Andreas: "Eerst het station"; waiting for his pick)
+
+Looked at first (CLAUDE.md 10.3): the misty forest road photo in `/references` (borrowed: one man-made thing small against a long tree line) and Rivian's landscape pages (borrowed: the object sits low in the frame and the landscape stays the subject).
+
+- Three block models built by `art/scripts/station.py` (`VARIANT=a|b|c`, headless, nothing saved to the .blend), put into the Projecten frame by `art/scripts/station_review.mjs` at the desktop and phone framing: `art/renders/projects/station_review_desktop.png` and `station_review_phone.png` (not in git).
+  - a, workshop: a dark shed, one large door open with warm light inside, name on a board above the door.
+  - b, filling station: a flat canopy on two posts over two pumps, a small lit kiosk, name on the canopy edge.
+  - c, railway halt: a gabled station house with a platform canopy and a name board on posts.
+- Recommended: b. The canopy is open, so the tree line shows through and the building does not wall off the landscape; the car has a reason to stand there; the silhouette reads at phone size; and it fits the clients (garages, transport). a reads as a bus shelter or a box at this distance. c reads as a house, is the heaviest shape, and a railway building beside a road needs explaining.
+- Placement, same for all: on the far verge 54 m from the camera, 12 m wide, spanning y -5 to 7 with the parked car at 0, so it is whole on a phone and clear of the pole at y -6. The far verge is part of the road layer, so in the stage the building moves with that layer (factor 1) as stop scenery placed at the stop.
+- Passes: the building alone, held out by the road layer's grass and poles where they stand in front, so it can be drawn over that layer; and the road layer again with the building's shadow, inside a border. In the stage that shadow has to travel with the building (a second sprite, or baked into the first), since the road layer tiles.
+- Known rough spots, for whichever is picked: verge grass grows through the floor (the scatter needs a hole under the footprint), flat materials, default lettering, lit surfaces a touch pale after the grade, and Home's morning car in afternoon light. The name on the building would replace the road sign at this stop.
+
 ## 2026-11-20: M4 step 1: two stops with their own art in one drive (proposed, for Andreas to judge)
 
 The load-bearing unknown of M4: can the stage drive from one rendered stop to another with only those two in memory. It can. Built with a rough Projecten stop; nothing here fixes what Projecten looks like.

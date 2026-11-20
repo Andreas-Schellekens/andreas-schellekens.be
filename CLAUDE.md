@@ -300,7 +300,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
      - The first frame of a drive to other art is long (36 ms at 4x CPU; 7 to 12 frames over 32 ms per 10 drives, was 1). Proposed fix: mount and decode the target's art on hover, focus or touch of a nav link (section 6).
      - Load the other stops' manifests on demand (each adds 2.6 KB gzip to the initial JS).
      - Re-run Lighthouse.
-   - Then the station: it cannot be in the tile (it would repeat every 4 H), so it is stop scenery placed at the stop like the road sign, rendered as its own pass. Its look is a visual choice: show 2 or 3 variants (section 10.3). Needs Blender; run scene changes headless (the MCP session crashed on the 380 MB file).
+   - The station: three rough variants are rendered and logged in `DECISIONS.md` (2026-11-20, workshop, filling station, railway halt; b recommended). **Waiting for Andreas's pick.** Then: model the pick properly, export it as stop scenery placed at the stop (it cannot be in the tile, which repeats every 4 H), with its shadow, and let its name replace the road sign there. Run Blender scene changes headless (the MCP session crashed on the 380 MB file).
 2. **Full art for Projecten, Over mij and Contact**, with the day running from morning to dusk (section 2), and headlights on at the dusk stops.
 3. **The case model.**
    - The case frontmatter schema (section 8).
