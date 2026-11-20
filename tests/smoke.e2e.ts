@@ -165,6 +165,56 @@ test.describe('search and sharing', () => {
 	});
 });
 
+test.describe('route map', () => {
+	/** Centre x of the route marker and of each stop's dot in the header, in px. */
+	const positions = (page: Page) =>
+		page.evaluate(() => {
+			const nav = document.querySelector('header nav')!;
+			const centre = (el: Element) => {
+				const r = el.getBoundingClientRect();
+				return r.left + r.width / 2;
+			};
+			return {
+				marker: centre(nav.querySelector('[data-route-marker]')!),
+				dots: [...nav.querySelectorAll('[data-route-dot]')].map(centre)
+			};
+		});
+
+	test('the marker follows the car along the route and stops on the new stop', async ({ page }) => {
+		await page.goto('/nl');
+		await hydrated(page);
+		const start = await positions(page);
+		expect(Math.abs(start.marker - start.dots[0])).toBeLessThan(1);
+
+		await nav(page).getByRole('link', { name: 'Contact' }).click();
+		await page.waitForFunction(() => window.__stage!.running);
+		const xs: number[] = [];
+		await expect(async () => {
+			xs.push((await positions(page)).marker);
+			expect((await stageState(page)).running).toBe(false);
+		}).toPass({ intervals: [50], timeout: 10_000 });
+
+		const end = await positions(page);
+		expect(Math.abs(end.marker - end.dots[3])).toBeLessThan(1);
+		// It travelled: somewhere between the stops on the way, never backwards.
+		expect(xs.some((x) => x > end.dots[1] && x < end.dots[3] - 1)).toBe(true);
+		for (let i = 1; i < xs.length; i++) expect(xs[i]).toBeGreaterThanOrEqual(xs[i - 1] - 0.5);
+	});
+
+	test.describe('reduced motion', () => {
+		test.use({ reducedMotion: 'reduce' });
+
+		test('the marker moves to the new stop at once', async ({ page }) => {
+			await page.goto('/nl');
+			await hydrated(page);
+			await nav(page).getByRole('link', { name: 'Projecten' }).click();
+			await expect(heading(page)).toHaveText('Projecten');
+			const now = await positions(page);
+			expect(Math.abs(now.marker - now.dots[2])).toBeLessThan(1);
+		});
+	});
+});
+
 test('the stage survives client-side navigation', async ({ page }) => {
 	await page.goto('/nl');
 	await hydrated(page);

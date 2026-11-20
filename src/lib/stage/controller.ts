@@ -2,6 +2,7 @@ import { STOPS, type StopId } from '#lib/stops.ts';
 import { Drive, PRESETS, type Placement, type View } from './drive';
 import { createLoop } from './loop';
 import { FrameRecorder, type DriveStats } from './perf';
+import { RouteProgress, emitRoute } from './route';
 import { ART, DOLLY, FACTOR, SCENE_LAYERS, STOP_GRID, dollyScale } from './scene';
 import type { Variants } from './variants';
 
@@ -111,6 +112,8 @@ export class StageController {
 	/** Car elements now shown: a pose, or two turn frames and their shadows. */
 	private carShown: HTMLElement[] = [];
 	private images = new WeakMap<HTMLElement, HTMLImageElement | null>();
+	/** The car's place on the route map in the navigation. */
+	private route: RouteProgress;
 
 	constructor(
 		els: StageElements,
@@ -127,6 +130,8 @@ export class StageController {
 		this.drive = new Drive(stop, PRESETS[variants.preset], variants.mode, SCENE_LAYERS, STOP_GRID);
 		this.dollyMax = DOLLY[variants.depth];
 		this.sky = this.drive.stopWeights();
+		this.route = new RouteProgress(stop);
+		emitRoute(this.route.index);
 
 		this.resizeObserver = new ResizeObserver(() => {
 			this.measure();
@@ -149,9 +154,12 @@ export class StageController {
 	driveTo(stop: StopId): void {
 		if (!this.motion) {
 			if (this.drive.arriveAt(stop)) this.fadeSwap();
+			this.route.jump(stop);
+			emitRoute(this.route.index);
 			return;
 		}
 		if (!this.drive.driveTo(stop, this.view())) return;
+		this.route.retarget(stop, this.drive.s, this.drive.targetPlacement.s);
 		this.publish();
 		if (!this.visible) {
 			this.finishNow();
@@ -219,6 +227,8 @@ export class StageController {
 		this.recorder.finish();
 		this.drive.snap();
 		this.drive.prune(this.view());
+		this.route.update(this.drive.s);
+		emitRoute(this.route.index);
 		this.publish();
 		this.sky = this.drive.stopWeights();
 		this.render();
@@ -245,6 +255,8 @@ export class StageController {
 		this.frames++;
 		this.drive.step(dt);
 		if (this.drive.prune(this.view())) this.publish();
+		this.route.update(this.drive.s);
+		emitRoute(this.route.index);
 
 		const weights = this.drive.stopWeights();
 		const blend = 1 - Math.exp(-dt / SKY_SMOOTHING);

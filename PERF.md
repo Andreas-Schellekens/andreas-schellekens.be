@@ -2,6 +2,20 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-20: route map variants (M3, `?map=a|b|c`)
+
+Initial JS 59.5 KB gzip for `/nl` (budget 70 KB), was 57.3 KB, with all three variants in (route geometry, the marker listener, the strip); the variants not picked will go. Per frame the stage now also writes one transform: the route marker.
+
+Drive frames at 390×844 (DPR 3), 10 drives (3 interrupted), 4x CPU, GPU compositing, on mains, alternating with the previous commit (`32abe19`, separate worktree):
+
+| Run | p95 | max | frames > 32 ms |
+|---|---|---|---|
+| previous commit, three runs | 12.1 / 6.2 / 6.2 ms | 96.8 / 163.6 / 145.7 ms | 2 / 3 / 4 |
+| route map (variant a), three runs | 12.1 / 6.2 / 6.2 ms | 96.9 / 157.8 / 145.5 ms | 6 / 3 / 3 |
+
+- 1440×900 (DPR 1.5) on mains, one run each: previous commit p95 12.0 ms, max 157.6 ms, 3 frames over 32 ms; route map p95 12.1 ms, max 290.9 ms (one frame), 3 frames over 32 ms. A first round taken on battery is left out.
+- No measurable cost: the 6 in the first 390 run did not come back in two more. The long frames are the known first-drive stall.
+
 ## 2026-11-19: SEO base (M3)
 
 Initial JS 57.3 KB gzip for `/nl` (budget 70 KB), was 56.8 KB: the page head component (canonical, alternates, Open Graph, JSON-LD) that keeps the head in step on client-side navigation. HTML per page 0.56 KB larger (0.73 KB on Home, with the Person), measured on the new tags. Images, stage and frame times untouched.

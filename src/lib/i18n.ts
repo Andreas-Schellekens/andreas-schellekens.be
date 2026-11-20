@@ -10,6 +10,8 @@ export interface Dictionary {
 	skipLink: string;
 	/** Accessible name of the primary navigation. */
 	nav: string;
+	/** Accessible name of the route strip that appears on scroll (variant `?map=b`). */
+	routeStrip: string;
 	/** Stop names in the route and on the road signs. */
 	stops: Record<StopId, string>;
 	motion: { label: string; on: string; off: string };
@@ -22,6 +24,7 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
 		lang: 'nl',
 		skipLink: 'Naar de inhoud',
 		nav: 'Hoofdnavigatie',
+		routeStrip: 'Route',
 		stops: { home: 'Home', about: 'Over mij', projects: 'Projecten', contact: 'Contact' },
 		motion: { label: 'Beweging', on: 'aan', off: 'uit' },
 		switchTo: { short: 'EN', name: 'English' }
@@ -30,6 +33,7 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
 		lang: 'en',
 		skipLink: 'Skip to content',
 		nav: 'Main navigation',
+		routeStrip: 'Route',
 		stops: { home: 'Home', about: 'About', projects: 'Projects', contact: 'Contact' },
 		motion: { label: 'Motion', on: 'on', off: 'off' },
 		switchTo: { short: 'NL', name: 'Nederlands' }

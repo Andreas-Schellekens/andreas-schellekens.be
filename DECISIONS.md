@@ -2,6 +2,16 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-20: Route map, three variants (pending Andreas)
+
+Looked first (CLAUDE.md 10.3): the aerial winding road in `references/winding-alpine-road-fog-klingai.webp` (borrowed: the road as one thin pale line through a muted landscape, houses as the stops) for variant c; nio.com (borrowed: a quiet, floating bar) for the strip in variant b.
+
+- The navigation already was the route (CLAUDE.md section 3 calls the route map the overview menu); what it lacked was the car. Now the lit "you are here" dot is the car: it travels along the route in step with the drive. `RouteProgress` (`stage/route.ts`) maps the drive's road position to a fractional stop index, from wherever the marker was when the drive started or retargeted to the target, and holds still during a U-turn. The link marks the new page at once (hard UX rule 1); its dot shows as an ember ring, the destination, until the marker arrives. Motion off or reduced motion: the marker jumps.
+- In every variant the stops are dots on one line with their names below, on phones and desktops. On desktop that is a change: dot and name stood side by side with short connectors between the stops, and a line from dot to dot would run through the names. The header keeps its height.
+- a: a straight line. b: a, plus a slim strip with the route that slides in at the top once the header has scrolled away (inert while hidden; under reduced motion it only fades). c: the line drawn as a small road with a dashed centre line, swinging gently up and down between the stops; the marker follows the bends at an even pace (arc-length table, no DOM).
+- Per frame: one transform per route map, written by a listener on the stage loop; nothing per frame runs through reactivity. The route is measured on mount, resize and font swap. Without JS the current dot itself is lit and there is no line.
+- Variant switch `?map=a|b|c` (default a until Andreas picks). Initial JS 57.3 → 59.5 KB gzip with all three in; what is not picked goes.
+
 ## 2026-11-19: SEO base (M3)
 
 - One component per page head (`PageMeta.svelte`): title, meta description, canonical, the `hreflang` alternates (moved from the layout), Open Graph (type, site name, title, description, URL), and on Home a schema.org `Person`. All URLs absolute from `SITE_URL`. The head follows client-side navigation (smoke test: one canonical, the new title, no Person after leaving Home).
