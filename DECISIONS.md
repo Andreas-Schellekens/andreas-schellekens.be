@@ -2,7 +2,13 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
-## 2026-11-20: Route map, three variants (pending Andreas)
+## 2026-11-20: Route map: the winding road (Andreas: "c, kronkelweg")
+
+- Picked from the three variants below, on the recommendation: a straight line read like any template's stepper; the winding road carries the road trip into the menu at no extra cost. Variants a and b and the `?map` switch are gone; the route is always the small winding road.
+- The strip from variant b (the route on scroll) is not built. The stop pages are short; look at it again when the case pages exist (M4) and turn out long.
+- Initial JS 59.5 → 58.6 KB gzip without the variants.
+
+## 2026-11-20: Route map, three variants (Andreas picked c, entry above)
 
 Looked first (CLAUDE.md 10.3): the aerial winding road in `references/winding-alpine-road-fog-klingai.webp` (borrowed: the road as one thin pale line through a muted landscape, houses as the stops) for variant c; nio.com (borrowed: a quiet, floating bar) for the strip in variant b.
 

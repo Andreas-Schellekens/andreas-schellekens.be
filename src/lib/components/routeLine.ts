@@ -1,7 +1,8 @@
 /**
- * Geometry of the route line in the navigation: a path through the stops' dot centres, straight
- * or winding, and the point at a fractional stop index along it (by arc length, so the marker
- * moves at an even pace through the bends). Pure functions, no DOM.
+ * Geometry of the route in the navigation, drawn as a small winding road: a path through the stops'
+ * dot centres that swings gently up and down between them, and the point at a fractional stop
+ * index along it (by arc length, so the marker moves at an even pace through the bends).
+ * Pure functions, no DOM.
  */
 
 export interface Point {
@@ -9,20 +10,18 @@ export interface Point {
 	y: number;
 }
 
-export type RouteShape = 'straight' | 'winding';
-
-/** How far a winding segment swings off the straight line, as a share of the segment's length. */
+/** How far a segment swings off the straight line, as a share of its length (kept clear of the names below the dots). */
 const SWING = 0.1;
 const SAMPLES = 32;
 
 type Segment = [Point, Point, Point, Point];
 
-/** One cubic Bézier per pair of neighbouring dots; winding ones swing up and down in turn. */
-function segments(dots: Point[], shape: RouteShape): Segment[] {
+/** One cubic Bézier per pair of neighbouring dots, swinging up and down in turn. */
+function segments(dots: Point[]): Segment[] {
 	return dots.slice(1).map((end, i) => {
 		const start = dots[i];
 		const dx = end.x - start.x;
-		const swing = shape === 'winding' ? (i % 2 === 0 ? -1 : 1) * SWING * dx : 0;
+		const swing = (i % 2 === 0 ? -1 : 1) * SWING * dx;
 		return [
 			start,
 			{ x: start.x + dx / 3, y: start.y + swing },
@@ -41,10 +40,10 @@ function bezier([a, b, c, d]: Segment, t: number): Point {
 }
 
 /** SVG path data through the dots. */
-export function routePath(dots: Point[], shape: RouteShape): string {
+export function routePath(dots: Point[]): string {
 	const [first] = dots;
 	if (!first) return '';
-	const curves = segments(dots, shape).map(
+	const curves = segments(dots).map(
 		([, b, c, d]) => `C${b.x.toFixed(1)} ${b.y.toFixed(1)} ${c.x.toFixed(1)} ${c.y.toFixed(1)} ${d.x.toFixed(1)} ${d.y.toFixed(1)}`
 	);
 	return `M${first.x.toFixed(1)} ${first.y.toFixed(1)}${curves.join('')}`;
@@ -54,8 +53,8 @@ export function routePath(dots: Point[], shape: RouteShape): string {
  * A lookup for points along the route: `at(1.5)` is halfway (by length) between the second and
  * third dot. Indexes outside the route clamp to its ends.
  */
-export function routeWalker(dots: Point[], shape: RouteShape): (index: number) => Point {
-	const tables = segments(dots, shape).map((segment) => {
+export function routeWalker(dots: Point[]): (index: number) => Point {
+	const tables = segments(dots).map((segment) => {
 		const points = Array.from({ length: SAMPLES + 1 }, (_, k) => bezier(segment, k / SAMPLES));
 		const lengths = [0];
 		for (let k = 1; k <= SAMPLES; k++) {

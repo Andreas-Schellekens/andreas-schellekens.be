@@ -6,7 +6,6 @@
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import HomeHero from '#lib/components/HomeHero.svelte';
-	import RouteStrip from '#lib/components/RouteStrip.svelte';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import { stopContent } from '#lib/content/pages.ts';
 	import { DICTIONARY } from '#lib/i18n.ts';
@@ -33,7 +32,6 @@
 	 * once with the content; this animates only the visual move, with a transform (FLIP).
 	 */
 	let below = $state<HTMLElement>();
-	let header = $state<HTMLElement>();
 	let topBefore: number | null = null;
 	const MOVE = { duration: 420, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' };
 
@@ -64,12 +62,7 @@
 	>
 		{words.skipLink}
 	</a>
-	<div bind:this={header}>
-		<SiteHeader {locale} current={stop} />
-	</div>
-	{#if stageState.variants?.map === 'b'}
-		<RouteStrip {locale} current={stop} watch={header} />
-	{/if}
+	<SiteHeader {locale} current={stop} />
 {/if}
 
 <main id="inhoud">

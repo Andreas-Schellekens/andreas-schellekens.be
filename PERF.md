@@ -2,6 +2,10 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-20: route map, the winding road only (M3)
+
+Initial JS 58.6 KB gzip for `/nl` (budget 70 KB), was 59.5 KB with all three variants. Per frame unchanged from the variant run below (one marker transform).
+
 ## 2026-11-20: route map variants (M3, `?map=a|b|c`)
 
 Initial JS 59.5 KB gzip for `/nl` (budget 70 KB), was 57.3 KB, with all three variants in (route geometry, the marker listener, the strip); the variants not picked will go. Per frame the stage now also writes one transform: the route marker.
