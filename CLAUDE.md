@@ -133,7 +133,7 @@ Case frontmatter (required unless marked optional): `title`, `slug`, `year`, `st
 
 Starting targets, on a mid-range Android over throttled 4G. Adjust only with measurements written to `PERF.md`.
 
-- LCP under 2.5 s, CLS under 0.05, INP under 200 ms. The scene never counts toward LCP.
+- LCP under 2.5 s, CLS under 0.05, INP under 200 ms. The Tier 0 poster may be the LCP element and must land within 2.5 s (Andreas, 2026-11-20; Chrome offers no way to exclude the scene, see `DECISIONS.md`).
 - Initial JS for a Tier 1 page: under 70 KB gzip. Zero Three.js bytes unless Tier 2 activates.
 - Tier 1 imagery for first view: under 350 KB on mobile, under 700 KB on desktop.
 - Drive: 60 fps on a laptop, at least 50 fps with no frame over 32 ms on a real mid-range phone.
@@ -290,9 +290,6 @@ Do them in order. Do not start the next one before the exit criteria are met and
   - The 3 to 4 cases besides Binderbase. Per case: four sentences, real numbers with a source, screenshots, and written permission for client work.
   - Hosting, the contact approach, and analytics.
 - Real Dutch copy for every page (section 8: Dutch first, then an unslop pass, then English).
-- Section 9 says "The scene never counts toward LCP", but measured, the Tier 0 poster is the LCP element. It is part of the scene, and Chrome has no opt-out.
-  - Proposed wording: "The Tier 0 poster may be the LCP element and must land within 2.5 s."
-  - Do not change section 9 without his yes.
 
 ### Next: M4, riskiest first
 1. **Prove two different stops in one drive.** Render a rough Projecten stop (the Binderbase station). Make the export per stop: `static/stage/<stop>/`, `art/<stop>.ts`, and one poster per stop. Then make the stage drive A, transit, B with only A and B in memory (plus C after a retarget), and measure decoded memory and frame times.

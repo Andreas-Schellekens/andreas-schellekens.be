@@ -2,6 +2,11 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-20: Section 9 LCP rule reworded (Andreas: "Ja, pas §9 aan")
+
+- Was: "The scene never counts toward LCP." Now: "The Tier 0 poster may be the LCP element and must land within 2.5 s."
+- Why: Chrome has no opt-out for LCP candidates (M0 research below, "LCP: the scene can be the LCP element"), and since the poster shipped, the back poster is the measured LCP element (`PERF.md`). The smoke test "Tier 0 poster" checks that the LCP entry is the poster and not a layer slice.
+
 ## 2026-11-20: M3 closed (Andreas: "Sluit m3 af")
 
 - Andreas closed M3 now rather than after his screen reader pass. Carried into M4 and listed in CLAUDE.md section 13: the screen reader pass (`docs/A11Y-CHECK.md`), drive numbers on a real mid-range phone (open since M1), poster-only Tier 0 for reduced motion, the toggle off and save-data, the route strip, the phone tab order.
@@ -354,7 +359,7 @@ Status: proposals marked "proposed" wait for Andreas. The rest is confirmed by t
 - Install for SvelteKit: `@tailwindcss/vite` before `sveltekit()` in `vite.config`.
 - Sources: https://tailwindcss.com/docs/theme , https://tailwindcss.com/docs/compatibility , https://tailwindcss.com/docs/installation/framework-guides/sveltekit , https://tailwindcss.com/docs/functions-and-directives
 
-### LCP: the scene can be the LCP element (proposed rule change)
+### LCP: the scene can be the LCP element (rule changed in CLAUDE.md section 9 on 2026-11-20)
 - LCP candidates include `<img>` and `url()` backgrounds. Chrome excludes only elements with opacity 0, elements that cover the full viewport, and low-entropy images. There is no opt-out.
 - A 35 to 55 svh band is therefore a likely LCP element. Proposed: the Tier 0 poster may be the LCP element and must land within 2.5 s (one preloaded AVIF, `fetchpriority="high"`); layers load later and swap invisibly.
 - Source: https://web.dev/articles/lcp
