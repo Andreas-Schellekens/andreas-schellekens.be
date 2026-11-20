@@ -1,4 +1,4 @@
-import { STOPS, stopIndex, type StopId } from '#lib/stops.ts';
+import { stopIndex, type StopId } from '#lib/stops.ts';
 
 /**
  * Drive model for the stage. Pure TypeScript, no DOM.
@@ -263,19 +263,15 @@ export class Drive {
 	}
 
 	/**
-	 * Desired visual weight of each stop, 0 to 1, for crossfading the sky.
-	 * A stop weighs more the closer the car is to it. The caller smooths these values,
-	 * so a weight may jump when placements change.
+	 * The stop whose scenery the car is in: the nearest placed stop, the target when it is as near.
+	 * The stage shows that stop's art; this changes at most once per drive leg, at speed.
 	 */
-	stopWeights(): Record<StopId, number> {
-		const weights = Object.fromEntries(STOPS.map((stop) => [stop, 0])) as Record<StopId, number>;
-		const target = this.targetPlacement;
+	get nearStop(): StopId {
+		let near = this.targetPlacement;
 		for (const p of this.placements) {
-			const shadowed = p.id !== target.id && Math.abs(p.s - target.s) < PLACEMENT_SPACING;
-			const weight = shadowed ? 0 : clamp(1 - Math.abs(p.s - this.s) / DRIVE_DISTANCE, 0, 1);
-			weights[p.stop] = Math.max(weights[p.stop], weight);
+			if (Math.abs(p.s - this.s) < Math.abs(near.s - this.s) - 1e-9) near = p;
 		}
-		return weights;
+		return near.stop;
 	}
 
 	isVisibleAt(position: number, view: View): boolean {

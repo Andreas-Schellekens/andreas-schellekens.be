@@ -2,6 +2,39 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-20: two art sets in one drive (M4 step 1, rough Projecten stop)
+
+`npm run capture:gpu`, on mains (BatteryStatus 2). Home and Projecten have their own art; Over mij and Contact share Home's.
+
+### Decoded image memory (every loaded stage image counted once, width x height x 4 bytes)
+
+| Viewport (DPR) | Parked at Home | Peak during the drive to Projecten | Parked at Projecten |
+|---|---|---|---|
+| 360×800 (3), 390×844 (3), 1920×1080 (1): 1x images | 38.1 MB (148 files) | 66.2 MB (192 files) | 38.0 MB (148 files) |
+| 1440×900 (1.5): 2x images | 71.4 MB | 126.1 MB | 71.3 MB |
+
+- One art set is about 28 MB at 1x and 55 MB at 2x (layers plus their blurred copies); the car with its 96 turn frames is the other 10 to 16 MB and is shared. A drive between two sets holds both for about a second; the set left behind is removed from the DOM when it has faded out.
+- This counts what is in the DOM, not what the browser keeps decoded or on the GPU. Not measured: a third set after a retarget (needs a third art set), and real device memory.
+
+### Drive frames (10 drives per viewport, 3 interrupted, 4x CPU, GPU compositing)
+
+| Viewport (DPR) | p95 | max | frames > 32 ms | was (2026-11-19) |
+|---|---|---|---|---|
+| 360×800 (3) | 6.3 ms | 60.6 ms | 8 | 2 |
+| 390×844 (3) | 6.2 ms | 60.7 ms | 7 | 1 |
+| 1440×900 (1.5) | 12.1 ms | 103.1 ms | 12 | 1 |
+| 1920×1080 (1) | 12.1 ms | 60.4 ms | 10 | 1 |
+
+- Worse than before, and over the section 9 line (no frame over 32 ms) in this stand-in for a mid-range phone. Per drive (390 and 1440): the long frames are frame 1 of a drive (36 ms, the frame in which the next art set's elements are created; the stage's own callback stays under 3 ms, so it is DOM and style work), frames 2 to 10 of the very first drive (the known first-drive stall, up to 103 ms at 1440), and frame 63 of a retargeted drive (36 ms, the mount for the new target). Drives between stops that share art have none.
+- The crossfade itself costs nothing measurable: p95 stays at one or two 166 Hz refreshes, as before.
+- At frame 1 the car has not moved yet, so the stall delays the start rather than stuttering the ride; at 4x CPU it is about 36 ms. Still a regression. Proposed fix: mount and decode the target's art on hover, focus or touch of a nav link (section 6), so the work is done before the click.
+
+### Weight
+
+- Initial JS 61.9 KB gzip for `/nl` (`npm run size`; budget 70 KB, was 59.3 KB): the second manifest. See DECISIONS.md for the plan to load manifests on demand.
+- Projecten art: 622 KB (1x AVIF) or 607 KB (2x) for the layers after the poster, 89 KB of blurred copies; posters 77 KB (phone) and 205 KB (desktop), as at Home. A first drive to Projecten downloads its layers and blurred copies, about 700 KB, during the ride.
+- Not re-run: Lighthouse and `npm run first-view`.
+
 ## 2026-11-20: Tier 0 poster (M3 exit, second run)
 
 Same Lighthouse setup as the entry below (13.6.0, mobile preset, headless Chromium 1255, on mains).

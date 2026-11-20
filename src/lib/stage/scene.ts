@@ -1,13 +1,28 @@
 import type { StopId } from '#lib/stops.ts';
-import { art } from './art/home';
-import type { ArtLayer } from './art/types';
+import { art as home, car } from './art/home';
+import { art as projects } from './art/projects';
+import type { ArtLayer, StopArt } from './art/types';
 import type { SceneLayer } from './drive';
 
 /**
- * Scene description for the stage. Every stop shares the Home renders until milestone 4
- * renders the other stops; stops are told apart by their road sign and the page content.
+ * Scene description for the stage. A stop shows one set of rendered art; stops without renders of
+ * their own yet borrow Home's and are told apart by their road sign and the page content.
  */
-export const ART = art;
+export type ArtId = 'home' | 'projects';
+export const ARTS: Record<ArtId, StopArt> = { home, projects };
+/** In stacking order, bottom first (the stage crossfades the stacks, see controller.ts). */
+export const ART_IDS = Object.keys(ARTS) as ArtId[];
+export const STOP_ART: Record<StopId, ArtId> = { home: 'home', about: 'home', projects: 'projects', contact: 'home' };
+
+/** One car drives through every stop. */
+export const CAR = car;
+
+/**
+ * What every art set shares, because every stop is rendered through the same camera and cut into
+ * the same tile (art/scripts/stage_frame.py; checked in scene.spec.ts). The stage places all of
+ * them with these numbers, so two stops line up while one fades into the other.
+ */
+export const FRAME = { frameHeight: home.frameHeight, tile: home.tile, carColumn: home.carColumn, horizon: home.horizon };
 
 /** Parallax factor per layer, from each layer's camera distance (DECISIONS.md, Home look-dev). */
 export const FACTOR: Record<ArtLayer['id'], number> = {
@@ -48,7 +63,7 @@ export const SIGN = { factor: FACTOR.road, halfWidth: 0.6 };
  * stop they are where the render put them: at the edges, the sign clear. (The verge grass is in
  * front too, but low enough to leave the sign readable at any phase.)
  */
-export const STOP_GRID = ART.tile / FACTOR.front;
+export const STOP_GRID = FRAME.tile / FACTOR.front;
 
 /** The sign's post, in H right of the car anchor: by default, and the range that keeps the plate above the car and inside a phone's frame. */
 const POST = 0.3;
@@ -58,14 +73,14 @@ const POST_MAX = 0.42;
 const POLE_CLEARANCE = 0.12;
 
 /**
- * Where the sign's post stands at the stop placed at road position `s`. The poles move with the road
- * but their spacing does not divide the stop grid, so at some stops one would stand right behind the
- * plate; there the sign moves to the nearest spot clear of the poles.
+ * Where the sign's post stands at the stop placed at road position `s`, among that stop's poles.
+ * The poles move with the road but their spacing does not divide the stop grid, so at some stops
+ * one would stand right behind the plate; there the sign moves to the nearest spot clear of the poles.
  */
-export function signPost(s: number): number {
-	const tile = ART.tile;
-	const poles = ART.poles.map((column) => {
-		const x = (((column - ART.carColumn - s) % tile) + tile) % tile;
+export function signPost(s: number, art: StopArt): number {
+	const { tile, carColumn } = FRAME;
+	const poles = art.poles.map((column) => {
+		const x = (((column - carColumn - s) % tile) + tile) % tile;
 		return x > tile / 2 ? x - tile : x;
 	});
 	const clear = (post: number) => poles.every((pole) => Math.abs(pole - post) >= POLE_CLEARANCE - 1e-9);
@@ -78,14 +93,9 @@ export function signPost(s: number): number {
 export const SCENE_LAYERS: SceneLayer[] = [SIGN];
 
 /**
- * Sky per stop. The journey runs from morning (Home) to dusk (Contact) once every stop has
- * its own render; until then all stops share the Home morning sky, which starts at Mist so
- * the frame has no top edge.
+ * Sky per art set. The journey runs from morning (Home) to dusk (Contact) once every stop has its
+ * own render and the skies are chosen; until then they share the morning sky, which starts at Mist
+ * so the frame has no top edge.
  */
 const MORNING = 'linear-gradient(var(--color-paper), var(--color-horizon) var(--horizon), var(--color-horizon))';
-export const SKY: Record<StopId, string> = {
-	home: MORNING,
-	about: MORNING,
-	projects: MORNING,
-	contact: MORNING
-};
+export const SKY: Record<ArtId, string> = { home: MORNING, projects: MORNING };

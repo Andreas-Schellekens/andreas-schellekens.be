@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { art } from '../src/lib/stage/art/home';
+import { art, car } from '../src/lib/stage/art/home';
 import { PRESETS } from '../src/lib/stage/drive';
 
 const STOPS = [
@@ -411,7 +411,7 @@ test('the wheels roll with the road and blur at speed', async ({ page }) => {
 			})
 	);
 	// Rolling without slip: the wheel has turned by distance over radius.
-	const radius = art.car.poses.R.wheel.radius;
+	const radius = car.poses.R.wheel.radius;
 	const expected = Math.atan2(Math.sin(result.s / radius), Math.cos(result.s / radius));
 	expect(Math.abs(Math.atan2(Math.sin(result.angle - expected), Math.cos(result.angle - expected)))).toBeLessThan(0.01);
 	expect(result.peakBlur).toBeGreaterThan(0.95);
@@ -522,6 +522,81 @@ test('after every drive the front plants are back where the render put them', as
 	// Back (a U-turn), then ahead again mid-turn: a retarget from a position off the grid.
 	await drive('/nl/over-mij', '/nl/contact');
 	expect(Math.abs((await offset()) - rendered)).toBeLessThan(0.5);
+});
+
+test.describe('art per stop', () => {
+	/** Folders under /stage/ that the layer images in the DOM come from (the car is not a layer). */
+	const layerFolders = (page: Page) =>
+		page.evaluate(() => [
+			...new Set(
+				[...document.querySelectorAll<HTMLImageElement>('[data-stage] .layer img')].map((img) => img.currentSrc.split('/stage/')[1]?.split('/')[0])
+			)
+		]);
+
+	test('a drive fades the art of one stop into the next and drops the art it left', async ({ page }) => {
+		await page.goto('/nl');
+		await hydrated(page);
+		await expect(page.locator('[data-stage] .layer')).not.toHaveCount(0);
+		expect(await layerFolders(page)).toEqual(['home']);
+
+		await page.evaluate(() => document.querySelector<HTMLElement>('a[href="/nl/projecten"]')!.click());
+		// Both sets are in the DOM while the car drives, and at some point both are in the picture.
+		const mixed = await page.evaluate(
+			() =>
+				new Promise<boolean>((resolve) => {
+					let seen = false;
+					let started = false;
+					const frame = () => {
+						const { weights } = window.__stage!.art;
+						seen ||= weights.home > 0 && weights.projects > 0 && document.querySelectorAll('[data-stage] .stack').length === 4;
+						started ||= window.__stage!.running;
+						if (!started || window.__stage!.running) return requestAnimationFrame(frame);
+						resolve(seen);
+					};
+					requestAnimationFrame(frame);
+				})
+		);
+		expect(mixed).toBe(true);
+		expect(await page.evaluate(() => window.__stage!.art)).toEqual({ shown: 'projects', weights: { home: 0, projects: 1 } });
+		await expect(page.locator('[data-stage] .stack')).toHaveCount(2);
+		expect(await layerFolders(page)).toEqual(['projects']);
+	});
+
+	test('stops that share art drive without a second set', async ({ page }) => {
+		await page.goto('/nl');
+		await hydrated(page);
+		await page.evaluate(() => document.querySelector<HTMLElement>('a[href="/nl/over-mij"]')!.click());
+		await page.waitForFunction(() => window.__stage!.running);
+		await expect(page.locator('[data-stage] .stack')).toHaveCount(2);
+		await page.waitForFunction(() => !window.__stage!.running, null, { timeout: 15_000 });
+		expect(await layerFolders(page)).toEqual(['home']);
+	});
+
+	test.describe('without JavaScript', () => {
+		test.use({ javaScriptEnabled: false });
+
+		test('the poster of a stop is its own art', async ({ page }) => {
+			await page.goto('/nl/projecten');
+			for (const img of await page.locator('[data-stage] .poster img').all()) {
+				await expect(img).toHaveJSProperty('complete', true);
+				expect(await img.evaluate((el: HTMLImageElement) => el.currentSrc)).toContain('/stage/projects/poster-');
+			}
+		});
+	});
+
+	test.describe('reduced motion', () => {
+		test.use({ reducedMotion: 'reduce' });
+
+		test('the art swaps in place, without a frame of animation', async ({ page }) => {
+			await page.goto('/nl');
+			await hydrated(page);
+			await nav(page).getByRole('link', { name: 'Projecten' }).click();
+			await page.waitForFunction(() => window.__stage!.art.weights.projects === 1);
+			await expect(page.locator('[data-stage] .stack')).toHaveCount(2);
+			expect(await layerFolders(page)).toEqual(['projects']);
+			expect((await stageState(page)).frames).toBe(0);
+		});
+	});
 });
 
 test('no drive runs while the stage is scrolled out of view', async ({ page }) => {

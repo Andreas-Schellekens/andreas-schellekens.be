@@ -2,12 +2,12 @@
 	import { onMount, tick } from 'svelte';
 	import { beforeNavigate } from '$app/navigation';
 	import { page } from '$app/state';
-	import { STOPS, stopFromPath, type Locale, type StopId } from '#lib/stops.ts';
-	import type { Densities } from './art/types';
-	import { POSES, StageController, TURNS, type PoseElements, type SceneEntry } from './controller';
+	import { stopFromPath, type Locale, type StopId } from '#lib/stops.ts';
+	import type { ArtLayer, Densities, StopArt } from './art/types';
+	import { POSES, StageController, TURNS, type PoseElements, type SceneEntry, type StackElements } from './controller';
 	import type { Placement } from './drive';
 	import RoadSign from './RoadSign.svelte';
-	import { ART, SIGN, SKY, signPost } from './scene';
+	import { ARTS, ART_IDS, CAR, FRAME, SIGN, SKY, STOP_ART, signPost, type ArtId } from './scene';
 	import { initMotion, stageState } from './state.svelte';
 	import { readVariants } from './variants';
 
@@ -15,20 +15,27 @@
 
 	// The stage lives in the root layout and is created once; later route changes drive the car.
 	const initialStop: StopId = stopFromPath(page.url.pathname) ?? 'home';
+	const initialArt = STOP_ART[initialStop];
 
 	let placements = $state.raw<Placement[]>([{ id: 0, stop: initialStop, s: 0 }]);
+	/**
+	 * The art sets in the DOM, in stacking order: the stop's own, plus, during a drive, the one the
+	 * car is heading for (and a third after a retarget). The controller says which; a set that has
+	 * faded out is removed, so its images leave memory.
+	 */
+	let mounted = $state.raw<ArtId[]>([initialArt]);
 
 	let root = $state<HTMLElement>();
 	let car = $state<HTMLElement>();
-	const rows: HTMLElement[] = [];
-	const blurRows: HTMLElement[] = [];
+	const emptyStack = (): StackElements => ({ back: null!, front: null!, rows: [], blurRows: [] });
+	const stackEls = Object.fromEntries(ART_IDS.map((id) => [id, emptyStack()])) as Record<ArtId, StackElements>;
+	const stacks = new Map<ArtId, StackElements>();
 	const pose = (): PoseElements => ({ el: null!, body: null!, wheels: [], wheelSharp: [], wheelBlur: [] });
 	const poses = { R: pose(), L: pose() };
 	const turnCars = { rl: [] as HTMLElement[], lr: [] as HTMLElement[] };
 	const turnShadows = { rl: [] as HTMLElement[], lr: [] as HTMLElement[] };
 	/** The U-turn frames (96 images) only work with JS, so they mount with the deferred images. */
 	let turnFrames = $state(false);
-	const skies = {} as Record<StopId, HTMLElement>;
 	const scenes = new Map<number, SceneEntry[]>();
 	let controller: StageController | undefined;
 
@@ -46,7 +53,13 @@
 	const PHONE_VIEW = '(max-width: 767px) and (max-aspect-ratio: 4/7)';
 	const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 	const phoneFirstView = (slice: number) =>
-		slice >= Math.floor(ART.carColumn - 0.68) && slice <= Math.floor(ART.carColumn + 0.68);
+		slice >= Math.floor(FRAME.carColumn - 0.68) && slice <= Math.floor(FRAME.carColumn + 0.68);
+	/**
+	 * Images that wait for the load event do so only in the first view. Once they have been let
+	 * through (loadDeferred), anything mounted later, such as the next stop's art, loads at once.
+	 * Not reactive on purpose: it is read when an image is created.
+	 */
+	const loading = { deferred: true };
 
 	/**
 	 * Tier 0 poster first (CLAUDE.md section 5). The server renders only what the parked frame needs
@@ -61,12 +74,12 @@
 	 * 400 ms, by which time the layers had replaced it). Mounting before that would mean the page never
 	 * showed the poster, nor counted it as its largest paint. See posterShown.
 	 */
-	const POSTER = ART.poster;
-	const ROAD = ART.layers.findIndex((layer) => layer.id === 'road');
-	const LAYERS = ART.layers.map((layer, i) => ({ layer, i }));
-	/** Layers behind the road sign, and in front of it (the car goes between). */
-	const BACK = LAYERS.filter(({ i }) => i <= ROAD);
-	const FRONT = LAYERS.filter(({ i }) => i > ROAD);
+	const POSTER = ARTS[initialArt].poster;
+	/** An art set's layers behind the road sign, or in front of it (the car goes between). */
+	function layersOf(art: StopArt, side: 'back' | 'front') {
+		const road = art.layers.findIndex((layer) => layer.id === 'road');
+		return art.layers.map((layer, i) => ({ layer, i })).filter(({ i }) => (side === 'back' ? i <= road : i > road));
+	}
 	let layered = $state(false);
 	let posterGone = $state(false);
 	let mounting: Promise<void> | undefined;
@@ -140,6 +153,7 @@
 			img?.addEventListener('load', () => img.decode().catch(() => {}), { once: true });
 			source.remove();
 		}
+		loading.deferred = false;
 		turnFrames = true;
 	}
 
@@ -165,17 +179,47 @@
 		};
 	}
 
+	/** A stack mounted after the first view starts invisible; the controller fades it in. */
+	const stackOpacity = () => (controller ? 0 : 1);
+
+	/**
+	 * Registers an art set's elements with the controller once they are all bound, and tells it when
+	 * every image in the set has loaded and decoded, so the set never fades in half-drawn.
+	 */
+	function attachStack(id: ArtId) {
+		return () => {
+			let live = true;
+			tick().then(async () => {
+				if (!live) return;
+				const els = stackEls[id];
+				stacks.set(id, els);
+				controller?.stackMounted();
+				const images = [els.back, els.front].flatMap((el) => [...el.querySelectorAll('img')]);
+				await Promise.all(images.map((img) => settled(img).then(() => img.decode().catch(() => {}))));
+				if (live) controller?.stackReady(id);
+			});
+			return () => {
+				live = false;
+				stacks.delete(id);
+				stackEls[id] = emptyStack();
+				controller?.stackGone(id);
+			};
+		};
+	}
+
 	function startController() {
 		const variants = stageState.variants;
 		if (!root || !car || !variants) return;
 		controller = new StageController(
-			{ root, car, poses, turnCars, turnShadows, rows, blurRows, skies },
+			{ root, car, poses, turnCars, turnShadows },
 			scenes,
+			stacks,
 			initialStop,
 			variants,
 			stageState.motion,
 			{
 				placements: (next) => (placements = next),
+				arts: (next) => (mounted = next),
 				driveEnd: (stats) => stageState.drives.push(stats)
 			}
 		);
@@ -190,6 +234,9 @@
 			get state() {
 				const { s, v, facing, turning, turn, dolly, targetStop, placements } = active.drive;
 				return { s, v, facing, turning, turn, dolly, targetStop, placements: placements.map((p) => ({ ...p })) };
+			},
+			get art() {
+				return active.art;
 			},
 			get drives() {
 				return $state.snapshot(stageState.drives);
@@ -238,7 +285,9 @@
 -->
 {#snippet image(src: Densities, size: [number, number], defer: 'phone' | 'always' | null = null)}
 	<picture>
-		{#if defer === 'phone'}
+		{#if !loading.deferred}
+			<!-- Mounted after the first view: nothing waits. -->
+		{:else if defer === 'phone'}
 			<source media={PHONE_VIEW} srcset={BLANK} data-deferred />
 		{:else if defer === 'always'}
 			<source srcset={BLANK} data-deferred />
@@ -288,9 +337,9 @@
 {/snippet}
 
 <!-- One layer: its tile twice (so a row shifted by up to one tile still covers the frame), and its blurred copy. -->
-{#snippet layerRows(layer: (typeof ART.layers)[number], i: number)}
+{#snippet layerRows(id: ArtId, layer: ArtLayer, i: number)}
 	<div class="layer" style:top={pct(layer.top)} style:height={pct(layer.height)} style:--top={layer.top}>
-		<div class="row" bind:this={rows[i]} style:--slices={layer.slices.length * 2}>
+		<div class="row" bind:this={stackEls[id].rows[i]} style:--slices={layer.slices.length * 2}>
 			{#each [0, 1] as copy (copy)}
 				{#each layer.slices as slice, j (j)}
 					{@render image(slice, layer.size, phoneFirstView(j) ? null : 'phone')}
@@ -299,7 +348,7 @@
 		</div>
 		{#if layer.blur}
 			<!-- Motion-blurred copy, faded in with speed by the controller. -->
-			<div class="row blur" bind:this={blurRows[i]} style:--slices={layer.blur.length * 2}>
+			<div class="row blur" bind:this={stackEls[id].blurRows[i]} style:--slices={layer.blur.length * 2}>
 				{#each [0, 1] as copy (copy)}
 					{#each layer.blur as slice, j (j)}
 						{@render image(slice, layer.size, 'always')}
@@ -315,32 +364,30 @@
 	bind:this={root}
 	data-stage
 	aria-hidden="true"
-	style:--car-col={ART.carColumn}
-	style:--horizon={pct(ART.horizon)}
-	style:--hz={ART.horizon}
+	style:--car-col={FRAME.carColumn}
+	style:--horizon={pct(FRAME.horizon)}
+	style:--hz={FRAME.horizon}
 >
-	{#each STOPS as stop (stop)}
-		<div
-			class="sky"
-			bind:this={skies[stop]}
-			style:background={SKY[stop]}
-			style:opacity={stop === initialStop ? 1 : 0}
-		></div>
+	<!-- Behind the car, one group per art set: its sky and its layers, opaque as a whole. -->
+	{#each mounted as id (id)}
+		<div class="stack" bind:this={stackEls[id].back} style:opacity={stackOpacity()}>
+			<div class="sky" style:background={SKY[id]}></div>
+			{#if id === initialArt}
+				{@render poster('back')}
+			{/if}
+			{#if layered}
+				{#each layersOf(ARTS[id], 'back') as { layer, i } (layer.id)}
+					{@render layerRows(id, layer, i)}
+				{/each}
+			{/if}
+		</div>
 	{/each}
-
-	{@render poster('back')}
-
-	{#if layered}
-		{#each BACK as { layer, i } (layer.id)}
-			{@render layerRows(layer, i)}
-		{/each}
-	{/if}
 
 	{#each placements as placement (placement.id)}
 		<div
 			class="scene"
 			style:--hw={SIGN.halfWidth}
-			style:--post={signPost(placement.s)}
+			style:--post={signPost(placement.s, ARTS[STOP_ART[placement.stop]])}
 			{@attach attachScene(placement.id, SIGN.factor)}
 		>
 			<RoadSign stop={placement.stop} {locale} />
@@ -354,9 +401,9 @@
 			<!-- Each pose: the body pitches and bounces on its springs while the shadow stays on the
 			     road and the wheels roll. The far-lane pose (L) only shows after a U-turn. -->
 			{#each POSES as id (id)}
-				{@const p = ART.car.poses[id]}
+				{@const p = CAR.poses[id]}
 				{@const defer = id === 'R' ? null : 'always'}
-				{@const wheel = p.wheel.size[0] / ART.frameHeight}
+				{@const wheel = p.wheel.size[0] / FRAME.frameHeight}
 				{@const pivot = (p.wheel.centres[0].x + p.wheel.centres[1].x) / 2}
 				<div
 					class="placed"
@@ -400,7 +447,7 @@
 			     each car frame above the one before it. Mounted with the deferred images. -->
 			{#if turnFrames}
 				{#each TURNS as seq (seq)}
-					{#each ART.car.turn[seq] as frame, k (k)}
+					{#each CAR.turn[seq] as frame, k (k)}
 						<div
 							class="placed frame"
 							bind:this={turnShadows[seq][k]}
@@ -415,7 +462,7 @@
 					{/each}
 				{/each}
 				{#each TURNS as seq (seq)}
-					{#each ART.car.turn[seq] as frame, k (k)}
+					{#each CAR.turn[seq] as frame, k (k)}
 						<div
 							class="placed frame"
 							bind:this={turnCars[seq][k]}
@@ -432,12 +479,21 @@
 			{/if}
 		</div>
 
-		{#each FRONT as { layer, i } (layer.id)}
-			{@render layerRows(layer, i)}
-		{/each}
 	{/if}
 
-	{@render poster('front')}
+	<!-- In front of the car, one group per art set. -->
+	{#each mounted as id (id)}
+		<div class="stack" bind:this={stackEls[id].front} style:opacity={stackOpacity()} {@attach attachStack(id)}>
+			{#if layered}
+				{#each layersOf(ARTS[id], 'front') as { layer, i } (layer.id)}
+					{@render layerRows(id, layer, i)}
+				{/each}
+			{/if}
+			{#if id === initialArt}
+				{@render poster('front')}
+			{/if}
+		</div>
+	{/each}
 	<div class="fade"></div>
 </div>
 
@@ -457,10 +513,15 @@
 		}
 	}
 
+	.stack,
 	.sky,
 	.fade {
 		position: absolute;
 		inset: 0;
+	}
+
+	.stack {
+		pointer-events: none;
 	}
 
 	/* Placed like the rows: the crop's car column under the anchor. */
@@ -587,7 +648,7 @@
 		background: linear-gradient(transparent, var(--color-paper));
 	}
 
-	:global([data-motion='off']) .sky,
+	:global([data-motion='off']) .stack,
 	:global([data-motion='off']) .scene {
 		transition: opacity 180ms ease-out;
 	}

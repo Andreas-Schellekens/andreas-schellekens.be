@@ -2,6 +2,7 @@
 import type { StopId } from '#lib/stops.ts';
 import type { Placement } from '#lib/stage/drive.ts';
 import type { DriveStats } from '#lib/stage/perf.ts';
+import type { ArtId } from '#lib/stage/scene.ts';
 import type { Variants } from '#lib/stage/variants.ts';
 
 declare global {
@@ -22,6 +23,8 @@ declare global {
 				targetStop: StopId;
 				placements: Placement[];
 			};
+			/** The art set the picture moves toward, and each set's share of the picture now. */
+			readonly art: { shown: ArtId; weights: Record<ArtId, number> };
 			readonly drives: DriveStats[];
 			variants: Variants;
 		};

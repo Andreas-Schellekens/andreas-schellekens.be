@@ -1,10 +1,13 @@
 // Turn a stop's graded layers into stage images: seamless tiles, sliced, two densities,
 // AVIF and WebP, plus a typed manifest the stage reads.
-// Usage: node art/scripts/export_stage.mjs [stop]   (run composite.mjs first)
+// Usage: node art/scripts/export_stage.mjs [stop] [--car=<stop>]   (run composite.mjs first)
 //
 // In:  art/renders/<stop>/graded_<layer>.png, the raw car passes (layer_car|shadow|wheel[_L].png,
 //      layer_turn[shadow]_<rl|lr>_<k>.png, graded here with grade.mjs) and frame.json
 // Out: static/stage/<stop>/*.avif|webp (content-hashed names) and src/lib/stage/art/<stop>.ts
+//
+// --car=<stop>: this stop has no car passes of its own. Its poster borrows the parked car from that
+// stop's renders, and no car sprites are written: the stage drives one car through every stop.
 //
 // Tiling: the frame is TILE + overlap frame heights wide. Each layer is first levelled (see level())
 // so its two ends match in overall brightness. The tile keeps columns [0, TILE)
@@ -23,11 +26,15 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { grade } from './grade.mjs';
 
-const stop = process.argv[2] ?? 'home';
+const [stop = 'home', ...flags] = process.argv.slice(2);
+const carStop = flags.find((flag) => flag.startsWith('--car='))?.slice(6) ?? stop;
 const renders = new URL(`../renders/${stop}/`, import.meta.url);
+const carRenders = new URL(`../renders/${carStop}/`, import.meta.url);
 const outDir = new URL(`../../static/stage/${stop}/`, import.meta.url);
 const manifestFile = new URL(`../../src/lib/stage/art/${stop}.ts`, import.meta.url);
 const frame = JSON.parse(readFileSync(new URL('frame.json', renders), 'utf8'));
+const carFrame = JSON.parse(readFileSync(new URL('frame.json', carRenders), 'utf8'));
+if (carFrame.width !== frame.width || carFrame.height !== frame.height) throw new Error(`the car passes of ${carStop} have another frame size`);
 
 const TILE = 4; // frame heights per tile
 const FEATHER = 0.006; // of the frame height, each side of the cut
@@ -55,8 +62,8 @@ const SPOKE_PERIOD = Math.PI / 3; // the rim has six spokes, so a 60 degree spin
 // subtracting it, a faint rectangle would travel with the car.
 const SHADOW_BASE = 10;
 
-async function raw(file) {
-	const { data, info } = await sharp(fileURLToPath(new URL(file, renders)))
+async function raw(file, dir = renders) {
+	const { data, info } = await sharp(fileURLToPath(new URL(file, dir)))
 		.ensureAlpha()
 		.raw()
 		.toBuffer({ resolveWithObject: true });
@@ -358,7 +365,7 @@ mkdirSync(new URL('.', manifestFile), { recursive: true });
 // Sizes come from the graded images themselves; frame.json only supplies the horizon.
 const first = await raw(`graded_${LAYERS[0]}.png`);
 const H = first.height;
-const manifest = { frameHeight: H, tile: TILE, carColumn: first.width / 2 / H, horizon: frame.horizonFromTop, poles: [], layers: [], car: null };
+const manifest = { id: stop, frameHeight: H, tile: TILE, carColumn: first.width / 2 / H, horizon: frame.horizonFromTop, poles: [], layers: [] };
 
 const tiles = [];
 const levelled = {};
@@ -428,7 +435,7 @@ const carColumnPx = manifest.carColumn * H;
 
 /** A car pass, graded. Shadow passes lose the catcher's baseline alpha. */
 async function carPass(file, shadow = false) {
-	const img = await raw(file);
+	const img = await raw(file, carRenders);
 	grade(img.data);
 	if (shadow) {
 		for (let i = 3; i < img.data.length; i += 4) {
@@ -462,20 +469,25 @@ function box(imgs, x0 = 0, x1 = H * 99, threshold = 24) {
 /** Placement of a box in the stage: left relative to the car column, all in frame heights. */
 const place = ([l, t, r, b]) => ({ left: (l - carColumnPx) / H, top: t / H, width: (r - l) / H, height: (b - t) / H, size: [r - l, b - t] });
 
-/** One pose: body and shadow share one box, so they line up; the wheels roll on their own. */
-async function pose(id) {
+/** The passes of one pose and where they sit: body and shadow share one box, so they line up. */
+async function poseParts(id) {
 	const suffix = id === 'R' ? '' : `_${id}`;
-	const name = (part) => (id === 'R' ? part : `${part}-${id}`);
 	const car = await carPass(`layer_car${suffix}.png`);
 	const shadow = await carPass(`layer_shadow${suffix}.png`, true);
-	const { front, rear } = frame.poses[id];
+	const { front, rear } = carFrame.poses[id];
 	const centre = (front.x + rear.x) / 2;
 	const bounds = box([car, shadow], centre - 0.45 * H, centre + 0.45 * H);
-	const [l, t, r, b] = bounds;
-
 	// Wheel: the front near wheel, centred exactly; the rear wheel reuses it at its own centre.
-	const wheelImg = await carPass(`layer_wheel${suffix}.png`);
+	const wheel = await carPass(`layer_wheel${suffix}.png`);
 	const S = even(2 * Math.ceil(front.r + 0.006 * H));
+	return { car, shadow, wheel, bounds, front, rear, S };
+}
+
+/** One pose as stage sprites; the wheels roll on their own. */
+async function pose(id) {
+	const name = (part) => (id === 'R' ? part : `${part}-${id}`);
+	const { car, shadow, wheel, bounds, front, rear, S } = await poseParts(id);
+	const [l, t, r, b] = bounds;
 	return {
 		...place(bounds),
 		image: await densities(name('car'), car, l, t, r - l, b - t, HIDPI_SCALE.car),
@@ -484,8 +496,8 @@ async function pose(id) {
 			radius: front.r / H,
 			size: [S, S],
 			centres: [rear, front].map((w) => ({ x: (w.x - carColumnPx) / H, y: w.y / H })),
-			image: await densities(name('wheel'), wheelCrop(wheelImg, front.x, front.y, S), 0, 0, S, S, HIDPI_SCALE.wheel),
-			blur: await densities(name('wheel-blur'), wheelCrop(wheelImg, front.x, front.y, S, SPOKE_PERIOD), 0, 0, S, S, null)
+			image: await densities(name('wheel'), wheelCrop(wheel, front.x, front.y, S), 0, 0, S, S, HIDPI_SCALE.wheel),
+			blur: await densities(name('wheel-blur'), wheelCrop(wheel, front.x, front.y, S, SPOKE_PERIOD), 0, 0, S, S, null)
 		}
 	};
 }
@@ -493,7 +505,7 @@ async function pose(id) {
 /** A U-turn: every frame cropped to its own car and its own shadow. */
 async function turn(sequence) {
 	const frames = [];
-	for (let k = 0; k < frame.turnFrames; k++) {
+	for (let k = 0; k < carFrame.turnFrames; k++) {
 		const n = String(k).padStart(2, '0');
 		const car = await carPass(`layer_turn_${sequence}_${n}.png`);
 		const shadow = await carPass(`layer_turnshadow_${sequence}_${n}.png`, true);
@@ -510,7 +522,7 @@ async function turn(sequence) {
 	return frames;
 }
 
-manifest.car = { poses: { R: await pose('R'), L: await pose('L') }, turn: { rl: await turn('rl'), lr: await turn('lr') } };
+const carManifest = carStop === stop ? { poses: { R: await pose('R'), L: await pose('L') }, turn: { rl: await turn('rl'), lr: await turn('lr') } } : null;
 
 /**
  * Tier 0 poster (CLAUDE.md section 5): the parked frame as two images, the first paint for
@@ -558,14 +570,11 @@ async function poster() {
 
 	// The parked car as the stage shows it: shadow, body, then the front wheel's sprite at both centres.
 	const front = canvas();
-	const R = manifest.car.poses.R;
-	const bounds = [R.left * H + carColumnPx, R.top * H, (R.left + R.width) * H + carColumnPx, (R.top + R.height) * H].map(Math.round);
-	over(front, region(await carPass('layer_shadow.png', true), bounds), bounds[0], bounds[1]);
-	over(front, region(await carPass('layer_car.png'), bounds), bounds[0], bounds[1]);
-	const S = R.wheel.size[0];
-	const { front: wheel } = frame.poses.R;
-	const sprite = wheelCrop(await carPass('layer_wheel.png'), wheel.x, wheel.y, S);
-	for (const c of R.wheel.centres) over(front, sprite, Math.round(c.x * H + carColumnPx - S / 2), Math.round(c.y * H - S / 2));
+	const R = await poseParts('R');
+	over(front, region(R.shadow, R.bounds), R.bounds[0], R.bounds[1]);
+	over(front, region(R.car, R.bounds), R.bounds[0], R.bounds[1]);
+	const sprite = wheelCrop(R.wheel, R.front.x, R.front.y, R.S);
+	for (const axle of [R.rear, R.front]) over(front, sprite, Math.round(axle.x - R.S / 2), Math.round(axle.y - R.S / 2));
 	for (const id of ['grass', 'front']) over(front, tiles[LAYERS.indexOf(id)], 0, 0);
 
 	const result = {};
@@ -593,7 +602,8 @@ manifest.poster = await poster();
 const banner = `// Generated by art/scripts/export_stage.mjs from the ${stop} renders. Do not edit by hand.\n`;
 writeFileSync(
 	manifestFile,
-	`${banner}import type { StopArt } from './types';\n\nexport const art: StopArt = ${JSON.stringify(manifest, null, '\t')};\n`
+	`${banner}import type { ${carManifest ? 'CarArt, ' : ''}StopArt } from './types';\n\nexport const art: StopArt = ${JSON.stringify(manifest, null, '\t')};\n` +
+		(carManifest ? `\nexport const car: CarArt = ${JSON.stringify(carManifest, null, '\t')};\n` : '')
 );
 const kb = (n) => `${(n / 1024).toFixed(0)} KB`;
 const total = (test) => kb(written.filter((w) => w.file.endsWith('.avif') && test(w.file)).reduce((n, w) => n + w.bytes, 0));

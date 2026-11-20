@@ -184,8 +184,7 @@ describe('motion off', () => {
 		expect(drive.s).toBe(0);
 		expect(drive.v).toBe(0);
 		expect(drive.targetStop).toBe('contact');
-		expect(drive.stopWeights().home).toBe(0);
-		expect(drive.stopWeights().contact).toBe(1);
+		expect(drive.nearStop).toBe('contact');
 	});
 });
 

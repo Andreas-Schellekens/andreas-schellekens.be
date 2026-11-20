@@ -61,6 +61,8 @@ export interface TurnFrame {
 
 /** A stop's rendered art, as written by art/scripts/export_stage.mjs. Lengths are in frame heights. */
 export interface StopArt {
+	/** The stop these renders were made for; also the folder under /stage/. */
+	id: string;
 	frameHeight: number;
 	/** Tile width, in frame heights. Equals the number of slices per layer. */
 	tile: number;
@@ -71,14 +73,16 @@ export interface StopArt {
 	/** Centres of the telephone poles, in frame heights from the tile's left edge. Stop scenery dodges them. */
 	poles: number[];
 	layers: ArtLayer[];
-	car: {
-		/** R: near lane, heading right. L: far lane, heading left (right-hand traffic). */
-		poses: Record<'R' | 'L', CarPose>;
-		/** U-turns between the poses, in time order: rl from R to L (shows its back), lr from L to R. */
-		turn: Record<'rl' | 'lr', TurnFrame[]>;
-	};
 	/** Tier 0 poster: the parked frame in two images, behind and in front of the stop's sign. */
 	poster: Poster;
+}
+
+/** The car's sprites. One car drives through every stop. */
+export interface CarArt {
+	/** R: near lane, heading right. L: far lane, heading left (right-hand traffic). */
+	poses: Record<'R' | 'L', CarPose>;
+	/** U-turns between the poses, in time order: rl from R to L (shows its back), lr from L to R. */
+	turn: Record<'rl' | 'lr', TurnFrame[]>;
 }
 
 /** One poster image at 1x: its files and pixel size. */

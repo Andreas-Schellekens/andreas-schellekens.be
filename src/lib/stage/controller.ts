@@ -1,9 +1,9 @@
-import { STOPS, type StopId } from '#lib/stops.ts';
+import type { StopId } from '#lib/stops.ts';
 import { Drive, PRESETS, type Placement, type View } from './drive';
 import { createLoop } from './loop';
 import { FrameRecorder, type DriveStats } from './perf';
 import { RouteProgress, emitRoute } from './route';
-import { ART, DOLLY, FACTOR, SCENE_LAYERS, STOP_GRID, dollyScale } from './scene';
+import { ARTS, ART_IDS, CAR, DOLLY, FACTOR, FRAME, SCENE_LAYERS, STOP_ART, STOP_GRID, dollyScale, type ArtId } from './scene';
 import type { Variants } from './variants';
 
 export const POSES = ['R', 'L'] as const;
@@ -11,7 +11,7 @@ export type PoseId = (typeof POSES)[number];
 export const TURNS = ['rl', 'lr'] as const;
 export type TurnId = (typeof TURNS)[number];
 
-/** One pose of the car (ART.car.poses). */
+/** One pose of the car (CAR.poses). */
 export interface PoseElements {
 	/** Shown or hidden as a whole. */
 	el: HTMLElement;
@@ -28,14 +28,22 @@ export interface StageElements {
 	/** Carries the car's lead. */
 	car: HTMLElement;
 	poses: Record<PoseId, PoseElements>;
-	/** U-turn frames per sequence, same order as ART.car.turn: the car, and its shadow. */
+	/** U-turn frames per sequence, same order as CAR.turn: the car, and its shadow. */
 	turnCars: Record<TurnId, HTMLElement[]>;
 	turnShadows: Record<TurnId, HTMLElement[]>;
-	/** One row of tile slices per entry in ART.layers, same order. */
+}
+
+/**
+ * One art set in the DOM: everything behind the car (sky included, so the group is opaque) and
+ * everything in front of it. Each group fades as a whole.
+ */
+export interface StackElements {
+	back: HTMLElement;
+	front: HTMLElement;
+	/** One row of tile slices per entry in the art's layers, same order. */
 	rows: HTMLElement[];
 	/** Motion-blurred row per layer that has one (sparse, same index as rows). */
 	blurRows: HTMLElement[];
-	skies: Record<StopId, HTMLElement>;
 }
 
 /** A stop's scenery element in one layer. */
@@ -47,11 +55,18 @@ export interface SceneEntry {
 export interface StageCallbacks {
 	/** Called when the set of placed stops changes (rare, never per frame). */
 	placements(placements: Placement[]): void;
+	/** Called when the art sets that must be in the DOM change (rare, never per frame). */
+	arts(ids: ArtId[]): void;
 	/** Called when a drive comes to rest, with its frame statistics. */
 	driveEnd(stats: DriveStats): void;
 }
 
-const SKY_SMOOTHING = 0.25;
+/**
+ * One stop's art fades into the next in this many seconds, linearly, once the car is nearer the
+ * next stop: by then it is at speed and the near layers are motion-blurred, so two landscapes are
+ * never both sharp on screen. The far layers (ridge, hills) hardly move and simply dissolve.
+ */
+const ART_FADE = 0.6;
 const FADE_MS = 180;
 const VIEW_MARGIN = 0.05;
 const TWO_PI = Math.PI * 2;
@@ -73,7 +88,7 @@ const CROSSFADE: ReadonlySet<string> = new Set(['front', 'poles']);
  * the eye loses track of them (the wagon-wheel effect), so the spin-blurred sprite takes over
  * between 6 and 25 degrees per frame.
  */
-const WHEEL_RADIUS = ART.car.poses.R.wheel.radius;
+const WHEEL_RADIUS = CAR.poses.R.wheel.radius;
 const WHEEL_BLUR = { from: 6 * DEG * 60 * WHEEL_RADIUS, full: 25 * DEG * 60 * WHEEL_RADIUS };
 /** Body bounce on the springs while driving: amplitude in H at speed, two road frequencies in Hz. */
 const BOUNCE = { amplitude: 0.0015, speed: 3, hz: [9.3, 13.1] };
@@ -93,10 +108,20 @@ export class StageController {
 
 	private els: StageElements;
 	private scenes: Map<number, SceneEntry[]>;
+	private stacks: Map<ArtId, StackElements>;
 	private callbacks: StageCallbacks;
 	private loop = createLoop((dt, now) => this.tick(dt, now));
 	private recorder = new FrameRecorder();
-	private sky: Record<StopId, number>;
+	/** Share of each art set in the picture, 0 to 1. They add up to 1 except briefly after a retarget. */
+	private weights: Record<ArtId, number>;
+	/** The art set the weights move toward. */
+	private shown: ArtId;
+	/** Art sets whose images have loaded and decoded. A set is never faded in before that. */
+	private ready = new Set<ArtId>();
+	/** Art sets kept in the DOM a moment longer, for the CSS fade when motion is off. */
+	private leaving = new Set<ArtId>();
+	private leaveTimer: ReturnType<typeof setTimeout> | undefined;
+	private mounted = '';
 	private height = 1;
 	private width = 1;
 	private anchor = 0;
@@ -118,6 +143,7 @@ export class StageController {
 	constructor(
 		els: StageElements,
 		scenes: Map<number, SceneEntry[]>,
+		stacks: Map<ArtId, StackElements>,
 		stop: StopId,
 		variants: Variants,
 		motion: boolean,
@@ -125,11 +151,15 @@ export class StageController {
 	) {
 		this.els = els;
 		this.scenes = scenes;
+		this.stacks = stacks;
 		this.callbacks = callbacks;
 		this.motion = motion;
 		this.drive = new Drive(stop, PRESETS[variants.preset], variants.mode, SCENE_LAYERS, STOP_GRID);
 		this.dollyMax = DOLLY[variants.depth];
-		this.sky = this.drive.stopWeights();
+		this.shown = STOP_ART[stop];
+		this.ready.add(this.shown);
+		this.weights = Object.fromEntries(ART_IDS.map((id) => [id, id === this.shown ? 1 : 0])) as Record<ArtId, number>;
+		this.mounted = this.shown;
 		this.route = new RouteProgress(stop);
 		emitRoute(this.route.index);
 
@@ -186,9 +216,37 @@ export class StageController {
 		}
 	}
 
+	/** An art set's elements are in the DOM (and in `stacks`): place them before they show. */
+	stackMounted(): void {
+		if (!this.loop.running) this.render();
+	}
+
+	/** An art set's images have loaded and decoded: it may fade in. */
+	stackReady(id: ArtId): void {
+		if (this.ready.has(id)) return;
+		this.ready.add(id);
+		if (this.loop.running) return;
+		if (this.motion && this.visible) {
+			this.loop.start();
+		} else {
+			this.showNow();
+			this.render();
+		}
+	}
+
+	stackGone(id: ArtId): void {
+		this.ready.delete(id);
+	}
+
+	/** The art in the picture, for tests and the HUD. */
+	get art(): { shown: ArtId; weights: Record<ArtId, number> } {
+		return { shown: this.shown, weights: { ...this.weights } };
+	}
+
 	destroy(): void {
 		this.loop.stop();
 		clearTimeout(this.fadeTimer);
+		clearTimeout(this.leaveTimer);
 		this.resizeObserver.disconnect();
 		this.intersectionObserver.disconnect();
 		document.removeEventListener('visibilitychange', this.onVisibility);
@@ -219,6 +277,59 @@ export class StageController {
 
 	private publish(): void {
 		this.callbacks.placements([...this.drive.placements]);
+		this.publishArts();
+	}
+
+	/** In the DOM: the art in the picture, the target stop's (it loads while the car drives), and any fading out. */
+	private publishArts(): void {
+		const target = STOP_ART[this.drive.targetStop];
+		const ids = ART_IDS.filter((id) => this.weights[id] > 0 || id === target || this.leaving.has(id));
+		const key = ids.join();
+		if (key === this.mounted) return;
+		this.mounted = key;
+		this.callbacks.arts(ids);
+	}
+
+	/**
+	 * Moves the weights toward the art of the stop the car is in. If that art has not loaded yet,
+	 * the picture stays as it is: the car drives on through the landscape it left, which repeats,
+	 * and the new one fades in when it is there. Returns true while a fade runs.
+	 */
+	private blend(dt: number): boolean {
+		const want = STOP_ART[this.drive.nearStop];
+		if (this.ready.has(want)) this.shown = want;
+		const step = dt / ART_FADE;
+		let fading = false;
+		for (const id of ART_IDS) {
+			const target = id === this.shown ? 1 : 0;
+			const weight = this.weights[id];
+			if (weight === target) continue;
+			this.weights[id] = weight + Math.min(step, Math.max(-step, target - weight));
+			fading = true;
+		}
+		if (fading) this.publishArts();
+		return fading;
+	}
+
+	/**
+	 * Shows the target stop's art at once, if it has loaded. With motion off, CSS fades the group
+	 * opacities, so the art that leaves stays in the DOM until that fade is over.
+	 */
+	private showNow(): void {
+		const want = STOP_ART[this.drive.targetStop];
+		if (this.ready.has(want)) {
+			this.shown = want;
+			for (const id of ART_IDS) {
+				if (id !== want && this.weights[id] > 0) this.leaving.add(id);
+				this.weights[id] = id === want ? 1 : 0;
+			}
+			clearTimeout(this.leaveTimer);
+			this.leaveTimer = setTimeout(() => {
+				this.leaving.clear();
+				this.publishArts();
+			}, FADE_MS + 20);
+		}
+		this.publishArts();
 	}
 
 	/** Ends any motion at once: hidden tab, stage scrolled away, or motion switched off. */
@@ -230,14 +341,14 @@ export class StageController {
 		this.route.update(this.drive.s);
 		emitRoute(this.route.index);
 		this.publish();
-		this.sky = this.drive.stopWeights();
+		this.showNow();
 		this.render();
 	}
 
 	/** Motion off: the new stop fades in where the car stands, the old one fades out, under 200 ms. */
 	private fadeSwap(): void {
 		this.publish();
-		this.sky = this.drive.stopWeights();
+		this.showNow();
 		this.render();
 		for (const p of this.drive.placements) {
 			if (p.id === this.drive.targetId) continue;
@@ -258,20 +369,12 @@ export class StageController {
 		this.route.update(this.drive.s);
 		emitRoute(this.route.index);
 
-		const weights = this.drive.stopWeights();
-		const blend = 1 - Math.exp(-dt / SKY_SMOOTHING);
-		let skyDone = true;
-		for (const stop of STOPS) {
-			const next = this.sky[stop] + (weights[stop] - this.sky[stop]) * blend;
-			const close = Math.abs(weights[stop] - next) < 0.004;
-			this.sky[stop] = close ? weights[stop] : next;
-			skyDone &&= close;
-		}
+		const fading = this.blend(dt);
 
 		this.render();
 		this.recorder.frame(now, performance.now() - workStart);
 
-		const done = this.drive.settled && skyDone;
+		const done = this.drive.settled && !fading;
 		if (done) {
 			const stats = this.recorder.finish();
 			if (stats) this.callbacks.driveEnd(stats);
@@ -362,21 +465,36 @@ export class StageController {
 
 		// CSS places each row with the tile's car column under the anchor (camera 0). The row holds
 		// two tiles, so wrapping its left edge into [-tile, 0) keeps the frame covered up to one tile wide.
-		const tile = ART.tile * height;
-		const base = this.anchor - ART.carColumn * height;
+		const tile = FRAME.tile * height;
+		const base = this.anchor - FRAME.carColumn * height;
 		const speed = Math.abs(drive.v);
-		ART.layers.forEach((layer, i) => {
-			const x = base - camera * FACTOR[layer.id] * height;
-			const left = (((x % tile) + tile) % tile) - tile;
-			const transform = this.layerTransform(left - base, FACTOR[layer.id]);
-			els.rows[i].style.transform = transform;
-			const blurred = els.blurRows[i];
-			if (!blurred) return;
-			const amount = smooth(speed * FACTOR[layer.id], LAYER_BLUR);
-			blurred.style.transform = transform;
-			this.setOpacity(blurred, amount);
-			if (CROSSFADE.has(layer.id)) this.setOpacity(els.rows[i], 1 - amount);
-		});
+		// Groups in stacking order. Behind the car each group is opaque, so "over" blends them
+		// exactly: a group's opacity is its weight over the sum of the weights up to it (the lowest
+		// one in the picture gets 1). The groups in front are see-through and each take their weight.
+		const total = ART_IDS.reduce((sum, id) => sum + this.weights[id], 0);
+		let below = 0;
+		for (const id of ART_IDS) {
+			const weight = this.weights[id] / total;
+			below += weight;
+			const stack = this.stacks.get(id);
+			if (!stack) continue;
+			this.setOpacity(stack.back, below > 0 ? weight / below : 0);
+			this.setOpacity(stack.front, weight);
+			ARTS[id].layers.forEach((layer, i) => {
+				const row = stack.rows[i];
+				if (!row) return;
+				const x = base - camera * FACTOR[layer.id] * height;
+				const left = (((x % tile) + tile) % tile) - tile;
+				const transform = this.layerTransform(left - base, FACTOR[layer.id]);
+				row.style.transform = transform;
+				const blurred = stack.blurRows[i];
+				if (!blurred) return;
+				const amount = smooth(speed * FACTOR[layer.id], LAYER_BLUR);
+				blurred.style.transform = transform;
+				this.setOpacity(blurred, amount);
+				if (CROSSFADE.has(layer.id)) this.setOpacity(row, 1 - amount);
+			});
+		}
 
 		for (const placement of drive.placements) {
 			for (const entry of this.scenes.get(placement.id) ?? []) {
@@ -400,7 +518,7 @@ export class StageController {
 			// Rolling without slip on the road image under the wheel, which moves by s whichever lane
 			// the car is in: angle is distance over the pose's own on-screen radius. Driving left, s
 			// falls and the wheels turn anticlockwise, as they should.
-			const angle = (drive.s / ART.car.poses[pose].wheel.radius) % TWO_PI;
+			const angle = (drive.s / CAR.poses[pose].wheel.radius) % TWO_PI;
 			const blur = smooth(speed, WHEEL_BLUR);
 			wheels.forEach((wheel, k) => {
 				wheel.style.transform = `rotate(${angle.toFixed(4)}rad)`;
@@ -408,7 +526,5 @@ export class StageController {
 				this.setOpacity(wheelBlur[k], blur);
 			});
 		}
-
-		for (const stop of STOPS) els.skies[stop].style.opacity = this.sky[stop].toFixed(3);
 	}
 }

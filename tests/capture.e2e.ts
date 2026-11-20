@@ -43,8 +43,54 @@ for (const viewport of VIEWPORTS) {
 			await click(page, '/nl/projecten');
 			await page.waitForTimeout(450);
 			await page.screenshot({ path: `${OUT}/${viewport.name}-2-mid-drive.png` });
+			// Halfway through the fade from Home's art to Projecten's.
+			await page.waitForFunction(() => window.__stage!.art.weights.projects >= 0.4);
+			await page.screenshot({ path: `${OUT}/${viewport.name}-2b-art-fade.png` });
 			await untilParked(page);
 			await page.screenshot({ path: `${OUT}/${viewport.name}-3-projecten.png` });
+		});
+
+		test('decoded image memory: parked, during a drive to other art, arrived', async ({ page }) => {
+			// Bitmap memory of every loaded stage image, each file counted once (width x height x 4
+			// bytes, CLAUDE.md section 6). Images still in the DOM are what the browser may keep decoded.
+			await page.addInitScript(() => {
+				(window as unknown as { __decoded: () => { files: number; mb: number } }).__decoded = () => {
+					const seen = new Map<string, number>();
+					for (const img of document.querySelectorAll<HTMLImageElement>('[data-stage] img')) {
+						if (img.complete && img.naturalWidth > 1) seen.set(img.currentSrc, img.naturalWidth * img.naturalHeight * 4);
+					}
+					const bytes = [...seen.values()].reduce((sum, value) => sum + value, 0);
+					return { files: seen.size, mb: Math.round((bytes / 2 ** 20) * 10) / 10 };
+				};
+			});
+			const decoded = () => page.evaluate(() => (window as unknown as { __decoded: () => { files: number; mb: number } }).__decoded());
+			await page.goto('/nl');
+			await hydrated(page);
+			await page.waitForLoadState('load');
+			await page.waitForTimeout(1500); // the deferred images (blur, far-lane pose, turn frames)
+			const parked = await decoded();
+			await click(page, '/nl/projecten');
+			const peak = await page.evaluate(
+				() =>
+					new Promise<{ files: number; mb: number }>((resolve) => {
+						const w = window as unknown as { __decoded: () => { files: number; mb: number } };
+						let worst = w.__decoded();
+						let started = false;
+						const frame = () => {
+							const now = w.__decoded();
+							if (now.mb > worst.mb) worst = now;
+							started ||= window.__stage!.running;
+							if (!started || window.__stage!.running) return requestAnimationFrame(frame);
+							resolve(worst);
+						};
+						requestAnimationFrame(frame);
+					})
+			);
+			await page.waitForTimeout(400);
+			const arrived = await decoded();
+			const report = { viewport: viewport.name, parked, peak, arrived };
+			writeFileSync(`${OUT}/memory-${viewport.name}.json`, JSON.stringify(report, null, 2));
+			console.log(JSON.stringify(report));
 		});
 
 		test('frame times at 4x CPU throttling', async ({ page }) => {

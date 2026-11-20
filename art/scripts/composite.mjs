@@ -1,9 +1,12 @@
 // Grade a stop's layer passes with one shared look and flatten them over the sky for review.
-// Usage: node art/scripts/composite.mjs [stop]   (default stop: home)
+// Usage: node art/scripts/composite.mjs [stop] [--car=<stop>]   (default stop: home)
 //
 // In:  art/renders/<stop>/layer_<name>.png and frame.json, from render_layers.py.
 // Out: graded_<name>.png per layer (haze, then the shared grade; transparent where the
 //      pass is) and composite.png (sky gradient plus all graded layers) for review.
+//
+// --car=<stop>: borrow the car passes of another stop for the review composite (a stop without
+// its own car passes; they are scaled to this stop's frame, so a quick low-resolution render works).
 //
 // The look is defined once in grade.mjs; this applies it in a canvas. The stage's car sprites
 // are graded by export_stage.mjs from the raw passes; here the car (pose R) only joins the review
@@ -12,10 +15,15 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { GRADE, HAZE_K, SKY } from './grade.mjs';
 
-const stop = process.argv[2] ?? 'home';
+const [stop = 'home', ...flags] = process.argv.slice(2);
+const carStop = flags.find((flag) => flag.startsWith('--car='))?.slice(6) ?? stop;
 const dir = new URL(`../renders/${stop}/`, import.meta.url);
-const png = (name) => `data:image/png;base64,${readFileSync(new URL(name, dir)).toString('base64')}`;
+const carDir = new URL(`../renders/${carStop}/`, import.meta.url);
+const CAR_PASSES = ['shadow', 'car', 'wheel'];
+const png = (name) =>
+	`data:image/png;base64,${readFileSync(new URL(`layer_${name}.png`, CAR_PASSES.includes(name) ? carDir : dir)).toString('base64')}`;
 const frame = JSON.parse(readFileSync(new URL('frame.json', dir), 'utf8'));
+const carFrame = JSON.parse(readFileSync(new URL('frame.json', carDir), 'utf8'));
 
 // Representative camera distance per layer (metres), used for haze. Back to front, as stacked
 // in the stage: the car's shadow, body and wheels sit between the road and the verge grass.
@@ -31,7 +39,7 @@ const LAYERS = [
 	['front', 0]
 ];
 
-const layers = Object.fromEntries(LAYERS.map(([n]) => [n, png(`layer_${n}.png`)]));
+const layers = Object.fromEntries(LAYERS.map(([n]) => [n, png(n)]));
 
 const browser = await chromium.launch();
 const page = await browser.newPage();
@@ -53,13 +61,13 @@ const results = await page.evaluate(
 		const graded = {};
 		for (const [n, d] of LAYERS) {
 			const img = await load(layers[n]);
-			W = img.width;
-			H = img.height;
+			W ||= img.width;
+			H ||= img.height;
 			const c = document.createElement('canvas');
 			c.width = W;
 			c.height = H;
 			const ctx = c.getContext('2d');
-			ctx.drawImage(img, 0, 0);
+			ctx.drawImage(img, 0, 0, W, H);
 			ctx.globalCompositeOperation = 'source-atop';
 			ctx.globalAlpha = 1 - Math.exp(-d / HAZE_K);
 			ctx.fillStyle = GRADE.haze;
@@ -95,10 +103,11 @@ const results = await page.evaluate(
 		out.composite = c.toDataURL('image/png');
 		return out;
 	},
-	{ layers, LAYERS, GRADE, SKY, HAZE_K, horizon: frame.horizonFromTop, rearOffset: frame.wheels.rear.x - frame.wheels.front.x }
+	{ layers, LAYERS, GRADE, SKY, HAZE_K, horizon: frame.horizonFromTop, rearOffset: ((carFrame.wheels.rear.x - carFrame.wheels.front.x) * frame.width) / carFrame.width }
 );
 await browser.close();
 for (const [name, url] of Object.entries(results)) {
+	if (carStop !== stop && CAR_PASSES.some((pass) => name === `graded_${pass}`)) continue;
 	writeFileSync(new URL(`${name}.png`, dir), Buffer.from(url.split(',')[1], 'base64'));
 }
 console.log('wrote', Object.keys(results).join(', '), `(${frame.width}x${frame.height})`);
