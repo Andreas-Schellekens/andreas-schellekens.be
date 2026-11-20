@@ -2,6 +2,11 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-20: M3 closed (Andreas: "Sluit m3 af")
+
+- Andreas closed M3 now rather than after his screen reader pass. Carried into M4 and listed in CLAUDE.md section 13: the screen reader pass (`docs/A11Y-CHECK.md`), drive numbers on a real mid-range phone (open since M1), poster-only Tier 0 for reduced motion, the toggle off and save-data, the route strip, the phone tab order.
+- CLAUDE.md gained section 13 (status and where to pick up), to be kept current at the end of every session. The section 9 LCP wording ("the scene never counts toward LCP") contradicts the measured poster and is listed there as a proposal for Andreas, not changed.
+
 ## 2026-11-20: Tier 0 poster as everyone's first paint (Andreas: "Ja, bouw de poster"); the LCP budget is met
 
 - What: the parked frame as two composited images, `back` (ridge to road, poles included) and `front` (the parked car, the verge grass, the front plants), so the road sign stays live HTML between them. Two crops around the car column: phone (0.7 frame heights each side) and desktop (1.75 to the left, 1.4 to the right, 2048 px wide), 1x only, AVIF with WebP fallback. `art/scripts/export_stage.mjs` builds them from the same tiles and car passes as the stage, so the swap does not show (mean pixel difference 3.3 to 4.3 of 255, `PERF.md`).
