@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { localeFromPath, stopFromPath, stopHref } from './stops';
+import { caseFromPath, caseHref, localeFromPath, stopFromPath, stopHref } from './stops';
 
 describe('stop URLs', () => {
 	it('resolve per locale, with each locale its own slugs', () => {
@@ -9,7 +9,27 @@ describe('stop URLs', () => {
 		expect(stopFromPath('/en/contact')).toBe('contact');
 		expect(stopFromPath('/nl/about')).toBeUndefined();
 		expect(stopFromPath('/en/over-mij')).toBeUndefined();
-		expect(stopFromPath('/en/projects/topobinder')).toBeUndefined();
+	});
+
+	it('resolve a case page to the Projecten stop, so the car stays parked', () => {
+		expect(stopFromPath('/en/projects/topobinder')).toBe('projects');
+		expect(stopFromPath('/nl/projecten/topobinder/')).toBe('projects');
+		expect(stopFromPath('/nl/projects/topobinder')).toBeUndefined();
+	});
+
+	it('leave extra segments under other stops, or two of them under Projecten, unresolved', () => {
+		expect(stopFromPath('/nl/over-mij/x')).toBeUndefined();
+		expect(stopFromPath('/en/contact/x')).toBeUndefined();
+		expect(stopFromPath('/nl/projecten/a/b')).toBeUndefined();
+	});
+
+	it('read the case slug from a path and build its href', () => {
+		expect(caseFromPath('/nl/projecten/topobinder')).toBe('topobinder');
+		expect(caseFromPath('/en/projects/topobinder/')).toBe('topobinder');
+		expect(caseFromPath('/en/projects')).toBeUndefined();
+		expect(caseFromPath('/en/about/topobinder')).toBeUndefined();
+		expect(caseHref('nl', 'topobinder')).toBe('/nl/projecten/topobinder');
+		expect(caseHref('en', 'topobinder')).toBe('/en/projects/topobinder');
 	});
 
 	it('build hrefs per locale', () => {

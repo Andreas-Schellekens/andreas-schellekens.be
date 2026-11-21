@@ -1,5 +1,7 @@
 <script lang="ts">
+	import CaseCard from '#lib/components/CaseCard.svelte';
 	import PageMeta from '#lib/components/PageMeta.svelte';
+	import { DICTIONARY } from '#lib/i18n.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -13,6 +15,17 @@
 		{data.content.title}
 	</h1>
 	<p class="mt-4 max-w-[38rem] text-[17px] leading-[1.55] text-muted md:text-[1.3125rem]">{data.content.lead}</p>
+{/if}
+
+{#if data.cases.length > 0}
+	<!-- Featured first, then by order (cases.ts). Each card carries role, tech and result. -->
+	<ul aria-label={DICTIONARY[data.locale].cases.list} class="mt-8 grid gap-5 md:mt-10 md:gap-6 lg:grid-cols-2">
+		{#each data.cases as work (work.slug)}
+			<li class={work.featured ? 'lg:col-span-2' : ''}>
+				<CaseCard locale={data.locale} {work} />
+			</li>
+		{/each}
+	</ul>
 {/if}
 
 <!-- Body from content/<locale>/<stop>.md, compiled at build time from Andreas's own Markdown. -->

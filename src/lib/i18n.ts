@@ -1,3 +1,4 @@
+import type { CASE_STATUSES } from '#lib/content/schema.ts';
 import type { Locale, StopId } from '#lib/stops.ts';
 
 /**
@@ -15,6 +16,26 @@ export interface Dictionary {
 	motion: { label: string; on: string; off: string };
 	/** The link to the same page in the other language: its short label and the language's own name. */
 	switchTo: { short: string; name: string };
+	/** Labels on case cards and case pages. */
+	cases: {
+		/** Accessible name of the list of cases on Projecten. */
+		list: string;
+		role: string;
+		tech: string;
+		result: string;
+		year: string;
+		status: string;
+		statuses: Record<(typeof CASE_STATUSES)[number], string>;
+		problem: string;
+		approach: string;
+		metrics: string;
+		source: string;
+		links: string;
+		media: string;
+		/** Link text on a card, and the back link on a case page. */
+		read: string;
+		back: string;
+	};
 }
 
 export const DICTIONARY: Record<Locale, Dictionary> = {
@@ -24,7 +45,24 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
 		nav: 'Hoofdnavigatie',
 		stops: { home: 'Home', about: 'Over mij', projects: 'Projecten', contact: 'Contact' },
 		motion: { label: 'Beweging', on: 'aan', off: 'uit' },
-		switchTo: { short: 'EN', name: 'English' }
+		switchTo: { short: 'EN', name: 'English' },
+		cases: {
+			list: 'Projecten',
+			role: 'Mijn rol',
+			tech: 'Gebouwd met',
+			result: 'Resultaat',
+			year: 'Jaar',
+			status: 'Status',
+			statuses: { live: 'Live', 'in-progress': 'In ontwikkeling', archived: 'Gearchiveerd' },
+			problem: 'Het probleem',
+			approach: 'Mijn aanpak',
+			metrics: 'In cijfers',
+			source: 'Bron',
+			links: 'Bekijk het zelf',
+			media: 'Beeld',
+			read: 'Lees de case',
+			back: 'Alle projecten'
+		}
 	},
 	en: {
 		lang: 'en',
@@ -32,7 +70,24 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
 		nav: 'Main navigation',
 		stops: { home: 'Home', about: 'About', projects: 'Projects', contact: 'Contact' },
 		motion: { label: 'Motion', on: 'on', off: 'off' },
-		switchTo: { short: 'NL', name: 'Nederlands' }
+		switchTo: { short: 'NL', name: 'Nederlands' },
+		cases: {
+			list: 'Projects',
+			role: 'My role',
+			tech: 'Built with',
+			result: 'Result',
+			year: 'Year',
+			status: 'Status',
+			statuses: { live: 'Live', 'in-progress': 'In development', archived: 'Archived' },
+			problem: 'The problem',
+			approach: 'My approach',
+			metrics: 'In numbers',
+			source: 'Source',
+			links: 'See it yourself',
+			media: 'Images',
+			read: 'Read the case',
+			back: 'All projects'
+		}
 	}
 };
 

@@ -30,3 +30,72 @@ export const HomePage = v.strictObject({
 /** A stop page as the app sees it: the frontmatter plus the body as HTML. */
 export type StopContent = v.InferOutput<typeof StopPage> & { html: string };
 export type HomeContent = v.InferOutput<typeof HomePage> & { html: string };
+
+/**
+ * A case: `content/<locale>/cases/<slug>.md`, one file per language with the same slug (the slug
+ * is the file name and must match the `slug` field). The body, if any, is a free-form story
+ * shown under the approach.
+ *
+ * Never invented: data Andreas has not given stays a `TODO(andreas): ...` placeholder, which is
+ * valid text here and fails `npm run check:launch`. Fields that take a number or a fixed word
+ * also accept such a placeholder, so a case can exist before every fact is known.
+ *
+ * Optionality: everything is required, except that `metrics`, `links` and `media` may be empty
+ * arrays (not every project has a measured number, a public link or a screenshot yet; the
+ * template then leaves that block out). `tech` needs at least one entry: no card without tech.
+ * A metric always needs its source.
+ */
+const placeholder = v.pipe(text, v.startsWith('TODO(andreas)'));
+const orPlaceholder = <const T extends v.GenericSchema<string | number>>(schema: T) => v.union([schema, placeholder]);
+
+export const CASE_STATUSES = ['live', 'in-progress', 'archived'] as const;
+
+export const CaseMetric = v.strictObject({
+	/** What was measured. */
+	label: text,
+	/** The number as it is shown, with its unit. */
+	value: text,
+	/** Where the number comes from (a tool, a date, a page): a figure without a source does not ship. */
+	source: text
+});
+
+export const CaseLink = v.strictObject({
+	label: text,
+	href: v.pipe(text, v.url(), v.startsWith('https://'))
+});
+
+export const CaseMedia = v.strictObject({
+	/** Path under `static/`, for example `/cases/topobinder/overview.avif`. */
+	src: text,
+	alt: text,
+	/** Pixel size of the file, so the page reserves its box and nothing shifts (CLAUDE.md section 9). */
+	width: v.pipe(v.number(), v.integer(), v.minValue(1)),
+	height: v.pipe(v.number(), v.integer(), v.minValue(1)),
+	caption: v.optional(text)
+});
+
+export const CasePage = v.strictObject({
+	title: text,
+	/** Same in every language, equal to the file name. */
+	slug: v.pipe(v.string(), v.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)),
+	year: orPlaceholder(v.pipe(v.number(), v.integer(), v.minValue(2000), v.maxValue(2100))),
+	status: orPlaceholder(v.picklist(CASE_STATUSES)),
+	/** What Andreas did himself. */
+	role: text,
+	/** One sentence: what it is. Doubles as the meta description. */
+	summary: v.pipe(text, v.maxLength(160)),
+	problem: text,
+	approach: text,
+	tech: v.pipe(v.array(text), v.minLength(1)),
+	/** What came out of it, in words. Numbers go in `metrics`. */
+	result: text,
+	metrics: v.array(CaseMetric),
+	links: v.array(CaseLink),
+	media: v.array(CaseMedia),
+	/** Featured cases are listed first on Projecten. */
+	featured: v.boolean(),
+	/** Ascending within featured and within the rest. The same in both languages. */
+	order: v.pipe(v.number(), v.integer())
+});
+
+export type CaseContent = v.InferOutput<typeof CasePage> & { html: string };

@@ -1,4 +1,5 @@
 import { error } from '@sveltejs/kit';
+import { casesFor } from '#lib/content/cases.ts';
 import { stopContent } from '#lib/content/pages.ts';
 import { LOCALES, STOPS, stopFromSlug, stopSlug } from '#lib/stops.ts';
 import type { EntryGenerator, PageLoad } from './$types';
@@ -10,5 +11,7 @@ export const entries: EntryGenerator = () =>
 export const load: PageLoad = ({ params }) => {
 	const stop = stopFromSlug(params.locale, params.stop);
 	if (!stop) error(404, 'Not found');
-	return { locale: params.locale, stop, content: stopContent(params.locale, stop) };
+	// Projecten lists the cases; the other stops have none.
+	const cases = stop === 'projects' ? casesFor(params.locale) : [];
+	return { locale: params.locale, stop, content: stopContent(params.locale, stop), cases };
 };
