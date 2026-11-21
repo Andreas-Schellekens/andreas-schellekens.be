@@ -49,6 +49,9 @@ const placeholder = v.pipe(text, v.startsWith('TODO(andreas)'));
 const orPlaceholder = <const T extends v.GenericSchema<string | number>>(schema: T) => v.union([schema, placeholder]);
 
 export const CASE_STATUSES = ['live', 'in-progress', 'archived'] as const;
+/** What a project was made for. Projecten lists one section per kind (Andreas picked that layout, 2026-11-21). */
+export const PROJECT_KINDS = ['client', 'own', 'school'] as const;
+export type ProjectKind = (typeof PROJECT_KINDS)[number];
 
 export const CaseMetric = v.strictObject({
 	/** What was measured. */
@@ -80,6 +83,7 @@ export const CasePage = v.strictObject({
 	slug: v.pipe(v.string(), v.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)),
 	year: orPlaceholder(v.pipe(v.number(), v.integer(), v.minValue(2000), v.maxValue(2100))),
 	status: orPlaceholder(v.picklist(CASE_STATUSES)),
+	kind: v.picklist(PROJECT_KINDS),
 	/** What Andreas did himself. */
 	role: text,
 	/** One sentence: what it is. Doubles as the meta description. */
@@ -99,3 +103,30 @@ export const CasePage = v.strictObject({
 });
 
 export type CaseContent = v.InferOutput<typeof CasePage> & { html: string };
+
+/**
+ * What Projecten shows of a case. Only these fields are bundled with the pages (the `?card` query
+ * in markdown.ts); the rest of a case loads with its own page, so the list can grow.
+ */
+export const CARD_FIELDS = ['title', 'slug', 'year', 'status', 'kind', 'role', 'summary', 'tech', 'result', 'featured', 'order'] as const;
+export type CaseCardContent = Pick<CaseContent, (typeof CARD_FIELDS)[number]>;
+
+/**
+ * A short project: `content/<locale>/projects/<slug>.md`, frontmatter only. For work that earns a
+ * line on Projecten but not a case page (most school work): what it is, what Andreas did, with
+ * what, and optionally where to see it. One file per language, same slug, like a case.
+ */
+export const ShortProject = v.strictObject({
+	title: text,
+	slug: v.pipe(v.string(), v.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)),
+	year: orPlaceholder(v.pipe(v.number(), v.integer(), v.minValue(2000), v.maxValue(2100))),
+	kind: v.picklist(PROJECT_KINDS),
+	role: text,
+	summary: v.pipe(text, v.maxLength(160)),
+	tech: v.pipe(v.array(text), v.minLength(1)),
+	/** Where to see it, if anywhere. */
+	link: v.optional(v.pipe(text, v.url(), v.startsWith('https://'))),
+	/** Ascending within its kind. The same in both languages. */
+	order: v.pipe(v.number(), v.integer())
+});
+export type ShortContent = v.InferOutput<typeof ShortProject>;

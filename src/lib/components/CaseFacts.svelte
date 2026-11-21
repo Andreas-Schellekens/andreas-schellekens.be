@@ -1,12 +1,12 @@
 <script lang="ts">
-	import type { CaseContent } from '#lib/content/schema.ts';
+	import type { CaseCardContent } from '#lib/content/schema.ts';
 	import type { Dictionary } from '#lib/i18n.ts';
 
 	/**
 	 * The facts every case answers in the same order, on the card and above the fold of the case
 	 * page: what Andreas did (role), with what (tech) and what came out of it (result).
 	 */
-	let { work, words, results = true }: { work: CaseContent; words: Dictionary['cases']; results?: boolean } = $props();
+	let { work, words, results = true }: { work: Pick<CaseCardContent, 'role' | 'tech' | 'result'>; words: Dictionary['cases']; results?: boolean } = $props();
 </script>
 
 <dl class="grid gap-x-8 gap-y-4 text-[15px] leading-[1.5] md:text-base">

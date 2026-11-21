@@ -3,6 +3,7 @@ title: Topobinder
 slug: topobinder
 year: "TODO(andreas): jaar of jaren van het project"
 status: "TODO(andreas): status (live, in ontwikkeling of gearchiveerd)"
+kind: own
 role: "TODO(andreas): wat ik zelf deed, in één zin"
 summary: "TODO(andreas): één zin: wat is Topobinder en voor wie?"
 problem: "TODO(andreas): welk probleem Topobinder oplost, en voor wie."

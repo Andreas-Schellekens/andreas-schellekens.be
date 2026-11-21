@@ -228,7 +228,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
   - Accessibility, Best Practices and SEO: 100.
   - Initial JS is 59.3 KB gzip. First-view images are 77 KB on phones and 205 KB on desktop.
 - Every stop has its own art, derived from Home's scene (`stop_scene.py`): Over mij late morning, Projecten afternoon, Contact dusk (look c: Den graded darker, a glow in Gloed on the ridge as a CSS sky), each with its grade (`grade.mjs` `LOOKS`) and sky and three stops have a landmark in place of the road sign: a house, workshop and office with a silhouette at Over mij, the Topobinder station at Projecten and a lit phone box at Contact. One car drives through every stop in the light of the stop: the morning car, and at Contact the dusk car with its lamps on (`CARS`, `ART_CAR` in `scene.ts`). A drive between two art sets crossfades them at speed; see `DECISIONS.md` (2026-11-20, M4 step 1).
-- Initial JS is now 65.8 KB gzip (budget 70) with the case model and four art manifests; the U-turn frames are a module of their own (`art/home.turn.ts`), imported with the deferred images. Lighthouse after M4 step 1 (2026-11-21): Performance 96 to 98, LCP 2.43 s, the other categories 100; the local LCP margin is still about 0.07 s.
+- Initial JS is now 69.1 KB gzip (budget 70, so nearly full: give Projecten its own route node before adding code) with the project list, the drive button and four art manifests; the U-turn frames are a module of their own (`art/home.turn.ts`), imported with the deferred images. Lighthouse after M4 step 1 (2026-11-21): Performance 96 to 98, LCP 2.43 s, the other categories 100; the local LCP margin is still about 0.07 s.
 - All code is on branch `m1-motion-spike`. `main` holds only the first commit, and there is no remote. Merging and adding a remote are Andreas's call; ask first.
 - The Blender scenes (`art/home/*.blend` and `art/projects/projects.blend`, about 380 MB each) and the source assets in `art/assets/` are gitignored. They exist only on this laptop, with no backup. `ASSETS.md` records where every source came from.
 
@@ -253,7 +253,9 @@ Do them in order. Do not start the next one before the exit criteria are met and
   - `landmark.py`: builds the landmark of Over mij (house, workshop, office) or Contact (phone box) after `stop_scene.py` and renders `layer_landmark.png`.
   - `stop_scene.py`: derives a stop's scene from `home.blend`, headless (`STOP=about|projects|contact`, `SAVE=1` writes `art/<stop>/<stop>.blend`): the sun, the fog, which landmarks are gone, the car's lights. For Projecten, then `render_layers.py` with `LAYER_ONLY=ridge,hills,trees,road,grass,front` (about 15 minutes), `composite.mjs projects --car=home`, `export_stage.mjs projects --car=home`.
 - **Content**:
-  - Pages live in `content/{nl,en}/{home,about,projects,contact}.md`, cases in `content/{nl,en}/cases/<slug>.md` (loaded by `src/lib/content/cases.ts`, shown by the route `[projects=projects]/[slug]` and listed on Projecten).
+  - Pages live in `content/{nl,en}/{home,about,projects,contact}.md`, cases in `content/{nl,en}/cases/<slug>.md` (each with a page, route `[projects=projects]/[slug]`) and short projects in `content/{nl,en}/projects/<slug>.md` (a row on Projecten only). `src/lib/content/cases.ts` loads them; `ProjectIndex.svelte` lists them per kind (client, own, school). Only the card fields of a case are in the page bundle; the rest loads with the case page.
+  - The `kind` field and the short project type extend section 8 and wait for Andreas's yes (`DECISIONS.md`, 2026-11-21).
+  - Every stop has one button that drives on to the next stop (`DriveOn.svelte`).
   - A Vite plugin (`src/lib/content/markdown.ts`) checks them against `src/lib/content/schema.ts`. A missing field fails the build.
   - Placeholders are written as `TODO(andreas): ...`. `npm run check:launch` lists them and fails while any remain.
 - **i18n**:
@@ -268,7 +270,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
 ### Commands and measuring
 - **Checks**:
   - `npm run check` (types).
-  - `npx vitest --run` (68 unit tests).
+  - `npx vitest --run` (72 unit tests).
   - `npm run test:e2e` (45 smoke tests). It builds and serves on port 4174, so nothing else may hold that port; set `E2E_PORT` to use another.
 - **Preview on a phone**:
   - `npm run build`, then `npm run preview:lan`, then open `http://<laptop IP>:4173/nl` on the phone.

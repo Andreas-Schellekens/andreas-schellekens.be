@@ -2,7 +2,20 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
-## 2026-11-21: One button that drives on, and three variants for a long project list (for Andreas to pick)
+## 2026-11-21: Projecten as one section per kind, built on the content model (Andreas: "c, per soort")
+
+- **Layout c is built** (`ProjectIndex.svelte`): featured cases as large cards with role, tech and result; then one section per kind, every other project a row (year, title and one sentence, role and tech; an arrow when it leads somewhere). The sections are an index: a sticky column beside the list from 1024 px, a row of links above it on a phone. With fewer than two sections there is no index (today: only Topobinder, featured).
+- **Content model, extended. Section 8 of CLAUDE.md is settled, so this waits for Andreas's yes:**
+  - every case has a `kind`: `client`, `own` or `school` (Topobinder: `own`, an assumption);
+  - a **short project** is a new, lighter file, `content/<locale>/projects/<slug>.md`, frontmatter only: title, slug, year, kind, role, summary, tech, optional `link`, order. For work that earns a line but not a case page. Role stays required, so no row lacks what Andreas did (section 1: no cards without role and tech). There are none yet: none are invented.
+  - A featured case shows only in the featured section, not again under its kind.
+- **The list can grow.** Only what Projecten shows of a case is bundled with the pages (`?card` in `markdown.ts`, `CARD_FIELDS`); the rest of a case is a chunk of its own, loaded with its page. SvelteKit fetches it when the link is hovered or touched (`data-sveltekit-preload-data="hover"`), so a click on a case can now wait for that chunk on a slow connection, where before it could not. That is the price of a list of twenty: whole cases bundled with every page did not fit the budget. A click on Projecten itself still waits for nothing.
+- **Initial JS is 69.1 KB gzip of 70**: the list and the drive button are code on every stop page (one route node serves all four stops). A further project costs about 0.1 to 0.2 KB. Next step when room is needed: give Projecten its own route node.
+- `/nl/projecten?list=sample` fills the real component with fifteen sample projects (`src/lib/spike/sampleProjects.ts`, imported on demand), to judge the page at length until real projects exist; the three-variant spike is removed.
+- Seen at 360, 390, 1440 and 1920 with real and sample data, no horizontal overflow (`captures/list/final_*`). 72 unit tests (four new, on the card fields and short projects), 45 smoke tests.
+- Not verified: a case page on a throttled connection (the wait for its chunk), the index with a screen reader, short projects with real files.
+
+## 2026-11-21: One button that drives on, and three variants for a long project list (Andreas picked c, entry above)
 
 - **Drive on** (Andreas: the jump "Rij naar projecten" goes; start driving to the next stop, with a button that is always there). `DriveOn.svelte`: on Home the hero's primary button is "Start met rijden" and leads to Over mij; every other stop has "Rij naar <next stop>" beside its title (under the lead on a phone); at Contact it is a quiet outlined link back to the start, because there the page's own action comes first. The words are in the dictionary (`drive`), Home's label in its content file. Home's secondary "Contact" link stays for now. Case pages have no such button (they keep "Alle projecten").
 - **Projecten will be a long list** (school work on top of client and own work). Spike on sample data, `/nl/projecten?list=a|b|c` (`src/lib/spike/ProjectsSpike.svelte`, imported on demand; the switch is read on the client because the pages are prerendered):

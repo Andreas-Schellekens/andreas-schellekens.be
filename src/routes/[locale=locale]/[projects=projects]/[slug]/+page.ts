@@ -7,10 +7,10 @@ import type { EntryGenerator, PageLoad } from './$types';
 export const entries: EntryGenerator = () =>
 	LOCALES.flatMap((locale) => caseSlugs().map((slug) => ({ locale, projects: stopSlug(locale, 'projects'), slug })));
 
-export const load: PageLoad = ({ params }) => {
+export const load: PageLoad = async ({ params }) => {
 	// The matcher accepts either language's Projecten segment; only the locale's own one is a real URL.
 	if (stopFromSlug(params.locale, params.projects) !== 'projects') error(404, 'Not found');
-	const content = caseContent(params.locale, params.slug);
+	const content = await caseContent(params.locale, params.slug);
 	if (!content) error(404, 'Not found');
 	return { locale: params.locale, content };
 };

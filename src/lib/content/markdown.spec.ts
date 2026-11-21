@@ -50,6 +50,7 @@ title: Voorbeeld
 slug: voorbeeld
 year: 2025
 status: live
+kind: own
 role: Ontwerp en bouw.
 summary: Een voorbeeld in een zin.
 problem: Het probleem.
@@ -114,5 +115,52 @@ describe('case files', () => {
 
 	it('fail on a misspelt field', () => {
 		expect(() => compileContent(CASE.replace('role:', 'rol:'), CASE_FILE)).toThrow(/rol/);
+	});
+});
+
+describe('what Projecten lists', () => {
+	it('of a case is only the card fields: no story, numbers or media in the page bundle', () => {
+		const card = compileContent(CASE, CASE_FILE, true);
+		expect(Object.keys(card).sort()).toEqual(['featured', 'kind', 'order', 'result', 'role', 'slug', 'status', 'summary', 'tech', 'title', 'year']);
+	});
+
+	it('needs a kind on every case', () => {
+		expect(() => compileContent(CASE.replace('kind: own\n', ''), CASE_FILE)).toThrow(/kind/);
+		expect(() => compileContent(CASE.replace('kind: own', 'kind: hobby'), CASE_FILE)).toThrow(/kind/);
+	});
+
+	const SHORT = `---
+title: Kort project
+slug: kort-project
+year: 2025
+kind: school
+role: Backend en databank.
+summary: Een kort project in een zin.
+tech: [Node.js]
+link: "https://voorbeeld.be"
+order: 3
+---
+`;
+	const SHORT_FILE = '/repo/content/nl/projects/kort-project.md';
+
+	it('of a short project is its frontmatter, with or without a link', () => {
+		expect(compileContent(SHORT, SHORT_FILE)).toEqual({
+			title: 'Kort project',
+			slug: 'kort-project',
+			year: 2025,
+			kind: 'school',
+			role: 'Backend en databank.',
+			summary: 'Een kort project in een zin.',
+			tech: ['Node.js'],
+			link: 'https://voorbeeld.be',
+			order: 3
+		});
+		expect(compileContent(SHORT.replace('link: "https://voorbeeld.be"\n', ''), SHORT_FILE)).not.toHaveProperty('link');
+	});
+
+	it('fails for a short project without a role, with a case field, or under another file name', () => {
+		expect(() => compileContent(SHORT.replace('role: Backend en databank.\n', ''), SHORT_FILE)).toThrow(/role/);
+		expect(() => compileContent(SHORT.replace('order: 3', 'order: 3\nproblem: Iets.'), SHORT_FILE)).toThrow(/problem/);
+		expect(() => compileContent(SHORT, '/repo/content/nl/projects/ander.md')).toThrow(/must equal the file name/);
 	});
 });

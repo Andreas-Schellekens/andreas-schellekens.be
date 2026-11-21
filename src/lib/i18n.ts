@@ -1,4 +1,4 @@
-import type { CASE_STATUSES } from '#lib/content/schema.ts';
+import type { CASE_STATUSES, ProjectKind } from '#lib/content/schema.ts';
 import type { Locale, StopId } from '#lib/stops.ts';
 
 /**
@@ -20,8 +20,10 @@ export interface Dictionary {
 	switchTo: { short: string; name: string };
 	/** Labels on case cards and case pages. */
 	cases: {
-		/** Accessible name of the list of cases on Projecten. */
-		list: string;
+		/** Accessible name of the index of sections on Projecten, the heading of the featured cases, and the sections per kind. */
+		index: string;
+		featured: string;
+		kinds: Record<ProjectKind, string>;
 		role: string;
 		tech: string;
 		result: string;
@@ -50,7 +52,9 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
 		drive: { to: (stop) => `Rij naar ${stop}`, restart: 'Terug naar het begin' },
 		switchTo: { short: 'EN', name: 'English' },
 		cases: {
-			list: 'Projecten',
+			index: 'Soorten projecten',
+			featured: 'Uitgelicht',
+			kinds: { client: 'Klantenwerk', own: 'Eigen werk', school: 'School' },
 			role: 'Mijn rol',
 			tech: 'Gebouwd met',
 			result: 'Resultaat',
@@ -76,7 +80,9 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
 		drive: { to: (stop) => `Drive to ${stop}`, restart: 'Back to the start' },
 		switchTo: { short: 'NL', name: 'Nederlands' },
 		cases: {
-			list: 'Projects',
+			index: 'Kinds of projects',
+			featured: 'Featured',
+			kinds: { client: 'Client work', own: 'Own work', school: 'School' },
 			role: 'My role',
 			tech: 'Built with',
 			result: 'Result',

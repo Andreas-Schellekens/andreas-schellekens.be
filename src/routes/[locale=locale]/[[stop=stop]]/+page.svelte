@@ -1,21 +1,23 @@
 <script lang="ts">
-	import CaseCard from '#lib/components/CaseCard.svelte';
 	import DriveOn from '#lib/components/DriveOn.svelte';
 	import PageMeta from '#lib/components/PageMeta.svelte';
-	import { DICTIONARY } from '#lib/i18n.ts';
+	import ProjectIndex from '#lib/components/ProjectIndex.svelte';
+	import type { ProjectList } from '#lib/content/cases.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
 	/**
-	 * Spike switch: `/nl/projecten?list=a|b|c` shows a variant of the project list on sample data
-	 * (src/lib/spike/ProjectsSpike.svelte) in place of the cases. Read on the client only: the pages
-	 * are prerendered, and the spike is imported on demand so it is in no page's bundle.
+	 * `/nl/projecten?list=sample` fills the list with sample projects (src/lib/spike/sampleProjects.ts),
+	 * to judge the page at the length it will have, until the real projects are written. Read on the
+	 * client only (the pages are prerendered) and imported on demand, so it is in no page's bundle.
 	 */
-	let list = $state<string | null>(null);
+	let sample = $state<ProjectList | null>(null);
 	$effect(() => {
-		list = data.stop === 'projects' ? new URLSearchParams(location.search).get('list') : null;
+		if (data.stop !== 'projects' || new URLSearchParams(location.search).get('list') !== 'sample') return void (sample = null);
+		import('#lib/spike/sampleProjects.ts').then((module) => (sample = module.SAMPLE));
 	});
+	const projects = $derived(sample ?? data.projects);
 </script>
 
 <PageMeta locale={data.locale} stop={data.stop} content={data.content} />
@@ -35,19 +37,8 @@
 	</div>
 {/if}
 
-{#if list}
-	{#await import('#lib/spike/ProjectsSpike.svelte') then { default: ProjectsSpike }}
-		<ProjectsSpike variant={list} />
-	{/await}
-{:else if data.cases.length > 0}
-	<!-- Featured first, then by order (cases.ts). Each card carries role, tech and result. -->
-	<ul aria-label={DICTIONARY[data.locale].cases.list} class="mt-8 grid gap-5 md:mt-10 md:gap-6 lg:grid-cols-2">
-		{#each data.cases as work (work.slug)}
-			<li class={work.featured ? 'lg:col-span-2' : ''}>
-				<CaseCard locale={data.locale} {work} />
-			</li>
-		{/each}
-	</ul>
+{#if projects}
+	<ProjectIndex locale={data.locale} {projects} />
 {/if}
 
 <!-- Body from content/<locale>/<stop>.md, compiled at build time from Andreas's own Markdown. -->
