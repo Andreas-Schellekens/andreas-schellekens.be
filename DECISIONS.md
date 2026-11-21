@@ -2,6 +2,24 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-21: Light study for the day across the four stops, and three ways to do dusk (waiting for Andreas's pick)
+
+M4 step 2 (art for the other stops), riskiest part first: does a day read across four stops inside one hue, and what is dusk. Nothing is in the site yet; this is look-dev at half size.
+
+- **One script per stop scene.** `stop_projects.py` became `art/scripts/stop_scene.py` with a preset per stop (`STOP=about|projects|contact`): where the sun stands, its colour and strength, the sky fill, the fog, which of Home's landmarks are gone, whether the car's lights are on. The sun rises on the left and sets on the right and stays outside the frame at every stop. Projecten's preset is what it was.
+  - Over mij, late morning: sun 24 degrees up on the left, fog at 60%.
+  - Contact, dusk: sun 5 degrees up on the right, warm and weak (2.6), sky fill 0.22, fog at 80%, headlights and tail lights on (the model's `hl_front` and `hl_goback` materials made emissive; tail lights in the accent).
+- **The parked car was rendered in each new scene**, so the study shows a car lit by its own stop. It makes the case for car sprites per stop: at dusk the lamps carry the picture, and Home's morning car would have none. Cost if adopted: the two poses per stop are cheap; the 96 U-turn frames per stop are not (about 190 KB and a long render each), so the turn frames could stay shared, or only the dusk stop gets its own.
+- **`art/scripts/light_study.mjs`** grades the raw passes per look and writes `art/renders/study/day_desktop.png`, `dusk_desktop.png` and `dusk_phone.png` at the stage's framing, with the fade into the page. `grade()` in `grade.mjs` takes an optional look for this; the default is unchanged.
+- **Finding: the day hardly shows between the first three stops.** With one grade for all, Home, Over mij and Projecten looked alike: the Den grade at 0.4 and the haze flatten what the sun does. The study now grades a little less hard and thins the haze as the sun climbs (0.4, 0.34, 0.28), which helps but stays subtle. Each stop will need its landmark and its own landscape to be told apart; light alone will not do it. Only dusk reads at a glance.
+- **Dusk, three looks** (the open point from M0: "warmth without new hues"):
+  - a, lightness only: the Den ramp, darker and graded harder (0.55). Calm and coherent; evening reads from the darkness and the lamps. No warmth.
+  - b, warmth let through: graded lightly (0.22) so the low sun's own colour survives, and a warmer horizon. The picture turns olive: the hue has plainly left the palette, and the page above it (Mist) no longer matches.
+  - c, the accent carries it: as a, plus a low glow in Gloed on the ridge where the sun went down. The landscape stays Den; the one accent does what it is reserved for (a light source), together with the tail lights.
+- Recommended: c. It keeps the one-hue rule that holds the site together, and still gives the last stop the warmth section 2 promises. a is the fallback if the glow feels like too much. b is shown to answer the hue-drift question honestly: at a drift large enough to read as warm, it is a second hue.
+- The sky always starts at the page colour at the top, at every stop and in every look, so the header keeps sitting on it.
+- Not done: full-size renders, export, the stage (a sky per art set with the glow as a CSS gradient), landmarks for Over mij and Contact, and the decision on car sprites per stop.
+
 ## 2026-11-21: The case model (M4 step 3), built by a subagent in its own worktree
 
 Andreas asked for subagents on work that can run in parallel. Two ran while the station was refined: this one (Sonnet, a well-specified slice that shares no files with the stage) and the review below (Opus, read-only). More would not have helped: renders share one GPU. The branch was read, its screenshots looked at, then merged and re-tested.

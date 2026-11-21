@@ -16,11 +16,14 @@ export const HAZE_K = 1100;
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 
-/** Grades raw RGBA pixels in place (straight alpha). Car sprites sit at distance 0: no haze. */
-export function grade(data, distance = 0) {
-	const dark = hex(GRADE.dark);
-	const light = hex(GRADE.light);
-	const haze = hex(GRADE.haze);
+/**
+ * Grades raw RGBA pixels in place (straight alpha). Car sprites sit at distance 0: no haze.
+ * `look` is the Den look unless a study passes another (light_study.mjs).
+ */
+export function grade(data, distance = 0, look = GRADE) {
+	const dark = hex(look.dark);
+	const light = hex(look.light);
+	const haze = hex(look.haze);
 	const h = 1 - Math.exp(-distance / HAZE_K);
 	const c = [0, 0, 0];
 	for (let i = 0; i < data.length; i += 4) {
@@ -29,7 +32,7 @@ export function grade(data, distance = 0) {
 		const lum = (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
 		for (let k = 0; k < 3; k++) {
 			const target = dark[k] + (light[k] - dark[k]) * lum;
-			data[i + k] = Math.round(c[k] + (target - c[k]) * GRADE.strength);
+			data[i + k] = Math.round(c[k] + (target - c[k]) * look.strength);
 		}
 	}
 	return data;

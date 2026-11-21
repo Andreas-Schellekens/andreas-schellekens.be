@@ -14,7 +14,7 @@ Why a forecourt: the stage draws stop scenery over the road layer, at that layer
 verge is part of it). The road layer tiles and stops at a different phase at every stop, so nothing
 of it may show through or in front of the building. The apron covers the verge under and in front
 of the station, and catches the building's shadow, so the shadow travels with the sprite. For the
-same reason the Projecten scene has no telephone poles (stop_projects.py): one would end up behind
+same reason the Projecten scene has no telephone poles (stop_scene.py): one would end up behind
 a sprite it stands in front of.
 
 Lettering: Syne Bold, the site's display face (OFL, ASSETS.md). Blender cannot pick a weight from a
