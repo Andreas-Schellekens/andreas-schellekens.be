@@ -2,6 +2,17 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-21: One button that drives on, and three variants for a long project list (for Andreas to pick)
+
+- **Drive on** (Andreas: the jump "Rij naar projecten" goes; start driving to the next stop, with a button that is always there). `DriveOn.svelte`: on Home the hero's primary button is "Start met rijden" and leads to Over mij; every other stop has "Rij naar <next stop>" beside its title (under the lead on a phone); at Contact it is a quiet outlined link back to the start, because there the page's own action comes first. The words are in the dictionary (`drive`), Home's label in its content file. Home's secondary "Contact" link stays for now. Case pages have no such button (they keep "Alle projecten").
+- **Projecten will be a long list** (school work on top of client and own work). Spike on sample data, `/nl/projecten?list=a|b|c` (`src/lib/spike/ProjectsSpike.svelte`, imported on demand; the switch is read on the client because the pages are prerendered):
+  - a: featured cases large, then every project as a row in one index (year, title and line, kind and tech).
+  - b: filter chips by kind over a grid of compact cards.
+  - c: one section per kind (client work, own work, school), the sections as a side index on wide screens and as chips on a phone.
+- Recommended: c. It answers the actual worry: seven school projects do not bury four client projects, each kind is found at a glance, and the side index uses a wide screen on purpose. a is the calmest and the shortest on a phone but one undivided list; b is three times as long on a phone (15 cards) and its grid leaves holes beside featured cards.
+- Sheets: `captures/list/sheet_390.png` and `sheet_1440.png`; all three checked at 360, 390, 1440 and 1920 without horizontal overflow.
+- Open with the pick: a lighter content type for short projects next to full cases (section 8 defines only cases), the kinds and their names, and moving cases out of the initial bundle (67.1 KB of 70 with the spike switch in).
+
 ## 2026-11-21: A car per art set: the dusk car at Contact (Andreas: "Ja, bouw in")
 
 - **The car is in the light of its stop.** `CARS` in `scene.ts` holds the morning car and the dusk car (lamps on, rendered in Contact's scene: two poses and 96 U-turn frames); `ART_CAR` says which art set shows which. Both come from the same camera, so their geometry matches and one fades into the other in place.

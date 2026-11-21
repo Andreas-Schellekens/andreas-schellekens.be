@@ -6,6 +6,16 @@
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
+
+	/**
+	 * Spike switch: `/nl/projecten?list=a|b|c` shows a variant of the project list on sample data
+	 * (src/lib/spike/ProjectsSpike.svelte) in place of the cases. Read on the client only: the pages
+	 * are prerendered, and the spike is imported on demand so it is in no page's bundle.
+	 */
+	let list = $state<string | null>(null);
+	$effect(() => {
+		list = data.stop === 'projects' ? new URLSearchParams(location.search).get('list') : null;
+	});
 </script>
 
 <PageMeta locale={data.locale} stop={data.stop} content={data.content} />
@@ -25,7 +35,11 @@
 	</div>
 {/if}
 
-{#if data.cases.length > 0}
+{#if list}
+	{#await import('#lib/spike/ProjectsSpike.svelte') then { default: ProjectsSpike }}
+		<ProjectsSpike variant={list} />
+	{/await}
+{:else if data.cases.length > 0}
 	<!-- Featured first, then by order (cases.ts). Each card carries role, tech and result. -->
 	<ul aria-label={DICTIONARY[data.locale].cases.list} class="mt-8 grid gap-5 md:mt-10 md:gap-6 lg:grid-cols-2">
 		{#each data.cases as work (work.slug)}
