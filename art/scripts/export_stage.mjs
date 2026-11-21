@@ -26,7 +26,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { grade } from './grade.mjs';
+import { grade, lookFor } from './grade.mjs';
 
 const [stop = 'home', ...flags] = process.argv.slice(2);
 const carStop = flags.find((flag) => flag.startsWith('--car='))?.slice(6) ?? stop;
@@ -439,7 +439,7 @@ const carColumnPx = manifest.carColumn * H;
 /** A car pass, graded. Shadow passes lose the catcher's baseline alpha. */
 async function carPass(file, shadow = false) {
 	const img = await raw(file, carRenders);
-	grade(img.data);
+	grade(img.data, 0, lookFor(carStop).grade);
 	if (shadow) {
 		for (let i = 3; i < img.data.length; i += 4) {
 			img.data[i] = Math.max(0, Math.round(((img.data[i] - SHADOW_BASE) * 255) / (255 - SHADOW_BASE)));
@@ -507,7 +507,7 @@ function bounds(img, threshold = 2) {
 let scenery = null;
 if (existsSync(new URL('layer_station.png', renders))) {
 	scenery = await raw('layer_station.png');
-	grade(scenery.data);
+	grade(scenery.data, 0, lookFor(stop).grade);
 	const [l, t, r, b] = bounds(scenery);
 	manifest.scenery = { ...place([l, t, r, b]), image: await densities('station', scenery, l, t, r - l, b - t, HIDPI_SCALE.station) };
 	console.log('scenery', l, t, r, b);

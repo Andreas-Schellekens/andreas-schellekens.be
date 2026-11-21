@@ -8,15 +8,17 @@
 // --car=<stop>: borrow the car passes of another stop for the review composite (a stop without
 // its own car passes; they are scaled to this stop's frame, so a quick low-resolution render works).
 //
-// The look is defined once in grade.mjs; this applies it in a canvas. The stage's car sprites
+// The look is defined once per stop in grade.mjs; this applies it in a canvas (to a borrowed car
+// too, so the review shows that car in this stop's light). The stage's car sprites
 // are graded by export_stage.mjs from the raw passes; here the car (pose R) only joins the review
 // composite.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
-import { GRADE, HAZE_K, SKY } from './grade.mjs';
+import { HAZE_K, lookFor } from './grade.mjs';
 
 const [stop = 'home', ...flags] = process.argv.slice(2);
 const carStop = flags.find((flag) => flag.startsWith('--car='))?.slice(6) ?? stop;
+const { grade: GRADE, sky: SKY } = lookFor(stop);
 const dir = new URL(`../renders/${stop}/`, import.meta.url);
 const carDir = new URL(`../renders/${carStop}/`, import.meta.url);
 const CAR_PASSES = ['shadow', 'car', 'wheel'];

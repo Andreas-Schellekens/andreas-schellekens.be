@@ -33,6 +33,7 @@
 	--color-line: var(--color-den-200);
 	/* Stage sky: from Mist at the top of the frame to this at the horizon (no seam with the page). */
 	--color-horizon: oklch(91.4% 0.014 169.2); /* #DAE6E1 */
+	--color-horizon-dusk: oklch(81.5% 0.025 173.7); /* #B3C8C1, the horizon at the dusk stop */
 
 	/* No monospace stack at all (Andreas): numbers use tabular figures of the text face. */
 	--font-*: initial;

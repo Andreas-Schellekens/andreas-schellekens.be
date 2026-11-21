@@ -2,7 +2,18 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
-## 2026-11-21: Light study for the day across the four stops, and three ways to do dusk (waiting for Andreas's pick)
+## 2026-11-21: Dusk is look c (Andreas: "c, accentgloed"), and Contact has its own art in the stage
+
+- **Decided by Andreas: dusk look c.** The landscape stays Den, darker and graded harder; the set sun glows in Gloed on the ridge.
+- **A look per stop** lives in `art/scripts/grade.mjs` (`LOOKS`, `lookFor(stop)`): the grade and the review sky. `composite.mjs` and `export_stage.mjs` use the stop's look; a borrowed car keeps the look of the stop it comes from, so the poster matches the car the stage drives. Home and Projecten are unchanged (the lighter day grades of the study are not applied yet).
+- **Contact rendered at full size** (`STOP=contact`, layers plus the two parked poses with the lamps on, no turn frames) and exported with `--car=home`. `STOP_ART.contact` is now `contact`; Over mij still borrows Home's art.
+- **The dusk sky is CSS** (`SKY.contact` in `scene.ts`): the gradient from Mist to a new token `--color-horizon-dusk` (#B3C8C1), under a radial gradient in `--color-ember` at 50% that sits on the ridge line 0.92 frame heights right of the car, 1.38 wide and 0.22 high, the numbers of the study. On a phone its centre is off screen and its left half reaches in.
+- **Cost**: initial JS 67.9 KB gzip (was 66.3, budget 70): the third manifest. A fourth (Over mij) will not fit; manifests must load on demand before that. Contact's poster is 64 KB (phone) and 174 KB (desktop), its layers 530 KB at 1x.
+- **Seen in the built site** at 360, 390, 1440 and 1920 (`captures/contact/`): parked, mid-fade from Projecten, arrived, and the U-turn when leaving.
+- **Open, for Andreas: the car.** The stage still drives Home's morning car everywhere. Parked at Contact it passes (a dark car in a dark scene, but no lamps). In the U-turn, which every departure from Contact makes, it is plainly lighter than the scene. Options: the two parked poses for Contact only (cheap, lamps on while parked, the turn stays morning), or poses plus the 96 turn frames for Contact (about 190 KB more and a render of about an hour), or a car per stop. The dusk passes of the parked car are rendered already (`art/renders/study/contact_dusk_car.png`).
+- Not verified: Lighthouse on Contact, frame times and memory with the third art set (the laptop was on battery), the contrast of the header controls where the glow passes behind them, a real phone, and the tile seam of the tree layer (levelled up to the 25% limit: the low sun makes one end of the frame brighter).
+
+## 2026-11-21: Light study for the day across the four stops, and three ways to do dusk (Andreas picked c, entry above)
 
 M4 step 2 (art for the other stops), riskiest part first: does a day read across four stops inside one hue, and what is dusk. Nothing is in the site yet; this is look-dev at half size.
 

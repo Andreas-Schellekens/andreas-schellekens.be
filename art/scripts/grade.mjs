@@ -11,6 +11,20 @@
 /** The Den look (DECISIONS.md, colour system). Sky and horizon are page tokens. */
 export const GRADE = { dark: '#0E1D19', light: '#E2ECE8', haze: '#CCDBD6', strength: 0.4 };
 export const SKY = { top: '#EEF5F3', horizon: '#DAE6E1' };
+/**
+ * The look per stop: its grade and its sky. A stop not listed here has the morning look. Dusk
+ * (Contact) is the Den ramp, darker and graded harder, with the glow of the set sun on the ridge in
+ * Gloed (look c of the light study, DECISIONS.md 2026-11-21); the stage draws that sky in CSS
+ * (scene.ts SKY), this one is for the review composite.
+ */
+export const LOOKS = {
+	home: { grade: GRADE, sky: SKY },
+	contact: {
+		grade: { dark: '#0B1714', light: '#B4C8C1', haze: '#A9BFB8', strength: 0.55 },
+		sky: { top: SKY.top, horizon: '#B3C8C1' }
+	}
+};
+export const lookFor = (stop) => LOOKS[stop] ?? LOOKS.home;
 /** Haze amount at a camera distance d (m): 1 - exp(-d / HAZE_K). */
 export const HAZE_K = 1100;
 

@@ -645,7 +645,7 @@ test.describe('art per stop', () => {
 				})
 		);
 		expect(mixed).toBe(true);
-		expect(await page.evaluate(() => window.__stage!.art)).toEqual({ shown: 'projects', weights: { home: 0, projects: 1 } });
+		expect(await page.evaluate(() => window.__stage!.art)).toEqual({ shown: 'projects', weights: { home: 0, projects: 1, contact: 0 } });
 		await expect(page.locator('[data-stage] .stack')).toHaveCount(2);
 		expect(await layerFolders(page)).toEqual(['projects']);
 	});
@@ -662,7 +662,7 @@ test.describe('art per stop', () => {
 			[...document.querySelectorAll<HTMLImageElement>('[data-stage] .layer img')].every((img) => img.complete && img.naturalWidth > 1)
 		);
 		expect((await layerFolders(page)).sort()).toEqual(['home', 'projects']);
-		expect(await page.evaluate(() => window.__stage!.art)).toEqual({ shown: 'home', weights: { home: 1, projects: 0 } });
+		expect(await page.evaluate(() => window.__stage!.art)).toEqual({ shown: 'home', weights: { home: 1, projects: 0, contact: 0 } });
 		expect((await stageState(page)).frames).toBe(0);
 
 		// The drive then fades to that same set (no new elements) and drops the art it left.

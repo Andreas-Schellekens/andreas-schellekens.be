@@ -227,8 +227,8 @@ Do them in order. Do not start the next one before the exit criteria are met and
   - Performance 98 locally (LCP 2.42 s), and 99 to 100 over HTTP/2 with brotli (LCP 1.8 s).
   - Accessibility, Best Practices and SEO: 100.
   - Initial JS is 59.3 KB gzip. First-view images are 77 KB on phones and 205 KB on desktop.
-- Home and Projecten have their own art (Projecten's is a rough stand-in derived from Home: afternoon light, no church, no poles) and Projecten has its landmark, the Topobinder station. Over mij and Contact still borrow Home's renders and are told apart by the road sign and the page content. A drive between two art sets crossfades them at speed; see `DECISIONS.md` (2026-11-20, M4 step 1).
-- Initial JS is now 66.3 KB gzip (budget 70) with the case model in. Lighthouse after M4 step 1 (2026-11-21): Performance 96 to 98, LCP 2.43 s, the other categories 100; the local LCP margin is still about 0.07 s.
+- Home, Projecten and Contact have their own art (Projecten's is a rough stand-in derived from Home: afternoon light, no church, no poles; Contact is dusk, look c: Den graded darker, a glow in Gloed on the ridge as a CSS sky) and Projecten has its landmark, the Topobinder station. Over mij still borrows Home's renders and is told apart by the road sign and the page content. One morning car drives through every stop. A drive between two art sets crossfades them at speed; see `DECISIONS.md` (2026-11-20, M4 step 1).
+- Initial JS is now 67.9 KB gzip (budget 70) with the case model and Contact's manifest in. A fourth manifest will not fit: load them on demand first. Lighthouse after M4 step 1 (2026-11-21): Performance 96 to 98, LCP 2.43 s, the other categories 100; the local LCP margin is still about 0.07 s.
 - All code is on branch `m1-motion-spike`. `main` holds only the first commit, and there is no remote. Merging and adding a remote are Andreas's call; ask first.
 - The Blender scenes (`art/home/*.blend` and `art/projects/projects.blend`, about 380 MB each) and the source assets in `art/assets/` are gitignored. They exist only on this laptop, with no backup. `ASSETS.md` records where every source came from.
 
@@ -249,6 +249,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
   - `grade.mjs` and `composite.mjs`: look-dev.
   - `export_stage.mjs <stop> [--car=<stop>]`: tiles, slices, pole centres, the poster and the manifest. It writes to `static/stage/<stop>/` and `src/lib/stage/art/<stop>.ts`. `--car=home` is for a stop without its own car passes.
   - `station.py`: builds the Topobinder station in the Projecten scene and renders `layer_station.png`, headless; the export picks it up as the stop's scenery.
+  - `grade.mjs`: the look per stop (`LOOKS`): grade and review sky; the stage's sky per art set is CSS in `scene.ts`.
   - `stop_scene.py`: derives a stop's scene from `home.blend`, headless (`STOP=about|projects|contact`, `SAVE=1` writes `art/<stop>/<stop>.blend`): the sun, the fog, which landmarks are gone, the car's lights. For Projecten, then `render_layers.py` with `LAYER_ONLY=ridge,hills,trees,road,grass,front` (about 15 minutes), `composite.mjs projects --car=home`, `export_stage.mjs projects --car=home`.
 - **Content**:
   - Pages live in `content/{nl,en}/{home,about,projects,contact}.md`, cases in `content/{nl,en}/cases/<slug>.md` (loaded by `src/lib/content/cases.ts`, shown by the route `[projects=projects]/[slug]` and listed on Projecten).
@@ -305,8 +306,9 @@ Do them in order. Do not start the next one before the exit criteria are met and
    - The Topobinder station (Andreas picked the filling station) is in the stage as stop scenery at Projecten, in place of the road sign: `station.py` renders it on its own forecourt, `export_stage.mjs` makes it one sprite, `LANDMARK` in `scene.ts` places it. See `DECISIONS.md` (2026-11-20, refined 2026-11-21: apron flush with the road, concrete, Syne lettering, lit canopy line, stocked kiosk). Still Home's: the morning sky and the morning car, which wait for the day-light work across all stops.
      - Art sets mount after the page change (content first).
 2. **Full art for Projecten, Over mij and Contact**, with the day running from morning to dusk (section 2), and headlights on at the dusk stops. Started 2026-11-21 with a light study at half size (`art/scripts/stop_scene.py` presets per stop, `art/scripts/light_study.mjs`, sheets in `art/renders/study/`; `DECISIONS.md`).
-   - **Waiting for Andreas**: which dusk (a lightness only, b warmth let through, c the accent glow; c recommended), and what stands at Over mij and at Contact.
-   - Then: full-size renders and export for Over mij and Contact, a sky per art set, the landmarks, and the decision whether each stop gets its own car sprites (the dusk car has its lamps on).
+   - Done 2026-11-21: Andreas picked dusk c; Contact is rendered at full size, exported and in the stage with its sky (`DECISIONS.md`). Not measured yet: Lighthouse, frame times and memory with three art sets (do it on mains).
+   - **Waiting for Andreas**: what stands at Over mij and at Contact (proposed: a house with a workshop, a lit letterbox or phone box at a bus stop), and the car: Home's morning car everywhere, parked poses with lamps for Contact, or also Contact's own U-turn frames (every departure from Contact is a U-turn, and the morning car is plainly too light there).
+   - Then: manifests on demand (JS budget), full-size render and export for Over mij, the day grades for Over mij and Projecten, a sky for Projecten, the landmarks.
 3. **The case model: built 2026-11-21** (`DECISIONS.md`). Cases are `content/{nl,en}/cases/<slug>.md`; the routes are `/nl/projecten/<slug>` and `/en/projects/<slug>`; the car stays parked. Topobinder is the first case and is all `TODO(andreas)` except title, tech and link.
    - Open: real content and media for Topobinder (then judge the template again, also at 1920), and the other cases (section 12).
    - Watch the JS budget: 66.3 KB of 70, and each case adds 0.5 to 1 KB because cases are bundled eagerly.
