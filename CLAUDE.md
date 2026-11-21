@@ -218,7 +218,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
 ## 13. Status and where to pick up (updated 2026-11-21)
 
 ### Where things stand
-- Milestones 0 to 3 are closed. **M4 (stops and content) has started: step 1 is built and measured, and waits for Andreas's judgement** (see "Next" below).
+- Milestones 0 to 3 are closed. **M4 (stops and content) is under way: step 1 (two art sets in one drive, the Topobinder station) and step 3 (the case model) are built; step 1 waits for Andreas's judgement of the transition, step 2 (art for the other stops) has not started** (see "Next" below).
   - M0: the plan is in `docs/PLAN.md`.
   - M1 (motion spike): closed 2026-11-17. The drive feel was settled on 2026-11-18 and 2026-11-19: preset b, a calm ride, a rendered U-turn when driving back.
   - M2 (visual spike): closed 2026-11-17. Den palette, presentation C on Home and B on the other stops, the Volvo as composited sprites.
@@ -228,7 +228,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
   - Accessibility, Best Practices and SEO: 100.
   - Initial JS is 59.3 KB gzip. First-view images are 77 KB on phones and 205 KB on desktop.
 - Home and Projecten have their own art (Projecten's is a rough stand-in derived from Home: afternoon light, no church, no poles) and Projecten has its landmark, the Topobinder station. Over mij and Contact still borrow Home's renders and are told apart by the road sign and the page content. A drive between two art sets crossfades them at speed; see `DECISIONS.md` (2026-11-20, M4 step 1).
-- Initial JS is now 62.3 KB gzip (budget 70). Lighthouse after M4 step 1 (2026-11-21): Performance 96 to 98, LCP 2.43 s, the other categories 100; the local LCP margin is still about 0.07 s.
+- Initial JS is now 66.3 KB gzip (budget 70) with the case model in. Lighthouse after M4 step 1 (2026-11-21): Performance 96 to 98, LCP 2.43 s, the other categories 100; the local LCP margin is still about 0.07 s.
 - All code is on branch `m1-motion-spike`. `main` holds only the first commit, and there is no remote. Merging and adding a remote are Andreas's call; ask first.
 - The Blender scenes (`art/home/*.blend` and `art/projects/projects.blend`, about 380 MB each) and the source assets in `art/assets/` are gitignored. They exist only on this laptop, with no backup. `ASSETS.md` records where every source came from.
 
@@ -251,7 +251,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
   - `station.py`: builds the Topobinder station in the Projecten scene and renders `layer_station.png`, headless; the export picks it up as the stop's scenery.
   - `stop_projects.py`: derives the rough Projecten scene from `home.blend`, headless. Then `render_layers.py` with `LAYER_ONLY=ridge,hills,trees,road,grass,front` (about 15 minutes), `composite.mjs projects --car=home`, `export_stage.mjs projects --car=home`.
 - **Content**:
-  - Pages live in `content/{nl,en}/{home,about,projects,contact}.md`.
+  - Pages live in `content/{nl,en}/{home,about,projects,contact}.md`, cases in `content/{nl,en}/cases/<slug>.md` (loaded by `src/lib/content/cases.ts`, shown by the route `[projects=projects]/[slug]` and listed on Projecten).
   - A Vite plugin (`src/lib/content/markdown.ts`) checks them against `src/lib/content/schema.ts`. A missing field fails the build.
   - Placeholders are written as `TODO(andreas): ...`. `npm run check:launch` lists them and fails while any remain.
 - **i18n**:
@@ -266,8 +266,8 @@ Do them in order. Do not start the next one before the exit criteria are met and
 ### Commands and measuring
 - **Checks**:
   - `npm run check` (types).
-  - `npx vitest --run` (39 unit tests).
-  - `npm run test:e2e` (38 smoke tests). It builds and serves on port 4174, so nothing else may hold that port.
+  - `npx vitest --run` (67 unit tests).
+  - `npm run test:e2e` (45 smoke tests). It builds and serves on port 4174, so nothing else may hold that port; set `E2E_PORT` to use another.
 - **Preview on a phone**:
   - `npm run build`, then `npm run preview:lan`, then open `http://<laptop IP>:4173/nl` on the phone.
   - The IP changes per Wi-Fi network; read it from the terminal.
@@ -305,11 +305,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
    - The Topobinder station (Andreas picked the filling station) is in the stage as stop scenery at Projecten, in place of the road sign: `station.py` renders it on its own forecourt, `export_stage.mjs` makes it one sprite, `LANDMARK` in `scene.ts` places it. See `DECISIONS.md` (2026-11-20, refined 2026-11-21: apron flush with the road, concrete, Syne lettering, lit canopy line, stocked kiosk). Still Home's: the morning sky and the morning car, which wait for the day-light work across all stops.
      - Art sets mount after the page change (content first).
 2. **Full art for Projecten, Over mij and Contact**, with the day running from morning to dusk (section 2), and headlights on at the dusk stops.
-3. **The case model.**
-   - The case frontmatter schema (section 8).
-   - The routes `/nl/projecten/<slug>` and `/en/projects/<slug>`. The car stays parked and only the content transitions.
-   - A template that answers the four questions above the fold.
-   - `CreativeWork` JSON-LD and sitemap entries.
-   - Topobinder first, with `TODO(andreas)` wherever facts are missing.
-   - It shares no files with steps 1 and 2, so it can run in parallel.
+3. **The case model: built 2026-11-21** (`DECISIONS.md`). Cases are `content/{nl,en}/cases/<slug>.md`; the routes are `/nl/projecten/<slug>` and `/en/projects/<slug>`; the car stays parked. Topobinder is the first case and is all `TODO(andreas)` except title, tech and link.
+   - Open: real content and media for Topobinder (then judge the template again, also at 1920), and the other cases (section 12).
+   - Watch the JS budget: 66.3 KB of 70, and each case adds 0.5 to 1 KB because cases are bundled eagerly.
 4. **Then**: real copy, carried-over items 3 and 4, and the M4 screen reader pass.

@@ -2,6 +2,21 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-21: The case model (M4 step 3), built by a subagent in its own worktree
+
+Andreas asked for subagents on work that can run in parallel. Two ran while the station was refined: this one (Sonnet, a well-specified slice that shares no files with the stage) and the review below (Opus, read-only). More would not have helped: renders share one GPU. The branch was read, its screenshots looked at, then merged and re-tested.
+
+- **One Markdown file per language**, `content/<locale>/cases/<slug>.md`. The slug equals the file name and is shared across languages, so the language switch maps `/nl/projecten/x` to `/en/projects/x`. The build fails on a bad file, and when a case is missing in one language. Adding a case needs no code.
+- **Fields**: all of section 8 are required. `metrics`, `links` and `media` may be empty arrays (the template then leaves that block out); `tech` needs at least one entry; a metric always needs a `source`; a media item needs `width` and `height` so its box is reserved; a link must be `https://`. `year` and `status` also accept a `TODO(andreas): ...` string, so a case can exist before the facts do. `status` is `live`, `in-progress` or `archived`. The summary is capped at 160 characters because it is also the meta description. `featured` and `order` must match in both languages; the order is featured first, then `order`, then slug.
+- **The car stays parked.** `stopFromPath` resolves a case path to the `projects` stop, and the stage and the nav already go through that function: no drive between Projecten and a case or between cases, and a direct landing shows the car at Projecten. Extra segments under other stops stay unresolved. The Projecten nav item stays current on a case page.
+- **Route**: `[locale=locale]/[projects=projects]/[slug]`, prerendered from the content files. The wrong language's segment (`/nl/projects/x`) and unknown slugs are 404.
+- **Template**: title and summary left, the facts right at desktop width (role, tech, result), stacked on a phone, so the four questions of section 8 are answered above the fold at 390x844. Then metrics (value, label, source), problem and approach side by side at desktop width, the Markdown body, media, and the first link as the one ember button. The cards on Projecten use the same facts block.
+- **SEO**: title, description, canonical, hreflang and Open Graph through `PageMeta`, JSON-LD `CreativeWork` (with `dateCreated` only for a real year, `sameAs` only with links), and the sitemap lists the cases with their alternates.
+- **Cases are bundled eagerly.** A lazy import made the click from Home to Projecten wait for a chunk: 164 ms to the new heading against the 100 ms the smoke test allows (hard UX rule 1). The cost is initial JS: 66.3 KB gzip now (was 62.3, budget 70), and each further case adds 0.5 to 1 KB. So about four more cases fit. Before that: give Projecten its own route node, or keep only the card fields in the list.
+- **Topobinder** is the first case. Only the title, the tech (Rust, Svelte) and the link are filled; everything else is a `TODO(andreas)` placeholder, and `npm run check:launch` lists them. `featured: true` and `order: 1` are a guess from section 2 calling it the big station.
+- `playwright.config.ts` reads the port from `E2E_PORT` (default 4174), so two checkouts can run the smoke tests at once.
+- Not verified: the template with real content and with media, 1920 px, reduced motion and motion off on a case page specifically, a screen reader. On desktop the page has empty space beside a single metric and under short texts; it should be judged again with real content.
+
 ## 2026-11-21: Review of the M4 stage changes by a separate session, and what was done with it
 
 Section 10.6 asks for a review by another session than the one that wrote the code. A read-only subagent (Opus) reviewed `f81698f..51eec43` while the station was being refined. Eleven findings; what happened to each:
