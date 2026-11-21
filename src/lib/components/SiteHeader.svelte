@@ -4,7 +4,8 @@
 	import MotionToggle from './MotionToggle.svelte';
 	import SiteNav from './SiteNav.svelte';
 
-	let { locale, current }: { locale: Locale; current: StopId } = $props();
+	/** `switchHref`: where the language link leads, when it is not the current stop (a case page keeps its case). */
+	let { locale, current, switchHref }: { locale: Locale; current: StopId; switchHref?: string } = $props();
 
 	const other = $derived(otherLocale(locale));
 	const switchTo = $derived(DICTIONARY[locale].switchTo);
@@ -34,7 +35,7 @@
 				A quiet text link, not a pill, so it fits beside the motion toggle on a phone.
 			-->
 			<a
-				href={stopHref(other, current)}
+				href={switchHref ?? stopHref(other, current)}
 				hreflang={DICTIONARY[other].lang}
 				lang={DICTIONARY[other].lang}
 				class="inline-flex h-8 min-w-7 items-center justify-center px-1 text-[13px] font-semibold text-muted no-underline hover:text-ink"

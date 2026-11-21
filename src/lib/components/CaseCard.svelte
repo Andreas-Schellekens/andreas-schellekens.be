@@ -1,0 +1,34 @@
+<script lang="ts">
+	import type { CaseContent } from '#lib/content/schema.ts';
+	import { DICTIONARY } from '#lib/i18n.ts';
+	import { caseHref, type Locale } from '#lib/stops.ts';
+	import CaseFacts from './CaseFacts.svelte';
+
+	let { locale, work }: { locale: Locale; work: CaseContent } = $props();
+
+	const words = $derived(DICTIONARY[locale].cases);
+	const status = $derived(work.status in words.statuses ? words.statuses[work.status as keyof typeof words.statuses] : work.status);
+</script>
+
+<!--
+	A card never lacks its role, tech and result (the schema requires them). The title link
+	stretches over the whole card, so the card is one tap target and one link for a screen reader.
+-->
+<article
+	class="relative flex flex-col gap-5 rounded-2xl border border-line bg-white p-5 transition-colors duration-200 hover:border-muted focus-within:border-muted md:p-8"
+>
+	<div>
+		<p class="text-[13px] font-semibold tracking-[0.09em] text-muted uppercase">{work.year} · {status}</p>
+		<h2 class="mt-2 font-display text-[clamp(1.5rem,2.4vw,2.25rem)] leading-tight font-bold tracking-[-0.01em] text-heading">
+			<a href={caseHref(locale, work.slug)} class="no-underline after:absolute after:inset-0 after:content-['']">{work.title}</a>
+		</h2>
+		<p class="mt-3 max-w-[38rem] text-[17px] leading-[1.55] text-ink">{work.summary}</p>
+	</div>
+	<CaseFacts {work} {words} />
+	<p class="mt-auto inline-flex items-center gap-2 text-base font-semibold text-ink" aria-hidden="true">
+		{words.read}
+		<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+			<path d="M3 8h10M9 4l4 4-4 4" />
+		</svg>
+	</p>
+</article>

@@ -115,7 +115,8 @@ test.describe('English', () => {
 
 test.describe('search and sharing', () => {
 	const SITE = 'https://andreas-schellekens.be';
-	const PAGES = ['/nl', '/nl/over-mij', '/nl/projecten', '/nl/contact', '/en', '/en/about', '/en/projects', '/en/contact'];
+	const CASES = ['/nl/projecten/topobinder', '/en/projects/topobinder'];
+	const PAGES = ['/nl', '/nl/over-mij', '/nl/projecten', '/nl/contact', '/en', '/en/about', '/en/projects', '/en/contact', ...CASES];
 
 	test.describe('without JavaScript', () => {
 		test.use({ javaScriptEnabled: false });
@@ -139,6 +140,10 @@ test.describe('search and sharing', () => {
 				if (path === '/nl' || path === '/en') {
 					const person = JSON.parse((await people.textContent())!);
 					expect(person).toMatchObject({ '@type': 'Person', name: 'Andreas Schellekens', url: SITE + path });
+				} else if (CASES.includes(path)) {
+					const work = JSON.parse((await people.textContent())!);
+					expect(work).toMatchObject({ '@type': 'CreativeWork', name: 'Topobinder', url: SITE + path, keywords: 'Rust, Svelte' });
+					expect(work.author).toMatchObject({ '@type': 'Person', name: 'Andreas Schellekens' });
 				} else {
 					await expect(people).toHaveCount(0);
 				}
@@ -167,6 +172,86 @@ test.describe('search and sharing', () => {
 		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}/nl/over-mij`);
 		await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', `${SITE}/en/about`);
 		await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
+	});
+});
+
+test.describe('cases', () => {
+	const CASE_PAGES = [
+		{ path: '/nl/projecten/topobinder', projects: '/nl/projecten', other: '/en/projects/topobinder', lang: 'nl', nav: 'Hoofdnavigatie', otherLink: 'EN · English' },
+		{ path: '/en/projects/topobinder', projects: '/en/projects', other: '/nl/projecten/topobinder', lang: 'en', nav: 'Main navigation', otherLink: 'NL · Nederlands' }
+	];
+
+	test.describe('without JavaScript', () => {
+		test.use({ javaScriptEnabled: false });
+
+		for (const c of CASE_PAGES) {
+			test(`${c.path} renders its heading, the facts above the rest, and the stage parked at Projecten`, async ({ page }) => {
+				await page.goto(c.path);
+				await expect(page.locator('html')).toHaveAttribute('lang', c.lang);
+				await expect(heading(page)).toHaveText('Topobinder');
+				await expect(page.locator('main h1')).toHaveCount(1);
+				await expect(page.locator('main dl dd li')).toHaveText(['Rust', 'Svelte']);
+				await expect(page.getByRole('navigation', { name: c.nav }).locator('[aria-current="page"]')).toHaveAttribute('href', c.projects);
+				await expect(page.getByRole('link', { name: c.otherLink })).toHaveAttribute('href', c.other);
+				// The station stands at Projecten in place of a road sign.
+				await expect(page.locator('[data-stage] .sign')).toHaveCount(0);
+			});
+
+			test(`${c.projects} lists the case as a card with role, tech and result`, async ({ page }) => {
+				await page.goto(c.projects);
+				const card = page.locator('main article', { hasText: 'Topobinder' });
+				await expect(card.getByRole('link', { name: 'Topobinder' })).toHaveAttribute('href', c.path);
+				await expect(card.locator('li')).toHaveText(['Rust', 'Svelte']);
+				await expect(card.locator('dt')).toHaveCount(3);
+			});
+		}
+	});
+
+	test('from Projecten to a case the car does not drive, and the language switch keeps the case', async ({ page }) => {
+		await page.goto('/nl/projecten');
+		await hydrated(page);
+		await page.evaluate(() => ((document.querySelector('[data-stage]') as HTMLElement).dataset.marker = 'same'));
+
+		await page.getByRole('link', { name: 'Topobinder' }).first().click();
+		await expect(page).toHaveURL('/nl/projecten/topobinder');
+		await expect(heading(page)).toHaveText('Topobinder');
+		await expect(heading(page)).toBeFocused();
+		let state = await stageState(page);
+		expect(state.running).toBe(false);
+		expect(state.targetStop).toBe('projects');
+
+		await page.getByRole('link', { name: 'EN · English' }).click();
+		await expect(page).toHaveURL('/en/projects/topobinder');
+		await expect(heading(page)).toHaveText('Topobinder');
+		await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+		await expect(page.getByRole('link', { name: 'All projects' })).toHaveAttribute('href', '/en/projects');
+		state = await stageState(page);
+		expect(state.running).toBe(false);
+		expect(state.targetStop).toBe('projects');
+
+		await page.getByRole('link', { name: 'All projects' }).click();
+		await expect(page).toHaveURL('/en/projects');
+		state = await stageState(page);
+		expect(state.running).toBe(false);
+		expect(state.targetStop).toBe('projects');
+		await expect(page.locator('[data-stage]')).toHaveAttribute('data-marker', 'same');
+	});
+
+	test('landing directly on a case shows the car parked at Projecten, with no animation', async ({ page }) => {
+		await page.goto('/nl/projecten/topobinder');
+		await hydrated(page);
+		await page.waitForTimeout(800);
+		const state = await stageState(page);
+		expect(state.frames).toBe(0);
+		expect(state.running).toBe(false);
+		expect(state.targetStop).toBe('projects');
+		expect(state.s).toBe(state.placements.find((p) => p.stop === 'projects')!.s);
+	});
+
+	test('a case page has no horizontal overflow on a phone', async ({ page }) => {
+		await page.setViewportSize({ width: 360, height: 800 });
+		await page.goto('/nl/projecten/topobinder');
+		expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 	});
 });
 

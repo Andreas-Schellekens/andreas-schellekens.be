@@ -8,11 +8,11 @@
 	import HomeHero from '#lib/components/HomeHero.svelte';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import { stopContent } from '#lib/content/pages.ts';
-	import { DICTIONARY } from '#lib/i18n.ts';
+	import { DICTIONARY, otherLocale } from '#lib/i18n.ts';
 	import PerfHud from '#lib/stage/PerfHud.svelte';
 	import Stage from '#lib/stage/Stage.svelte';
 	import { stageState } from '#lib/stage/state.svelte.ts';
-	import { localeFromPath, stopFromPath } from '#lib/stops.ts';
+	import { caseFromPath, caseHref, localeFromPath, stopFromPath } from '#lib/stops.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -20,6 +20,9 @@
 	const stop = $derived(stopFromPath(page.url.pathname));
 	const locale = $derived(localeFromPath(page.url.pathname) ?? 'nl');
 	const words = $derived(DICTIONARY[locale]);
+	// A case page belongs to Projecten (the car stays parked); its language switch leads to the same case.
+	const caseSlug = $derived(caseFromPath(page.url.pathname));
+	const switchHref = $derived(caseSlug ? caseHref(otherLocale(locale), caseSlug) : undefined);
 
 	// The server sets <html lang> per page (hooks.server.ts); a client-side switch of language updates it here.
 	$effect(() => {
@@ -62,7 +65,7 @@
 	>
 		{words.skipLink}
 	</a>
-	<SiteHeader {locale} current={stop} />
+	<SiteHeader {locale} current={stop} {switchHref} />
 {/if}
 
 <main id="inhoud">
