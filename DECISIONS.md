@@ -2,6 +2,15 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-22: Shared modules go into one chunk (Andreas: "Doe de js bestanden maar")
+
+- **One setting, no new dependency**: `environments.client.build.rolldownOptions.output.codeSplitting.groups` in `vite.config.ts` gets a group `common` with `minShareCount: 3`. Left alone, Rolldown makes a chunk for every set of entries that share a module; with SvelteKit's entries (start, app, one per route node) that gave 21 files for 65 KB, most under 1 KB.
+- **Why three and not two**: what exactly two entries share is a route and its sub-route (Projecten and a case page share the case cards). At two, that code would join the common chunk and every page would load it, undoing the route split.
+- **SvelteKit sets `groups` itself** (its manifest group, `kit/src/exports/vite/build/index.js`), and a user value replaces the list, so that group is repeated in ours. Read from the installed source (kit 3.2.0), not from memory; check it again when kit is upgraded.
+- Considered and not used: `kit.output.bundleStrategy: 'single'` (one file, so every page loads every route's code), a group on the `$initial` tag (the same), and `experimentalInlineCommonChunks` (experimental, copies shared code into each importer and turns on `strictExecutionOrder`, which adds wrappers).
+- Result (`PERF.md`): 10 or 11 script files per page instead of 21 or 22, 2 KB less gzip, and LCP 2.41 to 2.42 s on Home, Projecten and Contact against 2.58 to 2.76 s for the commit before in the same batch. Projecten's LCP question from the entry below is settled by this: the split stays.
+- Still open from that entry: the long frames during drives.
+
 ## 2026-11-21: Projecten has its own route node; measured, and two budgets are over (waiting for Andreas)
 
 - **Route**: `[locale]/[projects=projects]/+page` serves Projecten (SvelteKit tries it before the optional `[[stop=stop]]`, which no longer serves or prerenders it); both use `StopPage.svelte` for the heading, the drive button and the body. The layout preloads the route's code 3 s after load.

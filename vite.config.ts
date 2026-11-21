@@ -17,6 +17,29 @@ export default defineConfig({
 			adapter: adapter()
 		})
 	],
+	// Fewer script files in the first load. Left alone, the bundler makes a chunk for every set of
+	// pages that share a module: 21 files for 65 KB, most of them under 1 KB, and every file is a
+	// request ahead of the first view (PERF.md, 2026-11-21). Modules that three or more entries
+	// share now go into one chunk; what only two share (a route and its sub-route) and what is
+	// imported on demand stays apart, so no page loads another page's code.
+	// The first group is SvelteKit's own (kit/src/exports/vite/build/index.js): setting `groups`
+	// here replaces its list, and it keeps the manifest in a file with a stable name.
+	environments: {
+		client: {
+			build: {
+				rolldownOptions: {
+					output: {
+						codeSplitting: {
+							groups: [
+								{ name: 'sveltekit-manifest', test: '<sveltekit:generated>/app-manifest.js' },
+								{ name: 'common', minShareCount: 3 }
+							]
+						}
+					}
+				}
+			}
+		}
+	},
 	test: {
 		expect: { requireAssertions: true },
 		projects: [

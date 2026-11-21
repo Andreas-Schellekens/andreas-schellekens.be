@@ -2,6 +2,35 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-22: fewer script files in the first load; LCP is back under budget
+
+On mains (BatteryStatus 2). One setting in `vite.config.ts`: modules that three or more entries share go into one chunk (`codeSplitting.groups`, Rolldown 1.2.19 under Vite 8.3.8).
+
+### Initial JS (gzip) and script files per page
+
+| Page | Before | Now |
+|---|---|---|
+| `/nl`, `/nl/over-mij`, `/nl/contact` | 64.7 KB in 21 files | 62.6 KB in 10 files |
+| `/nl/projecten` | 68.7 KB in 22 files | 66.7 KB in 11 files |
+| `/nl/projecten/topobinder` | 67.4 KB in 21 files | 65.4 KB in 10 files |
+
+Checked per page that nothing meant to load later is in the first load: no U-turn frames, no sample projects, no project list outside Projecten, no whole case outside its page, no valibot.
+
+### Lighthouse, before and after in one batch (13.6.0, mobile preset, headless Chromium 1255, `vite preview`, HTTP/1.1, local; three runs each)
+
+| Page | Before (`16eaf68`, built in a worktree) | Now |
+|---|---|---|
+| `/nl` | 2.76, 2.58, 2.58 s (96, 97, 97) | 2.42, 2.42, 2.42 s (98, 98, 98) |
+| `/nl/projecten` | 2.72, 2.72, 2.72 s (96, 96, 96) | 2.42, 2.42, 2.42 s (98, 98, 98) |
+| `/nl/contact` | 2.62, 2.58, 2.58 s (97, 97, 97) | 2.41, 2.41, 2.41 s (98, 98, 98) |
+
+- **LCP is under the 2.5 s budget again on every page measured, Projecten included**, and no run of nine landed in the slower state. The margin is 0.08 s, as thin as before: re-run after any change to the first view.
+- The evening's reading stands: the two states of the simulation were about one round trip apart, and the number of requests ahead of the first view decided which one a run landed in. Halving the script files moved every page into the faster one; the extra files of Projecten's own route no longer cost anything.
+- TBT 0 to 24 ms.
+
+### Not re-measured
+`/nl/over-mij`, the other Lighthouse categories, first view, drive frames (still 5 to 7 over 32 ms per 10 drives at 4x CPU, see below), HTTP/2 with brotli, a real phone.
+
 ## 2026-11-21 (evening): four art sets, two cars, Projecten on its own route. Two budgets are over.
 
 All on mains (BatteryStatus 2 before and after), after a day of rendering; the laptop was charging from 67%.
