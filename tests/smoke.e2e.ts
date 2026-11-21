@@ -9,8 +9,8 @@ const STOPS = [
 	{ path: '/nl/contact', heading: 'Contact', nav: 'Contact', id: 'contact' }
 ];
 
-/** Stops with a landmark in place of a road sign. */
-const LANDMARKS = ['projects', 'contact'];
+/** Stops with a landmark in place of a road sign: every stop but Home. */
+const LANDMARKS = ['about', 'projects', 'contact'];
 
 const heading = (page: Page) => page.locator('main h1');
 const nav = (page: Page) => page.getByRole('navigation', { name: 'Hoofdnavigatie' });
@@ -33,8 +33,8 @@ test.describe('without JavaScript', () => {
 			await expect(nav(page).getByRole('link')).toHaveCount(4);
 			await expect(nav(page).getByRole('link', { name: stop.nav })).toHaveAttribute('aria-current', 'page');
 			await expect(page.locator('[data-stage]')).toBeVisible();
-			// Each stop has its scenery: a place-name sign, or a landmark (the Topobinder station at
-			// Projecten, the phone box at Contact), which is part of the poster.
+			// Each stop has its scenery: a place-name sign at Home, elsewhere a landmark (the buildings at
+			// Over mij, the Topobinder station at Projecten, the phone box at Contact), part of the poster.
 			if (LANDMARKS.includes(stop.id)) await expect(page.locator('[data-stage] .sign')).toHaveCount(0);
 			else await expect(page.locator('[data-stage] .sign', { hasText: stop.nav })).toBeVisible();
 			// Without JS the stage is the Tier 0 poster; the layers, the car sprites and the U-turn frames
@@ -76,7 +76,7 @@ test.describe('English', () => {
 				await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 				await expect(heading(page)).toHaveText(stop.heading);
 				await expect(enNav(page).getByRole('link', { name: stop.nav })).toHaveAttribute('aria-current', 'page');
-				if (['/en/projects', '/en/contact'].includes(stop.path)) await expect(page.locator('[data-stage] .sign')).toHaveCount(0);
+				if (stop.path !== '/en') await expect(page.locator('[data-stage] .sign')).toHaveCount(0);
 				else await expect(page.locator('[data-stage] .sign', { hasText: stop.nav })).toBeVisible();
 				const alternate = (lang: string) => page.locator(`link[rel="alternate"][hreflang="${lang}"]`);
 				await expect(alternate('en')).toHaveAttribute('href', `https://andreas-schellekens.be${stop.path}`);
@@ -104,7 +104,7 @@ test.describe('English', () => {
 		await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 		await expect(enNav(page)).toBeVisible();
 		await expect(page.getByRole('button', { name: 'Motion' })).toBeVisible();
-		await expect(page.locator('[data-stage] .sign')).toHaveText('About');
+		await expect(page.locator('[data-stage] .sign')).toHaveCount(0);
 		await expect(page.locator('[data-stage]')).toHaveAttribute('data-marker', 'same');
 		const state = await stageState(page);
 		expect(state.running).toBe(false);
@@ -259,7 +259,7 @@ test.describe('cases', () => {
 });
 
 test.describe('Tier 0 poster', () => {
-	const LAYER_FILE = /\/stage\/home\/(?!poster-)/;
+	const LAYER_FILE = /\/stage\/\w+\/(?!poster-)/;
 
 	test.describe('without JavaScript', () => {
 		test.use({ javaScriptEnabled: false });
@@ -276,7 +276,7 @@ test.describe('Tier 0 poster', () => {
 				expect(await img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(1);
 			}
 			expect(fetched.filter((url) => LAYER_FILE.test(url))).toEqual([]);
-			await expect(page.locator('[data-stage] .sign')).toHaveText('Over mij');
+			await expect(page.locator('[data-stage] .sign')).toHaveCount(0);
 		});
 	});
 
@@ -316,7 +316,7 @@ test.describe('Tier 0 poster', () => {
 					})
 				)
 		);
-		expect(lcp).toMatch(/\/stage\/home\/poster-(back|front)-phone@1x\.[0-9a-f]+\.avif$/);
+		expect(lcp).toMatch(/\/stage\/about\/poster-(back|front)-phone@1x\.[0-9a-f]+\.avif$/);
 
 		// Same frame: the difference is compression and resampling, no shift (measured: mean 4.3, p99 26 of 255).
 		const a = await sharp(withPoster).raw().toBuffer({ resolveWithObject: true });
@@ -648,7 +648,7 @@ test.describe('art per stop', () => {
 				})
 		);
 		expect(mixed).toBe(true);
-		expect(await page.evaluate(() => window.__stage!.art)).toEqual({ shown: 'projects', weights: { home: 0, projects: 1, contact: 0 } });
+		expect(await page.evaluate(() => window.__stage!.art)).toEqual({ shown: 'projects', weights: { home: 0, about: 0, projects: 1, contact: 0 } });
 		await expect(page.locator('[data-stage] .stack')).toHaveCount(2);
 		expect(await layerFolders(page)).toEqual(['projects']);
 	});
@@ -665,7 +665,7 @@ test.describe('art per stop', () => {
 			[...document.querySelectorAll<HTMLImageElement>('[data-stage] .layer img')].every((img) => img.complete && img.naturalWidth > 1)
 		);
 		expect((await layerFolders(page)).sort()).toEqual(['home', 'projects']);
-		expect(await page.evaluate(() => window.__stage!.art)).toEqual({ shown: 'home', weights: { home: 1, projects: 0, contact: 0 } });
+		expect(await page.evaluate(() => window.__stage!.art)).toEqual({ shown: 'home', weights: { home: 1, about: 0, projects: 0, contact: 0 } });
 		expect((await stageState(page)).frames).toBe(0);
 
 		// The drive then fades to that same set (no new elements) and drops the art it left.
@@ -682,16 +682,6 @@ test.describe('art per stop', () => {
 		await expect(page.locator('[data-stage] .poster')).toHaveCount(0, { timeout: 15_000 });
 		await expect(page.locator('[data-stage] .landmark img')).toBeVisible();
 		await expect(page.locator('[data-stage] .sign')).toHaveCount(0);
-	});
-
-	test('stops that share art drive without a second set', async ({ page }) => {
-		await page.goto('/nl');
-		await hydrated(page);
-		await page.evaluate(() => document.querySelector<HTMLElement>('a[href="/nl/over-mij"]')!.click());
-		await page.waitForFunction(() => window.__stage!.running);
-		await expect(page.locator('[data-stage] .stack')).toHaveCount(2);
-		await page.waitForFunction(() => !window.__stage!.running, null, { timeout: 15_000 });
-		expect(await layerFolders(page)).toEqual(['home']);
 	});
 
 	test.describe('without JavaScript', () => {

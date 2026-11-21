@@ -4,7 +4,9 @@
 //
 // In:  art/renders/<stop>/graded_<layer>.png, the raw car passes (layer_car|shadow|wheel[_L].png,
 //      layer_turn[shadow]_<rl|lr>_<k>.png, graded here with grade.mjs) and frame.json
-// Out: static/stage/<stop>/*.avif|webp (content-hashed names) and src/lib/stage/art/<stop>.ts
+// Out: static/stage/<stop>/*.avif|webp (content-hashed names), src/lib/stage/art/<stop>.ts and, for
+//      a stop with its own car, src/lib/stage/art/<stop>.turn.ts (the U-turn frames, which the stage
+//      imports on demand)
 //
 // --car=<stop>: this stop has no car passes of its own. Its poster borrows the parked car from that
 // stop's renders, and no car sprites are written: the stage drives one car through every stop.
@@ -47,7 +49,8 @@ const WEBP = { x1: { quality: 76, alphaQuality: 85, effort: 5 }, x2: { quality: 
 // Scale of the high-density copy relative to the render (null: the 1x copy serves every screen).
 // Far layers are soft with haze, so extra pixels buy nothing (PERF.md, M2 image weight).
 // Turn frames show for a fraction of a second each, in motion: 0.75 is plenty there.
-// The station is 1.68 frame heights wide: at 0.9 its high-density copy stays under 2048 px.
+// Scenery is scaled down further where needed, so its high-density copy stays within 2048 px
+// (the station is 1.68 frame heights wide, the buildings at Over mij 1.73).
 const HIDPI_SCALE = { ridge: null, hills: null, trees: 0.65, poles: 1, road: 1, grass: 0.75, front: 0.85, station: 0.9, landmark: 1, car: 1, shadow: null, wheel: 1, turn: 0.75 };
 // Motion blur per layer, as a box in frame heights: about half of what the layer moves in one
 // 60 Hz frame at the default preset's top speed (5.5 H/s times its parallax factor), like a 180
@@ -511,7 +514,7 @@ if (sceneryName) {
 	if (scenery.width !== first.width || scenery.height !== H) throw new Error(`layer_${sceneryName}.png has another frame size`);
 	grade(scenery.data, 0, lookFor(stop).grade);
 	const [l, t, r, b] = bounds(scenery);
-	manifest.scenery = { ...place([l, t, r, b]), image: await densities(sceneryName, scenery, l, t, r - l, b - t, HIDPI_SCALE[sceneryName]) };
+	manifest.scenery = { ...place([l, t, r, b]), image: await densities(sceneryName, scenery, l, t, r - l, b - t, Math.min(HIDPI_SCALE[sceneryName], Math.floor((2048 / (r - l)) * 100) / 100)) };
 	console.log('scenery', l, t, r, b);
 }
 
@@ -554,7 +557,8 @@ async function turn(sequence) {
 	return frames;
 }
 
-const carManifest = carStop === stop ? { poses: { R: await pose('R'), L: await pose('L') }, turn: { rl: await turn('rl'), lr: await turn('lr') } } : null;
+const carManifest = carStop === stop ? { poses: { R: await pose('R'), L: await pose('L') } } : null;
+const turnManifest = carStop === stop ? { rl: await turn('rl'), lr: await turn('lr') } : null;
 
 /**
  * Tier 0 poster (CLAUDE.md section 5): the parked frame as two images, the first paint for
@@ -640,6 +644,12 @@ writeFileSync(
 	`${banner}import type { ${carManifest ? 'CarArt, ' : ''}StopArt } from './types';\n\nexport const art: StopArt = ${JSON.stringify(manifest, null, '\t')};\n` +
 		(carManifest ? `\nexport const car: CarArt = ${JSON.stringify(carManifest, null, '\t')};\n` : '')
 );
+if (turnManifest) {
+	writeFileSync(
+		new URL(`../../src/lib/stage/art/${stop}.turn.ts`, import.meta.url),
+		`${banner}import type { TurnArt } from './types';\n\nexport const turn: TurnArt = ${JSON.stringify(turnManifest, null, '\t')};\n`
+	);
+}
 const kb = (n) => `${(n / 1024).toFixed(0)} KB`;
 const total = (test) => kb(written.filter((w) => w.file.endsWith('.avif') && test(w.file)).reduce((n, w) => n + w.bytes, 0));
 console.log('files', written.length);

@@ -1,4 +1,5 @@
 import type { StopId } from '#lib/stops.ts';
+import { art as about } from './art/about';
 import { art as contact } from './art/contact';
 import { art as home, car } from './art/home';
 import { art as projects } from './art/projects';
@@ -6,14 +7,14 @@ import type { ArtLayer, StopArt } from './art/types';
 import type { SceneLayer } from './drive';
 
 /**
- * Scene description for the stage. A stop shows one set of rendered art; a stop without renders of
- * its own yet (Over mij) borrows Home's and is told apart by its road sign and the page content.
+ * Scene description for the stage. Every stop shows its own set of rendered art; the map from stop
+ * to art stays, so a stop can borrow another's.
  */
-export type ArtId = 'home' | 'projects' | 'contact';
-export const ARTS: Record<ArtId, StopArt> = { home, projects, contact };
+export type ArtId = 'home' | 'about' | 'projects' | 'contact';
+export const ARTS: Record<ArtId, StopArt> = { home, about, projects, contact };
 /** In stacking order, bottom first (the stage crossfades the stacks, see controller.ts). */
 export const ART_IDS = Object.keys(ARTS) as ArtId[];
-export const STOP_ART: Record<StopId, ArtId> = { home: 'home', about: 'home', projects: 'projects', contact: 'contact' };
+export const STOP_ART: Record<StopId, ArtId> = { home: 'home', about: 'about', projects: 'projects', contact: 'contact' };
 
 /** One car drives through every stop. */
 export const CAR = car;
@@ -59,8 +60,8 @@ export function dollyScale(factor: number, dolly: number): number {
  * landmark (a rendered sprite) or a place-name sign. Half the width of the widest scenery, in H:
  * a stop counts as on screen while this box is.
  */
-export const SIGN = { factor: FACTOR.road, halfWidth: 1.05 };
-export const LANDMARK: Partial<Record<StopId, NonNullable<StopArt['scenery']>>> = { projects: projects.scenery, contact: contact.scenery };
+export const SIGN = { factor: FACTOR.road, halfWidth: 1.1 };
+export const LANDMARK: Partial<Record<StopId, NonNullable<StopArt['scenery']>>> = { about: about.scenery, projects: projects.scenery, contact: contact.scenery };
 
 /**
  * Spacing of the stop grid, in H. The front plants pass in front of the sign at 1.48 times the
@@ -119,9 +120,8 @@ export function landmarkShift(s: number, art: StopArt, landmark: NonNullable<Sto
 export const SCENE_LAYERS: SceneLayer[] = [SIGN];
 
 /**
- * Sky per art set. The journey runs from morning (Home) to dusk (Contact). Every sky starts at Mist,
- * so the frame has no top edge. Projecten still has the morning sky; it gets its own with the day's
- * light across all stops.
+ * Sky per art set. The journey runs from morning (Home) to dusk (Contact): the horizon clears as
+ * the sun climbs, then darkens. Every sky starts at Mist, so the frame has no top edge.
  */
 const sky = (horizon: string) => `linear-gradient(var(--color-paper), ${horizon} var(--horizon), ${horizon})`;
 const MORNING = sky('var(--color-horizon)');
@@ -136,4 +136,9 @@ const ember = (alpha: number) => `color-mix(in oklch, var(--color-ember) ${alpha
 const DUSK =
 	`radial-gradient(ellipse calc(${GLOW.width} * var(--h)) calc(${GLOW.height} * var(--h)) at calc(var(--anchor) + ${GLOW.x} * var(--h)) calc(${GLOW.y} * var(--h)), ` +
 	`${ember(0.5)}, ${ember(0.18)} 45%, transparent), ${sky('var(--color-horizon-dusk)')}`;
-export const SKY: Record<ArtId, string> = { home: MORNING, projects: MORNING, contact: DUSK };
+export const SKY: Record<ArtId, string> = {
+	home: MORNING,
+	about: sky('var(--color-horizon-late-morning)'),
+	projects: sky('var(--color-horizon-afternoon)'),
+	contact: DUSK
+};

@@ -2,6 +2,18 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-21: Over mij has its own art and buildings in the stage; the day grades are applied (Andreas: "Ja, werk uit")
+
+- **Every stop now has its own art set.** Over mij is rendered at full size (late morning, no poles) with the house, the workshop and the office with the silhouette as its landmark; exported with `--car=home`. Only Home still has a road sign.
+- **Room in the JS budget: the U-turn frames left the initial bundle.** They were 4.7 KB gzip of the manifest and no first view needs them. `export_stage.mjs` writes them to `art/<stop>.turn.ts`; the stage imports that module when the deferred images are let through (`loadDeferred`), and until it arrives the car swaps poses without the turn, as it already did while the frames loaded. Initial JS: 68.0 to 63.6 KB, and 65.1 KB with the fourth manifest (budget 70). Loading whole manifests on demand, the earlier plan, was not needed and would have touched every place that reads `ARTS`.
+  - `art/home.ts` and `art/home.turn.ts` were split by a script from the existing manifest, not by a new export of Home (same data; a re-export will write the same two files).
+- **The day grades of the light study are applied**: Over mij 0.34 and Projecten 0.28 (Home 0.4), each with its own horizon colour as a token (`--color-horizon-late-morning`, `--color-horizon-afternoon`). Projecten was re-composited and re-exported for this.
+- **Scenery wider than 2048 px is scaled down by the export** (the buildings are 1.73 frame heights wide), and the scenery box grew to 1.1 H each side (`SIGN.halfWidth`): the buildings reach 1.07 H left of the car.
+- Tests: the smoke test for stops that share art is gone (none do); the pattern for "no layer image fetched without JS" matched only Home's folder and passed for nothing on other stops, it now matches any stop. 68 unit and 44 smoke tests pass. One smoke test failed once while a render held the GPU and passed on the next run; which one was not recorded.
+- Seen in the built site at 360, 390, 1440 and 1920 (`captures/stops/`).
+- Running: the 96 U-turn frames for Contact with the lamps on (Andreas did not answer the car question twice; the recommended option was announced as the default). They are not in the stage: that needs a car per art set.
+- Not verified: Lighthouse, first-view weight, frame times and memory with four art sets; the U-turn when the turn module arrives late on a slow connection; a real phone.
+
 ## 2026-11-21: The phone box is in the stage; the office gets a flat silhouette (Andreas: "Telefooncel is goed", "een silhouet in de raam al genoeg")
 
 - **Phone box approved by Andreas**, rendered at full size and exported: `export_stage.mjs` now takes a stop's scenery from `layer_station.png` or `layer_landmark.png`. `LANDMARK.contact` replaces the Contact road sign; like the station it is part of the poster until the layers mount.

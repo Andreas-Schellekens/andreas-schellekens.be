@@ -3,7 +3,7 @@
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { navigating, page } from '$app/state';
 	import { stopFromPath, type Locale, type StopId } from '#lib/stops.ts';
-	import type { ArtLayer, Densities, StopArt } from './art/types';
+	import type { ArtLayer, Densities, StopArt, TurnArt } from './art/types';
 	import { POSES, StageController, TURNS, type PoseElements, type SceneEntry, type StackElements } from './controller';
 	import type { Placement } from './drive';
 	import RoadSign from './RoadSign.svelte';
@@ -46,8 +46,11 @@
 	const poses = { R: pose(), L: pose() };
 	const turnCars = { rl: [] as HTMLElement[], lr: [] as HTMLElement[] };
 	const turnShadows = { rl: [] as HTMLElement[], lr: [] as HTMLElement[] };
-	/** The U-turn frames (96 images) only work with JS, so they mount with the deferred images. */
-	let turnFrames = $state(false);
+	/**
+	 * The U-turn frames (96 images) only work with JS, so their manifest is imported and they mount
+	 * with the deferred images.
+	 */
+	let turn = $state.raw<TurnArt | null>(null);
 	const scenes = new Map<number, SceneEntry[]>();
 	let controller: StageController | undefined;
 
@@ -166,7 +169,8 @@
 			source.remove();
 		}
 		loading.deferred = false;
-		turnFrames = true;
+		// A failed import leaves the car to swap poses without the turn, as before the frames load.
+		import('./art/home.turn').then((module) => (turn = module.turn)).catch(() => {});
 	}
 
 	/** Decodes a turn frame's image as soon as it has loaded (see loadDeferred). */
@@ -518,9 +522,9 @@
 
 			<!-- U-turn frames, crossfaded in pairs by the controller: all shadows under all cars, and
 			     each car frame above the one before it. Mounted with the deferred images. -->
-			{#if turnFrames}
+			{#if turn}
 				{#each TURNS as seq (seq)}
-					{#each CAR.turn[seq] as frame, k (k)}
+					{#each turn[seq] as frame, k (k)}
 						<div
 							class="placed frame"
 							bind:this={turnShadows[seq][k]}
@@ -535,7 +539,7 @@
 					{/each}
 				{/each}
 				{#each TURNS as seq (seq)}
-					{#each CAR.turn[seq] as frame, k (k)}
+					{#each turn[seq] as frame, k (k)}
 						<div
 							class="placed frame"
 							bind:this={turnCars[seq][k]}

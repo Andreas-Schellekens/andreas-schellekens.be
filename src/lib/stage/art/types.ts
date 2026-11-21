@@ -83,9 +83,14 @@ export interface StopArt {
 export interface CarArt {
 	/** R: near lane, heading right. L: far lane, heading left (right-hand traffic). */
 	poses: Record<'R' | 'L', CarPose>;
-	/** U-turns between the poses, in time order: rl from R to L (shows its back), lr from L to R. */
-	turn: Record<'rl' | 'lr', TurnFrame[]>;
 }
+
+/**
+ * U-turns between the poses, in time order: rl from R to L (shows its back), lr from L to R. A
+ * module of its own (art/<stop>.turn.ts): 96 frames are most of the manifest, and no first view
+ * needs them, so the stage imports it with the deferred images.
+ */
+export type TurnArt = Record<'rl' | 'lr', TurnFrame[]>;
 
 /** One poster image at 1x: its files and pixel size. */
 export interface PosterImage {
