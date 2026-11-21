@@ -136,7 +136,8 @@ export class StageController {
 	private resizeObserver: ResizeObserver;
 	private intersectionObserver: IntersectionObserver;
 	private onVisibility = () => this.updateVisibility();
-	private opacities = new Map<HTMLElement, string>();
+	/** Last opacity written per element. Weak: art sets come and go, and their elements must be freed. */
+	private opacities = new WeakMap<HTMLElement, string>();
 	/** How far the camera moves in at full dolly, in metres (variant `depth`). */
 	private dollyMax: number;
 	/** Car elements now shown: a pose, or two turn frames and their shadows. */
@@ -493,14 +494,19 @@ export class StageController {
 		// Groups in stacking order. Behind the car each group is opaque, so "over" blends them
 		// exactly: a group's opacity is its weight over the sum of the weights up to it (the lowest
 		// one in the picture gets 1). The groups in front are see-through and each take their weight.
+		// With motion off the weights jump and CSS fades the opacities. Two opaque groups fading
+		// against each other would let the page show through halfway, so a set that leaves from
+		// under the new one stays at 1 until it is removed, and only the one on top fades.
 		const total = ART_IDS.reduce((sum, id) => sum + this.weights[id], 0);
+		const shownAt = ART_IDS.indexOf(this.shown);
 		let below = 0;
-		for (const id of ART_IDS) {
+		ART_IDS.forEach((id, at) => {
 			const weight = this.weights[id] / total;
 			below += weight;
 			const stack = this.stacks.get(id);
-			if (!stack) continue;
-			this.setOpacity(stack.back, below > 0 ? weight / below : 0);
+			if (!stack) return;
+			const under = this.leaving.has(id) && at < shownAt;
+			this.setOpacity(stack.back, under ? 1 : below > 0 ? weight / below : 0);
 			this.setOpacity(stack.front, weight);
 			ARTS[id].layers.forEach((layer, i) => {
 				const row = stack.rows[i];
@@ -516,7 +522,7 @@ export class StageController {
 				this.setOpacity(blurred, amount);
 				if (CROSSFADE.has(layer.id)) this.setOpacity(row, 1 - amount);
 			});
-		}
+		});
 
 		for (const placement of drive.placements) {
 			for (const entry of this.scenes.get(placement.id) ?? []) {

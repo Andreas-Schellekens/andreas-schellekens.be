@@ -266,7 +266,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
 ### Commands and measuring
 - **Checks**:
   - `npm run check` (types).
-  - `npx vitest --run` (37 unit tests).
+  - `npx vitest --run` (39 unit tests).
   - `npm run test:e2e` (38 smoke tests). It builds and serves on port 4174, so nothing else may hold that port.
 - **Preview on a phone**:
   - `npm run build`, then `npm run preview:lan`, then open `http://<laptop IP>:4173/nl` on the phone.
@@ -300,6 +300,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
      - Andreas judges the transition on his phone and on desktop (drive Home to Projecten and back).
      - Done 2026-11-21: a stop's art is preloaded when a link to it is hovered, focused or touched (`controller.preload`, one document listener in `Stage.svelte`). Frames over 32 ms per 10 drives are back to 1 to 3 on mains (`PERF.md`). Left: one frame of about 50 ms when a second click mid-drive goes to other art.
      - Load the other stops' manifests on demand (each adds 2.6 KB gzip to the initial JS).
+     - Done 2026-11-21: the stage changes were reviewed by a separate session and the findings worked off (`DECISIONS.md`).
      - Done 2026-11-21: Lighthouse re-run on mains. Performance 96 to 98, LCP 2.43 s on Home and Projecten, 100 on the other three categories (`PERF.md`). The station had pushed Projecten to 2.57 s as a third first-view image; it is now part of the poster until the layers mount.
    - The Topobinder station (Andreas picked the filling station) is in the stage as stop scenery at Projecten, in place of the road sign: `station.py` renders it on its own forecourt, `export_stage.mjs` makes it one sprite, `LANDMARK` in `scene.ts` places it. See `DECISIONS.md` (2026-11-20, refined 2026-11-21: apron flush with the road, concrete, Syne lettering, lit canopy line, stocked kiosk). Still Home's: the morning sky and the morning car, which wait for the day-light work across all stops.
      - Art sets mount after the page change (content first).

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ARTS, ART_IDS, FRAME, STOP_GRID, signPost } from './scene';
+import { STOPS } from '#lib/stops.ts';
+import { ARTS, ART_IDS, FRAME, LANDMARK, SIGN, STOP_ART, STOP_GRID, signPost } from './scene';
 import type { StopArt } from './art/types';
 
 /** Distance from the post to the nearest pole, in H, for a stop at road position s. */
@@ -17,6 +18,20 @@ describe('art sets', () => {
 		for (const id of ART_IDS) {
 			const { frameHeight, tile, carColumn, horizon } = ARTS[id];
 			expect({ frameHeight, tile, carColumn, horizon }).toEqual(FRAME);
+		}
+	});
+});
+
+describe('landmarks', () => {
+	it('fit inside the scenery box, so a stop is not dropped while its landmark is still on screen', () => {
+		for (const landmark of Object.values(LANDMARK)) {
+			expect(Math.max(-landmark.left, landmark.left + landmark.width)).toBeLessThanOrEqual(SIGN.halfWidth);
+		}
+	});
+
+	it('are in the poster of art that no other stop shows', () => {
+		for (const stop of Object.keys(LANDMARK) as (keyof typeof LANDMARK)[]) {
+			expect(STOPS.filter((other) => STOP_ART[other] === STOP_ART[stop])).toEqual([stop]);
 		}
 	});
 });

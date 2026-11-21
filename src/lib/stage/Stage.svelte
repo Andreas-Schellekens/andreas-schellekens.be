@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
-	import { beforeNavigate } from '$app/navigation';
-	import { page } from '$app/state';
+	import { afterNavigate, beforeNavigate } from '$app/navigation';
+	import { navigating, page } from '$app/state';
 	import { stopFromPath, type Locale, type StopId } from '#lib/stops.ts';
 	import type { ArtLayer, Densities, StopArt } from './art/types';
 	import { POSES, StageController, TURNS, type PoseElements, type SceneEntry, type StackElements } from './controller';
@@ -20,8 +20,9 @@
 	let placements = $state.raw<Placement[]>([{ id: 0, stop: initialStop, s: 0 }]);
 	/**
 	 * The art sets in the DOM, in stacking order: the stop's own, plus, during a drive, the one the
-	 * car is heading for (and a third after a retarget). The controller says which; a set that has
-	 * faded out is removed, so its images leave memory.
+	 * car is heading for (and a third after a retarget), plus one preloaded for a link the visitor
+	 * points at. The controller says which; a set that has faded out is removed, so its images
+	 * leave memory.
 	 */
 	let mounted = $state.raw<ArtId[]>([initialArt]);
 	/**
@@ -30,10 +31,10 @@
 	 * controller's wish waits, and is applied once the new page is in.
 	 */
 	let wanted: ArtId[] = [initialArt];
-	let navigating = 0;
+	let navigations = 0;
 	function setArts(next: ArtId[]) {
 		wanted = next;
-		if (!navigating) mounted = next;
+		if (!navigations) mounted = next;
 	}
 
 	let root = $state<HTMLElement>();
@@ -190,6 +191,8 @@
 		};
 	}
 
+	const TOUCH_HOLD_MS = 80;
+
 	/** A stack mounted after the first view starts invisible; the controller fades it in. */
 	const stackOpacity = () => (controller ? 0 : 1);
 
@@ -264,19 +267,34 @@
 		Promise.all(posters.map(decoded))
 			.then(posterShown)
 			.then(() => void mountLayers());
-		// A link to a stop that is hovered, focused or touched: get that stop's art ready (not on
-		// save-data, where nothing is fetched before it is asked for).
+		// A link to a stop that is hovered, focused or touched: get that stop's art ready. Not on
+		// save-data, where nothing is fetched before it is asked for, and not while the first view's
+		// own images are still held back: a set mounted then would count its blank placeholders as
+		// loaded and fade in with holes.
 		const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 		const preload = (event: Event) => {
 			const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
-			if (!link || !controller || saveData || link.origin !== location.origin) return;
+			if (!link || !controller || loading.deferred || saveData || link.origin !== location.origin) return;
 			const stop = stopFromPath(link.pathname);
 			if (stop) controller.preload(stop);
 		};
-		const events = ['pointerover', 'focusin', 'touchstart'];
-		for (const type of events) document.addEventListener(type, preload, { passive: true });
+		// A finger that lands on a link may be starting a scroll: wait a moment, and drop it if it moves.
+		let touch: ReturnType<typeof setTimeout> | undefined;
+		const touchStart = (event: Event) => {
+			clearTimeout(touch);
+			touch = setTimeout(() => preload(event), TOUCH_HOLD_MS);
+		};
+		const touchMove = () => clearTimeout(touch);
+		const listeners: [string, (event: Event) => void][] = [
+			['pointerover', preload],
+			['focusin', preload],
+			['touchstart', touchStart],
+			['touchmove', touchMove]
+		];
+		for (const [type, listener] of listeners) document.addEventListener(type, listener, { passive: true });
 		return () => {
-			for (const type of events) document.removeEventListener(type, preload);
+			clearTimeout(touch);
+			for (const [type, listener] of listeners) document.removeEventListener(type, listener);
 			controller?.destroy();
 		};
 	});
@@ -289,7 +307,7 @@
 		if (navigation.willUnload || !navigation.to) return;
 		const stop = stopFromPath(navigation.to.url.pathname);
 		if (!stop) return;
-		navigating++;
+		navigations++;
 		// Start at the click, in parallel with loading the page. Never wait for the drive.
 		const drive = () => {
 			loadDeferred();
@@ -300,12 +318,22 @@
 		else mountLayers().then(drive);
 		navigation.complete
 			.catch(() => {
-				const back = stopFromPath(page.url.pathname);
+				// Cancelled or failed: drive to where the visitor is going instead (a second click
+				// that superseded this navigation), or back to the page they are still on.
+				const back = stopFromPath((navigating.to?.url ?? page.url).pathname);
 				if (back) controller?.driveTo(back);
 			})
-			.then(() => {
-				if (--navigating === 0) mounted = wanted;
+			.finally(() => {
+				if (--navigations === 0) mounted = wanted;
 			});
+	});
+
+	// SvelteKit does not call beforeNavigate for a click that lands while another navigation is
+	// still loading (kit client.js, "the beforeNavigate calls are not triggered"). Whatever page
+	// ends up shown, the car goes to its stop; a no-op when it is already heading there.
+	afterNavigate(({ to }) => {
+		const stop = to && stopFromPath(to.url.pathname);
+		if (stop) controller?.driveTo(stop);
 	});
 </script>
 

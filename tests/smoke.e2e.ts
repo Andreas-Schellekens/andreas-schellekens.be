@@ -568,7 +568,8 @@ test.describe('art per stop', () => {
 	test('pointing at a link gets the art of that stop ready, so the click finds it in place', async ({ page }) => {
 		await page.goto('/nl');
 		await hydrated(page);
-		await expect(page.locator('[data-stage] .layer')).not.toHaveCount(0);
+		// Preloading starts once the first view's own images are through: the poster has made way.
+		await expect(page.locator('[data-stage] .poster')).toHaveCount(0, { timeout: 15_000 });
 		await nav(page).getByRole('link', { name: 'Projecten' }).hover();
 		// The second set is in the DOM, loaded, and not in the picture; nothing animates.
 		await expect(page.locator('[data-stage] .stack')).toHaveCount(4);
@@ -579,10 +580,12 @@ test.describe('art per stop', () => {
 		expect(await page.evaluate(() => window.__stage!.art)).toEqual({ shown: 'home', weights: { home: 1, projects: 0 } });
 		expect((await stageState(page)).frames).toBe(0);
 
-		// The drive then fades to it and drops the art it left.
+		// The drive then fades to that same set (no new elements) and drops the art it left.
+		const preloaded = await page.locator('[data-stage] .stack').nth(1).elementHandle();
 		await nav(page).getByRole('link', { name: 'Projecten' }).click();
 		await page.waitForFunction(() => window.__stage!.art.weights.projects === 1);
 		expect(await layerFolders(page)).toEqual(['projects']);
+		expect(await preloaded!.evaluate((el) => el.isConnected)).toBe(true);
 	});
 
 	test('the station stands at Projecten in place of the sign, once the layers are in', async ({ page }) => {
@@ -621,7 +624,8 @@ test.describe('art per stop', () => {
 		test('the art swaps in place, without a frame of animation', async ({ page }) => {
 			await page.goto('/nl');
 			await hydrated(page);
-			await nav(page).getByRole('link', { name: 'Projecten' }).click();
+			// A click without a hover before it: the art loads after the swap of the page.
+			await page.evaluate(() => document.querySelector<HTMLElement>('a[href="/nl/projecten"]')!.click());
 			await page.waitForFunction(() => window.__stage!.art.weights.projects === 1);
 			await expect(page.locator('[data-stage] .stack')).toHaveCount(2);
 			expect(await layerFolders(page)).toEqual(['projects']);
