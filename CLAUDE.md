@@ -215,7 +215,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
 - Which 3 to 4 cases besides Topobinder. Needed per case: four sentences (problem, role, tech, result), real numbers with a source, screenshots or screen recordings, and for client work written permission.
 - Hosting, contact approach (form endpoint or mailto), and whether analytics are wanted.
 
-## 13. Status and where to pick up (updated 2026-11-20, evening)
+## 13. Status and where to pick up (updated 2026-11-21)
 
 ### Where things stand
 - Milestones 0 to 3 are closed. **M4 (stops and content) has started: step 1 is built and measured, and waits for Andreas's judgement** (see "Next" below).
@@ -228,7 +228,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
   - Accessibility, Best Practices and SEO: 100.
   - Initial JS is 59.3 KB gzip. First-view images are 77 KB on phones and 205 KB on desktop.
 - Home and Projecten have their own art (Projecten's is a rough stand-in derived from Home: afternoon light, no church, no poles) and Projecten has its landmark, the Topobinder station. Over mij and Contact still borrow Home's renders and are told apart by the road sign and the page content. A drive between two art sets crossfades them at speed; see `DECISIONS.md` (2026-11-20, M4 step 1).
-- Initial JS is now 62.0 KB gzip (budget 70). Lighthouse has not been re-run since the M3 numbers above.
+- Initial JS is now 62.3 KB gzip (budget 70). Lighthouse has not been re-run since the M3 numbers above.
 - All code is on branch `m1-motion-spike`. `main` holds only the first commit, and there is no remote. Merging and adding a remote are Andreas's call; ask first.
 - The Blender scenes (`art/home/*.blend` and `art/projects/projects.blend`, about 380 MB each) and the source assets in `art/assets/` are gitignored. They exist only on this laptop, with no backup. `ASSETS.md` records where every source came from.
 
@@ -267,7 +267,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
 - **Checks**:
   - `npm run check` (types).
   - `npx vitest --run` (37 unit tests).
-  - `npm run test:e2e` (36 smoke tests). It builds and serves on port 4174, so nothing else may hold that port.
+  - `npm run test:e2e` (37 smoke tests). It builds and serves on port 4174, so nothing else may hold that port.
 - **Preview on a phone**:
   - `npm run build`, then `npm run preview:lan`, then open `http://<laptop IP>:4173/nl` on the phone.
   - The IP changes per Wi-Fi network; read it from the terminal.
@@ -298,11 +298,11 @@ Do them in order. Do not start the next one before the exit criteria are met and
 1. **Two different stops in one drive: built, waiting for Andreas.** Export per stop, a rough Projecten stop, and a crossfade between art sets with only the sets in use mounted. Measured in `PERF.md` (2026-11-20): memory 38 MB parked and 66 MB at the peak of a drive at 1x (71 and 126 MB at 2x).
    - Open before this step counts as done:
      - Andreas judges the transition on his phone and on desktop (drive Home to Projecten and back).
-     - The first frame of a drive to other art is long (36 ms at 4x CPU; 7 to 12 frames over 32 ms per 10 drives, was 1). Proposed fix: mount and decode the target's art on hover, focus or touch of a nav link (section 6).
+     - Done 2026-11-21: a stop's art is preloaded when a link to it is hovered, focused or touched (`controller.preload`, one document listener in `Stage.svelte`). Frames over 32 ms per 10 drives are back to 1 to 3 on mains (`PERF.md`). Left: one frame of about 50 ms when a second click mid-drive goes to other art.
      - Load the other stops' manifests on demand (each adds 2.6 KB gzip to the initial JS).
      - Re-run Lighthouse.
    - The Topobinder station (Andreas picked the filling station) is in the stage as stop scenery at Projecten, in place of the road sign: `station.py` renders it on its own forecourt, `export_stage.mjs` makes it one sprite, `LANDMARK` in `scene.ts` places it. See `DECISIONS.md` (2026-11-20). Still rough: materials, lettering, the sky, and Home's morning car.
-     - Art sets now mount after the page change (content first), so the long frame falls a few frames into the drive instead of in frame 1. The last frame-time run was on battery: re-run `npm run capture:gpu` on mains.
+     - Art sets mount after the page change (content first).
 2. **Full art for Projecten, Over mij and Contact**, with the day running from morning to dusk (section 2), and headlights on at the dusk stops.
 3. **The case model.**
    - The case frontmatter schema (section 8).

@@ -264,7 +264,21 @@
 		Promise.all(posters.map(decoded))
 			.then(posterShown)
 			.then(() => void mountLayers());
-		return () => controller?.destroy();
+		// A link to a stop that is hovered, focused or touched: get that stop's art ready (not on
+		// save-data, where nothing is fetched before it is asked for).
+		const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+		const preload = (event: Event) => {
+			const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
+			if (!link || !controller || saveData || link.origin !== location.origin) return;
+			const stop = stopFromPath(link.pathname);
+			if (stop) controller.preload(stop);
+		};
+		const events = ['pointerover', 'focusin', 'touchstart'];
+		for (const type of events) document.addEventListener(type, preload, { passive: true });
+		return () => {
+			for (const type of events) document.removeEventListener(type, preload);
+			controller?.destroy();
+		};
 	});
 
 	$effect(() => {

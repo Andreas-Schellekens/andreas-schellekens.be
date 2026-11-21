@@ -2,6 +2,14 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-21: A stop's art is preloaded when a link to it is hovered, focused or touched (Andreas: "Ja, voorladen")
+
+- Section 6 asked for it; the long frame at the start of a drive to other art (PERF.md, 2026-11-20) made it due. `Stage.svelte` listens on the document for `pointerover`, `focusin` and `touchstart` (passive), finds the link under it, and if it leads to a stop calls `controller.preload(stop)`. One listener covers every link to a stop, in the nav, the hero and later in content; no component knows about it.
+- The controller keeps that stop's art set mounted at weight 0. Its elements are created and its images decoded while nothing moves; the click then finds the set ready and the drive only fades it in. One set at a time; if no drive follows it is dropped after 8 s (`PRELOAD_HOLD_MS`), so the rule "only the art in use is in memory" holds again. A preloaded set that becomes ready does not wake the animation loop.
+- Not on save-data (`navigator.connection.saveData`): nothing is fetched there before it is asked for. With motion off it still preloads, so the swap in place is instant.
+- What it does not cover: a second click during a drive, to a stop with other art. The pointer reaches that link while the car moves, so the set is created mid-drive: one frame of about 50 ms at 4x CPU (PERF.md). Creating the elements in slices would remove it; not done, it is one frame in an interrupted drive.
+- The capture run now rests the pointer on a link for 250 ms before the first click of each drive, as a visitor does. Playwright otherwise moves and clicks in the same instant, which no pointer or finger can.
+
 ## 2026-11-20: The Topobinder station is in the stage (Andreas: "B is een goede optie ja")
 
 - **Name**: Binderbase no longer exists; the product is Topobinder, topobinder.com (Andreas, same day). CLAUDE.md and the scripts use the new name; older entries in this log keep the old one. The lettering on the building is "TOPOBINDER" in capitals; how Andreas writes the name in running text is his to confirm.

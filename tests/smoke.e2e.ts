@@ -564,6 +564,26 @@ test.describe('art per stop', () => {
 		expect(await layerFolders(page)).toEqual(['projects']);
 	});
 
+	test('pointing at a link gets the art of that stop ready, so the click finds it in place', async ({ page }) => {
+		await page.goto('/nl');
+		await hydrated(page);
+		await expect(page.locator('[data-stage] .layer')).not.toHaveCount(0);
+		await nav(page).getByRole('link', { name: 'Projecten' }).hover();
+		// The second set is in the DOM, loaded, and not in the picture; nothing animates.
+		await expect(page.locator('[data-stage] .stack')).toHaveCount(4);
+		await page.waitForFunction(() =>
+			[...document.querySelectorAll<HTMLImageElement>('[data-stage] .layer img')].every((img) => img.complete && img.naturalWidth > 1)
+		);
+		expect((await layerFolders(page)).sort()).toEqual(['home', 'projects']);
+		expect(await page.evaluate(() => window.__stage!.art)).toEqual({ shown: 'home', weights: { home: 1, projects: 0 } });
+		expect((await stageState(page)).frames).toBe(0);
+
+		// The drive then fades to it and drops the art it left.
+		await nav(page).getByRole('link', { name: 'Projecten' }).click();
+		await page.waitForFunction(() => window.__stage!.art.weights.projects === 1);
+		expect(await layerFolders(page)).toEqual(['projects']);
+	});
+
 	test('stops that share art drive without a second set', async ({ page }) => {
 		await page.goto('/nl');
 		await hydrated(page);

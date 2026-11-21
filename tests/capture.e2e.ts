@@ -124,7 +124,10 @@ for (const viewport of VIEWPORTS) {
 			];
 			for (const [first, second] of plan) {
 				// Real pointer clicks, so the Event Timing API sees interactions. The route nav comes
-				// first in the page; the Home hero repeats two of its links.
+				// first in the page; the Home hero repeats two of its links. A visitor's pointer rests on
+				// a link for a moment before the click, which is when the stage preloads that stop's art.
+				await page.locator(`a[href="${first}"]`).first().hover();
+				await page.waitForTimeout(250);
 				await page.locator(`a[href="${first}"]`).first().click();
 				await page.waitForFunction(() => window.__stage!.running);
 				if (second) {

@@ -2,6 +2,24 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-21: art preloaded on hover, focus or touch
+
+`npm run capture:gpu`, on mains (BatteryStatus 2 before and after), 10 drives per viewport (3 interrupted), 4x CPU, GPU compositing. The pointer rests on the link 250 ms before each first click.
+
+| Viewport (DPR) | p95 | max | frames > 32 ms | without preload (2026-11-20, mains) | before M4 (2026-11-19) |
+|---|---|---|---|---|---|
+| 360×800 (3) | 6.2 ms | 48.6 ms | 1 | 8 | 2 |
+| 390×844 (3) | 6.2 ms | 54.5 ms | 2 | 7 | 1 |
+| 1440×900 (1.5) | 6.2 ms | 48.6 ms | 1 | 12 | 1 |
+| 1920×1080 (1) | 12.1 ms | 48.5 ms | 3 | 10 | 1 |
+
+- Drives to a stop with other art now start clean: their slowest frame is 12 to 25 ms (was 36 ms on mains, 75 to 135 ms on battery).
+- What is left, per drive: the interrupted drive whose second click goes to other art (48 to 55 ms at frame 60, the set created mid-drive, in all four viewports), the very first drive at 390 and 1920 (33 to 34 ms at frame 0, the known first-drive stall), and one 48 ms frame at 1920.
+- Worst interaction (click to next paint) 64 ms, was 16 to 40 ms; budget 200 ms. The interrupted second click has no rest before it, so the set is created right before that click and delays it.
+- Initial JS 62.3 KB gzip (was 62.0).
+- A first run the same morning started on battery and ended on mains; discarded.
+- Not re-run: Lighthouse, `npm run first-view`. Not measured: a real phone, where touch gives about 100 ms between touchstart and click.
+
 ## 2026-11-20: Topobinder station as stop scenery; art sets mount after the page change
 
 - Station sprite: 5.4 KB (1x AVIF), 6.3 KB (2x); in the first view of `/nl/projecten` and `/en/projects` only. Initial JS 62.0 KB gzip (was 61.9).

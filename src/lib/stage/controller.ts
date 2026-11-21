@@ -68,6 +68,8 @@ export interface StageCallbacks {
  */
 const ART_FADE = 0.6;
 const FADE_MS = 180;
+/** A preloaded art set that is not driven to is dropped again after this long. */
+const PRELOAD_HOLD_MS = 8000;
 const VIEW_MARGIN = 0.05;
 const TWO_PI = Math.PI * 2;
 const DEG = Math.PI / 180;
@@ -121,6 +123,9 @@ export class StageController {
 	/** Art sets kept in the DOM a moment longer, for the CSS fade when motion is off. */
 	private leaving = new Set<ArtId>();
 	private leaveTimer: ReturnType<typeof setTimeout> | undefined;
+	/** The art set of a stop the visitor points at, kept ready for a drive (see preload). */
+	private held: ArtId | undefined;
+	private holdTimer: ReturnType<typeof setTimeout> | undefined;
 	private mounted = '';
 	private height = 1;
 	private width = 1;
@@ -216,6 +221,21 @@ export class StageController {
 		}
 	}
 
+	/**
+	 * Gets a stop's art ready before the click: the visitor hovers, focuses or touches a link to it
+	 * (CLAUDE.md section 6). Creating and decoding the set then happens while nothing moves, not in
+	 * the first frames of the drive. One set at a time, dropped again if no drive follows.
+	 */
+	preload(stop: StopId): void {
+		this.held = STOP_ART[stop];
+		clearTimeout(this.holdTimer);
+		this.holdTimer = setTimeout(() => {
+			this.held = undefined;
+			this.publishArts();
+		}, PRELOAD_HOLD_MS);
+		this.publishArts();
+	}
+
 	/** An art set's elements are in the DOM (and in `stacks`): place them before they show. */
 	stackMounted(): void {
 		if (!this.loop.running) this.render();
@@ -225,7 +245,8 @@ export class StageController {
 	stackReady(id: ArtId): void {
 		if (this.ready.has(id)) return;
 		this.ready.add(id);
-		if (this.loop.running) return;
+		// A preloaded set only has to be ready; nothing fades until a drive goes there.
+		if (this.loop.running || id !== STOP_ART[this.drive.targetStop]) return;
 		if (this.motion && this.visible) {
 			this.loop.start();
 		} else {
@@ -247,6 +268,7 @@ export class StageController {
 		this.loop.stop();
 		clearTimeout(this.fadeTimer);
 		clearTimeout(this.leaveTimer);
+		clearTimeout(this.holdTimer);
 		this.resizeObserver.disconnect();
 		this.intersectionObserver.disconnect();
 		document.removeEventListener('visibilitychange', this.onVisibility);
@@ -280,10 +302,10 @@ export class StageController {
 		this.publishArts();
 	}
 
-	/** In the DOM: the art in the picture, the target stop's (it loads while the car drives), and any fading out. */
+	/** In the DOM: the art in the picture, the target stop's (it loads while the car drives), a preloaded set, and any fading out. */
 	private publishArts(): void {
 		const target = STOP_ART[this.drive.targetStop];
-		const ids = ART_IDS.filter((id) => this.weights[id] > 0 || id === target || this.leaving.has(id));
+		const ids = ART_IDS.filter((id) => this.weights[id] > 0 || id === target || id === this.held || this.leaving.has(id));
 		const key = ids.join();
 		if (key === this.mounted) return;
 		this.mounted = key;
