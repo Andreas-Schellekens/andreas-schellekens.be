@@ -250,6 +250,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
   - `export_stage.mjs <stop> [--car=<stop>]`: tiles, slices, pole centres, the poster and the manifest. It writes to `static/stage/<stop>/` and `src/lib/stage/art/<stop>.ts`. `--car=home` is for a stop without its own car passes.
   - `station.py`: builds the Topobinder station in the Projecten scene and renders `layer_station.png`, headless; the export picks it up as the stop's scenery.
   - `grade.mjs`: the look per stop (`LOOKS`): grade and review sky; the stage's sky per art set is CSS in `scene.ts`.
+  - `landmark.py`: builds the landmark of Over mij (house, workshop, office) or Contact (phone box) after `stop_scene.py` and renders `layer_landmark.png`.
   - `stop_scene.py`: derives a stop's scene from `home.blend`, headless (`STOP=about|projects|contact`, `SAVE=1` writes `art/<stop>/<stop>.blend`): the sun, the fog, which landmarks are gone, the car's lights. For Projecten, then `render_layers.py` with `LAYER_ONLY=ridge,hills,trees,road,grass,front` (about 15 minutes), `composite.mjs projects --car=home`, `export_stage.mjs projects --car=home`.
 - **Content**:
   - Pages live in `content/{nl,en}/{home,about,projects,contact}.md`, cases in `content/{nl,en}/cases/<slug>.md` (loaded by `src/lib/content/cases.ts`, shown by the route `[projects=projects]/[slug]` and listed on Projecten).
@@ -307,8 +308,9 @@ Do them in order. Do not start the next one before the exit criteria are met and
      - Art sets mount after the page change (content first).
 2. **Full art for Projecten, Over mij and Contact**, with the day running from morning to dusk (section 2), and headlights on at the dusk stops. Started 2026-11-21 with a light study at half size (`art/scripts/stop_scene.py` presets per stop, `art/scripts/light_study.mjs`, sheets in `art/renders/study/`; `DECISIONS.md`).
    - Done 2026-11-21: Andreas picked dusk c; Contact is rendered at full size, exported and in the stage with its sky (`DECISIONS.md`). Not measured yet: Lighthouse, frame times and memory with three art sets (do it on mains).
-   - **Waiting for Andreas**: what stands at Over mij and at Contact (proposed: a house with a workshop, a lit letterbox or phone box at a bus stop), and the car: Home's morning car everywhere, parked poses with lamps for Contact, or also Contact's own U-turn frames (every departure from Contact is a U-turn, and the morning car is plainly too light there).
-   - Then: manifests on demand (JS budget), full-size render and export for Over mij, the day grades for Over mij and Projecten, a sky for Projecten, the landmarks.
+   - Andreas chose the landmarks (2026-11-21): Over mij a house with a workshop and an office with someone at work, Contact a lit phone box. First rough pass built in `art/scripts/landmark.py`, sheets in `art/renders/study/landmarks_*.png` (`DECISIONS.md`).
+   - **Waiting for Andreas**: his judgement of those two landmarks, and the car: Home's morning car everywhere, parked poses with lamps for Contact, or also Contact's own U-turn frames (every departure from Contact is a U-turn, and the morning car is plainly too light there).
+   - Then: manifests on demand (JS budget), full-size render and export for Over mij, the day grades for Over mij and Projecten, a sky for Projecten, the landmarks at full size (export must learn `layer_landmark.png`; the phone box must dodge the poles like the sign).
 3. **The case model: built 2026-11-21** (`DECISIONS.md`). Cases are `content/{nl,en}/cases/<slug>.md`; the routes are `/nl/projecten/<slug>` and `/en/projects/<slug>`; the car stays parked. Topobinder is the first case and is all `TODO(andreas)` except title, tech and link.
    - Open: real content and media for Topobinder (then judge the template again, also at 1920), and the other cases (section 12).
    - Watch the JS budget: 66.3 KB of 70, and each case adds 0.5 to 1 KB because cases are bundled eagerly.

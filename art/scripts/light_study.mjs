@@ -3,10 +3,11 @@
 //
 // In:  art/renders/<stop>/layer_<name>.png and frame.json for home, about, projects and contact
 //      (raw passes from render_layers.py, any size; a stop without car passes borrows Home's), and
-//      layer_station.png for projects.
+//      a stop's scenery if it has one (layer_station.png, layer_landmark.png).
 // Out: art/renders/study/day_desktop.png (the four stops, top to bottom), dusk_desktop.png and
-//      dusk_phone.png (Contact in looks a, b, c), each at the stage's framing with the fade into
-//      the page under it.
+//      dusk_phone.png (Contact in looks a, b, c), landmarks_desktop.png and landmarks_phone.png
+//      (Over mij and Contact with their landmarks, once landmark.py has rendered them), each at the
+//      stage's framing with the fade into the page under it.
 //
 // A look is a grade (grade.mjs: the ramp luminance is pulled toward, and how hard) plus the sky's
 // horizon colour and the haze. The sky always starts at the page colour, so the frame has no top
@@ -77,7 +78,7 @@ async function frame(stop, lookId) {
 	const rear = Math.round(((carInfo.wheels.rear.x - carInfo.wheels.front.x) * W) / carInfo.width);
 	const layers = [];
 	for (const name of ['ridge', 'hills', 'trees', 'road']) layers.push(await pass(stop, `layer_${name}.png`, look, DISTANCE[name] ?? 0));
-	if (has(stop, 'layer_station.png')) layers.push(await pass(stop, 'layer_station.png', look));
+	for (const scenery of ['layer_station.png', 'layer_landmark.png']) if (has(stop, scenery)) layers.push(await pass(stop, scenery, look));
 	layers.push(await pass(carStop, 'layer_shadow.png', look, 0, true), await pass(carStop, 'layer_car.png', look));
 	const wheel = await pass(carStop, 'layer_wheel.png', look);
 	const inputs = layers.map((input) => ({ input, left: 0, top: 0 }));
@@ -126,3 +127,6 @@ const day = [await frame('home', 'home'), await frame('about', 'about'), await f
 await sheet('day_desktop', day, VIEWS.desktop, true);
 await sheet('dusk_desktop', dusk, VIEWS.desktop, true);
 await sheet('dusk_phone', dusk, VIEWS.phone, false);
+// The landmarks (landmark.py), each on its own stop.
+await sheet('landmarks_desktop', [day[1], dusk[2]], VIEWS.desktop, true);
+await sheet('landmarks_phone', [day[1], dusk[2]], VIEWS.phone, false);

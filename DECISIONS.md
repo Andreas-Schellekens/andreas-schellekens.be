@@ -2,6 +2,19 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-21: Landmarks for Over mij and Contact, first rough pass (for Andreas to judge)
+
+Andreas: at Over mij a house with a workshop and a kind of office where you can more or less see someone working; at Contact a lit phone box.
+
+- **`art/scripts/landmark.py`** builds the stop's landmark and renders `art/renders/<stop>/layer_landmark.png`, headless, after `stop_scene.py` in the same Blender process (nothing saved). The helpers are copies of `station.py`'s; the station keeps its own script.
+- **Contact: a phone box** on the far verge, right of the car where the sign stands now: dark frame, glazed on three sides, a phone on the back wall, a lit name band (TELEFOON, Syne Bold) and a ceiling light. It stands on a small pad of dark paving that starts flush with the asphalt; pale concrete caught the low sun and read as a white patch.
+- **Over mij: three volumes on one concrete yard**, left to right: a brick house under a pitched roof, a dark workshop with its door rolled up (bench, tool board, tyres), and a glazed office nearest the car with a desk, a screen and a seated figure made of simple parts (no recognisable person). On a phone the office and the workshop are in frame, the house mostly out of it. No lettering on the buildings: a name there would be a brand choice, which is Andreas's.
+- **Light**: emission and lamps are far lower than the station's. Both are seen in shade (the sun stands behind the buildings at every stop) or at dusk, where the station's strengths burned out to near white and the accent was lost.
+- **Over mij has no telephone poles now** (`stop_scene.py`), as at Projecten: the buildings are a wide sprite and a pole would end up behind it while standing in front.
+- Sheets: `art/renders/study/landmarks_desktop.png` and `landmarks_phone.png` (`light_study.mjs`), half size, the car of each stop's own light.
+- Known weak points: the house reads as a simple model (flat walls, no texture detail); the phone box's band grades to cream rather than Gloed; the figure is about 12 px tall on a phone.
+- Not done: full-size renders, export (it only knows `layer_station.png`), the stage. Over mij needs its own art set for this, which needs manifests on demand first (JS budget). A phone box is narrow, so Contact can keep its poles if the box dodges them the way the sign does.
+
 ## 2026-11-21: Dusk is look c (Andreas: "c, accentgloed"), and Contact has its own art in the stage
 
 - **Decided by Andreas: dusk look c.** The landscape stays Den, darker and graded harder; the set sun glows in Gloed on the ridge.

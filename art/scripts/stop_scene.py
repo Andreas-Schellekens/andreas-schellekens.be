@@ -27,12 +27,13 @@ import bpy
 from mathutils import Vector
 
 STOPS = {
-    # Late morning: the sun higher, still on the left; the morning fog half gone.
+    # Late morning: the sun higher, still on the left; the morning fog half gone. No poles, as at
+    # Projecten: the buildings are a wide sprite (landmark.py).
     "about": {
         "sun": {"azimuth": 68.0, "elevation": 24.0, "energy": 4.6, "angle": 2.0, "color": (1.0, 0.97, 0.92)},
         "world": 0.55,
         "fog": 0.6,
-        "hidden": ["kempen_church"],
+        "hidden": ["kempen_church", "kempen_poles"],
         "lights": False,
     },
     # Afternoon: high sun on the other side. No poles: one would end up behind the station's
