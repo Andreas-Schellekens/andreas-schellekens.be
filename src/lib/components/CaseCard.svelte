@@ -15,7 +15,7 @@
 	stretches over the whole card, so the card is one tap target and one link for a screen reader.
 -->
 <article
-	class="relative flex flex-col gap-5 rounded-2xl border border-line bg-white p-5 transition-colors duration-200 hover:border-muted focus-within:border-muted md:p-8"
+	class="relative flex flex-col gap-5 {work.featured ? 'lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-x-20' : ''} rounded-2xl border border-line bg-white p-5 transition-colors duration-200 hover:border-muted focus-within:border-muted md:p-8"
 >
 	<div>
 		<p class="text-[13px] font-semibold tracking-[0.09em] text-muted uppercase">{work.year} · {status}</p>
@@ -25,7 +25,7 @@
 		<p class="mt-3 max-w-[38rem] text-[17px] leading-[1.55] text-ink">{work.summary}</p>
 	</div>
 	<CaseFacts {work} {words} />
-	<p class="mt-auto inline-flex items-center gap-2 text-base font-semibold text-ink" aria-hidden="true">
+	<p class="mt-auto inline-flex {work.featured ? 'lg:col-span-2' : ''} items-center gap-2 text-base font-semibold text-ink" aria-hidden="true">
 		{words.read}
 		<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
 			<path d="M3 8h10M9 4l4 4-4 4" />
