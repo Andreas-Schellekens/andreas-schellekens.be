@@ -2,7 +2,7 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
-## 2026-11-22: fewer script files in the first load; LCP is back under budget
+## 2026-11-21 (late evening): fewer script files in the first load; LCP is back under budget
 
 On mains (BatteryStatus 2). One setting in `vite.config.ts`: modules that three or more entries share go into one chunk (`codeSplitting.groups`, Rolldown 1.2.19 under Vite 8.3.8).
 

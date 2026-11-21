@@ -2,7 +2,7 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
-## 2026-11-22: Shared modules go into one chunk (Andreas: "Doe de js bestanden maar")
+## 2026-11-21 (late evening): Shared modules go into one chunk (Andreas: "Doe de js bestanden maar")
 
 - **One setting, no new dependency**: `environments.client.build.rolldownOptions.output.codeSplitting.groups` in `vite.config.ts` gets a group `common` with `minShareCount: 3`. Left alone, Rolldown makes a chunk for every set of entries that share a module; with SvelteKit's entries (start, app, one per route node) that gave 21 files for 65 KB, most under 1 KB.
 - **Why three and not two**: what exactly two entries share is a route and its sub-route (Projecten and a case page share the case cards). At two, that code would join the common chunk and every page would load it, undoing the route split.
