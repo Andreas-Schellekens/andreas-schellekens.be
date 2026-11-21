@@ -30,8 +30,9 @@ test.describe('without JavaScript', () => {
 			await expect(nav(page).getByRole('link')).toHaveCount(4);
 			await expect(nav(page).getByRole('link', { name: stop.nav })).toHaveAttribute('aria-current', 'page');
 			await expect(page.locator('[data-stage]')).toBeVisible();
-			// Each stop has its scenery: a place-name sign, or at Projecten the Topobinder station.
-			if (stop.id === 'projects') await expect(page.locator('[data-stage] .landmark img')).toBeVisible();
+			// Each stop has its scenery: a place-name sign, or at Projecten the Topobinder station, which
+			// is part of the poster.
+			if (stop.id === 'projects') await expect(page.locator('[data-stage] .sign')).toHaveCount(0);
 			else await expect(page.locator('[data-stage] .sign', { hasText: stop.nav })).toBeVisible();
 			// Without JS the stage is the Tier 0 poster; the layers, the car sprites and the U-turn frames
 			// only work with JS and are not in the prerendered page.
@@ -72,7 +73,7 @@ test.describe('English', () => {
 				await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 				await expect(heading(page)).toHaveText(stop.heading);
 				await expect(enNav(page).getByRole('link', { name: stop.nav })).toHaveAttribute('aria-current', 'page');
-				if (stop.path === '/en/projects') await expect(page.locator('[data-stage] .landmark img')).toBeVisible();
+				if (stop.path === '/en/projects') await expect(page.locator('[data-stage] .sign')).toHaveCount(0);
 				else await expect(page.locator('[data-stage] .sign', { hasText: stop.nav })).toBeVisible();
 				const alternate = (lang: string) => page.locator(`link[rel="alternate"][hreflang="${lang}"]`);
 				await expect(alternate('en')).toHaveAttribute('href', `https://andreas-schellekens.be${stop.path}`);
@@ -582,6 +583,14 @@ test.describe('art per stop', () => {
 		await nav(page).getByRole('link', { name: 'Projecten' }).click();
 		await page.waitForFunction(() => window.__stage!.art.weights.projects === 1);
 		expect(await layerFolders(page)).toEqual(['projects']);
+	});
+
+	test('the station stands at Projecten in place of the sign, once the layers are in', async ({ page }) => {
+		await page.goto('/nl/projecten');
+		await hydrated(page);
+		await expect(page.locator('[data-stage] .poster')).toHaveCount(0, { timeout: 15_000 });
+		await expect(page.locator('[data-stage] .landmark img')).toBeVisible();
+		await expect(page.locator('[data-stage] .sign')).toHaveCount(0);
 	});
 
 	test('stops that share art drive without a second set', async ({ page }) => {

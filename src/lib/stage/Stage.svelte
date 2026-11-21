@@ -141,7 +141,7 @@
 			layered = true;
 			await tick();
 			startController();
-			const shown = [...(root?.querySelectorAll<HTMLImageElement>('.row:not(.blur) img, [data-pose="R"] img') ?? [])];
+			const shown = [...(root?.querySelectorAll<HTMLImageElement>('.row:not(.blur) img, .landmark img, [data-pose="R"] img') ?? [])];
 			Promise.all(shown.map((img) => settled(img).then(() => img.decode().catch(() => {})))).then(() =>
 				requestAnimationFrame(() => {
 					posterGone = true;
@@ -421,8 +421,9 @@
 			style:--post={signPost(placement.s, ARTS[STOP_ART[placement.stop]])}
 			{@attach attachScene(placement.id, SIGN.factor)}
 		>
-			{#if landmark}
-				<!-- The stop's landmark carries its name: no sign beside it. -->
+			{#if landmark && layered}
+				<!-- The stop's landmark carries its name: no sign beside it. Until the layers mount it is
+				     part of the poster (export_stage.mjs), so the first view stays two images. -->
 				<div
 					class="landmark"
 					style:--x={landmark.left}
@@ -432,7 +433,7 @@
 				>
 					{@render image(landmark.image, landmark.size)}
 				</div>
-			{:else}
+			{:else if !landmark}
 				<RoadSign stop={placement.stop} {locale} />
 			{/if}
 		</div>

@@ -2,6 +2,33 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-21: Lighthouse and first view after M4 step 1; the station moves into the poster
+
+Lighthouse 13.6.0, mobile preset, headless Chromium 1255, `vite preview` (HTTP/1.1, local), on mains. Three runs per page, Performance only unless noted.
+
+| Page | Performance | LCP | TBT |
+|---|---|---|---|
+| `/nl` | 98, 98, 97 | 2.42, 2.43, 2.62 s | 30 to 59 ms |
+| `/nl/projecten` | 98, 97, 96 | 2.43, 2.43, 2.65 s | 54 to 71 ms |
+| `/en/projects` | 98, 98, 97 | 2.42, 2.43, 2.43 s | 35 to 89 ms |
+
+Accessibility, Best Practices, SEO on `/nl/projecten`: 100 / 100 / 100. CLS 0.
+
+- **Found on the way: `/nl/projecten` was over the LCP budget** with the station as its own image in the first view: 2.57 s in three runs out of three (budget 2.5 s), while `/nl` measured 2.42 s in the same batch. A third first-view request ahead of the poster costs about one round trip in the simulation. `fetchpriority="low"` on it gave 2.50 to 2.53 s: not enough. The station is now composited into the back poster by the export, and its own sprite mounts with the layers: 2.43 s, level with Home.
+- **A/B against M3** (commit `f81698f` built in a separate worktree, served next to the current build, same batch): `/nl` 2.42 to 2.43 s on both, `/nl/over-mij` 2.42 to 2.43 s on both, Performance 98 on both. TBT 24 to 48 ms at M3, 31 to 47 ms now with one run at 116 ms. So art per stop, the crossfade and the preload cost the first view nothing measurable.
+- **Noise**: the first run of a batch sometimes reads 2.6 s (seen on `/nl` and `/nl/projecten`, and at M3's own numbers before); the very first batch of the morning, run right after a build with all four categories, read 2.58 to 2.65 s on two pages and was what prompted the A/B. The margin under 2.5 s is about 0.07 s locally, as before; over HTTP/2 with brotli it was 1.8 s (2026-11-20), not re-measured.
+
+### First view (`npm run first-view`)
+
+| Viewport (DPR) | `/nl` images | `/nl/projecten` images | JS (raw) | Loaded after the load event | LCP (own script) |
+|---|---|---|---|---|---|
+| 360×800 (3) | 77 KB (2 files) | 72 KB (2 files) | 192 KB | 677 to 686 KB | 1.58 to 1.68 s |
+| 390×844 (3) | 77 KB (2 files) | 72 KB (2 files) | 192 KB | 686 to 691 KB | 1.59 to 1.69 s |
+| 1440×900 (2) | 205 KB (2 files) | 199 KB (2 files) | 192 KB | 941 to 963 KB | 0.10 s |
+| 1920×1080 (1) | 205 KB (2 files) | 199 KB (2 files) | 192 KB | 880 to 891 KB | 0.11 to 0.12 s |
+
+Budgets: 350 KB of first-view images on mobile, 700 KB on desktop. JS was 178 KB raw at M3.
+
 ## 2026-11-21: art preloaded on hover, focus or touch
 
 `npm run capture:gpu`, on mains (BatteryStatus 2 before and after), 10 drives per viewport (3 interrupted), 4x CPU, GPU compositing. The pointer rests on the link 250 ms before each first click.

@@ -2,6 +2,12 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-21: The station is part of the poster until the layers mount
+
+- Measured: with the station as a live image between the two poster parts, `/nl/projecten` had three first-view images and an LCP of 2.57 s in Lighthouse, over the 2.5 s budget (PERF.md). Low fetch priority was not enough (2.50 to 2.53 s).
+- Now `export_stage.mjs` composites a stop's landmark into the back poster, and `Stage.svelte` mounts the live sprite with the layers (it is among the images that must be decoded before the poster goes). The first view is two images again and Projecten measures 2.43 s, level with Home. Without JS the station is simply in the poster.
+- The rule that falls out of it: a place-name sign is text, so it stays live HTML between the poster parts; a landmark is an image, so it belongs in the poster.
+
 ## 2026-11-21: A stop's art is preloaded when a link to it is hovered, focused or touched (Andreas: "Ja, voorladen")
 
 - Section 6 asked for it; the long frame at the start of a drive to other art (PERF.md, 2026-11-20) made it due. `Stage.svelte` listens on the document for `pointerover`, `focusin` and `touchstart` (passive), finds the link under it, and if it leads to a stop calls `controller.preload(stop)`. One listener covers every link to a stop, in the nav, the hero and later in content; no component knows about it.

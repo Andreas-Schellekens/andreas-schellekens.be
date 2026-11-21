@@ -568,8 +568,8 @@ export const art: StopArt = {
 			"left": -0.6999999999999996,
 			"width": 1.4,
 			"back": {
-				"avif": "/stage/projects/poster-back-phone@1x.be140f14.avif",
-				"webp": "/stage/projects/poster-back-phone@1x.f6535af9.webp",
+				"avif": "/stage/projects/poster-back-phone@1x.a77bba95.avif",
+				"webp": "/stage/projects/poster-back-phone@1x.59417e6e.webp",
 				"size": [
 					910,
 					546
@@ -588,8 +588,8 @@ export const art: StopArt = {
 			"left": -1.7507692307692304,
 			"width": 3.1507692307692308,
 			"back": {
-				"avif": "/stage/projects/poster-back-desktop@1x.15260a4e.avif",
-				"webp": "/stage/projects/poster-back-desktop@1x.55c6059a.webp",
+				"avif": "/stage/projects/poster-back-desktop@1x.2e3d620d.avif",
+				"webp": "/stage/projects/poster-back-desktop@1x.b70fab1e.webp",
 				"size": [
 					2048,
 					546

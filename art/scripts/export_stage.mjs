@@ -503,11 +503,12 @@ function bounds(img, threshold = 2) {
 	return [Math.floor(x0 / 2) * 2, Math.floor(y0 / 2) * 2, Math.min(img.width, Math.ceil(x1 / 2) * 2), Math.min(img.height, Math.ceil(y1 / 2) * 2)];
 }
 
+let scenery = null;
 if (existsSync(new URL('layer_station.png', renders))) {
-	const img = await raw('layer_station.png');
-	grade(img.data);
-	const [l, t, r, b] = bounds(img);
-	manifest.scenery = { ...place([l, t, r, b]), image: await densities('station', img, l, t, r - l, b - t, 1) };
+	scenery = await raw('layer_station.png');
+	grade(scenery.data);
+	const [l, t, r, b] = bounds(scenery);
+	manifest.scenery = { ...place([l, t, r, b]), image: await densities('station', scenery, l, t, r - l, b - t, 1) };
 	console.log('scenery', l, t, r, b);
 }
 
@@ -555,7 +556,7 @@ const carManifest = carStop === stop ? { poses: { R: await pose('R'), L: await p
 /**
  * Tier 0 poster (CLAUDE.md section 5): the parked frame as two images, the first paint for
  * everyone and the whole stage without JS. "back" holds every layer behind the road sign (ridge to
- * road, poles included), "front" everything in front of it (the parked car, the verge grass, the
+ * road, poles included, and the stop's landmark if it has one), "front" everything in front of it (the parked car, the verge grass, the
  * front plants), so the sign stays live HTML between them. Composited at full size from the same
  * tiles and car passes as the stage, in the stage's order, then cropped around the car column:
  * phones see at most 0.68 frame heights each side; desktops up to 1.63 to the left of the car (the
@@ -595,6 +596,9 @@ async function poster() {
 	const canvas = () => ({ data: Buffer.alloc(T * H * 4), width: T, height: H });
 	const back = canvas();
 	for (const id of ['ridge', 'hills', 'trees', 'road']) over(back, tiles[LAYERS.indexOf(id)], 0, 0);
+	// The stop's landmark is an image too, so it goes into the poster: the first view stays two
+	// images. (A place-name sign is text and stays live HTML between the two parts.)
+	if (scenery) over(back, scenery, 0, 0);
 
 	// The parked car as the stage shows it: shadow, body, then the front wheel's sprite at both centres.
 	const front = canvas();
