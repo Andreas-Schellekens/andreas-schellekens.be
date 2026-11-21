@@ -2,6 +2,15 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-21: Projecten has its own route node; measured, and two budgets are over (waiting for Andreas)
+
+- **Route**: `[locale]/[projects=projects]/+page` serves Projecten (SvelteKit tries it before the optional `[[stop=stop]]`, which no longer serves or prerenders it); both use `StopPage.svelte` for the heading, the drive button and the body. The layout preloads the route's code 3 s after load.
+- **Valibot was in the browser bundle** through a value import from `schema.ts`; the kinds moved to `kinds.ts`. Values the app needs must not live in `schema.ts`.
+- Numbers in `PERF.md` (2026-11-21, evening). In short: initial JS 64.7 KB on three stops and 68.8 KB on Projecten; first-view images within budget; LCP 2.58 s everywhere in this batch (the morning's commit measures the same now: the measurement moved, not the code) and 2.71 s on Projecten because of the split; 5 to 7 frames over 32 ms per 10 drives at 4x CPU, up from 1 to 3.
+- **Open, Andreas's call:**
+  - Projecten's LCP: keep the split (0.13 s in the HTTP/1.1 simulation, probably nothing over HTTP/2, not verified), undo it (all pages about 67 KB, even LCP), or keep it and merge the many small script files (21 files for 65 KB; fewer requests could lower LCP on every page; needs a look at the bundler's chunk options).
+  - The long frames: break down where they fall (art mount on an unpreloaded second click, the second car's 96 turn frames) and fix the largest first.
+
 ## 2026-11-21: Projecten as one section per kind, built on the content model (Andreas: "c, per soort")
 
 - **Layout c is built** (`ProjectIndex.svelte`): featured cases as large cards with role, tech and result; then one section per kind, every other project a row (year, title and one sentence, role and tech; an arrow when it leads somewhere). The sections are an index: a sticky column beside the list from 1024 px, a row of links above it on a phone. With fewer than two sections there is no index (today: only Topobinder, featured).

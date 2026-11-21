@@ -2,6 +2,63 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-21 (evening): four art sets, two cars, Projecten on its own route. Two budgets are over.
+
+All on mains (BatteryStatus 2 before and after), after a day of rendering; the laptop was charging from 67%.
+
+### Initial JS (`npm run size`, gzip)
+
+| Page | Before the split | Now |
+|---|---|---|
+| `/nl`, `/nl/over-mij`, `/nl/contact` | 69.1 KB | 64.7 KB |
+| `/nl/projecten` | 69.1 KB | 68.8 KB |
+
+- Projecten has its own route node, so the project list is in that page's chunk only. The layout fetches the chunk 3 s after the load event (`preloadCode`), and SvelteKit fetches it on hover or touch.
+- **Found on the way: valibot was in the browser bundle** since the project list (commit `c88edc9`): `cases.ts` imported the value `PROJECT_KINDS` from `schema.ts`, and with it the schemas. The kinds now live in `kinds.ts`. That was about 1.2 KB of the 69.1.
+
+### Lighthouse (13.6.0, mobile preset, headless Chromium 1255, `vite preview`, HTTP/1.1, local)
+
+| Page | Performance | LCP (three runs) |
+|---|---|---|
+| `/nl` | 96, 97, 97 | 2.73, 2.58, 2.58 s |
+| `/nl/over-mij` | 97, 97, 97 | 2.58, 2.58, 2.57 s |
+| `/nl/projecten` | 96, 96, 96 | 2.71, 2.71, 2.71 s |
+| `/nl/contact` | 97, 97, 97 | 2.59, 2.58, 2.58 s |
+
+- **LCP is over the 2.5 s budget on every page in this batch, and it is not today's code.** The commit from this morning (`dd74b6b`, logged at 2.42 to 2.43 s below) was built in a worktree and measured in the same batch: `/nl` 2.61 and 2.58 s, `/nl/projecten` 2.58 and 2.58 s. The simulated LCP has two states about 0.15 s apart (this morning's runs already show both: 2.42, 2.43, 2.62 s); this evening every run lands in the upper one. Which state a run lands in depends on the observed timings of the machine, not on the page. The honest reading: the local margin was 0.07 s and is now gone on this machine in this state. Over HTTP/2 with brotli the same pages measured 1.8 s (2026-11-20); that has not been re-run.
+- **Projecten is 0.13 s slower than the other stops, and that is the split.** Same batch: 2.58 s before the split (commit `7affeb4`), 2.71 s after. The page now preloads two more script files than the others (23 against 21), which costs about one round trip in the HTTP/1.1 simulation. So the split bought 4.4 KB on three pages and cost Projecten 0.13 s of simulated LCP.
+- A first guess, that fetching Projecten's chunk right after the load event competed with the first view, was wrong: moving it to 3 s after load changed nothing (kept anyway, it is the calmer place for it).
+- TBT 0 to 40 ms; other categories not re-run.
+
+### First view (`npm run first-view`; phones throttled like Lighthouse mobile, desktops not)
+
+| Page | Images, phone | Images, desktop | LCP, phone (throttled, real paint) |
+|---|---|---|---|
+| `/nl` | 77 KB | 205 KB | 1.76 to 1.78 s |
+| `/nl/projecten` | 74 KB | 203 KB | 1.75 s |
+| `/nl/contact` | 64 KB | 173 KB | 1.64 to 1.68 s |
+
+Within the image budgets (350 KB phone, 700 KB desktop). The LCP element is the poster on every page. Images warmed after load: 610 to 694 KB on phones, 770 to 972 KB on desktops.
+
+### Drive frames (`npm run capture:gpu`, 10 drives per viewport, 3 interrupted, 4x CPU, GPU compositing)
+
+| Viewport | p95 | max | frames > 32 ms | this morning (two art sets) |
+|---|---|---|---|---|
+| 360x800 | 12.1 ms | 115.6 ms | 7 | 1 to 3 |
+| 390x844 | 6.9 ms | 127.2 ms | 5 | 1 to 3 |
+| 1440x900 | 12.1 ms | 84.8 ms | 5 | 1 to 3 |
+| 1920x1080 | 12.1 ms | 103.0 ms | 6 | 1 to 3 |
+
+- **Worse than this morning: 5 to 7 frames over 32 ms per 10 drives, the slowest 85 to 127 ms.** The budget (no frame over 32 ms) is for a real phone; 4x CPU stands in for it. What changed: every stop now has its own art, so every drive mounts an art set (this morning Home to Over mij shared one), and a drive to or from Contact also mounts a second car with its 96 turn frames. The test rests the pointer on the link only before the first click of a drive, so a second click mid-drive mounts art without a preload. Which of these the long frames fall on was not broken down.
+- Mean 155 to 159 fps, p95 7 to 12 ms: the drive itself is smooth; the cost is in single frames.
+
+### Decoded image memory (Home to Projecten, every loaded stage image counted once)
+
+Unchanged: 38 MB parked, 62 MB at the peak at 1x; 71 and 115 MB at 1440 with 2x images. **Not measured: a drive to or from Contact**, where two cars and two sets of turn frames are loaded; the test does not make that drive.
+
+### Not measured
+A real phone. HTTP/2 with brotli. Accessibility, Best Practices and SEO. A case page on a throttled connection (its content is now a chunk of its own).
+
 ## 2026-11-21: Lighthouse and first view after M4 step 1; the station moves into the poster
 
 Lighthouse 13.6.0, mobile preset, headless Chromium 1255, `vite preview` (HTTP/1.1, local), on mains. Three runs per page, Performance only unless noted.

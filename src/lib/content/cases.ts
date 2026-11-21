@@ -1,5 +1,6 @@
 import { LOCALES, caseHref, type Locale } from '#lib/stops.ts';
-import { PROJECT_KINDS, type CaseCardContent, type CaseContent, type ProjectKind, type ShortContent } from './schema.ts';
+import { PROJECT_KINDS, type ProjectKind } from './kinds.ts';
+import type { CaseCardContent, CaseContent, ShortContent } from './schema.ts';
 
 /**
  * The projects in every locale, compiled at build time (markdown.ts): cases

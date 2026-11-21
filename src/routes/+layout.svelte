@@ -3,7 +3,7 @@
 	import textFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 	import displayFont from '@fontsource-variable/syne/files/syne-latin-wght-normal.woff2?url';
 	import { fade } from 'svelte/transition';
-	import { afterNavigate, beforeNavigate } from '$app/navigation';
+	import { afterNavigate, beforeNavigate, preloadCode } from '$app/navigation';
 	import { page } from '$app/state';
 	import HomeHero from '#lib/components/HomeHero.svelte';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
@@ -12,7 +12,7 @@
 	import PerfHud from '#lib/stage/PerfHud.svelte';
 	import Stage from '#lib/stage/Stage.svelte';
 	import { stageState } from '#lib/stage/state.svelte.ts';
-	import { caseFromPath, caseHref, localeFromPath, stopFromPath } from '#lib/stops.ts';
+	import { caseFromPath, caseHref, localeFromPath, stopFromPath, stopHref } from '#lib/stops.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -27,6 +27,30 @@
 	// The server sets <html lang> per page (hooks.server.ts); a client-side switch of language updates it here.
 	$effect(() => {
 		document.documentElement.lang = words.lang;
+	});
+
+	/**
+	 * Projecten has a chunk of its own (the project list). It is fetched a few seconds after the
+	 * page has loaded, so a click on Projecten changes the page at once (hard UX rule 1) without
+	 * that code being part of any other page's first load. Not right at the load event: fetched
+	 * there it competed with the first view and cost 0.15 s of LCP in Lighthouse (PERF.md). A
+	 * click before it has arrived still finds it on the way: SvelteKit fetches a link's code when
+	 * it is hovered or touched. Not on save-data.
+	 */
+	const PRELOAD_AFTER_LOAD_MS = 3000;
+	$effect(() => {
+		const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+		if (saveData) return;
+		let timer: ReturnType<typeof setTimeout>;
+		const later = () => {
+			timer = setTimeout(() => void preloadCode(stopHref(locale, 'projects') as Parameters<typeof preloadCode>[0]).catch(() => {}), PRELOAD_AFTER_LOAD_MS);
+		};
+		if (document.readyState === 'complete') later();
+		else addEventListener('load', later, { once: true });
+		return () => {
+			clearTimeout(timer);
+			removeEventListener('load', later);
+		};
 	});
 
 	/**

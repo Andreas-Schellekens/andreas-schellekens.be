@@ -1,4 +1,5 @@
-import type { CASE_STATUSES, ProjectKind } from '#lib/content/schema.ts';
+import type { ProjectKind } from '#lib/content/kinds.ts';
+import type { CASE_STATUSES } from '#lib/content/schema.ts';
 import type { Locale, StopId } from '#lib/stops.ts';
 
 /**

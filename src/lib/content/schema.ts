@@ -1,4 +1,5 @@
 import * as v from 'valibot';
+import { PROJECT_KINDS } from './kinds.ts';
 
 /**
  * Frontmatter schemas for the content files. They run at build time only (markdown.ts, a Vite
@@ -49,9 +50,8 @@ const placeholder = v.pipe(text, v.startsWith('TODO(andreas)'));
 const orPlaceholder = <const T extends v.GenericSchema<string | number>>(schema: T) => v.union([schema, placeholder]);
 
 export const CASE_STATUSES = ['live', 'in-progress', 'archived'] as const;
-/** What a project was made for. Projecten lists one section per kind (Andreas picked that layout, 2026-11-21). */
-export const PROJECT_KINDS = ['client', 'own', 'school'] as const;
-export type ProjectKind = (typeof PROJECT_KINDS)[number];
+// The kinds of project live in kinds.ts: the app needs that list at run time, and a value imported
+// from this file would pull valibot into the browser.
 
 export const CaseMetric = v.strictObject({
 	/** What was measured. */

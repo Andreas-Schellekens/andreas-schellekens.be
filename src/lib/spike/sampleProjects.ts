@@ -1,5 +1,6 @@
 import type { ProjectList, ProjectRow } from '#lib/content/cases.ts';
-import type { CaseCardContent, ProjectKind } from '#lib/content/schema.ts';
+import type { ProjectKind } from '#lib/content/kinds.ts';
+import type { CaseCardContent } from '#lib/content/schema.ts';
 
 /**
  * Sample projects, not content: `/nl/projecten?list=sample` shows Projecten at the length it will
