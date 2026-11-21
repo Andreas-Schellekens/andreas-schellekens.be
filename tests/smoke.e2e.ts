@@ -9,6 +9,9 @@ const STOPS = [
 	{ path: '/nl/contact', heading: 'Contact', nav: 'Contact', id: 'contact' }
 ];
 
+/** Stops with a landmark in place of a road sign. */
+const LANDMARKS = ['projects', 'contact'];
+
 const heading = (page: Page) => page.locator('main h1');
 const nav = (page: Page) => page.getByRole('navigation', { name: 'Hoofdnavigatie' });
 
@@ -30,9 +33,9 @@ test.describe('without JavaScript', () => {
 			await expect(nav(page).getByRole('link')).toHaveCount(4);
 			await expect(nav(page).getByRole('link', { name: stop.nav })).toHaveAttribute('aria-current', 'page');
 			await expect(page.locator('[data-stage]')).toBeVisible();
-			// Each stop has its scenery: a place-name sign, or at Projecten the Topobinder station, which
-			// is part of the poster.
-			if (stop.id === 'projects') await expect(page.locator('[data-stage] .sign')).toHaveCount(0);
+			// Each stop has its scenery: a place-name sign, or a landmark (the Topobinder station at
+			// Projecten, the phone box at Contact), which is part of the poster.
+			if (LANDMARKS.includes(stop.id)) await expect(page.locator('[data-stage] .sign')).toHaveCount(0);
 			else await expect(page.locator('[data-stage] .sign', { hasText: stop.nav })).toBeVisible();
 			// Without JS the stage is the Tier 0 poster; the layers, the car sprites and the U-turn frames
 			// only work with JS and are not in the prerendered page.
@@ -73,7 +76,7 @@ test.describe('English', () => {
 				await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 				await expect(heading(page)).toHaveText(stop.heading);
 				await expect(enNav(page).getByRole('link', { name: stop.nav })).toHaveAttribute('aria-current', 'page');
-				if (stop.path === '/en/projects') await expect(page.locator('[data-stage] .sign')).toHaveCount(0);
+				if (['/en/projects', '/en/contact'].includes(stop.path)) await expect(page.locator('[data-stage] .sign')).toHaveCount(0);
 				else await expect(page.locator('[data-stage] .sign', { hasText: stop.nav })).toBeVisible();
 				const alternate = (lang: string) => page.locator(`link[rel="alternate"][hreflang="${lang}"]`);
 				await expect(alternate('en')).toHaveAttribute('href', `https://andreas-schellekens.be${stop.path}`);
@@ -465,7 +468,7 @@ test('landing directly on a stop shows the car parked and runs no animation', as
 		return box.x + (parseFloat(getComputedStyle(stage).getPropertyValue('--anchor')) / 100) * box.width;
 	});
 	const car = await page.locator('[data-stage] [data-pose="R"]').boundingBox();
-	const sign = await page.locator('[data-stage] .scene', { hasText: 'Contact' }).boundingBox();
+	const sign = await page.locator('[data-stage] .scene').boundingBox();
 	expect(car && sign).toBeTruthy();
 	expect(Math.abs(sign!.x + sign!.width / 2 - anchor)).toBeLessThan(1);
 	expect(car!.x).toBeLessThan(anchor);

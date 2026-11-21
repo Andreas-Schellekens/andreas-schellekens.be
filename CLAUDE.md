@@ -227,8 +227,8 @@ Do them in order. Do not start the next one before the exit criteria are met and
   - Performance 98 locally (LCP 2.42 s), and 99 to 100 over HTTP/2 with brotli (LCP 1.8 s).
   - Accessibility, Best Practices and SEO: 100.
   - Initial JS is 59.3 KB gzip. First-view images are 77 KB on phones and 205 KB on desktop.
-- Home, Projecten and Contact have their own art (Projecten's is a rough stand-in derived from Home: afternoon light, no church, no poles; Contact is dusk, look c: Den graded darker, a glow in Gloed on the ridge as a CSS sky) and Projecten has its landmark, the Topobinder station. Over mij still borrows Home's renders and is told apart by the road sign and the page content. One morning car drives through every stop. A drive between two art sets crossfades them at speed; see `DECISIONS.md` (2026-11-20, M4 step 1).
-- Initial JS is now 67.9 KB gzip (budget 70) with the case model and Contact's manifest in. A fourth manifest will not fit: load them on demand first. Lighthouse after M4 step 1 (2026-11-21): Performance 96 to 98, LCP 2.43 s, the other categories 100; the local LCP margin is still about 0.07 s.
+- Home, Projecten and Contact have their own art (Projecten's is a rough stand-in derived from Home: afternoon light, no church, no poles; Contact is dusk, look c: Den graded darker, a glow in Gloed on the ridge as a CSS sky) and two stops have a landmark in place of the road sign: the Topobinder station at Projecten and a lit phone box at Contact. Over mij still borrows Home's renders and is told apart by the road sign and the page content. One morning car drives through every stop. A drive between two art sets crossfades them at speed; see `DECISIONS.md` (2026-11-20, M4 step 1).
+- Initial JS is now 68.0 KB gzip (budget 70) with the case model and Contact's manifest in. A fourth manifest will not fit: load them on demand first. Lighthouse after M4 step 1 (2026-11-21): Performance 96 to 98, LCP 2.43 s, the other categories 100; the local LCP margin is still about 0.07 s.
 - All code is on branch `m1-motion-spike`. `main` holds only the first commit, and there is no remote. Merging and adding a remote are Andreas's call; ask first.
 - The Blender scenes (`art/home/*.blend` and `art/projects/projects.blend`, about 380 MB each) and the source assets in `art/assets/` are gitignored. They exist only on this laptop, with no backup. `ASSETS.md` records where every source came from.
 
@@ -268,7 +268,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
 ### Commands and measuring
 - **Checks**:
   - `npm run check` (types).
-  - `npx vitest --run` (67 unit tests).
+  - `npx vitest --run` (68 unit tests).
   - `npm run test:e2e` (45 smoke tests). It builds and serves on port 4174, so nothing else may hold that port; set `E2E_PORT` to use another.
 - **Preview on a phone**:
   - `npm run build`, then `npm run preview:lan`, then open `http://<laptop IP>:4173/nl` on the phone.
@@ -309,7 +309,8 @@ Do them in order. Do not start the next one before the exit criteria are met and
 2. **Full art for Projecten, Over mij and Contact**, with the day running from morning to dusk (section 2), and headlights on at the dusk stops. Started 2026-11-21 with a light study at half size (`art/scripts/stop_scene.py` presets per stop, `art/scripts/light_study.mjs`, sheets in `art/renders/study/`; `DECISIONS.md`).
    - Done 2026-11-21: Andreas picked dusk c; Contact is rendered at full size, exported and in the stage with its sky (`DECISIONS.md`). Not measured yet: Lighthouse, frame times and memory with three art sets (do it on mains).
    - Andreas chose the landmarks (2026-11-21): Over mij a house with a workshop and an office with someone at work, Contact a lit phone box. First rough pass built in `art/scripts/landmark.py`, sheets in `art/renders/study/landmarks_*.png` (`DECISIONS.md`).
-   - **Waiting for Andreas**: his judgement of those two landmarks, and the car: Home's morning car everywhere, parked poses with lamps for Contact, or also Contact's own U-turn frames (every departure from Contact is a U-turn, and the morning car is plainly too light there).
+   - Done 2026-11-21: the phone box is approved, rendered at full size and in the stage in place of the Contact sign (it dodges the poles, `landmarkShift`); the office shows a flat silhouette, no modelled person (Andreas).
+   - **Waiting for Andreas**: his judgement of the buildings at Over mij with the silhouette, and the car: Home's morning car everywhere, parked poses with lamps for Contact, or also Contact's own U-turn frames (every departure from Contact is a U-turn, and the morning car is plainly too light there).
    - Then: manifests on demand (JS budget), full-size render and export for Over mij, the day grades for Over mij and Projecten, a sky for Projecten, the landmarks at full size (export must learn `layer_landmark.png`; the phone box must dodge the poles like the sign).
 3. **The case model: built 2026-11-21** (`DECISIONS.md`). Cases are `content/{nl,en}/cases/<slug>.md`; the routes are `/nl/projecten/<slug>` and `/en/projects/<slug>`; the car stays parked. Topobinder is the first case and is all `TODO(andreas)` except title, tech and link.
    - Open: real content and media for Topobinder (then judge the template again, also at 1920), and the other cases (section 12).

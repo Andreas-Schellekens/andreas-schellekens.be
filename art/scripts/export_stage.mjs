@@ -18,8 +18,8 @@
 // section 6) and cropped vertically to the layer's opaque rows.
 // Motion: the near layers also get a horizontally blurred copy for the cruise, and the wheel a
 // copy blurred around its axle, which the stage fades in with speed (CLAUDE.md section 4).
-// Scenery: a stop's landmark (layer_station.png, if the stop has one), graded and cropped to one
-// sprite. The stage places it at the stop, over the road layer and at that layer's speed.
+// Scenery: a stop's landmark (layer_station.png from station.py or layer_landmark.png from
+// landmark.py, if the stop has one), graded and cropped to one sprite. The stage places it at the stop, over the road layer and at that layer's speed.
 // Car: two poses (R near lane heading right, L far lane heading left), each with body, shadow
 // and wheel, and the two U-turn sequences between them, each frame a whole car plus its shadow.
 import { createHash } from 'node:crypto';
@@ -48,7 +48,7 @@ const WEBP = { x1: { quality: 76, alphaQuality: 85, effort: 5 }, x2: { quality: 
 // Far layers are soft with haze, so extra pixels buy nothing (PERF.md, M2 image weight).
 // Turn frames show for a fraction of a second each, in motion: 0.75 is plenty there.
 // The station is 1.68 frame heights wide: at 0.9 its high-density copy stays under 2048 px.
-const HIDPI_SCALE = { ridge: null, hills: null, trees: 0.65, poles: 1, road: 1, grass: 0.75, front: 0.85, station: 0.9, car: 1, shadow: null, wheel: 1, turn: 0.75 };
+const HIDPI_SCALE = { ridge: null, hills: null, trees: 0.65, poles: 1, road: 1, grass: 0.75, front: 0.85, station: 0.9, landmark: 1, car: 1, shadow: null, wheel: 1, turn: 0.75 };
 // Motion blur per layer, as a box in frame heights: about half of what the layer moves in one
 // 60 Hz frame at the default preset's top speed (5.5 H/s times its parallax factor), like a 180
 // degree shutter. The trees (factor 0.3) move about 0.03 H per frame at that speed: too little
@@ -505,11 +505,13 @@ function bounds(img, threshold = 2) {
 }
 
 let scenery = null;
-if (existsSync(new URL('layer_station.png', renders))) {
-	scenery = await raw('layer_station.png');
+const sceneryName = ['station', 'landmark'].find((name) => existsSync(new URL(`layer_${name}.png`, renders)));
+if (sceneryName) {
+	scenery = await raw(`layer_${sceneryName}.png`);
+	if (scenery.width !== first.width || scenery.height !== H) throw new Error(`layer_${sceneryName}.png has another frame size`);
 	grade(scenery.data, 0, lookFor(stop).grade);
 	const [l, t, r, b] = bounds(scenery);
-	manifest.scenery = { ...place([l, t, r, b]), image: await densities('station', scenery, l, t, r - l, b - t, HIDPI_SCALE.station) };
+	manifest.scenery = { ...place([l, t, r, b]), image: await densities(sceneryName, scenery, l, t, r - l, b - t, HIDPI_SCALE[sceneryName]) };
 	console.log('scenery', l, t, r, b);
 }
 
@@ -641,7 +643,7 @@ writeFileSync(
 const kb = (n) => `${(n / 1024).toFixed(0)} KB`;
 const total = (test) => kb(written.filter((w) => w.file.endsWith('.avif') && test(w.file)).reduce((n, w) => n + w.bytes, 0));
 console.log('files', written.length);
-for (const id of ['ridge', 'hills', 'trees', 'poles', 'road', 'grass', 'front', 'station', 'car', 'shadow', 'wheel', 'car-L', 'shadow-L', 'wheel-L', 'turn', 'turnshadow']) {
+for (const id of ['ridge', 'hills', 'trees', 'poles', 'road', 'grass', 'front', 'station', 'landmark', 'car', 'shadow', 'wheel', 'car-L', 'shadow-L', 'wheel-L', 'turn', 'turnshadow']) {
 	const own = (f) => f.split('@')[0].replace('-blur', '').replace(/-(rl|lr)-\d+$/, '').replace(/-\d+$/, '') === id;
 	console.log(
 		id.padEnd(6),

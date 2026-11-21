@@ -2,6 +2,15 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-21: The phone box is in the stage; the office gets a flat silhouette (Andreas: "Telefooncel is goed", "een silhouet in de raam al genoeg")
+
+- **Phone box approved by Andreas**, rendered at full size and exported: `export_stage.mjs` now takes a stop's scenery from `layer_station.png` or `layer_landmark.png`. `LANDMARK.contact` replaces the Contact road sign; like the station it is part of the poster until the layers mount.
+- **Contact keeps its poles.** The road layer stops at another phase at every stop, so a pole can end up where the box stands. The box then moves aside, up to 0.14 H, the way the sign does (`landmarkShift` in `scene.ts`, sharing `clearSpot` with `signPost`); it stands on its own pad, so it can. On a direct landing it is where the poster has it. Both are unit-tested over 81 grid positions. Wide landmarks (station, later the buildings) stand in art without poles and never move.
+- **No modelled person** (Andreas): the figure of simple parts in the office is replaced by one flat dark cutout of someone seated at the desk, against the lit back wall (`silhouette()` in `landmark.py`). The chair stays as furniture.
+- Seen in the built site at 360, 390, 1440 and 1920, after drives and without JS (`captures/contact/box_*.png`). Initial JS 68.0 KB gzip.
+- Seen and not looked into: one faint vertical hairline (about 12 of 255) in the ground layers at 1440 after a drive, at a slice boundary.
+- Still open: the car at Contact (asked twice, no answer yet), Andreas's judgement of the buildings with the silhouette, and everything Over mij needs (manifests on demand, full-size render, export).
+
 ## 2026-11-21: Landmarks for Over mij and Contact, first rough pass (for Andreas to judge)
 
 Andreas: at Over mij a house with a workshop and a kind of office where you can more or less see someone working; at Contact a lit phone box.

@@ -7,7 +7,7 @@ LAYER_PERCENT=50 renders at half size for a look.
 
 Which landmark follows from the stop (Andreas, 2026-11-21):
 - contact: a lit phone box on the far verge, the place where you reach someone.
-- about: a house, a workshop and an office with someone at work behind the glass.
+- about: a house, a workshop and an office with the silhouette of someone at work behind the glass.
 (The Topobinder station at Projecten is older and has its own script, station.py; the helpers here
 are the same as there.)
 
@@ -229,25 +229,40 @@ def phone_box():
     lamp((cx, cy, top - 0.08), 16, 0.6, 0.6)
 
 
-def person(x, y):
-    """Someone seated at a desk, seen from the side, facing +y: a silhouette of simple parts."""
-    xs = (x - 0.2, x + 0.2)
-    box("p_seat", (x - 0.24, x + 0.24), (y - 0.25, y + 0.25), (TOPZ + 0.42, TOPZ + 0.5), SHELF)
-    box("p_seat_back", (x - 0.22, x + 0.22), (y - 0.3, y - 0.24), (TOPZ + 0.5, TOPZ + 1.05), SHELF)
-    round_part("p_seat_post", (x, y, TOPZ + 0.22), 0.04, 0.44, STEEL)
-    box("p_thigh", xs, (y - 0.12, y + 0.42), (TOPZ + 0.5, TOPZ + 0.66), DARK)
-    box("p_shin", xs, (y + 0.3, y + 0.43), (TOPZ + 0.04, TOPZ + 0.52), DARK)
-    box("p_foot", xs, (y + 0.3, y + 0.56), (TOPZ, TOPZ + 0.08), DARK)
-    box("p_torso", xs, (y - 0.16, y + 0.1), (TOPZ + 0.62, TOPZ + 1.22), DARK)
-    round_part("p_neck", (x, y + 0.06, TOPZ + 1.26), 0.05, 0.12, INSIDE)
-    round_part("p_head", (x, y + 0.09, TOPZ + 1.42), 0.115, 0, INSIDE, sphere=True)
-    box("p_hair", (x - 0.11, x + 0.11), (y - 0.04, y + 0.1), (TOPZ + 1.46, TOPZ + 1.545), DARK)
-    box("p_upper_arm", (x + 0.2, x + 0.3), (y + 0.02, y + 0.14), (TOPZ + 0.84, TOPZ + 1.16), DARK)
-    box("p_forearm", (x + 0.2, x + 0.3), (y + 0.08, y + 0.52), (TOPZ + 0.8, TOPZ + 0.89), DARK)
+def cutout(name, points, x, mat):
+    """A flat shape: a closed (y, z) outline, a few centimetres thick, standing at x."""
+    n = len(points)
+    verts = [(xx, py, pz) for xx in (x - 0.01, x + 0.01) for py, pz in points]
+    faces = [tuple(range(n - 1, -1, -1)), tuple(range(n, 2 * n))]
+    faces += [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    me.update()
+    return link(name, me, mat)
+
+
+def silhouette(x, y):
+    """Someone seated at a desk, facing +y, as one flat dark shape against the lit room.
+
+    Andreas (2026-11-21): a silhouette in the window is enough, no modelled person. The outline runs
+    up the back, over the head, down the front, along the arm to the keys, and down the legs.
+    """
+    head = [(y + 0.06 + 0.115 * math.cos(math.radians(a)), TOPZ + 1.42 + 0.115 * math.sin(math.radians(a))) for a in range(215, -36, -25)]
+    outline = (
+        [(y - 0.18, TOPZ + 0.5), (y - 0.2, TOPZ + 1.12), (y - 0.1, TOPZ + 1.27), (y - 0.03, TOPZ + 1.31)]
+        + head
+        + [(y + 0.13, TOPZ + 1.3), (y + 0.15, TOPZ + 1.12), (y + 0.5, TOPZ + 0.9), (y + 0.52, TOPZ + 0.82), (y + 0.17, TOPZ + 0.86)]
+        + [(y + 0.13, TOPZ + 0.66), (y + 0.45, TOPZ + 0.66), (y + 0.45, TOPZ + 0.06), (y + 0.6, TOPZ + 0.06), (y + 0.6, TOPZ), (y + 0.31, TOPZ), (y + 0.31, TOPZ + 0.5)]
+    )
+    cutout("silhouette", outline, x, DARK)
+    # The chair is furniture: a seat, a back, a post.
+    box("chair_seat", (x - 0.24, x + 0.24), (y - 0.25, y + 0.25), (TOPZ + 0.42, TOPZ + 0.5), SHELF)
+    box("chair_back", (x - 0.22, x + 0.22), (y - 0.3, y - 0.24), (TOPZ + 0.5, TOPZ + 1.05), SHELF)
+    round_part("chair_post", (x, y, TOPZ + 0.22), 0.04, 0.44, STEEL)
 
 
 def house():
-    """A house, a workshop with its door open, and an office with someone at work behind the glass."""
+    """A house, a workshop with its door open, and an office with a silhouette at work behind the glass."""
     back = FRONT - 7.5
     slab((-13.6, 8.4), back, joints=6)
     brick = mottled("lm_brick", (0.24, 0.19, 0.16), (0.14, 0.11, 0.095), scale=1.2, bump=0.3, grain=40.0)
@@ -346,7 +361,7 @@ def house():
             height = 0.2 + 0.1 * ((k * 3 + int(z * 10)) % 3)
             if (k + int(z * 10)) % 4:
                 box("o_book", (ob_ + 0.25, ob_ + 0.45), (y0, y0 + 0.26), (oz[0] + z + 0.04, oz[0] + z + 0.04 + height), GOODS[(k + int(z * 10)) % 3])
-    # The desk stands near the glass, along it; the person sits at its left end and faces the screen.
+    # The desk stands near the glass, along it; the silhouette sits at its left end and faces the screen.
     dx, dy = (FRONT - 2.0, FRONT - 1.1), (3.9, 6.3)
     box("o_desk", dx, dy, (oz[0] + 0.73, oz[0] + 0.77), wood)
     for y0 in (dy[0] + 0.05, dy[1] - 0.1):
@@ -360,7 +375,7 @@ def house():
     box("o_mug", (dx[0] + 0.1, dx[0] + 0.18), (sy + 0.5, sy + 0.58), (oz[0] + 0.77, oz[0] + 0.87), GOODS[2])
     round_part("o_lamp_post", (dx[0] + 0.15, dy[1] - 0.3, oz[0] + 1.0), 0.015, 0.46, STEEL)
     box("o_lamp_shade", (dx[0] + 0.05, dx[0] + 0.3), (dy[1] - 0.55, dy[1] - 0.25), (oz[0] + 1.23, oz[0] + 1.27), LIT)
-    person((dx[0] + dx[1]) / 2, sy - 0.75)
+    silhouette((dx[0] + dx[1]) / 2, sy - 0.75)
     box("o_panel", (FRONT - 3.0, FRONT - 1.5), (3.6, 5.6), (oz[1] - 0.04, oz[1] - 0.02), PANEL)
     lamp((FRONT - 2.2, 4.6, oz[1] - 0.15), 150, 2.5, 3.0)
     lamp((FRONT - 1.5, sy - 0.1, oz[0] + 1.15), 6, 0.3, 0.3, color=(0.75, 0.95, 0.9))

@@ -7,7 +7,7 @@
 	import { POSES, StageController, TURNS, type PoseElements, type SceneEntry, type StackElements } from './controller';
 	import type { Placement } from './drive';
 	import RoadSign from './RoadSign.svelte';
-	import { ARTS, ART_IDS, CAR, FRAME, LANDMARK, SIGN, SKY, STOP_ART, signPost, type ArtId } from './scene';
+	import { ARTS, ART_IDS, CAR, FRAME, LANDMARK, SIGN, SKY, STOP_ART, landmarkShift, signPost, type ArtId } from './scene';
 	import { initMotion, stageState } from './state.svelte';
 	import { readVariants } from './variants';
 
@@ -454,7 +454,7 @@
 				     part of the poster (export_stage.mjs), so the first view stays two images. -->
 				<div
 					class="landmark"
-					style:--x={landmark.left}
+					style:--x={landmark.left + landmarkShift(placement.s, ARTS[STOP_ART[placement.stop]], landmark)}
 					style:--y={landmark.top}
 					style:--w={landmark.width}
 					style:--ht={landmark.height}
