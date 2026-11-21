@@ -2,6 +2,18 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-21: Station refined (Andreas: "Verfijn het station")
+
+Same building, the rough spots from the entry of 2026-11-20 worked off. All in `art/scripts/station.py`.
+
+- **The forecourt meets the road.** It was a slab with a front face, which read as a raised kerb with a dark line under it. The dark line was the slab's face below asphalt level: the road is not in the station's pass, so nothing hid it. Now the apron starts flush with the asphalt, rises to the verge's height over 2.5 m and has no face below road level.
+- **Concrete**: two greys mixed by a large soft noise, a finer one as bump, and expansion joints every 3.6 m that give the slab its scale. Wider to the left (13 m from the car's line), so the canopy's afternoon shadow stays on it.
+- **Lettering in Syne Bold**, the site's display face, instead of Blender's default font. Blender cannot pick a weight from a variable font, so `art/assets/fonts/Syne-Bold.ttf` is a static instance made with fontTools (command in the script's header; source and license in `ASSETS.md`).
+- **One accent, as light**: a thin line of warm light along the canopy's front edge, lit panels in the canopy ceiling and the kiosk, the pump displays. Nothing else uses Gloed.
+- **Kiosk**: stocked shelves behind the shop window, a glass door with a bar, a counter. Pumps got a keypad and a nozzle, the island two bollards.
+- The sprite is now 1.68 H wide (the apron), so the scenery box is 1.05 H either side of the stop (`SIGN.halfWidth`, was 0.85) and the high-density copy is exported at 0.9 to stay under 2048 px (section 6). 7 KB at 1x, 8 KB at 2x.
+- Left as it was, on purpose: the car is still Home's morning car and the sky Home's morning sky; both belong to the day-light decision across all four stops (section 2), not to this building.
+
 ## 2026-11-21: The station is part of the poster until the layers mount
 
 - Measured: with the station as a live image between the two poster parts, `/nl/projecten` had three first-view images and an LCP of 2.57 s in Lighthouse, over the 2.5 s budget (PERF.md). Low fetch priority was not enough (2.50 to 2.53 s).

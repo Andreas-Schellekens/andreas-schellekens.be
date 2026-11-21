@@ -58,7 +58,7 @@ export function dollyScale(factor: number, dolly: number): number {
  * landmark (a rendered sprite) or a place-name sign. Half the width of the widest scenery, in H:
  * a stop counts as on screen while this box is.
  */
-export const SIGN = { factor: FACTOR.road, halfWidth: 0.85 };
+export const SIGN = { factor: FACTOR.road, halfWidth: 1.05 };
 export const LANDMARK: Partial<Record<StopId, NonNullable<StopArt['scenery']>>> = { projects: projects.scenery };
 
 /**

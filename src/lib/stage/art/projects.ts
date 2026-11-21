@@ -536,22 +536,22 @@ export const art: StopArt = {
 		}
 	],
 	"scenery": {
-		"left": -0.8215384615384612,
-		"top": 0.45384615384615384,
-		"width": 1.4630769230769232,
-		"height": 0.40307692307692305,
+		"left": -1.0199999999999996,
+		"top": 0.45692307692307693,
+		"width": 1.68,
+		"height": 0.3923076923076923,
 		"size": [
-			1902,
-			524
+			2184,
+			510
 		],
 		"image": {
 			"x1": {
-				"avif": "/stage/projects/station@1x.9319780b.avif",
-				"webp": "/stage/projects/station@1x.3fdd9813.webp"
+				"avif": "/stage/projects/station@1x.a6bab01b.avif",
+				"webp": "/stage/projects/station@1x.0ca61e8b.webp"
 			},
 			"x2": {
-				"avif": "/stage/projects/station@2x.d0f9f121.avif",
-				"webp": "/stage/projects/station@2x.bf910a90.webp"
+				"avif": "/stage/projects/station@2x.e78f146a.avif",
+				"webp": "/stage/projects/station@2x.65a0b65a.webp"
 			}
 		}
 	},
@@ -568,8 +568,8 @@ export const art: StopArt = {
 			"left": -0.6999999999999996,
 			"width": 1.4,
 			"back": {
-				"avif": "/stage/projects/poster-back-phone@1x.a77bba95.avif",
-				"webp": "/stage/projects/poster-back-phone@1x.59417e6e.webp",
+				"avif": "/stage/projects/poster-back-phone@1x.763a2b2c.avif",
+				"webp": "/stage/projects/poster-back-phone@1x.c5f0562b.webp",
 				"size": [
 					910,
 					546
@@ -588,8 +588,8 @@ export const art: StopArt = {
 			"left": -1.7507692307692304,
 			"width": 3.1507692307692308,
 			"back": {
-				"avif": "/stage/projects/poster-back-desktop@1x.2e3d620d.avif",
-				"webp": "/stage/projects/poster-back-desktop@1x.b70fab1e.webp",
+				"avif": "/stage/projects/poster-back-desktop@1x.625ed208.avif",
+				"webp": "/stage/projects/poster-back-desktop@1x.82ebde71.webp",
 				"size": [
 					2048,
 					546

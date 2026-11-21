@@ -47,7 +47,8 @@ const WEBP = { x1: { quality: 76, alphaQuality: 85, effort: 5 }, x2: { quality: 
 // Scale of the high-density copy relative to the render (null: the 1x copy serves every screen).
 // Far layers are soft with haze, so extra pixels buy nothing (PERF.md, M2 image weight).
 // Turn frames show for a fraction of a second each, in motion: 0.75 is plenty there.
-const HIDPI_SCALE = { ridge: null, hills: null, trees: 0.65, poles: 1, road: 1, grass: 0.75, front: 0.85, car: 1, shadow: null, wheel: 1, turn: 0.75 };
+// The station is 1.68 frame heights wide: at 0.9 its high-density copy stays under 2048 px.
+const HIDPI_SCALE = { ridge: null, hills: null, trees: 0.65, poles: 1, road: 1, grass: 0.75, front: 0.85, station: 0.9, car: 1, shadow: null, wheel: 1, turn: 0.75 };
 // Motion blur per layer, as a box in frame heights: about half of what the layer moves in one
 // 60 Hz frame at the default preset's top speed (5.5 H/s times its parallax factor), like a 180
 // degree shutter. The trees (factor 0.3) move about 0.03 H per frame at that speed: too little
@@ -508,7 +509,7 @@ if (existsSync(new URL('layer_station.png', renders))) {
 	scenery = await raw('layer_station.png');
 	grade(scenery.data);
 	const [l, t, r, b] = bounds(scenery);
-	manifest.scenery = { ...place([l, t, r, b]), image: await densities('station', scenery, l, t, r - l, b - t, 1) };
+	manifest.scenery = { ...place([l, t, r, b]), image: await densities('station', scenery, l, t, r - l, b - t, HIDPI_SCALE.station) };
 	console.log('scenery', l, t, r, b);
 }
 
