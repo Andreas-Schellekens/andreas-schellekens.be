@@ -2,6 +2,14 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-21 (night): Long drive frames: three changes, budget still not met (Andreas: "Ja, doe maar")
+
+- Broken down first (`PERF.md`): the long frames were the second click of an interrupted drive (a whole art set, and for Contact a second car, created in one frame), the click frame of a drive, and on desktop sizes the first frame of the art fade. The drive loop itself costs 1 to 2 ms a frame.
+- **Built**: an art set that mounts after the first view is built a layer per frame; a car mounts in a frame of its own after its art; a car's turn frames mount only while it stands still; a loaded art set waits at 1% opacity so the browser paints it before its fade (it does not draw a group at opacity 0).
+- **Result, medians of three runs**: the fade frame is gone and the worst frame on phones roughly halved, but frames over 32 ms per 10 drives are about where they were (5 to 6 at 360 and 1440, 3 at 390, 1 at 1920). What is left sits in the first drive right after load and on the frame of a click.
+- Considered for the 1% opacity: `content-visibility` or `will-change` hints (they do not force a paint of a hidden group), and showing the set at full opacity under the current one (the back groups are opaque, so that needs a different stacking order). One percent of an opaque group over the shown one is below what a display shows.
+- **Open, Andreas's call**: whether to keep going. The next candidates are (a) the first drive after load: mount the first car's turn frames in slices, or after a pause, so they do not land on an early click; (b) the click frame: measure what the page change itself costs with the stage out of the picture, to know whether the stage can do anything about it. A real mid-range phone would tell more than another round at 4x CPU.
+
 ## 2026-11-21 (late evening): Shared modules go into one chunk (Andreas: "Doe de js bestanden maar")
 
 - **One setting, no new dependency**: `environments.client.build.rolldownOptions.output.codeSplitting.groups` in `vite.config.ts` gets a group `common` with `minShareCount: 3`. Left alone, Rolldown makes a chunk for every set of entries that share a module; with SvelteKit's entries (start, app, one per route node) that gave 21 files for 65 KB, most under 1 KB.

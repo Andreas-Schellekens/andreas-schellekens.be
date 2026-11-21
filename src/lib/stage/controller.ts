@@ -100,6 +100,14 @@ const LAYER_BLUR = { from: 0.8, full: 4 };
  */
 const CROSSFADE: ReadonlySet<string> = new Set(['front', 'poles']);
 /**
+ * Opacity of an art set that is loaded but not in the picture yet. The browser does not draw a
+ * group at opacity 0, so the first frame of a fade had to paint every layer of the new set at once:
+ * 36 to 55 ms at 4x CPU on a desktop-sized stage, in the middle of the drive (PERF.md, 2026-11-21).
+ * At one percent nobody sees it, and it is painted when it becomes ready: while the visitor still
+ * points at the link, or at the start of the drive.
+ */
+const WARM = 0.01;
+/**
  * The rim has six spokes, 60 degrees apart. Above about 25 degrees of turn per 60 Hz frame
  * the eye loses track of them (the wagon-wheel effect), so the spin-blurred sprite takes over
  * between 6 and 25 degrees per frame.
@@ -260,8 +268,10 @@ export class StageController {
 	stackReady(id: ArtId): void {
 		if (this.ready.has(id)) return;
 		this.ready.add(id);
-		// A preloaded set only has to be ready; nothing fades until a drive goes there.
-		if (this.loop.running || id !== STOP_ART[this.drive.targetStop]) return;
+		// A preloaded set only has to be ready; nothing fades until a drive goes there. One render
+		// puts it in the picture at WARM, so it is painted now and not in the first frame of its fade.
+		if (this.loop.running) return;
+		if (id !== STOP_ART[this.drive.targetStop]) return this.render();
 		if (this.motion && this.visible) {
 			this.loop.start();
 		} else {
@@ -527,8 +537,9 @@ export class StageController {
 			const stack = this.stacks.get(id);
 			if (!stack) return;
 			const under = this.leaving.has(id) && at < shownAt;
-			this.setOpacity(stack.back, under ? 1 : below > 0 ? weight / below : 0);
-			this.setOpacity(stack.front, weight);
+			const warm = this.motion && weight === 0 && this.ready.has(id) ? WARM : 0;
+			this.setOpacity(stack.back, Math.max(warm, under ? 1 : below > 0 ? weight / below : 0));
+			this.setOpacity(stack.front, Math.max(warm, weight));
 			ARTS[id].layers.forEach((layer, i) => {
 				const row = stack.rows[i];
 				if (!row) return;

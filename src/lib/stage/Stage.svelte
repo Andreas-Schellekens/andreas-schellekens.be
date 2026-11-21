@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount, tick } from 'svelte';
+	import { onMount, tick, untrack } from 'svelte';
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { navigating, page } from '$app/state';
 	import { stopFromPath, type Locale, type StopId } from '#lib/stops.ts';
@@ -30,8 +30,18 @@
 	 * change the page first (CLAUDE.md, hard UX rule 1), so while a navigation is under way the
 	 * controller's wish waits, and is applied once the new page is in.
 	 */
-	/** The cars in the DOM: those of the mounted art sets, so a car's images come and go with its art. */
-	const cars = $derived(CAR_IDS.filter((id) => mounted.some((art) => ART_CAR[art] === id)));
+	/**
+	 * How many layers of each art set are in the DOM. The first view's set is built whole, with the
+	 * page. A set that mounts later, often in the middle of a drive, is built one layer per frame:
+	 * all of it at once is about a hundred pictures in one frame, which at 4x CPU took 36 to 85 ms
+	 * and showed as a stutter at the moment of a second click (PERF.md, 2026-11-21).
+	 */
+	let built = $state.raw<Partial<Record<ArtId, number>>>({ [initialArt]: Infinity });
+	/**
+	 * The cars in the DOM: those of the mounted art sets, so a car's images come and go with its art.
+	 * A car joins once its art set is built, in a frame of its own, not in the frame of the click.
+	 */
+	const cars = $derived(CAR_IDS.filter((id) => mounted.some((art) => ART_CAR[art] === id && (built[art] ?? 0) >= ARTS[art].layers.length)));
 	let wanted: ArtId[] = [initialArt];
 	let navigations = 0;
 	function setArts(next: ArtId[]) {
@@ -93,11 +103,14 @@
 	 * showed the poster, nor counted it as its largest paint. See posterShown.
 	 */
 	const POSTER = ARTS[initialArt].poster;
-	/** An art set's layers behind the road sign, or in front of it (the car goes between). */
-	function layersOf(art: StopArt, side: 'back' | 'front') {
+	/** An art set's layers behind the road sign, or in front of it (the car goes between), as far as they are built. */
+	function layersOf(id: ArtId, side: 'back' | 'front') {
+		const art = ARTS[id];
 		const road = art.layers.findIndex((layer) => layer.id === 'road');
-		return art.layers.map((layer, i) => ({ layer, i })).filter(({ i }) => (side === 'back' ? i <= road : i > road));
+		const count = built[id] ?? 0;
+		return art.layers.map((layer, i) => ({ layer, i })).filter(({ i }) => i < count && (side === 'back' ? i <= road : i > road));
 	}
+	const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 	let layered = $state(false);
 	let posterGone = $state(false);
 	let mounting: Promise<void> | undefined;
@@ -175,15 +188,28 @@
 		deferredThrough = true;
 	}
 
-	// A failed import leaves the car to swap poses without the turn, as before the frames load.
+	/**
+	 * Fetches the U-turn frames of every car in the DOM and mounts them while the car stands still:
+	 * 192 elements in one frame is a stutter in a drive and nothing at a stop, and a car needs its
+	 * turn only when it leaves the stop it arrived at. A failed import leaves the car to swap poses
+	 * without the turn, as before the frames load.
+	 */
+	const PARKED_POLL_MS = 150;
+	async function loadTurn(id: CarId) {
+		try {
+			const { turn } = await TURN_LOADERS[id]();
+			while (controller?.running) await new Promise((resolve) => setTimeout(resolve, PARKED_POLL_MS));
+			turns = { ...turns, [id]: turn };
+		} catch {
+			turnsAsked.delete(id);
+		}
+	}
 	$effect(() => {
 		if (!deferredThrough) return;
 		for (const id of cars) {
 			if (turnsAsked.has(id)) continue;
 			turnsAsked.add(id);
-			TURN_LOADERS[id]()
-				.then((module) => (turns = { ...turns, [id]: module.turn }))
-				.catch(() => turnsAsked.delete(id));
+			void loadTurn(id);
 		}
 	});
 
@@ -215,13 +241,22 @@
 	const stackOpacity = () => (controller ? 0 : 1);
 
 	/**
-	 * Registers an art set's elements with the controller once they are all bound, and tells it when
-	 * every image in the set has loaded and decoded, so the set never fades in half-drawn.
+	 * Builds an art set's layers (one per frame, unless it is the first view's), then registers its
+	 * elements with the controller once they are all bound, and tells it when every image in the
+	 * set has loaded and decoded, so the set never fades in half-drawn.
 	 */
 	function attachStack(id: ArtId) {
 		return () => {
 			let live = true;
-			tick().then(async () => {
+			// Not tracked: this runs as an attachment, which would start over whenever `built` changed.
+			let count = untrack(() => built[id] ?? 0);
+			(async () => {
+				while (live && count < ARTS[id].layers.length) {
+					await nextFrame();
+					if (!live) return;
+					built = { ...built, [id]: ++count };
+				}
+				await tick();
 				if (!live) return;
 				const els = stackEls[id];
 				stacks.set(id, els);
@@ -229,11 +264,12 @@
 				const images = [els.back, els.front].flatMap((el) => [...el.querySelectorAll('img')]);
 				await Promise.all(images.map((img) => settled(img).then(() => img.decode().catch(() => {}))));
 				if (live) controller?.stackReady(id);
-			});
+			})();
 			return () => {
 				live = false;
 				stacks.delete(id);
 				stackEls[id] = emptyStack();
+				built = { ...built, [id]: 0 };
 				controller?.stackGone(id);
 			};
 		};
@@ -452,7 +488,7 @@
 				{@render poster('back')}
 			{/if}
 			{#if layered}
-				{#each layersOf(ARTS[id], 'back') as { layer, i } (layer.id)}
+				{#each layersOf(id, 'back') as { layer, i } (layer.id)}
 					{@render layerRows(id, layer, i)}
 				{/each}
 			{/if}
@@ -598,7 +634,7 @@
 	{#each mounted as id (id)}
 		<div class="stack" bind:this={stackEls[id].front} style:opacity={stackOpacity()} {@attach attachStack(id)}>
 			{#if layered}
-				{#each layersOf(ARTS[id], 'front') as { layer, i } (layer.id)}
+				{#each layersOf(id, 'front') as { layer, i } (layer.id)}
 					{@render layerRows(id, layer, i)}
 				{/each}
 			{/if}

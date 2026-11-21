@@ -2,6 +2,38 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-21 (night): where the long drive frames fall, and what three changes did to them
+
+On mains (BatteryStatus 2 before and after). `npm run capture:gpu`, frame-time test only: 10 drives per viewport, 3 interrupted by a second click, 4x CPU, GPU compositing. Headless Chromium paints at about 155 fps here, so frame N is about N x 6.5 ms into the drive.
+
+### Breakdown of the evening's run (before any change)
+- **The second click of an interrupted drive** (frame 61 to 63, one per interrupted drive): 36 to 127 ms. The new stop's whole art set was created in that frame; the worst was a second click to Contact, which also created the second car.
+- **The first frame of a drive** (the click): 33 to 44 ms in some drives.
+- **On desktop sizes, one frame about 0.8 s in** (frame 125 to 134): 30 to 55 ms, where the next art set starts to fade in.
+- The stage's own work per frame stayed at 1 to 2 ms (12 ms on frames that touch the turn): the long frames are not the drive loop.
+
+### Changes
+1. An art set that mounts after the first view is built one layer per frame (`built` in `Stage.svelte`); a car's turn frames are mounted only while the car stands still.
+2. A car joins the DOM in a frame of its own, once its art set is built.
+3. An art set that is loaded but not shown sits at 1% opacity (`WARM` in `controller.ts`), so it is painted when it becomes ready and not in the first frame of its fade.
+
+### Frames over 32 ms per 10 drives, and the slowest frame
+
+| Viewport | Before (one run) | After change 1 (three runs) | After all three (three runs) |
+|---|---|---|---|
+| 360x800 | 7, max 116 ms | 15, 5, 7; max 139, 85, 97 ms | 5, 5, 6; max 61, 73, 97 ms |
+| 390x844 | 5, max 127 ms | 1, 2, 2; max 79, 67, 55 ms | 3, 4, 3; max 48, 55, 55 ms |
+| 1440x900 | 5, max 85 ms | 18, 6, 6; max 136, 85, 55 ms | 6, 6, 6; max 79, 79, 85 ms |
+| 1920x1080 | 6, max 103 ms | 8, 6, 2; max 62, 121, 55 ms | 1, 1, 4; max 55, 61, 65 ms |
+
+- **The budget (no frame over 32 ms) is still not met.** The count per 10 drives hardly moved; the slowest frame is lower on phones (116 to 127 ms down to 48 to 97 ms) and about the same on desktop sizes.
+- **What the changes did do**: the frame about 0.8 s into a drive is gone (0 long frames outside the click frames in six runs at 360 and 1440 after change 3), and a second click no longer costs 85 to 127 ms.
+- **What is left, classified over those six runs (34 long frames)**: 18 in the first drive after the page loads (frames 0 to 3, up to 79 ms), 16 on the frame of a click (the first frame of a drive, or the second click of an interrupted one, 36 to 73 ms), none anywhere else.
+  - The first drive: the test clicks about 250 ms after hydration, at 4x CPU, while the page is still letting its deferred images through and mounting the first car's 192 turn-frame elements. A visitor who clicks within a second of load on a slow phone gets this; one who waits does not. Not broken down further.
+  - The click frame: the page change itself (SvelteKit navigation, the new page's content) plus the shells of the new art set. The car has not moved yet in a drive's first frame, so there it cannot show as a stutter; on a second click mid-drive it can.
+- One run is not a measurement here: the same build gave 5 and 15, or 6 and 18, in consecutive runs. Compare medians of three.
+- Not measured: a real phone, where the 4x CPU stand-in may be off in either direction; decoded memory with art at 1% (the layers of a preloaded set are now painted, so their textures are held while the pointer rests on a link).
+
 ## 2026-11-21 (late evening): fewer script files in the first load; LCP is back under budget
 
 On mains (BatteryStatus 2). One setting in `vite.config.ts`: modules that three or more entries share go into one chunk (`codeSplitting.groups`, Rolldown 1.2.19 under Vite 8.3.8).
