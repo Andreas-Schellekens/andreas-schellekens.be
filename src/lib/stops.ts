@@ -21,6 +21,11 @@ export function isStopSlug(value: string): boolean {
 	return LOCALES.some((locale) => Object.values(SLUGS[locale]).includes(value));
 }
 
+/** True when the slug is the Projecten segment in at least one locale. */
+export function isProjectsSlug(value: string): boolean {
+	return LOCALES.some((locale) => SLUGS[locale].projects === value);
+}
+
 export function stopFromSlug(locale: Locale, slug: string | undefined): StopId | undefined {
 	const wanted = slug ?? '';
 	return STOPS.find((stop) => SLUGS[locale][stop] === wanted);
@@ -42,11 +47,29 @@ export function localeFromPath(pathname: string): Locale | undefined {
 	return locale && isLocale(locale) ? locale : undefined;
 }
 
-/** Resolves a pathname like `/nl/over-mij` to its stop, or undefined for other paths. */
+/**
+ * Resolves a pathname like `/nl/over-mij` to its stop, or undefined for other paths. A case page
+ * (`/nl/projecten/<slug>`) belongs to the Projecten stop, so the car stays parked there; extra
+ * segments under any other stop stay unresolved.
+ */
 export function stopFromPath(pathname: string): StopId | undefined {
 	const [, locale, slug, ...rest] = pathname.replace(/\/+$/, '').split('/');
-	if (!locale || !isLocale(locale) || rest.length > 0) return undefined;
-	return stopFromSlug(locale, slug);
+	if (!locale || !isLocale(locale) || rest.length > 1) return undefined;
+	const stop = stopFromSlug(locale, slug);
+	if (rest.length === 1 && (stop !== 'projects' || !rest[0])) return undefined;
+	return stop;
+}
+
+/** The case slug a pathname like `/nl/projecten/topobinder` ends with, or undefined. Cases share their slug across languages. */
+export function caseFromPath(pathname: string): string | undefined {
+	const [, locale, slug, caseSlug, ...rest] = pathname.replace(/\/+$/, '').split('/');
+	if (!locale || !isLocale(locale) || !caseSlug || rest.length > 0) return undefined;
+	return stopFromSlug(locale, slug) === 'projects' ? caseSlug : undefined;
+}
+
+/** A case page's URL: under the Projecten slug of the locale. */
+export function caseHref(locale: Locale, slug: string): string {
+	return `${stopHref(locale, 'projects')}/${slug}`;
 }
 
 export function stopIndex(stop: StopId): number {
