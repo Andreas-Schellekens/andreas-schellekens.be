@@ -5,7 +5,7 @@ Log of choices and why. Newest first. Each research entry lists its sources so t
 ## 2026-11-21: Projecten as one section per kind, built on the content model (Andreas: "c, per soort")
 
 - **Layout c is built** (`ProjectIndex.svelte`): featured cases as large cards with role, tech and result; then one section per kind, every other project a row (year, title and one sentence, role and tech; an arrow when it leads somewhere). The sections are an index: a sticky column beside the list from 1024 px, a row of links above it on a phone. With fewer than two sections there is no index (today: only Topobinder, featured).
-- **Content model, extended. Section 8 of CLAUDE.md is settled, so this waits for Andreas's yes:**
+- **Content model, extended, approved by Andreas the same day ("Ja, akkoord"); section 8 of CLAUDE.md now says so:**
   - every case has a `kind`: `client`, `own` or `school` (Topobinder: `own`, an assumption);
   - a **short project** is a new, lighter file, `content/<locale>/projects/<slug>.md`, frontmatter only: title, slug, year, kind, role, summary, tech, optional `link`, order. For work that earns a line but not a case page. Role stays required, so no row lacks what Andreas did (section 1: no cards without role and tech). There are none yet: none are invented.
   - A featured case shows only in the featured section, not again under its kind.

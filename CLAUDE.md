@@ -122,7 +122,9 @@ Rules:
 
 ## 8. Content model
 
-Case frontmatter (required unless marked optional): `title`, `slug`, `year`, `status`, `role`, `summary` (one sentence), `problem`, `approach`, `tech[]`, `result`, `metrics[]` (label, value, source), `links[]`, `media[]`, `featured` (bool), `order`. One file per language, same slug key.
+Case frontmatter (required unless marked optional): `title`, `slug`, `year`, `status`, `kind` (`client`, `own` or `school`), `role`, `summary` (one sentence), `problem`, `approach`, `tech[]`, `result`, `metrics[]` (label, value, source), `links[]`, `media[]`, `featured` (bool), `order`. One file per language, same slug key.
+
+Short project (Andreas, 2026-11-21): work that earns a line on Projecten but not a case page, `content/<locale>/projects/<slug>.md`, frontmatter only: `title`, `slug`, `year`, `kind`, `role`, `summary` (one sentence), `tech[]`, `link` (optional, https), `order`. One file per language, same slug key. Projecten lists featured cases first, then one section per kind.
 
 - Every case page answers, above the fold: what is it, what did Andreas do, with what, and what came out of it.
 - Never invent metrics, quotes, client names or outcomes. Missing data becomes a visible `TODO(andreas): ...` placeholder that also fails a pre-launch check.
@@ -254,7 +256,6 @@ Do them in order. Do not start the next one before the exit criteria are met and
   - `stop_scene.py`: derives a stop's scene from `home.blend`, headless (`STOP=about|projects|contact`, `SAVE=1` writes `art/<stop>/<stop>.blend`): the sun, the fog, which landmarks are gone, the car's lights. For Projecten, then `render_layers.py` with `LAYER_ONLY=ridge,hills,trees,road,grass,front` (about 15 minutes), `composite.mjs projects --car=home`, `export_stage.mjs projects --car=home`.
 - **Content**:
   - Pages live in `content/{nl,en}/{home,about,projects,contact}.md`, cases in `content/{nl,en}/cases/<slug>.md` (each with a page, route `[projects=projects]/[slug]`) and short projects in `content/{nl,en}/projects/<slug>.md` (a row on Projecten only). `src/lib/content/cases.ts` loads them; `ProjectIndex.svelte` lists them per kind (client, own, school). Only the card fields of a case are in the page bundle; the rest loads with the case page.
-  - The `kind` field and the short project type extend section 8 and wait for Andreas's yes (`DECISIONS.md`, 2026-11-21).
   - Every stop has one button that drives on to the next stop (`DriveOn.svelte`).
   - A Vite plugin (`src/lib/content/markdown.ts`) checks them against `src/lib/content/schema.ts`. A missing field fails the build.
   - Placeholders are written as `TODO(andreas): ...`. `npm run check:launch` lists them and fails while any remain.
