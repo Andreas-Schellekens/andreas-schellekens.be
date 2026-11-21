@@ -4,10 +4,12 @@ import { defineConfig } from '@playwright/test';
  * `npm run test:e2e` runs the smoke tests. `npm run capture` runs the tests tagged @capture
  * (screenshots and frame-time measurements for PERF.md).
  */
+const PORT = Number(process.env.E2E_PORT ?? 4174);
+
 export default defineConfig({
 	testDir: 'tests',
 	testMatch: '**/*.e2e.ts',
-	use: { baseURL: 'http://localhost:4174' },
+	use: { baseURL: `http://localhost:${PORT}` },
 	projects: [
 		{ name: 'smoke', grepInvert: /@capture/ },
 		{ name: 'capture', grep: /@capture/ },
@@ -21,8 +23,8 @@ export default defineConfig({
 		}
 	],
 	webServer: {
-		command: 'npm run build && npx vite preview --port 4174 --strictPort',
-		port: 4174,
+		command: `npm run build && npx vite preview --port ${PORT} --strictPort`,
+		port: PORT,
 		reuseExistingServer: false
 	}
 });
