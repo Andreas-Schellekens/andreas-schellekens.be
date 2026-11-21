@@ -2,6 +2,18 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-21: A car per art set: the dusk car at Contact (Andreas: "Ja, bouw in")
+
+- **The car is in the light of its stop.** `CARS` in `scene.ts` holds the morning car and the dusk car (lamps on, rendered in Contact's scene: two poses and 96 U-turn frames); `ART_CAR` says which art set shows which. Both come from the same camera, so their geometry matches and one fades into the other in place.
+- **In the DOM a car is two groups: its shadows, and its bodies.** All shadow groups lie under all body groups. While the art crossfades, the shadows crossfade evenly and the bodies lie over each other (the lower one stays opaque until the upper one is fully in), so the car never turns see-through and its shadow never doubles. Considered and rejected: one wrapper per car with a plain crossfade (the car goes 25% see-through halfway), and one wrapper with the lower car kept opaque (the two shadows stack, then pop).
+- **A car is in the DOM only while an art set that uses it is** (`cars` in `Stage.svelte`, derived from `mounted`), so its images come and go with the art. Its U-turn manifest (`art/<car>.turn.ts`) is imported once the deferred images are through.
+- The controller runs the same pose logic per car in the DOM (`renderPose`); the pose shadow is now an element of its own (`PoseElements.shadow`).
+- **Contact has no telephone poles any more, and the pole dodge for landmarks is gone.** After some drives the phone box moved aside for a pole and ended up half behind the car, cramped against the pole. Every stop with a landmark now stands in art without poles (unit-tested), which is the rule the station and the buildings already followed; `landmarkShift` and `clearSpot` are removed.
+- **Hairlines at slice boundaries, fixed.** After a drive the layers stood at a fractional pixel offset; the edges of two neighbouring slices were then each drawn part see-through and a light vertical line showed where they met, plain in the dark dusk art. At the rendered framing (dolly scale 1, the car at rest) `layerTransform` now snaps the offset to whole device pixels. A first attempt, letting each slice reach one pixel under the next, doubled the see-through parts of the front layer and drew the line itself. Measured on screenshots after drives at 390 (2x), 1440 and 1920: no column lighter than both neighbours over most of the height; the same check finds the line in the shot from before the fix. During a drive the offsets stay fractional (the camera dolly scales the layers anyway).
+- Initial JS 65.8 KB gzip (budget 70). 68 unit tests, 45 smoke tests (one new: the dusk car at Contact, the morning car after driving away).
+- Decoded image memory on the Home to Projecten drive is unchanged (38 MB parked, 62 MB peak at 1x; 71 and 115 MB at 1440 with 2x images).
+- Not verified: memory and frame times on a drive to or from Contact, where two cars and their turn frames are in the DOM (the laptop was on battery); Lighthouse and first-view weight with four art sets; a retarget mid-fade between the two cars; a real phone.
+
 ## 2026-11-21: Over mij has its own art and buildings in the stage; the day grades are applied (Andreas: "Ja, werk uit")
 
 - **Every stop now has its own art set.** Over mij is rendered at full size (late morning, no poles) with the house, the workshop and the office with the silhouette as its landmark; exported with `--car=home`. Only Home still has a road sign.

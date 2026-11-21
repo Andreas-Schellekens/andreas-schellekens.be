@@ -1,9 +1,9 @@
 import type { StopId } from '#lib/stops.ts';
 import { art as about } from './art/about';
-import { art as contact } from './art/contact';
+import { art as contact, car as duskCar } from './art/contact';
 import { art as home, car } from './art/home';
 import { art as projects } from './art/projects';
-import type { ArtLayer, StopArt } from './art/types';
+import type { ArtLayer, CarArt, StopArt, TurnArt } from './art/types';
 import type { SceneLayer } from './drive';
 
 /**
@@ -16,8 +16,20 @@ export const ARTS: Record<ArtId, StopArt> = { home, about, projects, contact };
 export const ART_IDS = Object.keys(ARTS) as ArtId[];
 export const STOP_ART: Record<StopId, ArtId> = { home: 'home', about: 'about', projects: 'projects', contact: 'contact' };
 
-/** One car drives through every stop. */
-export const CAR = car;
+/**
+ * One car drives through every stop, in the light of the stop: the morning car, and at dusk the
+ * same car with its lamps on. All are rendered through the same camera, so they share their
+ * geometry and one fades into the other in place. In stacking order, bottom first.
+ */
+export type CarId = 'home' | 'contact';
+export const CARS: Record<CarId, CarArt> = { home: car, contact: duskCar };
+export const CAR_IDS = Object.keys(CARS) as CarId[];
+export const ART_CAR: Record<ArtId, CarId> = { home: 'home', about: 'home', projects: 'home', contact: 'contact' };
+/** The U-turn frames of a car: a module of its own, imported with the deferred images. */
+export const TURN_LOADERS: Record<CarId, () => Promise<{ turn: TurnArt }>> = {
+	home: () => import('./art/home.turn'),
+	contact: () => import('./art/contact.turn')
+};
 
 /**
  * What every art set shares, because every stop is rendered through the same camera and cut into
@@ -57,7 +69,8 @@ export function dollyScale(factor: number, dolly: number): number {
 
 /**
  * Stop scenery stands on the far verge, so it moves with the road layer. A stop has either its own
- * landmark (a rendered sprite) or a place-name sign. Half the width of the widest scenery, in H:
+ * landmark (a rendered sprite, in art without telephone poles: the road layer stops at another
+ * phase at every stop, so a pole could end up where the landmark stands) or a place-name sign. Half the width of the widest scenery, in H:
  * a stop counts as on screen while this box is.
  */
 export const SIGN = { factor: FACTOR.road, halfWidth: 1.1 };
@@ -85,36 +98,16 @@ const POLE_CLEARANCE = 0.12;
  * one would stand right behind the plate; there the sign moves to the nearest spot clear of the poles.
  */
 export function signPost(s: number, art: StopArt): number {
-	return clearSpot(s, art, POST, POST_MIN, POST_MAX, POLE_CLEARANCE);
-}
-
-/** The spot nearest `preferred` within [min, max] that is at least `clearance` from every pole of the stop placed at `s`. */
-function clearSpot(s: number, art: StopArt, preferred: number, min: number, max: number, clearance: number): number {
 	const { tile, carColumn } = FRAME;
 	const poles = art.poles.map((column) => {
 		const x = (((column - carColumn - s) % tile) + tile) % tile;
 		return x > tile / 2 ? x - tile : x;
 	});
-	const clear = (spot: number) => poles.every((pole) => Math.abs(pole - spot) >= clearance - 1e-9);
-	const spots = [preferred, ...poles.flatMap((pole) => [pole - clearance, pole + clearance])].filter(
-		(spot) => spot >= min && spot <= max && clear(spot)
+	const clear = (post: number) => poles.every((pole) => Math.abs(pole - post) >= POLE_CLEARANCE - 1e-9);
+	const spots = [POST, ...poles.flatMap((pole) => [pole - POLE_CLEARANCE, pole + POLE_CLEARANCE])].filter(
+		(post) => post >= POST_MIN && post <= POST_MAX && clear(post)
 	);
-	return spots.sort((a, b) => Math.abs(a - preferred) - Math.abs(b - preferred))[0] ?? preferred;
-}
-
-/** How far a landmark may move from where it was rendered to get clear of a pole, and the gap it keeps, in H. */
-const LANDMARK_REACH = 0.14;
-const LANDMARK_GAP = 0.03;
-
-/**
- * How far a stop's landmark stands from its rendered place at the stop placed at `s`, in H. A
- * landmark among poles (the phone box at Contact) moves aside like the sign when a pole would
- * stand behind it; it stands on its own pad, so it can. Art without poles never moves it, and at
- * `s` = 0 it is where the poster has it (checked in scene.spec.ts).
- */
-export function landmarkShift(s: number, art: StopArt, landmark: NonNullable<StopArt['scenery']>): number {
-	const centre = landmark.left + landmark.width / 2;
-	return clearSpot(s, art, centre, centre - LANDMARK_REACH, centre + LANDMARK_REACH, landmark.width / 2 + LANDMARK_GAP) - centre;
+	return spots.sort((a, b) => Math.abs(a - POST) - Math.abs(b - POST))[0] ?? POST;
 }
 
 export const SCENE_LAYERS: SceneLayer[] = [SIGN];

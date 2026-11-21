@@ -45,12 +45,13 @@ STOPS = {
         "hidden": ["kempen_church", "kempen_poles"],
         "lights": False,
     },
-    # Dusk: a low, warm, weak sun on the right, little sky fill, fog rising again; lights on.
+    # Dusk: a low, warm, weak sun on the right, little sky fill, fog rising again; lights on. No
+    # poles: after a drive one could stand where the phone box does.
     "contact": {
         "sun": {"azimuth": -72.0, "elevation": 5.0, "energy": 2.6, "angle": 4.0, "color": (1.0, 0.72, 0.5)},
         "world": 0.22,
         "fog": 0.8,
-        "hidden": ["kempen_church"],
+        "hidden": ["kempen_church", "kempen_poles"],
         "lights": True,
     },
 }

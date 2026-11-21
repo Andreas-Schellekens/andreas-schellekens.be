@@ -79,7 +79,7 @@ export interface StopArt {
 	poster: Poster;
 }
 
-/** The car's sprites. One car drives through every stop. */
+/** The sprites of one car: the same car in the light of one time of day (scene.ts, CARS). */
 export interface CarArt {
 	/** R: near lane, heading right. L: far lane, heading left (right-hand traffic). */
 	poses: Record<'R' | 'L', CarPose>;

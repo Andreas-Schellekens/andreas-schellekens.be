@@ -676,6 +676,25 @@ test.describe('art per stop', () => {
 		expect(await preloaded!.evaluate((el) => el.isConnected)).toBe(true);
 	});
 
+	test('the car is in the light of its stop: the dusk car at Contact, the morning car after driving away', async ({ page }) => {
+		const cars = () =>
+			page.evaluate(() =>
+				[...document.querySelectorAll<HTMLElement>('[data-stage] [data-car]')].map((el) => [el.dataset.car, Number(getComputedStyle(el).opacity)])
+			);
+		await page.goto('/nl/contact');
+		await hydrated(page);
+		await expect(page.locator('[data-stage] .poster')).toHaveCount(0, { timeout: 15_000 });
+		expect(await cars()).toEqual([['contact', 1]]);
+		for (const img of await page.locator('[data-stage] [data-car] [data-pose="R"] .body img').all()) {
+			expect(await img.evaluate((el: HTMLImageElement) => el.currentSrc)).toContain('/stage/contact/car@');
+		}
+
+		await page.evaluate(() => document.querySelector<HTMLElement>('a[href="/nl/projecten"]')!.click());
+		await page.waitForFunction(() => window.__stage!.art.weights.projects === 1, null, { timeout: 15_000 });
+		await page.waitForFunction(() => !window.__stage!.running, null, { timeout: 15_000 });
+		expect(await cars()).toEqual([['home', 1]]);
+	});
+
 	test('the station stands at Projecten in place of the sign, once the layers are in', async ({ page }) => {
 		await page.goto('/nl/projecten');
 		await hydrated(page);

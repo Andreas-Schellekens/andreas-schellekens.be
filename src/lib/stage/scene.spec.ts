@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { STOPS } from '#lib/stops.ts';
-import { ARTS, ART_IDS, FRAME, LANDMARK, SIGN, STOP_ART, STOP_GRID, landmarkShift, signPost } from './scene';
+import { ARTS, ART_IDS, FRAME, LANDMARK, SIGN, STOP_ART, STOP_GRID, signPost } from './scene';
 import type { StopArt } from './art/types';
 
 /** Distance from the post to the nearest pole, in H, for a stop at road position s. */
@@ -29,21 +29,8 @@ describe('landmarks', () => {
 		}
 	});
 
-	it('stand where the poster has them on a direct landing, and clear of the poles at every stop of the grid', () => {
-		for (const stop of Object.keys(LANDMARK) as (keyof typeof LANDMARK)[]) {
-			const landmark = LANDMARK[stop]!;
-			const art = ARTS[STOP_ART[stop]];
-			expect(landmarkShift(0, art, landmark)).toBe(0);
-			for (let k = -40; k <= 40; k++) {
-				const s = k * STOP_GRID;
-				const centre = landmark.left + landmark.width / 2 + landmarkShift(s, art, landmark);
-				for (const column of art.poles) {
-					const x = (((column - FRAME.carColumn - s) % FRAME.tile) + FRAME.tile) % FRAME.tile;
-					const pole = x > FRAME.tile / 2 ? x - FRAME.tile : x;
-					expect(Math.abs(pole - centre)).toBeGreaterThanOrEqual(landmark.width / 2 + 0.03 - 1e-9);
-				}
-			}
-		}
+	it('stand in art without telephone poles, which could end up behind them', () => {
+		for (const stop of Object.keys(LANDMARK) as (keyof typeof LANDMARK)[]) expect(ARTS[STOP_ART[stop]].poles).toEqual([]);
 	});
 
 	it('are in the poster of art that no other stop shows', () => {

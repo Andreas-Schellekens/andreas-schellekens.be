@@ -3,7 +3,7 @@ import { Drive, PRESETS, type Placement, type View } from './drive';
 import { createLoop } from './loop';
 import { FrameRecorder, type DriveStats } from './perf';
 import { RouteProgress, emitRoute } from './route';
-import { ARTS, ART_IDS, CAR, DOLLY, FACTOR, FRAME, SCENE_LAYERS, STOP_ART, STOP_GRID, dollyScale, type ArtId } from './scene';
+import { ARTS, ART_CAR, ART_IDS, CARS, CAR_IDS, DOLLY, FACTOR, FRAME, SCENE_LAYERS, STOP_ART, STOP_GRID, dollyScale, type ArtId, type CarId } from './scene';
 import type { Variants } from './variants';
 
 export const POSES = ['R', 'L'] as const;
@@ -11,10 +11,12 @@ export type PoseId = (typeof POSES)[number];
 export const TURNS = ['rl', 'lr'] as const;
 export type TurnId = (typeof TURNS)[number];
 
-/** One pose of the car (CAR.poses). */
+/** One pose of a car (CarArt.poses). */
 export interface PoseElements {
-	/** Shown or hidden as a whole. */
+	/** The body and the wheels, shown or hidden as a whole. */
 	el: HTMLElement;
+	/** The contact shadow, shown and hidden with it. */
+	shadow: HTMLElement;
 	/** Pitches and bounces on the springs. */
 	body: HTMLElement;
 	/** Rear and front wheel: the rotating element, and its sharp and blurred sprite. */
@@ -27,8 +29,20 @@ export interface StageElements {
 	root: HTMLElement;
 	/** Carries the car's lead. */
 	car: HTMLElement;
+	/** One entry per car; a car that is not in the DOM has no groups. */
+	cars: Record<CarId, CarElements>;
+}
+
+/**
+ * One car in the DOM, as two groups: every shadow, and above the shadows of all cars every body.
+ * While one car fades into another the shadows crossfade and the bodies lie over each other, so
+ * the car never turns see-through and its shadow never doubles.
+ */
+export interface CarElements {
+	shadows: HTMLElement | null;
+	bodies: HTMLElement | null;
 	poses: Record<PoseId, PoseElements>;
-	/** U-turn frames per sequence, same order as CAR.turn: the car, and its shadow. */
+	/** U-turn frames per sequence, in time order: the car, and its shadow. */
 	turnCars: Record<TurnId, HTMLElement[]>;
 	turnShadows: Record<TurnId, HTMLElement[]>;
 }
@@ -90,7 +104,7 @@ const CROSSFADE: ReadonlySet<string> = new Set(['front', 'poles']);
  * the eye loses track of them (the wagon-wheel effect), so the spin-blurred sprite takes over
  * between 6 and 25 degrees per frame.
  */
-const WHEEL_RADIUS = CAR.poses.R.wheel.radius;
+const WHEEL_RADIUS = CARS.home.poses.R.wheel.radius;
 const WHEEL_BLUR = { from: 6 * DEG * 60 * WHEEL_RADIUS, full: 25 * DEG * 60 * WHEEL_RADIUS };
 /** Body bounce on the springs while driving: amplitude in H at speed, two road frequencies in Hz. */
 const BOUNCE = { amplitude: 0.0015, speed: 3, hz: [9.3, 13.1] };
@@ -141,7 +155,7 @@ export class StageController {
 	/** How far the camera moves in at full dolly, in metres (variant `depth`). */
 	private dollyMax: number;
 	/** Car elements now shown: a pose, or two turn frames and their shadows. */
-	private carShown: HTMLElement[] = [];
+	private carShown = new Map<CarId, HTMLElement[]>();
 	private images = new WeakMap<HTMLElement, HTMLImageElement | null>();
 	/** The car's place on the route map in the navigation. */
 	private route: RouteProgress;
@@ -427,11 +441,11 @@ export class StageController {
 		return !!img && img.complete && img.naturalWidth > 1;
 	}
 
-	/** Shows these car elements at these opacities and hides the ones shown before. */
-	private showCar(shown: HTMLElement[], opacities: number[]): void {
-		for (const el of this.carShown) if (!shown.includes(el)) this.setOpacity(el, 0);
+	/** Shows these elements of a car at these opacities and hides the ones shown before. */
+	private showCar(id: CarId, shown: HTMLElement[], opacities: number[]): void {
+		for (const el of this.carShown.get(id) ?? []) if (!shown.includes(el)) this.setOpacity(el, 0);
 		shown.forEach((el, k) => this.setOpacity(el, opacities[k]));
-		this.carShown = shown;
+		this.carShown.set(id, shown);
 	}
 
 	/**
@@ -443,28 +457,28 @@ export class StageController {
 	 * Frames and the far-lane pose load after the page; until they have, the car shows the pose
 	 * that is there. Returns the pose shown, if any.
 	 */
-	private renderCar(): PoseId | null {
-		const { drive, els } = this;
+	private renderCar(id: CarId, set: CarElements): PoseId | null {
+		const { drive } = this;
 		const from: PoseId = drive.facing === 1 ? 'R' : 'L';
 		if (drive.turning) {
 			const sequence: TurnId = from === 'R' ? 'rl' : 'lr';
-			const cars = els.turnCars[sequence];
-			const shadows = els.turnShadows[sequence];
+			const cars = set.turnCars[sequence];
+			const shadows = set.turnShadows[sequence];
 			const position = smoothstep(drive.turn) * (cars.length - 1);
 			const i = Math.min(cars.length - 2, Math.floor(position));
 			const f = position - i;
 			if (this.loaded(cars[i]) && this.loaded(cars[i + 1])) {
 				const next = Math.min(1, 2 * f);
 				const previous = Math.min(1, 2 - 2 * f);
-				this.showCar([cars[i], cars[i + 1], shadows[i], shadows[i + 1]], [previous, next, 1 - f, f]);
+				this.showCar(id, [cars[i], cars[i + 1], shadows[i], shadows[i + 1]], [previous, next, 1 - f, f]);
 				return null;
 			}
 		}
 		// The far-lane pose loads after the load event: until it has, a car that has turned stays in
 		// the near-lane pose. Never the other way round: the near-lane pose is the parked car, and
 		// showing the far-lane one because it happened to load first would put the car in the wrong lane.
-		const pose = from === 'L' && !this.loaded(els.poses.L.body) ? 'R' : from;
-		this.showCar([els.poses[pose].el], [1]);
+		const pose = from === 'L' && !this.loaded(set.poses.L.body) ? 'R' : from;
+		this.showCar(id, [set.poses[pose].el, set.poses[pose].shadow], [1, 1]);
 		return pose;
 	}
 
@@ -475,6 +489,13 @@ export class StageController {
 	 */
 	private layerTransform(x: number, factor: number): string {
 		const k = dollyScale(factor, this.dollyMax * this.drive.dolly);
+		// At the rendered framing (the car at rest) the offset snaps to whole device pixels. At a
+		// fractional offset the edges of two neighbouring slices are each drawn part see-through, and
+		// a hairline shows where they meet: plain to see at a stop, in the dark dusk art most of all.
+		if (k === 1) {
+			const dpr = window.devicePixelRatio || 1;
+			return `translate3d(${Math.round(x * dpr) / dpr}px,0,0)`;
+		}
 		return `translate3d(${(k * x).toFixed(2)}px,0,0) scale(${k.toFixed(4)})`;
 	}
 
@@ -533,9 +554,29 @@ export class StageController {
 		// The car stays on the road layer: same factor, same dolly scale.
 		els.car.style.transform = this.layerTransform(drive.lead * height, FACTOR.road);
 
-		const pose = this.renderCar();
+		// Each car in the DOM shows the same pose; its share of the picture is that of the art it
+		// belongs to. Bodies lie over each other, bottom first, like the art's back groups.
+		let under = 0;
+		for (const id of CAR_IDS) {
+			const set = els.cars[id];
+			if (!set.shadows || !set.bodies) {
+				this.carShown.delete(id);
+				continue;
+			}
+			const weight = ART_IDS.reduce((sum, art) => sum + (ART_CAR[art] === id ? this.weights[art] : 0), 0) / total;
+			under += weight;
+			this.setOpacity(set.shadows, weight);
+			this.setOpacity(set.bodies, weight > 0 ? weight / under : 0);
+			this.renderPose(id, set, speed, height);
+		}
+	}
+
+	/** One car: what shows of it, the body on its springs, the wheels rolling. */
+	private renderPose(id: CarId, set: CarElements, speed: number, height: number): void {
+		const { drive } = this;
+		const pose = this.renderCar(id, set);
 		if (pose) {
-			const { body, wheels, wheelSharp, wheelBlur } = els.poses[pose];
+			const { body, wheels, wheelSharp, wheelBlur } = set.poses[pose];
 			const t = performance.now() / 1000;
 			const road = BOUNCE.hz.reduce((sum, hz, k) => sum + Math.sin(TWO_PI * hz * t + k * 1.3), 0) / BOUNCE.hz.length;
 			const bounce = road * BOUNCE.amplitude * height * Math.min(1, speed / BOUNCE.speed);
@@ -546,7 +587,7 @@ export class StageController {
 			// Rolling without slip on the road image under the wheel, which moves by s whichever lane
 			// the car is in: angle is distance over the pose's own on-screen radius. Driving left, s
 			// falls and the wheels turn anticlockwise, as they should.
-			const angle = (drive.s / CAR.poses[pose].wheel.radius) % TWO_PI;
+			const angle = (drive.s / CARS[id].poses[pose].wheel.radius) % TWO_PI;
 			const blur = smooth(speed, WHEEL_BLUR);
 			wheels.forEach((wheel, k) => {
 				wheel.style.transform = `rotate(${angle.toFixed(4)}rad)`;

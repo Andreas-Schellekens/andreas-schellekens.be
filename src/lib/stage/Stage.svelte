@@ -4,10 +4,10 @@
 	import { navigating, page } from '$app/state';
 	import { stopFromPath, type Locale, type StopId } from '#lib/stops.ts';
 	import type { ArtLayer, Densities, StopArt, TurnArt } from './art/types';
-	import { POSES, StageController, TURNS, type PoseElements, type SceneEntry, type StackElements } from './controller';
+	import { POSES, StageController, TURNS, type CarElements, type PoseElements, type SceneEntry, type StackElements } from './controller';
 	import type { Placement } from './drive';
 	import RoadSign from './RoadSign.svelte';
-	import { ARTS, ART_IDS, CAR, FRAME, LANDMARK, SIGN, SKY, STOP_ART, landmarkShift, signPost, type ArtId } from './scene';
+	import { ARTS, ART_CAR, ART_IDS, CARS, CAR_IDS, FRAME, LANDMARK, SIGN, SKY, STOP_ART, TURN_LOADERS, signPost, type ArtId, type CarId } from './scene';
 	import { initMotion, stageState } from './state.svelte';
 	import { readVariants } from './variants';
 
@@ -30,6 +30,8 @@
 	 * change the page first (CLAUDE.md, hard UX rule 1), so while a navigation is under way the
 	 * controller's wish waits, and is applied once the new page is in.
 	 */
+	/** The cars in the DOM: those of the mounted art sets, so a car's images come and go with its art. */
+	const cars = $derived(CAR_IDS.filter((id) => mounted.some((art) => ART_CAR[art] === id)));
 	let wanted: ArtId[] = [initialArt];
 	let navigations = 0;
 	function setArts(next: ArtId[]) {
@@ -42,15 +44,16 @@
 	const emptyStack = (): StackElements => ({ back: null!, front: null!, rows: [], blurRows: [] });
 	const stackEls = Object.fromEntries(ART_IDS.map((id) => [id, emptyStack()])) as Record<ArtId, StackElements>;
 	const stacks = new Map<ArtId, StackElements>();
-	const pose = (): PoseElements => ({ el: null!, body: null!, wheels: [], wheelSharp: [], wheelBlur: [] });
-	const poses = { R: pose(), L: pose() };
-	const turnCars = { rl: [] as HTMLElement[], lr: [] as HTMLElement[] };
-	const turnShadows = { rl: [] as HTMLElement[], lr: [] as HTMLElement[] };
+	const pose = (): PoseElements => ({ el: null!, shadow: null!, body: null!, wheels: [], wheelSharp: [], wheelBlur: [] });
+	const emptyCar = (): CarElements => ({ shadows: null, bodies: null, poses: { R: pose(), L: pose() }, turnCars: { rl: [], lr: [] }, turnShadows: { rl: [], lr: [] } });
+	const carEls = Object.fromEntries(CAR_IDS.map((id) => [id, emptyCar()])) as Record<CarId, CarElements>;
 	/**
-	 * The U-turn frames (96 images) only work with JS, so their manifest is imported and they mount
-	 * with the deferred images.
+	 * The U-turn frames (96 images per car) only work with JS, so a car's turn manifest is imported
+	 * and its frames mount once the deferred images are let through.
 	 */
-	let turn = $state.raw<TurnArt | null>(null);
+	let turns = $state.raw<Partial<Record<CarId, TurnArt>>>({});
+	let deferredThrough = $state(false);
+	const turnsAsked = new Set<CarId>();
 	const scenes = new Map<number, SceneEntry[]>();
 	let controller: StageController | undefined;
 
@@ -145,7 +148,7 @@
 			layered = true;
 			await tick();
 			startController();
-			const shown = [...(root?.querySelectorAll<HTMLImageElement>('.row:not(.blur) img, .landmark img, [data-pose="R"] img') ?? [])];
+			const shown = [...(root?.querySelectorAll<HTMLImageElement>('.row:not(.blur) img, .landmark img, [data-pose="R"] img, [data-shadow="R"] img') ?? [])];
 			Promise.all(shown.map((img) => settled(img).then(() => img.decode().catch(() => {})))).then(() =>
 				requestAnimationFrame(() => {
 					posterGone = true;
@@ -169,9 +172,20 @@
 			source.remove();
 		}
 		loading.deferred = false;
-		// A failed import leaves the car to swap poses without the turn, as before the frames load.
-		import('./art/home.turn').then((module) => (turn = module.turn)).catch(() => {});
+		deferredThrough = true;
 	}
+
+	// A failed import leaves the car to swap poses without the turn, as before the frames load.
+	$effect(() => {
+		if (!deferredThrough) return;
+		for (const id of cars) {
+			if (turnsAsked.has(id)) continue;
+			turnsAsked.add(id);
+			TURN_LOADERS[id]()
+				.then((module) => (turns = { ...turns, [id]: module.turn }))
+				.catch(() => turnsAsked.delete(id));
+		}
+	});
 
 	/** Decodes a turn frame's image as soon as it has loaded (see loadDeferred). */
 	function decodeOnLoad(el: HTMLElement) {
@@ -229,7 +243,7 @@
 		const variants = stageState.variants;
 		if (!root || !car || !variants) return;
 		controller = new StageController(
-			{ root, car, poses, turnCars, turnShadows },
+			{ root, car, cars: carEls },
 			scenes,
 			stacks,
 			initialStop,
@@ -458,7 +472,7 @@
 				     part of the poster (export_stage.mjs), so the first view stays two images. -->
 				<div
 					class="landmark"
-					style:--x={landmark.left + landmarkShift(placement.s, ARTS[STOP_ART[placement.stop]], landmark)}
+					style:--x={landmark.left}
 					style:--y={landmark.top}
 					style:--w={landmark.width}
 					style:--ht={landmark.height}
@@ -475,85 +489,107 @@
 		<!-- The car column, translated with the car's lead. Everything in it is placed in frame heights
 		     from the column (left) and the frame top. -->
 		<div class="car" bind:this={car}>
-			<!-- Each pose: the body pitches and bounces on its springs while the shadow stays on the
-			     road and the wheels roll. The far-lane pose (L) only shows after a U-turn. -->
-			{#each POSES as id (id)}
-				{@const p = CAR.poses[id]}
-				{@const defer = id === 'R' ? null : 'always'}
-				{@const wheel = p.wheel.size[0] / FRAME.frameHeight}
-				{@const pivot = (p.wheel.centres[0].x + p.wheel.centres[1].x) / 2}
-				<div
-					class="placed"
-					data-pose={id}
-					bind:this={poses[id].el}
-					style:--x={p.left}
-					style:--y={p.top}
-					style:--w={p.width}
-					style:--ht={p.height}
-					style:opacity={id === 'R' ? 1 : 0}
-				>
-					<div class="sprite">{@render image(p.shadow, p.size, defer)}</div>
-					<div
-						class="sprite body"
-						bind:this={poses[id].body}
-						style:transform-origin="{pct((pivot - p.left) / p.width)} 92%"
-					>
-						{@render image(p.image, p.size, defer)}
-					</div>
-					{#each p.wheel.centres as centre, k (k)}
+			<!-- Every car in the DOM as two groups: the shadows of all cars first, then the bodies, so
+			     while one car fades into another the shadows crossfade under bodies that stay opaque. -->
+			{#each cars as carId (carId)}
+				<div class="group" bind:this={carEls[carId].shadows} style:opacity={stackOpacity()}>
+					{#each POSES as id (id)}
+						{@const p = CARS[carId].poses[id]}
 						<div
-							class="wheel"
-							style:left={pct((centre.x - p.left - wheel / 2) / p.width)}
-							style:top={pct((centre.y - p.top - wheel / 2) / p.height)}
-							style:--size={wheel}
+							class="placed"
+							data-shadow={id}
+							bind:this={carEls[carId].poses[id].shadow}
+							style:--x={p.left}
+							style:--y={p.top}
+							style:--w={p.width}
+							style:--ht={p.height}
+							style:opacity={id === 'R' ? 1 : 0}
 						>
-							<div class="spin" bind:this={poses[id].wheels[k]}>
-								<div class="sprite" bind:this={poses[id].wheelSharp[k]}>
-									{@render image(p.wheel.image, p.wheel.size, defer)}
-								</div>
-								<div class="sprite" bind:this={poses[id].wheelBlur[k]} style:opacity="0">
-									{@render image(p.wheel.blur, p.wheel.size, 'always')}
-								</div>
-							</div>
+							{@render image(p.shadow, p.size, id === 'R' ? null : 'always')}
 						</div>
+					{/each}
+					{#each TURNS as seq (seq)}
+						{#each turns[carId]?.[seq] ?? [] as frame, k (k)}
+							<div
+								class="placed frame"
+								bind:this={carEls[carId].turnShadows[seq][k]}
+								{@attach decodeOnLoad}
+								style:--x={frame.shadow.left}
+								style:--y={frame.shadow.top}
+								style:--w={frame.shadow.width}
+								style:--ht={frame.shadow.height}
+							>
+								{@render image(frame.shadow.image, frame.shadow.size)}
+							</div>
+						{/each}
 					{/each}
 				</div>
 			{/each}
+			{#each cars as carId (carId)}
+				<div class="group" data-car={carId} bind:this={carEls[carId].bodies} style:opacity={stackOpacity()}>
+					<!-- Each pose: the body pitches and bounces on its springs while the shadow stays on the
+					     road and the wheels roll. The far-lane pose (L) only shows after a U-turn. -->
+					{#each POSES as id (id)}
+						{@const p = CARS[carId].poses[id]}
+						{@const defer = id === 'R' ? null : 'always'}
+						{@const wheel = p.wheel.size[0] / FRAME.frameHeight}
+						{@const pivot = (p.wheel.centres[0].x + p.wheel.centres[1].x) / 2}
+						<div
+							class="placed"
+							data-pose={id}
+							bind:this={carEls[carId].poses[id].el}
+							style:--x={p.left}
+							style:--y={p.top}
+							style:--w={p.width}
+							style:--ht={p.height}
+							style:opacity={id === 'R' ? 1 : 0}
+						>
+							<div
+								class="sprite body"
+								bind:this={carEls[carId].poses[id].body}
+								style:transform-origin="{pct((pivot - p.left) / p.width)} 92%"
+							>
+								{@render image(p.image, p.size, defer)}
+							</div>
+							{#each p.wheel.centres as centre, k (k)}
+								<div
+									class="wheel"
+									style:left={pct((centre.x - p.left - wheel / 2) / p.width)}
+									style:top={pct((centre.y - p.top - wheel / 2) / p.height)}
+									style:--size={wheel}
+								>
+									<div class="spin" bind:this={carEls[carId].poses[id].wheels[k]}>
+										<div class="sprite" bind:this={carEls[carId].poses[id].wheelSharp[k]}>
+											{@render image(p.wheel.image, p.wheel.size, defer)}
+										</div>
+										<div class="sprite" bind:this={carEls[carId].poses[id].wheelBlur[k]} style:opacity="0">
+											{@render image(p.wheel.blur, p.wheel.size, 'always')}
+										</div>
+									</div>
+								</div>
+							{/each}
+						</div>
+					{/each}
 
-			<!-- U-turn frames, crossfaded in pairs by the controller: all shadows under all cars, and
-			     each car frame above the one before it. Mounted with the deferred images. -->
-			{#if turn}
-				{#each TURNS as seq (seq)}
-					{#each turn[seq] as frame, k (k)}
-						<div
-							class="placed frame"
-							bind:this={turnShadows[seq][k]}
-							{@attach decodeOnLoad}
-							style:--x={frame.shadow.left}
-							style:--y={frame.shadow.top}
-							style:--w={frame.shadow.width}
-							style:--ht={frame.shadow.height}
-						>
-							{@render image(frame.shadow.image, frame.shadow.size)}
-						</div>
+					<!-- U-turn frames, crossfaded in pairs by the controller, each car frame above the one
+					     before it. Mounted once the car's turn manifest has arrived. -->
+					{#each TURNS as seq (seq)}
+						{#each turns[carId]?.[seq] ?? [] as frame, k (k)}
+							<div
+								class="placed frame"
+								bind:this={carEls[carId].turnCars[seq][k]}
+								{@attach decodeOnLoad}
+								style:--x={frame.car.left}
+								style:--y={frame.car.top}
+								style:--w={frame.car.width}
+								style:--ht={frame.car.height}
+							>
+								{@render image(frame.car.image, frame.car.size)}
+							</div>
+						{/each}
 					{/each}
-				{/each}
-				{#each TURNS as seq (seq)}
-					{#each turn[seq] as frame, k (k)}
-						<div
-							class="placed frame"
-							bind:this={turnCars[seq][k]}
-							{@attach decodeOnLoad}
-							style:--x={frame.car.left}
-							style:--y={frame.car.top}
-							style:--w={frame.car.width}
-							style:--ht={frame.car.height}
-						>
-							{@render image(frame.car.image, frame.car.size)}
-						</div>
-					{/each}
-				{/each}
-			{/if}
+				</div>
+			{/each}
 		</div>
 
 	{/if}
@@ -700,6 +736,15 @@
 
 	.frame {
 		opacity: 0;
+	}
+
+	/* A car's shadows or bodies: no box of its own, its children are placed from the car column. */
+	.group {
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 0;
+		height: 100%;
 	}
 
 	.sprite {
