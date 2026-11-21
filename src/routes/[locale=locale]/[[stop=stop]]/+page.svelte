@@ -1,5 +1,6 @@
 <script lang="ts">
 	import CaseCard from '#lib/components/CaseCard.svelte';
+	import DriveOn from '#lib/components/DriveOn.svelte';
 	import PageMeta from '#lib/components/PageMeta.svelte';
 	import { DICTIONARY } from '#lib/i18n.ts';
 	import type { PageProps } from './$types';
@@ -11,10 +12,17 @@
 
 <!-- Home's heading lives in the hero above the stage (presentation C); the other stops start under it. -->
 {#if data.stop !== 'home'}
-	<h1 tabindex="-1" class="font-display text-[clamp(2.25rem,4.5vw,4rem)] leading-none font-bold tracking-[-0.015em] text-heading">
-		{data.content.title}
-	</h1>
-	<p class="mt-4 max-w-[38rem] text-[17px] leading-[1.55] text-muted md:text-[1.3125rem]">{data.content.lead}</p>
+	<!-- The title and, at the same place on every stop, the button that drives on: beside the title
+	     on wide screens, under the lead on a phone. -->
+	<div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10">
+		<div>
+			<h1 tabindex="-1" class="font-display text-[clamp(2.25rem,4.5vw,4rem)] leading-none font-bold tracking-[-0.015em] text-heading">
+				{data.content.title}
+			</h1>
+			<p class="mt-4 max-w-[38rem] text-[17px] leading-[1.55] text-muted md:text-[1.3125rem]">{data.content.lead}</p>
+		</div>
+		<div><DriveOn locale={data.locale} stop={data.stop} /></div>
+	</div>
 {/if}
 
 {#if data.cases.length > 0}

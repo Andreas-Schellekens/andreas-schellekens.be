@@ -14,6 +14,8 @@ export interface Dictionary {
 	/** Stop names in the route and on the road signs. */
 	stops: Record<StopId, string>;
 	motion: { label: string; on: string; off: string };
+	/** The button that drives on: to the next stop (given its name), and from the last stop back to the first. */
+	drive: { to: (stop: string) => string; restart: string };
 	/** The link to the same page in the other language: its short label and the language's own name. */
 	switchTo: { short: string; name: string };
 	/** Labels on case cards and case pages. */
@@ -45,6 +47,7 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
 		nav: 'Hoofdnavigatie',
 		stops: { home: 'Home', about: 'Over mij', projects: 'Projecten', contact: 'Contact' },
 		motion: { label: 'Beweging', on: 'aan', off: 'uit' },
+		drive: { to: (stop) => `Rij naar ${stop}`, restart: 'Terug naar het begin' },
 		switchTo: { short: 'EN', name: 'English' },
 		cases: {
 			list: 'Projecten',
@@ -70,6 +73,7 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
 		nav: 'Main navigation',
 		stops: { home: 'Home', about: 'About', projects: 'Projects', contact: 'Contact' },
 		motion: { label: 'Motion', on: 'on', off: 'off' },
+		drive: { to: (stop) => `Drive to ${stop}`, restart: 'Back to the start' },
 		switchTo: { short: 'NL', name: 'Nederlands' },
 		cases: {
 			list: 'Projects',

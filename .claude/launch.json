@@ -14,6 +14,12 @@
 			"port": 4175
 		},
 		{
+			"name": "preview-lan",
+			"runtimeExecutable": "npx",
+			"runtimeArgs": ["vite", "preview", "--host", "--port", "4173", "--strictPort"],
+			"port": 4173
+		},
+		{
 			"name": "dev",
 			"runtimeExecutable": "npx",
 			"runtimeArgs": ["vite", "dev", "--port", "5173", "--strictPort"],

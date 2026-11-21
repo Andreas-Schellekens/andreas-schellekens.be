@@ -3,7 +3,7 @@ title: Andreas Schellekens
 description: "TODO(andreas): één zin over wat je bouwt en voor wie, voor zoekresultaten en gedeelde links."
 eyebrow: Stop 1 van 4 · vertrek
 lead: Ik ontwerp digitale producten met de precisie van engineering en de energie van een creatief merk.
-primary: Rij naar projecten
+primary: Start met rijden
 secondary: Contact
 ---
 

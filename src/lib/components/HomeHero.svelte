@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { fade } from 'svelte/transition';
+	import DriveOn from '#lib/components/DriveOn.svelte';
 	import type { HomeContent } from '#lib/content/schema.ts';
 	import { stopHref, type Locale } from '#lib/stops.ts';
 
@@ -24,15 +25,7 @@
 	</h1>
 	<p class="max-w-[38rem] text-[17px] leading-[1.55] text-muted md:text-[1.3125rem]">{copy.lead}</p>
 	<div class="mt-1.5 flex flex-wrap gap-3">
-		<a
-			href={stopHref(locale, 'projects')}
-			class="inline-flex h-12.5 items-center gap-2.5 rounded-full bg-ember px-5.5 text-base font-semibold text-white no-underline"
-		>
-			{copy.primary}
-			<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-				<path d="M3 8h10M9 4l4 4-4 4" />
-			</svg>
-		</a>
+		<DriveOn {locale} stop="home" label={copy.primary} />
 		<a
 			href={stopHref(locale, 'contact')}
 			class="inline-flex h-12.5 items-center rounded-full border border-line px-5.5 text-base font-medium text-ink no-underline hover:border-muted"
