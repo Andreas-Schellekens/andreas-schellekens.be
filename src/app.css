@@ -68,23 +68,24 @@
 
 	/*
 	 * Reveal on scroll: a block rises into place as it enters the screen. Tied to the scroll position
-	 * by the browser (no script, transform and opacity only); where that is not supported, or with
-	 * motion off, the block is simply there.
+	 * by the browser (no script, transform only); where that is not supported, or with motion off,
+	 * the block is simply there. It does not fade: a block half in view was half transparent, and
+	 * its text then failed the contrast check (Lighthouse, 2026-11-22). The rise is done once the
+	 * first 160 px of the block are in view.
 	 */
 	@supports (animation-timeline: view()) {
 		@media (prefers-reduced-motion: no-preference) {
 			:root:not([data-motion='off']) .reveal {
 				animation: reveal linear both;
 				animation-timeline: view();
-				animation-range: entry 0% entry 45%;
+				animation-range: entry 0px entry 160px;
 			}
 		}
 	}
 
 	@keyframes reveal {
 		from {
-			opacity: 0;
-			transform: translateY(18px);
+			transform: translateY(28px);
 		}
 	}
 

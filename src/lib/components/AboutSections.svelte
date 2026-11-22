@@ -40,7 +40,7 @@
 	<ol class="mt-6 grid gap-4 md:mt-8 md:grid-cols-3 md:gap-6">
 		{#each content.ambitions.items as item, i (item)}
 			<li class="reveal rounded-2xl border border-line bg-white p-5 md:p-7">
-				<p class="font-display text-[2rem] leading-none font-bold text-den-300 tabular-nums" aria-hidden="true">{two(i + 1)}</p>
+				<p class="font-display text-[2rem] leading-none font-bold text-den-500 tabular-nums" aria-hidden="true">{two(i + 1)}</p>
 				<p class="mt-4 leading-relaxed text-ink">{item}</p>
 			</li>
 		{/each}

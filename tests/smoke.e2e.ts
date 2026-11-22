@@ -934,39 +934,7 @@ test.describe('the sections of a stop come from its content file', () => {
 			await page.goto('/nl/over-mij');
 			await hydrated(page);
 			await expect(page.locator('.road .marker')).toBeHidden();
-			for (const block of await page.locator('.reveal').all()) await expect(block).toHaveCSS('opacity', '1');
-		});
-	});
-});
-
-test.describe('idle life: haze drifts in the landscape', () => {
-	const drifting = (page: Page) =>
-		page.evaluate(() => (document.getAnimations() as CSSAnimation[]).filter((a) => /drift/.test(a.animationName ?? '')).map((a) => a.playState));
-
-	test('it drifts at a stop, holds still during a drive and while the stage is off screen', async ({ page }) => {
-		await page.setViewportSize({ width: 390, height: 600 });
-		await page.goto('/nl/over-mij');
-		await hydrated(page);
-		await page.waitForFunction(() => document.querySelectorAll('[data-stage] .haze').length === 1);
-		expect(await drifting(page)).toEqual(['running', 'running']);
-
-		await page.evaluate(() => document.querySelector<HTMLElement>('a[href="/nl/contact"]')!.click());
-		await page.waitForFunction(() => window.__stage!.running);
-		expect(new Set(await drifting(page))).toEqual(new Set(['paused']));
-		await page.waitForFunction(() => !window.__stage!.running, null, { timeout: 10_000 });
-		expect(new Set(await drifting(page))).toEqual(new Set(['running']));
-
-		await page.mouse.wheel(0, 3000);
-		await page.waitForFunction(() => document.querySelector('[data-stage]')!.hasAttribute('data-idle-paused'));
-		expect(new Set(await drifting(page))).toEqual(new Set(['paused']));
-	});
-
-	test.describe('reduced motion', () => {
-		test.use({ reducedMotion: 'reduce' });
-		test('there is no haze', async ({ page }) => {
-			await page.goto('/nl/over-mij');
-			await hydrated(page);
-			await expect(page.locator('[data-stage] .haze')).toHaveCount(0);
+			for (const block of await page.locator('.reveal').all()) await expect(block).toHaveCSS('transform', 'none');
 		});
 	});
 });

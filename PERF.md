@@ -2,6 +2,40 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-22 (late evening): the drifting haze costs frames, and is removed; Lighthouse after the day's work
+
+On mains for every run (BatteryStatus 2 before each run and after each batch).
+
+### Haze A/B: frames over 32 ms per 10 drives (`npm run capture:gpu`, frame-time test, 4x CPU)
+
+Six runs per batch, alternating with haze and without (the same build; without = the haze hidden by a style injected by the test).
+
+| Viewport | Batch 1, haze in every art set, paused during drives | Batch 1, without | Batch 2, haze only in the art at rest | Batch 2, without |
+|---|---|---|---|---|
+| 360x800 | 19, 12, 21 | 10, 11, 17 | 10, 64, 159 | 15, 76, 21 |
+| 390x844 | 14, 8, 6 | 6, 6, 7 | 3, 80, 20 | 5, 8, 12 |
+| 1440x900 | 12, 8, 13 | 6, 21, 7 | 12, 86, 198 | 4, 8, 6 |
+| 1920x1080 | 18, 12, 17 | 9, 16, 5 | 19, 138, 224 | 9, 56, 10 |
+
+- **Batch 1**: the haze adds 2 to 8 long frames per 10 drives (medians 19, 8, 12, 17 against 11, 6, 7, 9), on the frames of a click.
+- **Batch 2** (the haze created only once the car has stopped): no better, and two of three runs were far worse, with long frames all through the drives and the frame rate halved (lowest 28 to 77 fps). Likely cause, not tested: in this test the next drive starts half a second after arriving, so the new haze's 4 s fade-in (group opacity over two large moving layers) ran during every drive. Two of the runs without haze in that batch were also slow (76 and 56), so the machine had slow spells; the haze runs were hit much harder.
+- **Decision: the haze is removed** (`DECISIONS.md`).
+- The baseline itself is higher than yesterday (medians without haze 6 to 11, against 3 to 6): the page change at a click is heavier now that the pages have real content.
+
+### Lighthouse (13.6.0, mobile preset, `vite preview`, HTTP/1.1, local, three runs each; haze removed)
+
+| Page | Performance | LCP | Accessibility | Best Practices, SEO |
+|---|---|---|---|---|
+| `/nl` | 97, 97, 97 | **2.56 s** x3 | 100 | 100 |
+| `/nl/over-mij` | 97, 97, 97 | **2.56 s** x3 | 96, then 100 after the fix below | 100 |
+| `/nl/projecten` | 97, 97, 97 | **2.64 s** x3 | 96, then 100 after the fix below | 100 |
+| `/nl/contact` | 98, 98, 98 | 2.41 s x3 | 100 | 100 |
+
+- **LCP is still over the 2.5 s budget on three pages**, and Projecten went from 2.57 to 2.64 s since the afternoon. CLS 0, TBT 0 to 3 ms. 15 script requests per page, 16 on Projecten.
+- **Accessibility fell to 96 on two pages, both fixed and re-run at 100** (also `/nl`, `/nl/contact`, a case page and `/en/about`):
+  - Projecten: the reveal faded blocks in, so a card half in view was half transparent and its text failed contrast (1.2:1). The reveal now only rises, without fading.
+  - Over mij: the decorative numbers on the ambition cards were den-300 on white (2.0:1); now den-500.
+
 ## 2026-11-22 (evening): initial JS after the livelier content and the list per language
 
 `npm run size` counts what a page preloads. A page also fetches, at hydration, the chunks its own load needs; those are listed beside it here.

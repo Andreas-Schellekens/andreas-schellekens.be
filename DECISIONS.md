@@ -2,6 +2,19 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-22: The haze is removed; the reveal no longer fades; content and hosting from Andreas
+
+- **The drifting haze is out** (it was in for one commit). Two A/B batches on mains (`PERF.md`): it added 2 to 8 long frames per 10 drives as built, and the variant that creates it only at rest was no better and at times far worse. The drive budget is already over; a decoration may not add to it.
+  - **Rejected, so it is not proposed again in this form**: haze as large CSS gradient layers over the stage, whether drifting through drives, paused during them, or created only at rest.
+  - What could still work, untested: fog rendered as a layer of the art itself (it then costs what any layer costs), or a much smaller layer scaled up. Either needs its own A/B on mains.
+- **The reveal on scroll only rises now, it does not fade** (`app.css`): a block half in view was half transparent, which failed the contrast check on Projecten. Decorative numbers on Over mij went from den-300 to den-500 for the same check.
+- **Hosting: Cloudflare Pages** (Andreas, 2026-11-22: the old site is on Vercel, which he no longer uses; he has Cloudflare Pages and Railway). My reading, for him to correct: this static site goes to Cloudflare Pages; Railway is not needed for it. Redirects will go in Cloudflare's `_redirects`. Section 12 is updated.
+- **The domain** is registered at Combell and expires next year: renew or transfer it before launch (M7).
+- **Content from Andreas**: Topobinder (he made all of it; a slow app he did not use though he wanted to, rebuilt in Rust and SvelteKit into a very fast web app with many functions), Schellekens Digital (founder, made all of it, the site is built in Astro; its story comes later), Broodkast (a Discord bot in Rust; now a row under own work, no case page, its cover removed), Skolio (co-founder, front end and back end, Flutter and .NET; the sentence is from skolio.be), Fieldcast (the machine learning: built and trained the models), Poutrel and Hyperdrive Festival (full-stack), spuddy.be (an analytical role, not development).
+  - **My assumption**: spuddy.be lists "Analyse" where a project lists its technology; he does not know what it was built with, and the field may not be empty.
+  - Topobinder has no metric: he gave none, and the field may be empty. A number with a source would still help the card.
+  - 10 placeholders are left: the story of Schellekens Digital and more media for Topobinder.
+
 ## 2026-11-22: Idle life (haze), the A mark, icons on Contact, Fieldcast (Andreas)
 
 - **Haze drifts over the tree line at every stop** (`.haze` in `Stage.svelte`): two bands of soft patches, CSS gradients in Mist (in the dusk horizon colour at Contact), sliding at one frame width per 75 s and per 130 s in opposite directions. Transform only, no script. Behind the landmark and the car, in each art set's own group. Its job is delight at a stop (section 4, idle life).

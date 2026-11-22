@@ -105,16 +105,6 @@ for (const viewport of VIEWPORTS) {
 					}
 				}).observe({ type: 'event', buffered: true, durationThreshold: 16 } as PerformanceObserverInit);
 			});
-			// A/B for the idle haze: CAPTURE_NO_HAZE=1 runs the same drives without it.
-			if (process.env.CAPTURE_NO_HAZE) {
-				await page.addInitScript(() =>
-					addEventListener('DOMContentLoaded', () => {
-						const style = document.createElement('style');
-						style.textContent = '.haze{display:none!important}';
-						document.head.append(style);
-					})
-				);
-			}
 			await page.goto('/nl?perf');
 			await hydrated(page);
 			await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });

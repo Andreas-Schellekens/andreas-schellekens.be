@@ -215,7 +215,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
 - Car: which car, and confirmation of composited sprites after the visual spike. Real-time 3D only if sprites fail. DECIDED 2026-11-17: debadged Volvo V60 (CC BY, see `ASSETS.md`), composited render passes confirmed by Andreas.
 - Whether Tier 2 is attempted at all, and for which stop.
 - Which 3 to 4 cases besides Topobinder. Needed per case: four sentences (problem, role, tech, result), real numbers with a source, screenshots or screen recordings, and for client work written permission.
-- Hosting, contact approach (form endpoint or mailto), and whether analytics are wanted.
+- Hosting: DECIDED 2026-11-22: Cloudflare Pages (Andreas has it; the old site is on Vercel). The domain is at Combell and expires in 2027: renew or transfer before launch. Still open: the contact approach (form endpoint or mailto) and whether analytics are wanted.
 
 ## 13. Status and where to pick up (updated 2026-11-22)
 
@@ -272,7 +272,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
 - **Checks**:
   - `npm run check` (types).
   - `npx vitest --run` (77 unit tests).
-  - `npm run test:e2e` (55 smoke tests). It builds and serves on port 4174, so nothing else may hold that port; set `E2E_PORT` to use another.
+  - `npm run test:e2e` (53 smoke tests). It builds and serves on port 4174, so nothing else may hold that port; set `E2E_PORT` to use another.
 - **Preview on a phone**:
   - `npm run build`, then `npm run preview:lan`, then open `http://<laptop IP>:4173/nl` on the phone.
   - The IP changes per Wi-Fi network; read it from the terminal.
@@ -296,11 +296,11 @@ Do them in order. Do not start the next one before the exit criteria are met and
 ### Waiting on Andreas
 - Section 12 decisions:
   - The 3 to 4 cases besides Topobinder. Per case: four sentences, real numbers with a source, screenshots, and written permission for client work.
-  - Hosting, the contact approach, and analytics.
+  - The contact approach and analytics (hosting is decided: Cloudflare Pages).
 - Copy: taken over from the live site on 2026-11-22 (Andreas; `DECISIONS.md`), both languages. Still his: the role of every project, the rest of Topobinder, the kinds I assumed for three projects, and the unslop pass and Dutch read-through of section 8.
-- **LCP is over budget** (2026-11-22 afternoon, `PERF.md`): 2.56 s on Home, Over mij and Projecten, 2.41 s on Contact; the other three categories are 100. Cause not found. Andreas parked it: content and looks first, then tests and optimizing. How to redo the comparison is in `DECISIONS.md`. Not re-measured since the livelier sections went in.
-- **The haze (idle life, 2026-11-22) has no frame-time measurement yet**: measure on mains (`npm run capture:gpu`, three runs) before calling it done (`DECISIONS.md`).
-- Fieldcast's role, and whether its year (2026) is right.
+- **LCP is over budget** (2026-11-22 afternoon, `PERF.md`): 2.56 s on Home and Over mij, 2.64 s on Projecten, 2.41 s on Contact (re-measured late evening); the other three categories are 100. Cause not found. Andreas parked it: content and looks first, then tests and optimizing. How to redo the comparison is in `DECISIONS.md`. Not re-measured since the livelier sections went in.
+- Idle life: a drifting haze was built and removed on 2026-11-22; it cost frames in two A/B batches (`PERF.md`, `DECISIONS.md`). Do not rebuild it as CSS layers.
+- Content still his: the story of Schellekens Digital (problem, approach, result), more media for Topobinder, a number with a source for Topobinder, whether Fieldcast's year (2026) is right.
 - Projecten's JS is 69.6 of 70 KB in all (68.0 preloaded plus the Dutch list and the body at hydration; the list loads per language since 2026-11-22). The next case or feature there goes over: the optimizing round has to find room first (`PERF.md`).
 - Whether Schellekens Digital and Broodkast stay featured cases or become rows, and their content.
 

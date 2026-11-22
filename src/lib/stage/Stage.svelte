@@ -53,12 +53,6 @@
 	/** The stop and art the poster shows: the first view's, or in Tier 0 the last one swapped in. */
 	let posterStop: StopId = initialStop;
 	let posterArt = $state<ArtId>(initialArt);
-	/**
-	 * The art set that has the drifting haze: the one the stage rests at. An art set that mounts for
-	 * a drive gets its haze only once the car has stopped there: two more large layers created in
-	 * the frame of a click cost 2 to 8 long frames per ten drives (PERF.md, 2026-11-22).
-	 */
-	let hazeArt = $state<ArtId | null>(null);
 	/** Tier 0: the art sets whose poster is in the picture (the others are loading, at opacity 0). */
 	let opaque = $state.raw<ArtId[]>([initialArt]);
 	let navigations = 0;
@@ -218,7 +212,6 @@
 			Promise.all(shown.map((img) => settled(img).then(() => img.decode().catch(() => {})))).then(() =>
 				requestAnimationFrame(() => {
 					posterGone = true;
-					hazeArt ??= posterArt;
 					loadDeferred();
 				})
 			);
@@ -368,8 +361,7 @@
 			{
 				placements: (next) => (placements = next),
 				arts: setArts,
-				driveEnd: (stats) => stageState.drives.push(stats),
-				atRest: (art) => (hazeArt = art)
+				driveEnd: (stats) => stageState.drives.push(stats)
 			}
 		);
 		const active = controller;
@@ -612,11 +604,6 @@
 				{#each layersOf(id, 'back') as { layer, i } (layer.id)}
 					{@render layerRows(id, layer, i)}
 				{/each}
-				<!-- Idle life (CLAUDE.md section 4): haze that drifts over the tree line, behind the
-				     landmark and the car. CSS only; see .haze and hazeArt. -->
-				{#if id === hazeArt}
-					<div class="haze" data-art={id}></div>
-				{/if}
 			{/if}
 		</div>
 	{/each}
@@ -824,85 +811,6 @@
 		position: absolute;
 		left: 0;
 		right: 0;
-	}
-
-	/*
-	 * Two bands of soft haze, twice the frame wide, each drawn twice side by side so that sliding
-	 * one of them by half its width loops without a seam. They drift at different, very low speeds
-	 * (one frame width in 75 s and in 130 s), transform only. Every patch fades out inside the
-	 * band, so nothing is cut off at its edges and no mask is needed (a mask over two moving
-	 * layers is drawn again every frame). The controller holds them still during a drive and
-	 * while the stage is off screen (data-idle-paused); with motion off there is no haze at all. The haze fades in a moment after its layers: the
-	 * layered frame replaces the poster unseen, and haze popping in at that moment would show.
-	 */
-	.haze {
-		--haze: var(--color-paper);
-		--soft: color-mix(in oklch, var(--haze) 36%, transparent);
-		--thin: color-mix(in oklch, var(--haze) 22%, transparent);
-		position: absolute;
-		left: 0;
-		top: 30%;
-		width: 200%;
-		height: 50%;
-		pointer-events: none;
-		animation: haze-in 4s ease-out 1.5s both;
-	}
-
-	@keyframes haze-in {
-		from {
-			opacity: 0;
-		}
-	}
-
-	.haze[data-art='contact'] {
-		--haze: var(--color-horizon-dusk);
-	}
-
-	.haze::before,
-	.haze::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		background-repeat: repeat-x;
-		background-size: 50% 100%;
-		will-change: transform;
-		animation: drift 150s linear infinite;
-	}
-
-	.haze::before {
-		background-image:
-			radial-gradient(ellipse 24% 40% at 14% 66%, var(--soft), transparent 72%),
-			radial-gradient(ellipse 30% 36% at 52% 58%, var(--thin), transparent 70%),
-			radial-gradient(ellipse 20% 42% at 84% 68%, var(--soft), transparent 72%);
-	}
-
-	.haze::after {
-		background-image:
-			radial-gradient(ellipse 34% 36% at 30% 70%, var(--thin), transparent 70%),
-			radial-gradient(ellipse 22% 34% at 70% 62%, var(--soft), transparent 72%);
-		animation-duration: 260s;
-		animation-direction: reverse;
-	}
-
-	@keyframes drift {
-		to {
-			transform: translateX(-50%);
-		}
-	}
-
-	:global([data-idle-paused]) .haze::before,
-	:global([data-idle-paused]) .haze::after {
-		animation-play-state: paused;
-	}
-
-	:global([data-motion='off']) .haze {
-		display: none;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.haze {
-			display: none;
-		}
 	}
 
 	.row {
