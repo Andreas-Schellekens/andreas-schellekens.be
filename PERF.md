@@ -2,6 +2,35 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-22: what the remaining long drive frames are made of
+
+On mains (BatteryStatus 2 before and after every batch). Same test as the entry below: `npm run capture:gpu`, frame-time test only, 10 drives per viewport, 3 interrupted, 4x CPU.
+
+### Changes
+1. A car's U-turn frames (96 elements) mount six at a time, in idle time, while the car stands still (`attachTurn` in `Stage.svelte`); the controller plays the turn only once all are in (`turnReady`). They leave with the car and are built in slices again when it returns.
+2. A link pointed at before the first view's images are let through is remembered, and its art is preloaded once they are (`pointed`). Before, that hover was dropped, and the art was mounted at the click.
+
+### Frames over 32 ms per 10 drives, and the slowest frame (three runs each)
+
+| Viewport | Night before | After change 1 | After changes 1 and 2 |
+|---|---|---|---|
+| 360x800 | 5, 5, 6; max 61 to 97 ms | 12, 6, 4; max 55 to 67 ms | 8, 9, 8; max 67 ms |
+| 390x844 | 3, 4, 3; max 48 to 55 ms | 10, 2, 2; max 36 to 73 ms | 6, 5, 6; max 55 to 66 ms |
+| 1440x900 | 6, 6, 6; max 79 to 85 ms | 6, 7, 5; max 127 to 152 ms | 6, 6, 8; max 55 ms |
+| 1920x1080 | 1, 1, 4; max 55 to 65 ms | 3, 4, 2; max 43 to 49 ms | 6, 6, 8; max 55 to 73 ms |
+
+- **The budget is still not met, and the count did not go down.** Batches from different sessions differ by more than the changes do; only the slowest frame on 1440 (152 to 55 ms) is clearly the second change, which removed the art mount from the first click.
+- **Where the frames fall now (last batch, 82 long frames in 12 runs)**: every one is on a click. Frame 0 to 2 of a drive, or frame 66 to 74 of an interrupted one (the second click, 300 ms in). None in between, in any run.
+
+### What a click frame is made of (Chromium traces of the first drive, 360x800 and 1440x900)
+- **The page change**: one main-thread task of 36 to 51 ms at 4x CPU, starting 3 to 16 ms after the click: Svelte's update of the page (microtasks 14 to 21 ms, functions 11 to 14 ms), layout 5 to 10 ms, style 5 ms. Unthrottled that is 9 to 13 ms. It sits around the 32 ms line, which is why the count swings between batches. The stage's own part of it was not separated.
+- **On phone sizes, the first drive only**: 58 ms in the GPU process about 70 ms after the click, with the main thread idle. The trace shows a pipeline being created and its shader compiled (`CreatePipelineAsync`, `ShaderModuleD3D11::Compile`). It happens once per browser profile; Playwright starts every run with an empty one, a visitor's browser keeps its compiled shaders on disk. This is 3 to 5 of the 8 to 9 frames at 360. Not found: which draw needs the new pipeline, and why only at phone width.
+- **Not the cause**: the turn frames. The first drive at 360 has the same 3 to 4 long frames when the click comes 3 s after load, with everything mounted and decoded.
+- A second click mid-drive is the only place where these frames can show: at the first click the car stands still.
+
+### Not measured
+A real phone. Memory. Lighthouse after these two changes (initial JS is 63.0 KB gzip on Home, was 62.6). What the page change costs with the stage out of the picture.
+
 ## 2026-11-21 (night): where the long drive frames fall, and what three changes did to them
 
 On mains (BatteryStatus 2 before and after). `npm run capture:gpu`, frame-time test only: 10 drives per viewport, 3 interrupted by a second click, 4x CPU, GPU compositing. Headless Chromium paints at about 155 fps here, so frame N is about N x 6.5 ms into the drive.

@@ -2,6 +2,15 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-22: Long drive frames, second round: what is left is the page change at the click (Andreas: no mid-range phone, go on)
+
+- **Built**: U-turn frames mount in slices of six, in idle time, while parked (`attachTurn`, an attachment on the car's group, so they go and come with the car); an early hover is remembered until the first view's images are through (`pointed`).
+- **Measured (`PERF.md`)**: the count of frames over 32 ms did not go down. Every remaining one is on a click frame. The slices did not change the numbers; they stay because a car that returns to the DOM mid-drive (the dusk car) otherwise gets all 96 frames in one frame, but that case was not measured on its own.
+- **Diagnosis from traces**: a click frame is the SvelteKit page change (36 to 51 ms at 4x CPU, 9 to 13 ms unthrottled), plus, on phone sizes in a fresh browser profile, one shader compile in the GPU process (58 ms, a cold cache that a visitor's browser does not have on later visits).
+- **Reading**: the budget line in section 9 is for a real mid-range phone. The 4x stand-in now reports the page change itself hovering around 32 ms, and a test artefact. Neither is the drive loop, and neither shows at a first click, where the car stands still. A second click mid-drive is where it can show.
+- Considered and not done: moving the stage's work at the click (new placement, landmark) one frame later, which would split the frame without making it cheaper; changing the test to wait longer or to skip click frames, which would hide the number instead of improving it.
+- **Open, Andreas's call**: (a) accept this for now and judge the second click by eye on his own phone; (b) profile the page change and trim it (which code runs in those 36 to 51 ms, and how much of it is the stage); (c) let the frame test report click frames and moving frames separately, both in `PERF.md`, so the budget for the drive itself can be read.
+
 ## 2026-11-21 (night): Long drive frames: three changes, budget still not met (Andreas: "Ja, doe maar")
 
 - Broken down first (`PERF.md`): the long frames were the second click of an interrupted drive (a whole art set, and for Contact a second car, created in one frame), the click frame of a drive, and on desktop sizes the first frame of the art fade. The drive loop itself costs 1 to 2 ms a frame.

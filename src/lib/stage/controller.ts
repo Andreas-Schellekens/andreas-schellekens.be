@@ -45,6 +45,8 @@ export interface CarElements {
 	/** U-turn frames per sequence, in time order: the car, and its shadow. */
 	turnCars: Record<TurnId, HTMLElement[]>;
 	turnShadows: Record<TurnId, HTMLElement[]>;
+	/** Every turn frame of both sequences is in the DOM; they mount in slices (Stage.svelte). */
+	turnReady: boolean;
 }
 
 /**
@@ -470,7 +472,7 @@ export class StageController {
 	private renderCar(id: CarId, set: CarElements): PoseId | null {
 		const { drive } = this;
 		const from: PoseId = drive.facing === 1 ? 'R' : 'L';
-		if (drive.turning) {
+		if (drive.turning && set.turnReady) {
 			const sequence: TurnId = from === 'R' ? 'rl' : 'lr';
 			const cars = set.turnCars[sequence];
 			const shadows = set.turnShadows[sequence];

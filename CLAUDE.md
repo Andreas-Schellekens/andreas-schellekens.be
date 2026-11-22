@@ -217,7 +217,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
 - Which 3 to 4 cases besides Topobinder. Needed per case: four sentences (problem, role, tech, result), real numbers with a source, screenshots or screen recordings, and for client work written permission.
 - Hosting, contact approach (form endpoint or mailto), and whether analytics are wanted.
 
-## 13. Status and where to pick up (updated 2026-11-21)
+## 13. Status and where to pick up (updated 2026-11-22)
 
 ### Where things stand
 - Milestones 0 to 3 are closed. **M4 (stops and content) is under way: step 1 (two art sets in one drive, the Topobinder station) and step 3 (the case model) are built; step 1 waits for Andreas's judgement of the transition, step 2 (art for the other stops) has not started** (see "Next" below).
@@ -316,6 +316,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
    - Done 2026-11-21: Over mij is rendered at full size and in the stage with its buildings; the day grades are applied to Over mij and Projecten; the U-turn frames left the initial bundle (`DECISIONS.md`).
    - Done 2026-11-21: a car per art set; Contact shows the dusk car, poses and U-turn (`DECISIONS.md`). Contact lost its poles: every landmark stands in art without poles.
    - 2026-11-21, late evening: LCP is back under budget (2.41 to 2.42 s on Home, Projecten and Contact) after merging the small script files. **Still over: the drive frames**, after three changes that night (art built a layer per frame, the car after its art, loaded art pre-painted at 1% opacity): the fade frame is gone and the worst frame on phones halved, but the count is about the same (medians of three runs: 5 to 6 per 10 drives at 360 and 1440). What is left is the first drive right after load and the frame of a click; next candidates and the measuring caveat (one run is not a measurement) are in `PERF.md` and `DECISIONS.md`.
+   - 2026-11-22: second round (turn frames mount in slices, an early hover keeps its preload). The count did not go down; traces show every remaining long frame is on a click: the page change itself (36 to 51 ms at 4x CPU) and, on phone sizes in a fresh profile, one shader compile. Options are in `DECISIONS.md`; the choice is Andreas's.
    - Measured 2026-11-21 evening (`PERF.md`), before that fix: two budgets were over. LCP is 2.58 s on every page in that batch (the morning's commit measured the same then: the local margin of 0.07 s is gone on this machine) and 2.71 s on Projecten (the route split adds two script files); frames over 32 ms per 10 drives went from 1 to 3 up to 5 to 7 at 4x CPU. Options are in `DECISIONS.md`; the choice is Andreas's. Still unmeasured: memory on a drive to or from Contact, HTTP/2, a real phone.
    - Earlier note, now done except where the line above says otherwise: Lighthouse, first view, frame times, memory with four art sets.
    - Then: manifests on demand (JS budget), full-size render and export for Over mij, the day grades for Over mij and Projecten, a sky for Projecten, the landmarks at full size (export must learn `layer_landmark.png`; the phone box must dodge the poles like the sign).

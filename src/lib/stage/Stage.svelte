@@ -55,15 +55,18 @@
 	const stackEls = Object.fromEntries(ART_IDS.map((id) => [id, emptyStack()])) as Record<ArtId, StackElements>;
 	const stacks = new Map<ArtId, StackElements>();
 	const pose = (): PoseElements => ({ el: null!, shadow: null!, body: null!, wheels: [], wheelSharp: [], wheelBlur: [] });
-	const emptyCar = (): CarElements => ({ shadows: null, bodies: null, poses: { R: pose(), L: pose() }, turnCars: { rl: [], lr: [] }, turnShadows: { rl: [], lr: [] } });
+	const emptyCar = (): CarElements => ({ shadows: null, bodies: null, poses: { R: pose(), L: pose() }, turnCars: { rl: [], lr: [] }, turnShadows: { rl: [], lr: [] }, turnReady: false });
 	const carEls = Object.fromEntries(CAR_IDS.map((id) => [id, emptyCar()])) as Record<CarId, CarElements>;
 	/**
 	 * The U-turn frames (96 images per car) only work with JS, so a car's turn manifest is imported
-	 * and its frames mount once the deferred images are let through.
+	 * once the deferred images are let through, and its frames mount a few at a time (attachTurn).
 	 */
 	let turns = $state.raw<Partial<Record<CarId, TurnArt>>>({});
-	let deferredThrough = $state(false);
-	const turnsAsked = new Set<CarId>();
+	/** How many frames of each car's two turn sequences are in the DOM. */
+	let turnBuilt = $state.raw<Partial<Record<CarId, number>>>({});
+	const turnFrames = (id: CarId, seq: (typeof TURNS)[number]) => (turns[id]?.[seq] ?? []).slice(0, turnBuilt[id] ?? 0);
+	let releaseDeferred = () => {};
+	const deferredReleased = new Promise<void>((resolve) => (releaseDeferred = resolve));
 	const scenes = new Map<number, SceneEntry[]>();
 	let controller: StageController | undefined;
 
@@ -88,6 +91,11 @@
 	 * Not reactive on purpose: it is read when an image is created.
 	 */
 	const loading = { deferred: true };
+	/**
+	 * The stop of a link the visitor pointed at while the first view's images were still held back.
+	 * Its art is preloaded once they are let through: the pointer event does not come again.
+	 */
+	let pointed: StopId | undefined;
 
 	/**
 	 * Tier 0 poster first (CLAUDE.md section 5). The server renders only what the parked frame needs
@@ -185,33 +193,56 @@
 			source.remove();
 		}
 		loading.deferred = false;
-		deferredThrough = true;
+		releaseDeferred();
+		if (pointed) controller?.preload(pointed);
+		pointed = undefined;
 	}
 
 	/**
-	 * Fetches the U-turn frames of every car in the DOM and mounts them while the car stands still:
-	 * 192 elements in one frame is a stutter in a drive and nothing at a stop, and a car needs its
-	 * turn only when it leaves the stop it arrived at. A failed import leaves the car to swap poses
-	 * without the turn, as before the frames load.
+	 * Fetches a car's U-turn frames and mounts them in slices, in idle time, while the car stands
+	 * still. All 192 elements at once took one long frame, and right after the page loads that frame
+	 * could be the one a first click lands on (PERF.md, 2026-11-22). A car needs its turn only when
+	 * it leaves the stop it arrived at; until every frame is in, or if the import fails, it swaps
+	 * poses without the turn. The frames go when the car leaves the DOM, and are built again in
+	 * slices when it returns.
 	 */
 	const PARKED_POLL_MS = 150;
-	async function loadTurn(id: CarId) {
-		try {
-			const { turn } = await TURN_LOADERS[id]();
-			while (controller?.running) await new Promise((resolve) => setTimeout(resolve, PARKED_POLL_MS));
-			turns = { ...turns, [id]: turn };
-		} catch {
-			turnsAsked.delete(id);
-		}
+	const TURN_SLICE = 6;
+	const IDLE_WAIT_MS = 500;
+	const pause = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+	const idle = () =>
+		new Promise<void>((resolve) => {
+			if ('requestIdleCallback' in window) requestIdleCallback(() => resolve(), { timeout: IDLE_WAIT_MS });
+			else setTimeout(resolve, 50);
+		});
+	function attachTurn(id: CarId) {
+		return () => {
+			let live = true;
+			(async () => {
+				await deferredReleased;
+				const { turn } = await TURN_LOADERS[id]();
+				if (!live) return;
+				turns = { ...turns, [id]: turn };
+				const total = Math.max(turn.rl.length, turn.lr.length);
+				let count = 0;
+				while (count < total) {
+					if (controller?.running) await pause(PARKED_POLL_MS);
+					else {
+						await idle();
+						if (live && !controller?.running) turnBuilt = { ...turnBuilt, [id]: (count = Math.min(total, count + TURN_SLICE)) };
+					}
+					if (!live) return;
+				}
+				await tick();
+				if (live) carEls[id].turnReady = true;
+			})().catch(() => {});
+			return () => {
+				live = false;
+				carEls[id].turnReady = false;
+				turnBuilt = { ...turnBuilt, [id]: 0 };
+			};
+		};
 	}
-	$effect(() => {
-		if (!deferredThrough) return;
-		for (const id of cars) {
-			if (turnsAsked.has(id)) continue;
-			turnsAsked.add(id);
-			void loadTurn(id);
-		}
-	});
 
 	/** Decodes a turn frame's image as soon as it has loaded (see loadDeferred). */
 	function decodeOnLoad(el: HTMLElement) {
@@ -324,13 +355,15 @@
 		// A link to a stop that is hovered, focused or touched: get that stop's art ready. Not on
 		// save-data, where nothing is fetched before it is asked for, and not while the first view's
 		// own images are still held back: a set mounted then would count its blank placeholders as
-		// loaded and fade in with holes.
+		// loaded and fade in with holes. Such an early stop is kept until they are let through.
 		const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 		const preload = (event: Event) => {
 			const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
-			if (!link || !controller || loading.deferred || saveData || link.origin !== location.origin) return;
+			if (!link || saveData || link.origin !== location.origin) return;
 			const stop = stopFromPath(link.pathname);
-			if (stop) controller.preload(stop);
+			if (!stop) return;
+			if (controller && !loading.deferred) controller.preload(stop);
+			else pointed = stop;
 		};
 		// A finger that lands on a link may be starting a scroll: wait a moment, and drop it if it moves.
 		let touch: ReturnType<typeof setTimeout> | undefined;
@@ -364,6 +397,7 @@
 		navigations++;
 		// Start at the click, in parallel with loading the page. Never wait for the drive.
 		const drive = () => {
+			pointed = undefined;
 			loadDeferred();
 			if (stop !== controller?.drive.targetStop) posterGone = true;
 			controller?.driveTo(stop);
@@ -545,7 +579,7 @@
 						</div>
 					{/each}
 					{#each TURNS as seq (seq)}
-						{#each turns[carId]?.[seq] ?? [] as frame, k (k)}
+						{#each turnFrames(carId, seq) as frame, k (k)}
 							<div
 								class="placed frame"
 								bind:this={carEls[carId].turnShadows[seq][k]}
@@ -562,7 +596,7 @@
 				</div>
 			{/each}
 			{#each cars as carId (carId)}
-				<div class="group" data-car={carId} bind:this={carEls[carId].bodies} style:opacity={stackOpacity()}>
+				<div class="group" data-car={carId} bind:this={carEls[carId].bodies} style:opacity={stackOpacity()} {@attach attachTurn(carId)}>
 					<!-- Each pose: the body pitches and bounces on its springs while the shadow stays on the
 					     road and the wheels roll. The far-lane pose (L) only shows after a U-turn. -->
 					{#each POSES as id (id)}
@@ -608,9 +642,9 @@
 					{/each}
 
 					<!-- U-turn frames, crossfaded in pairs by the controller, each car frame above the one
-					     before it. Mounted once the car's turn manifest has arrived. -->
+					     before it. Mounted in slices once the car's turn manifest has arrived. -->
 					{#each TURNS as seq (seq)}
-						{#each turns[carId]?.[seq] ?? [] as frame, k (k)}
+						{#each turnFrames(carId, seq) as frame, k (k)}
 							<div
 								class="placed frame"
 								bind:this={carEls[carId].turnCars[seq][k]}
