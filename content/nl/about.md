@@ -1,7 +1,7 @@
 ---
 title: Over mij
-description: Ik ben Andreas, een student Toegepaste Informatica die energie krijgt van technologie met echte impact.
-lead: Ik ben Andreas, een student Toegepaste Informatica die energie krijgt van technologie met echte impact.
+description: Ik ben Andreas, student Toegepaste Informatica aan Thomas More en oprichter van Schellekens Digital.
+lead: Ik ben Andreas, student Toegepaste Informatica aan Thomas More en oprichter van Schellekens Digital.
 journey:
   title: Mijn voorlopig traject in IT
   stops:

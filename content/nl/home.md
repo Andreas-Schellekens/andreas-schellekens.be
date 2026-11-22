@@ -1,7 +1,7 @@
 ---
 title: Andreas Schellekens
-description: Ik ontwerp digitale producten met de precisie van engineering en de energie van een creatief merk.
-lead: Ik ontwerp digitale producten met de precisie van engineering en de energie van een creatief merk.
+description: Ik ben student Toegepaste Informatica en oprichter van Schellekens Digital. Ik ontwerp en bouw websites en webapps.
+lead: Ik ben student Toegepaste Informatica en oprichter van Schellekens Digital. Ik ontwerp en bouw websites en webapps.
 primary: Start met rijden
 secondary: Contact
 steps:

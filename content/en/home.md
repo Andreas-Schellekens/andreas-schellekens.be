@@ -1,7 +1,7 @@
 ---
 title: Andreas Schellekens
-description: I design digital products with engineering precision and the energy of a creative brand.
-lead: I design digital products with engineering precision and the energy of a creative brand.
+description: I am a student of Applied Computer Science and the founder of Schellekens Digital. I design and build websites and web apps.
+lead: I am a student of Applied Computer Science and the founder of Schellekens Digital. I design and build websites and web apps.
 primary: Start driving
 secondary: Contact
 steps:

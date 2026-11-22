@@ -1,7 +1,7 @@
 ---
 title: About
-description: I am Andreas, an Applied Computer Science student who enjoys building technology with real impact.
-lead: I am Andreas, an Applied Computer Science student who enjoys building technology with real impact.
+description: I am Andreas, a student of Applied Computer Science at Thomas More and the founder of Schellekens Digital.
+lead: I am Andreas, a student of Applied Computer Science at Thomas More and the founder of Schellekens Digital.
 journey:
   title: My journey in IT so far
   stops:
