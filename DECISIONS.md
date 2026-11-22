@@ -2,6 +2,20 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-22: Covers on the featured cards; two cases added; LCP over budget again (waiting for Andreas)
+
+- **Andreas**: spuddy.be and Hyperdrive Festival are school work; Topobinder is personal (kind `own`, as it was); featured cards should show real pictures of the sites; Schellekens Digital (his own web agency) and Broodkast are new.
+- **Built**: an optional `cover` on a case (an AVIF under `static/cases/<slug>/` with a WebP beside it), part of the card fields, shown at the top of the card (`CaseCard.svelte`). CLAUDE.md section 8 lists it.
+- **Covers are screenshots of his own live sites**, taken 2026-11-22 at 1440x900, 2x, Dutch locale, reduced motion, scaled to 1280x800 (`ASSETS.md`). Topobinder's is the left part of its home page only: the right part shows Pokémon card images and set logos, which are not his to republish here.
+- **Schellekens Digital and Broodkast are featured cases**, my call: he named them with the pictures, and a featured card is where a picture goes. Year 2026 and status live, and one sentence each, come from the sites themselves; role, technology, problem, approach and result are `TODO(andreas)`. If he would rather have them as rows, they become short projects.
+- **Topobinder**: year 2026 and the sentence from topobinder.com and schellekensdigital.be ("WEBAPP · 2026 · LIVE"), replacing the old Binderbase line.
+- Three featured cards stand two and one from 1280 px; a fourth fills the row.
+- **Measured (`PERF.md`): LCP is 2.56 s on Home, Over mij and Projecten, over the 2.5 s budget; Contact is 2.41 s.** The body chunk per page is ruled out by an A/B build; the cause is not found. Options, Andreas's call:
+  - (a) A/B yesterday evening's commit against today's in one batch (a worktree), to see whether it is today's code or the machine; about ten minutes.
+  - (b) Cut bytes ahead of the poster regardless: the two font files are 65 KB at high priority (subset Syne to the glyphs the headings use, or drop its preload), and the poster's front part could wait for the back part.
+  - (c) Measure over HTTP/2 with brotli, as the host will serve it (1.8 s there on 2026-11-20), and treat the local HTTP/1.1 figure as the pessimistic one.
+- Also open: Projecten's JS is at 69.6 of 70 KB. The next case goes over unless the cards load per language (about 1.5 to 2 KB back); proposed as the next small step.
+
 ## 2026-11-22: Copy taken over from the live site (Andreas: "neem het gewoon over van andreas-schellekens.be")
 
 Read from the live site on 2026-11-22: `/nl`, `/nl/about`, `/nl/projects`, `/nl/contact` and the `/en` pages. Both languages come from there, so English is not a fresh translation.

@@ -118,7 +118,7 @@ test.describe('English', () => {
 
 test.describe('search and sharing', () => {
 	const SITE = 'https://andreas-schellekens.be';
-	const CASES = ['/nl/projecten/topobinder', '/en/projects/topobinder'];
+	const CASES = ['topobinder', 'schellekens-digital', 'broodkast'].flatMap((slug) => [`/nl/projecten/${slug}`, `/en/projects/${slug}`]);
 	const PAGES = ['/nl', '/nl/over-mij', '/nl/projecten', '/nl/contact', '/en', '/en/about', '/en/projects', '/en/contact', ...CASES];
 
 	test.describe('without JavaScript', () => {
@@ -145,7 +145,8 @@ test.describe('search and sharing', () => {
 					expect(person).toMatchObject({ '@type': 'Person', name: 'Andreas Schellekens', url: SITE + path });
 				} else if (CASES.includes(path)) {
 					const work = JSON.parse((await people.textContent())!);
-					expect(work).toMatchObject({ '@type': 'CreativeWork', name: 'Topobinder', url: SITE + path, keywords: 'Rust, Svelte' });
+					expect(work).toMatchObject({ '@type': 'CreativeWork', url: SITE + path });
+					if (path.endsWith('/topobinder')) expect(work).toMatchObject({ name: 'Topobinder', keywords: 'Rust, Svelte' });
 					expect(work.author).toMatchObject({ '@type': 'Person', name: 'Andreas Schellekens' });
 				} else {
 					await expect(people).toHaveCount(0);

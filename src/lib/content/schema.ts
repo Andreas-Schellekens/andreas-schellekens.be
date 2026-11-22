@@ -77,6 +77,13 @@ export const CaseMedia = v.strictObject({
 	caption: v.optional(text)
 });
 
+export const CaseCover = v.strictObject({
+	src: v.pipe(text, v.endsWith('.avif')),
+	alt: text,
+	width: v.pipe(v.number(), v.integer(), v.minValue(1)),
+	height: v.pipe(v.number(), v.integer(), v.minValue(1))
+});
+
 export const CasePage = v.strictObject({
 	title: text,
 	/** Same in every language, equal to the file name. */
@@ -95,6 +102,11 @@ export const CasePage = v.strictObject({
 	result: text,
 	metrics: v.array(CaseMetric),
 	links: v.array(CaseLink),
+	/**
+	 * A picture of the work for its card on Projecten and the top of its page (Andreas, 2026-11-22):
+	 * an AVIF under `static/`, with a WebP of the same name beside it as the fallback.
+	 */
+	cover: v.optional(CaseCover),
 	media: v.array(CaseMedia),
 	/** Featured cases are listed first on Projecten. */
 	featured: v.boolean(),
@@ -108,7 +120,7 @@ export type CaseContent = v.InferOutput<typeof CasePage> & { html: string };
  * What Projecten shows of a case. Only these fields are bundled with the pages (the `?card` query
  * in markdown.ts); the rest of a case loads with its own page, so the list can grow.
  */
-export const CARD_FIELDS = ['title', 'slug', 'year', 'status', 'kind', 'role', 'summary', 'tech', 'result', 'featured', 'order'] as const;
+export const CARD_FIELDS = ['title', 'slug', 'year', 'status', 'kind', 'role', 'summary', 'tech', 'result', 'cover', 'featured', 'order'] as const;
 export type CaseCardContent = Pick<CaseContent, (typeof CARD_FIELDS)[number]>;
 
 /**

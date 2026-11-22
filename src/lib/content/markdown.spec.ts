@@ -121,7 +121,8 @@ describe('case files', () => {
 describe('what Projecten lists', () => {
 	it('of a case is only the card fields: no story, numbers or media in the page bundle', () => {
 		const card = compileContent(CASE, CASE_FILE, true);
-		expect(Object.keys(card).sort()).toEqual(['featured', 'kind', 'order', 'result', 'role', 'slug', 'status', 'summary', 'tech', 'title', 'year']);
+		// `cover` is optional: the fixture has none, and JSON drops the undefined key.
+		expect(Object.keys(JSON.parse(JSON.stringify(card))).sort()).toEqual(['featured', 'kind', 'order', 'result', 'role', 'slug', 'status', 'summary', 'tech', 'title', 'year']);
 	});
 
 	it('needs a kind on every case', () => {

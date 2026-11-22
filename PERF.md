@@ -2,6 +2,23 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-22 (afternoon): Lighthouse after Tier 0, the route strip, the copy and the covers. LCP is over budget on three pages.
+
+On mains (BatteryStatus 2 before and after). Lighthouse 13.6.0, mobile preset, headless Chromium 1255, `vite preview`, HTTP/1.1, local; three runs each.
+
+| Page | Performance | LCP | Accessibility, Best Practices, SEO | CLS, TBT |
+|---|---|---|---|---|
+| `/nl` | 97, 97, 97 | **2.56, 2.56, 2.56 s** | 100, 100, 100 | 0, 0 ms |
+| `/nl/over-mij` | 97, 97, 97 | **2.56, 2.56, 2.56 s** | 100, 100, 100 | 0, 0 ms |
+| `/nl/projecten` | 97, 95, 97 | **2.57, 2.86, 2.56 s** | 100, 100, 100 | 0, 0 ms |
+| `/nl/contact` | 98, 98, 98 | 2.41, 2.41, 2.41 s | 100, 100, 100 | 0, 0 ms |
+
+- **LCP is over the 2.5 s budget on Home, Over mij and Projecten**, by 0.06 s; Contact is under it. Yesterday evening all measured pages were at 2.41 to 2.42 s. This is the same step of about 0.15 s seen before (2026-11-21): the simulation lands in one of two states.
+- **Ruled out by an A/B build in the same session**: the body chunk per page. With the bodies bundled again, Over mij and Home measured 2.56 to 2.58 s (two runs each).
+- **Not found**: what moved three pages into the slower state. Candidates, none tested: the script and style bytes added today (63.7 KB against 62.6 KB of JS; one more script request), the longer HTML with real copy and the route strip (3.8 KB gzip on Contact, 4.2 to 5.9 KB on the others), or the state of this machine today (yesterday the same commit measured 0.15 s apart between morning and evening). Contact has the lightest poster (65 KB against 71 to 79 KB) and the shortest HTML, which fits a byte threshold but does not prove one.
+- Initial JS now: 63.7 KB on Home, Over mij and Contact, **69.6 KB on Projecten** (budget 70), 68.0 KB on a case page. Each case adds about 0.45 KB to Projecten because the cards of both languages are bundled.
+- Cover images: 28 to 44 KB AVIF each (36 to 80 KB WebP), lazy, below the first view on a phone.
+
 ## 2026-11-22: initial JS with the live site's copy
 
 | Page | Copy bundled with every page | Bodies as chunks per page |

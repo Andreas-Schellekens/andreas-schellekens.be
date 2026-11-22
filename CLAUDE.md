@@ -122,7 +122,7 @@ Rules:
 
 ## 8. Content model
 
-Case frontmatter (required unless marked optional): `title`, `slug`, `year`, `status`, `kind` (`client`, `own` or `school`), `role`, `summary` (one sentence), `problem`, `approach`, `tech[]`, `result`, `metrics[]` (label, value, source), `links[]`, `media[]`, `featured` (bool), `order`. One file per language, same slug key.
+Case frontmatter (required unless marked optional): `title`, `slug`, `year`, `status`, `kind` (`client`, `own` or `school`), `role`, `summary` (one sentence), `problem`, `approach`, `tech[]`, `result`, `metrics[]` (label, value, source), `links[]`, `cover` (optional: a picture of the work for its card, Andreas 2026-11-22), `media[]`, `featured` (bool), `order`. One file per language, same slug key.
 
 Short project (Andreas, 2026-11-21): work that earns a line on Projecten but not a case page, `content/<locale>/projects/<slug>.md`, frontmatter only: `title`, `slug`, `year`, `kind`, `role`, `summary` (one sentence), `tech[]`, `link` (optional, https), `order`. One file per language, same slug key. Projecten lists featured cases first, then one section per kind.
 
@@ -298,7 +298,9 @@ Do them in order. Do not start the next one before the exit criteria are met and
   - The 3 to 4 cases besides Topobinder. Per case: four sentences, real numbers with a source, screenshots, and written permission for client work.
   - Hosting, the contact approach, and analytics.
 - Copy: taken over from the live site on 2026-11-22 (Andreas; `DECISIONS.md`), both languages. Still his: the role of every project, the rest of Topobinder, the kinds I assumed for three projects, and the unslop pass and Dutch read-through of section 8.
-- Lighthouse has not been run since Tier 0, the route strip and the copy went in (2026-11-22); run it on mains.
+- **LCP is over budget again** (2026-11-22 afternoon, `PERF.md`): 2.56 s on Home, Over mij and Projecten, 2.41 s on Contact; the other three categories are 100. Cause not found; options (a) to (c) are in `DECISIONS.md`, his call.
+- Projecten's initial JS is 69.6 of 70 KB: load the project cards per language before adding a case.
+- Whether Schellekens Digital and Broodkast stay featured cases or become rows, and their content.
 
 ### Next: M4, riskiest first
 1. **Two different stops in one drive: built, waiting for Andreas.** Export per stop, a rough Projecten stop, and a crossfade between art sets with only the sets in use mounted. Measured in `PERF.md` (2026-11-20): memory 38 MB parked and 66 MB at the peak of a drive at 1x (71 and 126 MB at 2x).

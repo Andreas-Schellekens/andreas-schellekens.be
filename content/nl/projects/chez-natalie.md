@@ -9,5 +9,5 @@ tech:
   - Datamodellering
   - Use cases
   - Prototyping
-order: 2
+order: 3
 ---

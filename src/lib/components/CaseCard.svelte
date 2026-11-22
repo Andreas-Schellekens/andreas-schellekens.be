@@ -18,6 +18,21 @@
 <article
 	class="relative flex h-full flex-col gap-5 {wide ? 'lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-x-20' : ''} rounded-2xl border border-line bg-white p-5 transition-colors duration-200 hover:border-muted focus-within:border-muted md:p-8"
 >
+	{#if work.cover}
+		<!-- A picture of the work itself. Decorative beside the title for the link; described for who asks. -->
+		<picture class="block overflow-hidden rounded-xl border border-line {wide ? 'lg:col-span-2' : ''}">
+			<source type="image/avif" srcset={work.cover.src} />
+			<img
+				src={work.cover.src.replace(/\.avif$/, '.webp')}
+				alt={work.cover.alt}
+				width={work.cover.width}
+				height={work.cover.height}
+				loading="lazy"
+				decoding="async"
+				class="block h-auto w-full"
+			/>
+		</picture>
+	{/if}
 	<div>
 		<p class="text-[13px] font-semibold tracking-[0.09em] text-muted uppercase">{work.year} · {status}</p>
 		<h2 class="mt-2 font-display text-[clamp(1.5rem,2.4vw,2.25rem)] leading-tight font-bold tracking-[-0.01em] text-heading">
