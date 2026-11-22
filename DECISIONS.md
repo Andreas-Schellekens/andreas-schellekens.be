@@ -2,7 +2,15 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
-## 2026-11-22: Route strip, three variants (waiting for Andreas to pick)
+## 2026-11-22: Route strip: the pill on phones, the bar on desktop (Andreas: "c telefoon, a desktop")
+
+- **Decided and built**: below 768 px the strip is the floating pill at the bottom (variant c), from 768 px the bar across the top with the wordmark (variant a). It is on for every stop and case page; `RouteStrip.svelte`.
+- Removed: variant b (the letterbox of the landscape), the `?strip` switch and `--strip-h`. The sticky section index on Projecten sits 5.5 rem from the top, below the bar.
+- The strip is in the server's HTML, hidden and `inert`; without JS it never shows.
+- Considered and rejected, so it is not proposed again: the landscape in the strip (84 px on a phone, 200 KB on first scroll), and the pill on desktop (it covers headings).
+- Checked at 360x800, 390x844, 1440x900 and 1920x1080, at the top of the page and scrolled. Not checked: the slide in motion, a real phone, a screen reader with two navigations on the page (add to the M4 screen reader pass).
+
+## 2026-11-22: Route strip, three variants (Andreas picked: entry above)
 
 Looked first (CLAUDE.md 10.3): nio.com (borrowed: a quiet bar that takes the header's place) for a; the stage itself for b (CLAUDE.md section 3: "the stage may shrink to a slim strip with a mini route map"); phone apps with the navigation under the thumb for c.
 

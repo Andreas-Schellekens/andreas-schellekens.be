@@ -91,14 +91,10 @@
 		{words.skipLink}
 	</a>
 	<SiteHeader {locale} current={stop} {switchHref} />
-	{@const strip = stageState.variants?.strip ?? 'off'}
-	{#if strip !== 'off'}
-		<RouteStrip {locale} current={stop} variant={strip} />
-	{/if}
+	<RouteStrip {locale} current={stop} />
 {/if}
 
-<!-- A strip that is a bar across the top (variants a and b): what sticks below it leaves room. -->
-<main id="inhoud" style:--strip-h={['a', 'b'].includes(stageState.variants?.strip ?? '') ? '3.5rem' : null}>
+<main id="inhoud">
 	{#if stop === 'home'}
 		<HomeHero {locale} copy={stopContent(locale, 'home')} />
 	{/if}

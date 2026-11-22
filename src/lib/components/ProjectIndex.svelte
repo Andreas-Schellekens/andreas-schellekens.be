@@ -59,7 +59,7 @@
 
 <div class="mt-8 md:mt-10 {indexed ? 'gap-16 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)]' : ''}">
 	{#if indexed}
-		<nav aria-label={words.index} class="lg:sticky lg:top-[calc(var(--strip-h,0px)+2rem)] lg:self-start">
+		<nav aria-label={words.index} class="lg:sticky lg:top-22 lg:self-start">
 			<ul class="flex flex-wrap gap-2 lg:flex-col lg:gap-0 lg:border-b lg:border-line">
 				{#each sections as section (section.id)}
 					<li>

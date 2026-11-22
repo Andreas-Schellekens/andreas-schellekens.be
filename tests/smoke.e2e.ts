@@ -871,27 +871,38 @@ test('no layout shift on load or during navigation', async ({ page }) => {
 	expect(shift).toBeLessThan(0.01);
 });
 
-test.describe('route strip (variants behind ?strip, off by default)', () => {
-	test('off by default', async ({ page }) => {
-		await page.goto('/nl/projecten');
-		await hydrated(page);
-		await expect(page.locator('[data-route-strip]')).toHaveCount(0);
-	});
-
-	for (const variant of ['a', 'b', 'c']) {
-		test(`variant ${variant}: hidden and inert at the top, shown once the header has scrolled away, and it navigates`, async ({ page }) => {
-			await page.setViewportSize({ width: 390, height: 600 });
-			await page.goto(`/nl/over-mij?strip=${variant}`);
+test.describe('route strip', () => {
+	const cases = [
+		{ name: 'a phone: a pill at the bottom', size: { width: 390, height: 600 }, bottom: true },
+		{ name: 'desktop: a bar across the top', size: { width: 1440, height: 700 }, bottom: false }
+	];
+	for (const { name, size, bottom } of cases) {
+		test(`${name}; hidden and inert until the header has scrolled away, and it navigates`, async ({ page }) => {
+			await page.setViewportSize(size);
+			await page.goto('/nl/over-mij');
 			await hydrated(page);
 			const strip = page.locator('[data-route-strip]');
 			await expect(strip).toHaveAttribute('data-shown', 'false');
 			await expect(strip).toHaveAttribute('inert', '');
-			await page.mouse.wheel(0, 700);
+			await page.mouse.wheel(0, 900);
 			await expect(strip).toHaveAttribute('data-shown', 'true');
 			await expect(strip).not.toHaveAttribute('inert', '');
+			await page.waitForTimeout(350);
+			const box = (await strip.boundingBox())!;
+			if (bottom) expect(box.y + box.height).toBeGreaterThan(size.height - 40);
+			else expect(box.y).toBe(0);
 			await strip.getByRole('link', { name: 'Contact' }).click();
 			await expect(heading(page)).toHaveText('Contact');
 			await expect(strip).toHaveAttribute('data-shown', 'false');
 		});
 	}
+
+	test.describe('without JavaScript', () => {
+		test.use({ javaScriptEnabled: false });
+		test('the strip never shows and stays inert', async ({ page }) => {
+			await page.goto('/nl/projecten');
+			await expect(page.locator('[data-route-strip]')).toHaveAttribute('inert', '');
+			await expect(page.locator('[data-route-strip]')).toHaveCSS('opacity', '0');
+		});
+	});
 });
