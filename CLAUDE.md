@@ -291,14 +291,15 @@ Do them in order. Do not start the next one before the exit criteria are met and
 3. **Tier 0 for reduced motion, toggle off and save-data: done 2026-11-22.** With motion off at load the stage is the poster only (`showPoster` in `Stage.svelte`); save-data counts as motion off (`app.html`). See `DECISIONS.md` and `PERF.md`.
 4. **Route strip: done 2026-11-22.** Once the header has scrolled away: a floating pill with the route at the bottom on phones, a bar across the top from 768 px (`RouteStrip.svelte`; Andreas picked from three variants, `DECISIONS.md`). Open: the screen reader pass should cover the second navigation.
 5. **Phone tab order.** It runs wordmark, then the route row, then the language and motion controls. Minor.
-6. **LCP margin.** Locally the margin is under 0.1 s. Re-run Lighthouse after any change to the first view.
+6. **LCP margin.** Locally the margin is under 0.1 s (0.01 s on Over mij). Re-run Lighthouse after any change to the first view. Anything requested before the first paint counts, also code and lazy images near the fold.
 
 ### Waiting on Andreas
 - Section 12 decisions:
   - The 3 to 4 cases besides Topobinder. Per case: four sentences, real numbers with a source, screenshots, and written permission for client work.
   - The contact approach and analytics (hosting is decided: Cloudflare Pages).
 - Copy: taken over from the live site on 2026-11-22 (Andreas; `DECISIONS.md`), both languages. Still his: the role of every project, the rest of Topobinder, the kinds I assumed for three projects, and the unslop pass and Dutch read-through of section 8.
-- **LCP is over budget** (2026-11-22 afternoon, `PERF.md`): 2.56 s on Home and Over mij, 2.64 s on Projecten, 2.41 s on Contact (re-measured late evening); the other three categories are 100. Cause not found. Andreas parked it: content and looks first, then tests and optimizing. How to redo the comparison is in `DECISIONS.md`. Not re-measured since the livelier sections went in.
+- **LCP** (2026-11-22 night, `PERF.md`): the cause was code requested before the first paint (the navigation's eager preload); fixed. Now 2.42 s on Home, 2.49 s on Over mij, 2.41 s on Contact. **Still over: Projecten 2.64 s and a case page 2.71 s** (covers in or near the first view). Three options are in `DECISIONS.md`; the choice is Andreas's.
+- **Drive frames are over budget and worse than a day before** (15 to 22 frames over 32 ms per 10 drives at 4x CPU, was 5 to 6). Not caused by the design system or the turn at Home as far as two runs each can tell; a bisect over the content commits of 2026-11-22 is the next step (`PERF.md`, `DECISIONS.md`).
 - Idle life: a drifting haze was built and removed on 2026-11-22; it cost frames in two A/B batches (`PERF.md`, `DECISIONS.md`). Do not rebuild it as CSS layers.
 - Content still his: the story of Schellekens Digital (problem, approach, result), more media for Topobinder, a number with a source for Topobinder, whether Fieldcast's year (2026) is right.
 - Projecten's JS is 69.6 of 70 KB in all (68.0 preloaded plus the Dutch list and the body at hydration; the list loads per language since 2026-11-22). The next case or feature there goes over: the optimizing round has to find room first (`PERF.md`).

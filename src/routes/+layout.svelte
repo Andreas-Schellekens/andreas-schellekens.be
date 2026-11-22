@@ -3,7 +3,7 @@
 	import textFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 	import displayFont from '@fontsource-variable/syne/files/syne-latin-wght-normal.woff2?url';
 	import { fade } from 'svelte/transition';
-	import { afterNavigate, beforeNavigate, preloadData } from '$app/navigation';
+	import { afterNavigate, beforeNavigate, preloadCode, preloadData } from '$app/navigation';
 	import { page } from '$app/state';
 	import HomeHero from '#lib/components/HomeHero.svelte';
 	import RouteStrip from '#lib/components/RouteStrip.svelte';
@@ -13,7 +13,7 @@
 	import PerfHud from '#lib/stage/PerfHud.svelte';
 	import Stage from '#lib/stage/Stage.svelte';
 	import { stageState } from '#lib/stage/state.svelte.ts';
-	import { caseFromPath, caseHref, localeFromPath, stopFromPath, stopHref } from '#lib/stops.ts';
+	import { STOPS, caseFromPath, caseHref, localeFromPath, stopFromPath, stopHref } from '#lib/stops.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -38,13 +38,29 @@
 	 * there it competed with the first view and cost 0.15 s of LCP in Lighthouse (PERF.md). A
 	 * click before it has arrived still finds it on the way: SvelteKit fetches a link's code when
 	 * it is hovered or touched. Not on save-data.
+	 *
+	 * The code of the stop pages themselves comes sooner: once the first picture is on screen
+	 * (two frames after the load event, then a moment). The navigation used to ask for it while
+	 * the page hydrated (`data-sveltekit-preload-code="eager"`); those requests started before the
+	 * first paint and cost Home 0.14 s of LCP in Lighthouse (PERF.md, 2026-11-22).
 	 */
 	const PRELOAD_AFTER_LOAD_MS = 3000;
+	const CODE_AFTER_PAINT_MS = 300;
 	$effect(() => {
 		const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 		if (saveData) return;
 		let timer: ReturnType<typeof setTimeout>;
+		let codeTimer: ReturnType<typeof setTimeout>;
 		const later = () => {
+			requestAnimationFrame(() =>
+				requestAnimationFrame(() => {
+					codeTimer = setTimeout(() => {
+						// The type wants a route pattern; a real path is what the function takes at run time.
+						type CodePath = Parameters<typeof preloadCode>[0];
+						for (const id of STOPS) void preloadCode(stopHref(locale, id) as CodePath).catch(() => {});
+					}, CODE_AFTER_PAINT_MS);
+				})
+			);
 			timer = setTimeout(() => {
 				preloadBodies(locale);
 				// Its code and what its load needs (the list in this language), in one go.
@@ -55,6 +71,7 @@
 		else addEventListener('load', later, { once: true });
 		return () => {
 			clearTimeout(timer);
+			clearTimeout(codeTimer);
 			removeEventListener('load', later);
 		};
 	});

@@ -59,7 +59,7 @@
 	road in step with the drive. Without JS the current dot itself is lit and there is no road.
 	Eager code preload: the four stop routes are tiny, so a click never waits for a chunk.
 -->
-<nav aria-label={label ?? DICTIONARY[locale].nav} data-sveltekit-preload-code="eager">
+<nav aria-label={label ?? DICTIONARY[locale].nav}>
 	<div bind:this={box} class="relative">
 		{#if route.d}
 			<svg

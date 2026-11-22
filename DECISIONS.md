@@ -2,6 +2,17 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-22 (night): The LCP cause is found: code requested before the first paint; Projecten and the case page still over (waiting for Andreas)
+
+- Found while running every check (`PERF.md`): the navigation's `data-sveltekit-preload-code="eager"` (proposed in milestone 0, so a click never waits for code) asked for the other route node while the page hydrated. Lighthouse's simulation counts every request that starts before the first paint; those two files cost Home and Over mij 0.14 s.
+- Changed: the attribute is gone; `+layout.svelte` calls `preloadCode` for the four stops two frames and 300 ms after the load event. A click in that first fraction of a second waits for one small file, unless the link was hovered or touched first (`preload-data="hover"` fetches it then). The smoke test that allows 100 ms from click to heading stays green.
+- Result: Home 2.42 s, Over mij 2.49 s, Contact 2.41 s. Still over: Projecten 2.64 s (the covers and the station load before the first paint) and a case page 2.71 s (its cover is in the first view).
+- Options for those two, not chosen:
+  1. Projecten: give the covers their address only after the load event, as the band's image has (with a `<noscript>` copy so they show without JS). Expected: about Home's number. Cost: the covers appear a moment later.
+  2. Case page: a smaller cover for phones (it is one 1200 px file now), or show it under the facts instead of above them so it leaves the first view.
+  3. Accept both: on HTTP/2 with brotli the same pages measured 1.8 s on 2026-11-20, and section 9 says to adjust only with measurements. Then re-measure on Cloudflare Pages before launch and decide there.
+- Drive frames: 15 to 22 per 10 drives over 32 ms at 4x CPU, against 5 to 6 a day earlier; three commits measured in one batch do not differ beyond the noise, so the rise is older than the design system. Next step would be a bisect over the content commits of 2026-11-22 with three runs each (about 40 minutes on mains). Not started: Andreas's call.
+
 ## 2026-11-22: The car turns round when it arrives at Home; skills updated (Andreas)
 
 - Andreas: "als je terugrijdt naar het begin wil ik dat de auto automatisch omkeert als je daar aankomt, want je kan niet links naar home rijden, contact mag zo blijven met de neus naar rechts".

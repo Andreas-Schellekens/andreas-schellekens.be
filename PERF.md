@@ -2,6 +2,47 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-22 (night): every check after the design system and the turn at Home (Andreas: "Je mag van mij nu al je checks runnen")
+
+On mains throughout (`BatteryStatus` 2, checked before, between and after). Commit `8cf41b2`, then the fix below.
+
+**Green**: types 0 errors; 81 unit tests; 54 smoke tests (one test, "driving back makes a rendered U-turn", failed once in three full runs and passed four of four alone: it can start before every turn frame slice is mounted; not fixed).
+
+**Initial JS (gzip, budget 70)**: Home, Over mij and Contact 66.4 KB in 10 files; Projecten 67.6 KB in 11; a case page 65.9 KB.
+
+**First view (`npm run first-view`, Home)**: images 77 KB on phones (budget 350), 205 KB on desktop (budget 700); fonts 63 KB, CSS 42 KB raw, HTML 17 KB raw. Unchanged.
+
+**Memory (decoded images, `capture:gpu`)**: 38 MB parked, 62 MB at the peak of a drive at 360, 390 and 1920; 71 and 115 MB at 1440 (2x). Unchanged.
+
+**Lighthouse mobile** (13.6.0, simulated throttling, three runs per page, identical to the hundredth: the simulation is deterministic here). Accessibility, Best Practices and SEO are 100 on all five pages, CLS 0, TBT 0 to 3 ms.
+
+| Page | LCP before | LCP after the fix | Performance after |
+|---|---|---|---|
+| Home | 2.56 s | 2.42 s | 98 |
+| Over mij | 2.56 s | 2.49 s | 98 |
+| Projecten | 2.71 s | **2.64 s** | 97 |
+| Contact | 2.41 s | 2.41 s | 98 |
+| Case (Topobinder) | 2.71 s | **2.71 s** | 96 |
+
+**The cause of the LCP that went over (found)**. Lighthouse's simulated LCP counts every request that starts before the first paint of the unthrottled load, and each step of extra bytes costs one round trip of 150 ms. The navigation carried `data-sveltekit-preload-code="eager"`, so the code of the other route node (two files, 5 KB) was requested while the page hydrated, before the first paint. Without it Home went from 2.56 to 2.42 s (22 requests and 233 KB before LCP down to 20 and 228 KB). The fix: `+layout.svelte` asks for that code two frames and 300 ms after the load event. Over mij has 0.01 s of margin left (21 requests before LCP, one more than Home).
+
+**Still over budget (stop condition, section 10.1)**:
+- Projecten, 2.64 s: 24 requests and 307 KB before the first paint. The two covers (71 KB, `loading="lazy"` but within the browser's lazy distance on a phone) and the station sprite (7 KB) are the difference with Home.
+- A case page, 2.71 s: its cover (27 KB) is in the first view by design; 252 KB before the first paint.
+- Options are in `DECISIONS.md`; the choice is Andreas's.
+
+**Drive frames at 4x CPU: over budget, and not from today's last changes.** The full capture gave 15 to 17 frames over 32 ms per 10 drives at all four sizes (worst frame 108 to 164 ms). One batch, three commits, two runs each:
+
+| Commit | 360x800 (frames over 32 ms, worst) | 1440x900 |
+|---|---|---|
+| `d09af06` (before the design system) | 8 (79 ms), 22 (146 ms) | 12 (79 ms), 17 (115 ms) |
+| `4cccff8` (design system) | 20 (176 ms), 21 (170 ms) | 19 (133 ms), 22 (152 ms) |
+| `8cf41b2` (turn at Home) | 21 (158 ms), 21 (152 ms) | 18 (164 ms), 16 (158 ms) |
+
+- The three commits overlap: neither the design system nor the turn at Home can be blamed on two runs each. `d09af06` had the only low runs (8 and 12), so the design system may add some; that needs more runs to say.
+- All of them are far above the 5 to 6 measured on 2026-11-21 (night) and 2026-11-22. What changed in between is the content under the stage (sections, covers, reveal) and with it the page change at a click. Not bisected. p95 is 12 to 18 ms and the mean rate is above 130 fps, so the long frames are few and large (the click frames), not a slow drive.
+- Not re-measured after the preload fix.
+
 ## 2026-11-22 (late evening): the drifting haze costs frames, and is removed; Lighthouse after the day's work
 
 On mains for every run (BatteryStatus 2 before each run and after each batch).
