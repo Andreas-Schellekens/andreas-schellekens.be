@@ -4,7 +4,7 @@ slug: hyperdrive-festival
 year: 2025
 kind: school
 role: Ik werkte full-stack.
-summary: "Fictief festivalconcept waarin dynamische content en speelse animatie centraal staan."
+summary: "Site voor een fictief festival, met dynamische content en speelse animatie."
 tech:
   - JavaScript
   - APIs

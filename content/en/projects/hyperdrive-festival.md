@@ -4,7 +4,7 @@ slug: hyperdrive-festival
 year: 2025
 kind: school
 role: I worked full-stack.
-summary: "Fictional festival concept centered around dynamic content and playful interaction design."
+summary: "A site for a fictional festival, with dynamic content and playful animation."
 tech:
   - JavaScript
   - APIs

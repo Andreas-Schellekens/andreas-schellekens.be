@@ -13,16 +13,16 @@ journey:
       text: Tijdens Economie moderne talen ontwikkelde ik analytisch denken en sterke taalvaardigheid. Dat helpt me vandaag om technische oplossingen helder uit te leggen en gebruiksvriendelijk te bouwen.
     - period: "2024"
       title: Start aan Thomas More
-      text: In 2024 startte ik Toegepaste Informatica aan Thomas More. Daar legde ik een sterke basis in softwareontwikkeling, logisch denken en projectwerk.
+      text: In 2024 startte ik Toegepaste Informatica aan Thomas More. Daar legde ik de basis in softwareontwikkeling, logisch denken en projectwerk.
     - period: "2025"
       title: Leren door te bouwen
       text: Ik verdiepte mijn kennis door projectmatig te werken, nieuwe frameworks te verkennen en zowel frontend als backend in de praktijk te combineren.
     - period: "2026"
       title: Nieuwe technologie blijven ontdekken
-      text: Ik blijf actief bijleren rond moderne webtechnologie, performance en schaalbare architectuur om oplossingen te bouwen die lang meegaan.
+      text: "Ik leer bij door te bouwen: Topobinder in Rust en SvelteKit, Skolio in Flutter en .NET, en de site van Schellekens Digital in Astro."
 why:
   title: Waarom Toegepaste Informatica
-  text: "Ik koos voor deze richting omdat ik graag problemen oplos die zowel technisch uitdagend als praktisch relevant zijn. De mix van engineering, software en toepasbare projecten past perfect bij hoe ik leer: door te ontwerpen, bouwen en verbeteren."
+  text: "Ik koos voor deze richting omdat ik graag problemen oplos die zowel technisch uitdagend als praktisch relevant zijn. De mix van engineering, software en toepasbare projecten past bij hoe ik leer, namelijk door te ontwerpen, te bouwen en te verbeteren."
 ambitions:
   title: Toekomst en professionele ambities
   items:
@@ -31,7 +31,7 @@ ambitions:
     - Op termijn een technische leadrol opnemen waarin ik codekwaliteit en teamgroei combineer.
 skills:
   title: Skills
-  intro: Actuele technische en soft skills, zonder irrelevante kantoorsoftware.
+  intro: Wat ik vandaag gebruik en kan.
   groups:
     - title: Front-end development
       items: [React, HTML, CSS]
@@ -48,7 +48,7 @@ skills:
         - Sterke communicatieve vaardigheden
         - Probleemoplossend denken
         - Leergierig en snel nieuwe technologieën oppikken
-        - Teamwork en samenwerking
+        - Teamwerk
     - title: Overig
       items: [Rijbewijs B]
 ---

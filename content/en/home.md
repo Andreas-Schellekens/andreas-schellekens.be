@@ -7,12 +7,12 @@ primary: Start driving
 secondary: Contact
 steps:
   title: How I work
-  intro: "No vague buzzwords, just a clear process: define what matters, build it properly, and improve it in focused iterations."
+  intro: First I pin down what you need, then I build it and refine it step by step.
   items:
     - title: Strategy and structure
-      text: I turn your idea into a clear structure with practical priorities, flows, and screen hierarchy.
+      text: "I turn your idea into a structure: what comes first, which steps a user goes through and how the screens are laid out."
     - title: Build and validate
-      text: I implement with modern web technology and test continuously for usability, speed, and reliability.
+      text: I build it, for example in SvelteKit or Astro, and test for usability, speed and reliability as I go.
     - title: Refine and ship
-      text: I polish design, content, and interactions until everything feels clear, professional, and ready for real users.
+      text: I rework design, copy and interaction until the whole feels logical and is ready for real users.
 ---

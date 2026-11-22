@@ -2,6 +2,13 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-22: Unslop pass over the copy (CLAUDE.md section 8; Andreas ran it)
+
+- Edited in both languages, each change a vague phrase swapped for what the site already states elsewhere, or a filler word cut: the intro and the three steps of "Hoe ik werk" (a "not X but Y" opener, "moderne webtechnologie" now names SvelteKit and Astro, two adjective triads), the 2026 stop of the journey (now names Topobinder, Skolio and the Schellekens Digital site with their stacks, instead of "moderne webtechnologie, performance en schaalbare architectuur"), "past perfect", the skills intro (a defence against office software nobody asked about), "Teamwork en samenwerking", the closing question on Projecten, and the sentences of spuddy.be and Hyperdrive Festival.
+- **Not edited, his call, with a suggestion each**: the hero line on Home and the lead of Over mij. Both would fit any developer's site ("de precisie van engineering en de energie van een creatief merk", "technologie met echte impact"); what would replace them is a choice of what he leads with.
+- **Gaps found, not filled** (nothing is invented): "razendsnelle" for Topobinder has no number; the soft skills are generic and have no example behind them; the skills list does not contain Rust, SvelteKit, Astro or Flutter, which his projects are built with.
+- Still his: the manual Dutch read-through.
+
 ## 2026-11-22: The haze is removed; the reveal no longer fades; content and hosting from Andreas
 
 - **The drifting haze is out** (it was in for one commit). Two A/B batches on mains (`PERF.md`): it added 2 to 8 long frames per 10 drives as built, and the variant that creates it only at rest was no better and at times far worse. The drive budget is already over; a decoration may not add to it.

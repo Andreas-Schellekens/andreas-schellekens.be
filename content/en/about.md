@@ -13,16 +13,16 @@ journey:
       text: Studying economics and modern languages strengthened my analytical thinking and communication skills, which now help me translate complex problems into clear, user-focused software.
     - period: "2024"
       title: Started at Thomas More
-      text: In 2024, I started Applied Computer Science at Thomas More, where I built a strong foundation in software development, logic, and project work.
+      text: In 2024, I started Applied Computer Science at Thomas More, where I laid the foundation in software development, logic and project work.
     - period: "2025"
       title: Learning by building
       text: I grew by working on practical projects, exploring new frameworks, and combining both frontend and backend development in real implementations.
     - period: "2026"
       title: Continuing to discover new technology
-      text: I keep learning modern web technologies, performance optimization, and scalable architecture to build solutions that last.
+      text: "I learn by building: Topobinder in Rust and SvelteKit, Skolio in Flutter and .NET, and the Schellekens Digital site in Astro."
 why:
   title: Why Applied Computer Science
-  text: "I chose this field because I enjoy solving problems that are both technically challenging and practically useful. The combination of engineering, software, and applied projects fits how I learn best: by designing, building, and improving."
+  text: "I chose this field because I enjoy solving problems that are both technically challenging and practically useful. The combination of engineering, software and applied projects fits how I learn, which is by designing, building and improving."
 ambitions:
   title: Future dreams and professional ambitions
   items:
@@ -31,7 +31,7 @@ ambitions:
     - Move into a technical leadership role where I combine code quality with team growth.
 skills:
   title: Skills
-  intro: Current technical and soft skills, without outdated office tools.
+  intro: What I use and can do today.
   groups:
     - title: Front-end development
       items: [React, HTML, CSS]
@@ -48,7 +48,7 @@ skills:
         - Strong communication skills
         - Problem-solving mindset
         - Eager to learn and quickly adopt new technologies
-        - Teamwork and collaboration
+        - Teamwork
     - title: Other
       items: [Driver's license B]
 ---
