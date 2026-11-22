@@ -3,7 +3,7 @@ title: Poutrel
 slug: poutrel
 year: 2026
 kind: school
-role: "TODO(andreas): what I did myself, in one sentence"
+role: I worked full-stack.
 summary: "Ongoing team web app built with the TALL stack, with Scrum and Jira, for Skill 2-2 at Thomas More."
 tech:
   - TALL stack

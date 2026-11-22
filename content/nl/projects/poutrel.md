@@ -3,7 +3,7 @@ title: Poutrel
 slug: poutrel
 year: 2026
 kind: school
-role: "TODO(andreas): wat ik zelf deed, in één zin"
+role: Ik werkte full-stack.
 summary: "Lopende groepswebapp in de TALL stack, met Scrum en Jira, voor Skill 2-2 aan Thomas More."
 tech:
   - TALL stack

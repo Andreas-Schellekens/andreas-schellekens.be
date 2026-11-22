@@ -4,12 +4,12 @@ slug: schellekens-digital
 year: 2026
 status: live
 kind: own
-role: "TODO(andreas): what I did myself, in one sentence"
+role: Founder. I made all of it myself.
 summary: "My own web agency: custom websites for the self-employed and small businesses in the Kempen, designed, built and maintained by one person."
 problem: "TODO(andreas): the problem Schellekens Digital solves, and for whom."
 approach: "TODO(andreas): how I approached Schellekens Digital."
 tech:
-  - "TODO(andreas): technology used"
+  - Astro
 result: "TODO(andreas): what Schellekens Digital delivered."
 metrics: []
 links:

@@ -53,6 +53,12 @@
 	/** The stop and art the poster shows: the first view's, or in Tier 0 the last one swapped in. */
 	let posterStop: StopId = initialStop;
 	let posterArt = $state<ArtId>(initialArt);
+	/**
+	 * The art set that has the drifting haze: the one the stage rests at. An art set that mounts for
+	 * a drive gets its haze only once the car has stopped there: two more large layers created in
+	 * the frame of a click cost 2 to 8 long frames per ten drives (PERF.md, 2026-11-22).
+	 */
+	let hazeArt = $state<ArtId | null>(null);
 	/** Tier 0: the art sets whose poster is in the picture (the others are loading, at opacity 0). */
 	let opaque = $state.raw<ArtId[]>([initialArt]);
 	let navigations = 0;
@@ -212,6 +218,7 @@
 			Promise.all(shown.map((img) => settled(img).then(() => img.decode().catch(() => {})))).then(() =>
 				requestAnimationFrame(() => {
 					posterGone = true;
+					hazeArt ??= posterArt;
 					loadDeferred();
 				})
 			);
@@ -361,7 +368,8 @@
 			{
 				placements: (next) => (placements = next),
 				arts: setArts,
-				driveEnd: (stats) => stageState.drives.push(stats)
+				driveEnd: (stats) => stageState.drives.push(stats),
+				atRest: (art) => (hazeArt = art)
 			}
 		);
 		const active = controller;
@@ -605,8 +613,10 @@
 					{@render layerRows(id, layer, i)}
 				{/each}
 				<!-- Idle life (CLAUDE.md section 4): haze that drifts over the tree line, behind the
-				     landmark and the car. CSS only; see .haze. -->
-				<div class="haze" data-art={id}></div>
+				     landmark and the car. CSS only; see .haze and hazeArt. -->
+				{#if id === hazeArt}
+					<div class="haze" data-art={id}></div>
+				{/if}
 			{/if}
 		</div>
 	{/each}

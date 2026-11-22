@@ -3,10 +3,10 @@ title: spuddy.be
 slug: spuddy
 year: 2025
 kind: school
-role: "TODO(andreas): wat ik zelf deed, in één zin"
+role: Een analytische rol, geen development.
 summary: "Sport buddy matching platform met onboarding flows, slimme filtering en sociale activatie."
 tech:
-  - "TODO(andreas): gebruikte technologie"
+  - Analyse
 link: "https://spuddy.be/"
 order: 4
 ---

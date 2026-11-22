@@ -4,18 +4,15 @@ slug: topobinder
 year: 2026
 status: live
 kind: own
-role: "TODO(andreas): wat ik zelf deed, in één zin"
+role: Ik maakte alles zelf.
 summary: Zoek een Pokémon-kaart en zie meteen de trendprijs op Cardmarket. Met een account leg je kaarten in binders en volg je wat ze waard zijn.
-problem: "TODO(andreas): welk probleem Topobinder oplost, en voor wie."
-approach: "TODO(andreas): hoe ik de herbouw in Rust en Svelte aanpakte."
+problem: De vorige versie was een trage app die ik zelf niet gebruikte, terwijl ik dat wel wou.
+approach: Ik herbouwde ze in Rust en SvelteKit.
 tech:
   - Rust
-  - Svelte
-result: "TODO(andreas): wat de herbouw opleverde, vooral qua snelheid."
-metrics:
-  - label: "TODO(andreas): wat er gemeten is"
-    value: "TODO(andreas): de waarde"
-    source: "TODO(andreas): waar het getal vandaan komt"
+  - SvelteKit
+result: Een razendsnelle, multifunctionele webapp voor verzamelaars van Pokémon-kaarten.
+metrics: []
 links:
   - label: topobinder.com
     href: "https://topobinder.com"

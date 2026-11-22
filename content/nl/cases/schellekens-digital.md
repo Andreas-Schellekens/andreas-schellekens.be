@@ -4,12 +4,12 @@ slug: schellekens-digital
 year: 2026
 status: live
 kind: own
-role: "TODO(andreas): wat ik zelf deed, in één zin"
+role: Oprichter. Ik maakte alles zelf.
 summary: "Mijn eigen webbureau: websites op maat voor zelfstandigen en kmo's in de Kempen, ontworpen, gebouwd en onderhouden door één persoon."
 problem: "TODO(andreas): welk probleem Schellekens Digital oplost, en voor wie."
 approach: "TODO(andreas): hoe ik Schellekens Digital aanpakte."
 tech:
-  - "TODO(andreas): gebruikte technologie"
+  - Astro
 result: "TODO(andreas): wat Schellekens Digital opleverde."
 metrics: []
 links:

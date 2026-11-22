@@ -75,6 +75,8 @@ export interface StageCallbacks {
 	arts(ids: ArtId[]): void;
 	/** Called when a drive comes to rest, with its frame statistics. */
 	driveEnd(stats: DriveStats): void;
+	/** Called whenever the stage is at rest and on screen, with the art it shows: time for idle life. */
+	atRest(art: ArtId): void;
 }
 
 /**
@@ -313,6 +315,7 @@ export class StageController {
 	 */
 	private pauseIdle(moving: boolean): void {
 		this.els.root.toggleAttribute('data-idle-paused', moving || !this.visible);
+		if (!moving && this.visible) this.callbacks.atRest(this.shown);
 	}
 
 	private updateVisibility(): void {

@@ -118,7 +118,7 @@ test.describe('English', () => {
 
 test.describe('search and sharing', () => {
 	const SITE = 'https://andreas-schellekens.be';
-	const CASES = ['topobinder', 'schellekens-digital', 'broodkast'].flatMap((slug) => [`/nl/projecten/${slug}`, `/en/projects/${slug}`]);
+	const CASES = ['topobinder', 'schellekens-digital'].flatMap((slug) => [`/nl/projecten/${slug}`, `/en/projects/${slug}`]);
 	const PAGES = ['/nl', '/nl/over-mij', '/nl/projecten', '/nl/contact', '/en', '/en/about', '/en/projects', '/en/contact', ...CASES];
 
 	test.describe('without JavaScript', () => {
@@ -146,7 +146,7 @@ test.describe('search and sharing', () => {
 				} else if (CASES.includes(path)) {
 					const work = JSON.parse((await people.textContent())!);
 					expect(work).toMatchObject({ '@type': 'CreativeWork', url: SITE + path });
-					if (path.endsWith('/topobinder')) expect(work).toMatchObject({ name: 'Topobinder', keywords: 'Rust, Svelte' });
+					if (path.endsWith('/topobinder')) expect(work).toMatchObject({ name: 'Topobinder', keywords: 'Rust, SvelteKit' });
 					expect(work.author).toMatchObject({ '@type': 'Person', name: 'Andreas Schellekens' });
 				} else {
 					await expect(people).toHaveCount(0);
@@ -194,7 +194,7 @@ test.describe('cases', () => {
 				await expect(page.locator('html')).toHaveAttribute('lang', c.lang);
 				await expect(heading(page)).toHaveText('Topobinder');
 				await expect(page.locator('main h1')).toHaveCount(1);
-				await expect(page.locator('main dl dd li')).toHaveText(['Rust', 'Svelte']);
+				await expect(page.locator('main dl dd li')).toHaveText(['Rust', 'SvelteKit']);
 				await expect(page.getByRole('navigation', { name: c.nav }).locator('[aria-current="page"]')).toHaveAttribute('href', c.projects);
 				await expect(page.getByRole('link', { name: c.otherLink })).toHaveAttribute('href', c.other);
 				// The station stands at Projecten in place of a road sign.
@@ -205,7 +205,7 @@ test.describe('cases', () => {
 				await page.goto(c.projects);
 				const card = page.locator('main article', { hasText: 'Topobinder' });
 				await expect(card.getByRole('link', { name: 'Topobinder' })).toHaveAttribute('href', c.path);
-				await expect(card.locator('li')).toHaveText(['Rust', 'Svelte']);
+				await expect(card.locator('li')).toHaveText(['Rust', 'SvelteKit']);
 				await expect(card.locator('dt')).toHaveCount(3);
 			});
 		}

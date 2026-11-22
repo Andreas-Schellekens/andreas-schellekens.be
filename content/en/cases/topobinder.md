@@ -4,18 +4,15 @@ slug: topobinder
 year: 2026
 status: live
 kind: own
-role: "TODO(andreas): what I did myself, in one sentence, after the final Dutch"
+role: I made all of it myself.
 summary: Look up a Pokémon card and see its Cardmarket trend price right away. With an account you put cards in binders and follow what they are worth.
-problem: "TODO(andreas): the problem Topobinder solves, and for whom, after the final Dutch."
-approach: "TODO(andreas): how I approached the Rust and Svelte rebuild, after the final Dutch."
+problem: The previous version was a slow app that I did not use myself, though I wanted to.
+approach: I rebuilt it in Rust and SvelteKit.
 tech:
   - Rust
-  - Svelte
-result: "TODO(andreas): what the rebuild delivered, mostly in speed, after the final Dutch."
-metrics:
-  - label: "TODO(andreas): what was measured"
-    value: "TODO(andreas): the value"
-    source: "TODO(andreas): where the number comes from"
+  - SvelteKit
+result: A very fast web app with many functions for collectors of Pokémon cards.
+metrics: []
 links:
   - label: topobinder.com
     href: "https://topobinder.com"

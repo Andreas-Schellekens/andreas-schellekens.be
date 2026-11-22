@@ -3,10 +3,10 @@ title: spuddy.be
 slug: spuddy
 year: 2025
 kind: school
-role: "TODO(andreas): what I did myself, in one sentence"
+role: An analytical role, not development.
 summary: "Sports buddy matching platform with onboarding flows, smart filters, and social activation."
 tech:
-  - "TODO(andreas): technology used"
+  - Analysis
 link: "https://spuddy.be/"
 order: 4
 ---

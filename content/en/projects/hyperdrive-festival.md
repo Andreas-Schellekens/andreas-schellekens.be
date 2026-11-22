@@ -3,7 +3,7 @@ title: Hyperdrive Festival
 slug: hyperdrive-festival
 year: 2025
 kind: school
-role: "TODO(andreas): what I did myself, in one sentence"
+role: I worked full-stack.
 summary: "Fictional festival concept centered around dynamic content and playful interaction design."
 tech:
   - JavaScript
