@@ -2,6 +2,14 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-22: The car turns round when it arrives at Home; skills updated (Andreas)
+
+- Andreas: "als je terugrijdt naar het begin wil ik dat de auto automatisch omkeert als je daar aankomt, want je kan niet links naar home rijden, contact mag zo blijven met de neus naar rechts".
+- `drive.ts`: a car that reaches the first stop facing left makes a second U-turn where it stands (the `lr` frames, `TURN_TIME`), once it has all but stopped; the spring keeps easing it onto the stop meanwhile. A click during that turn finishes the turn and drives on. `snap()` (motion off, hidden tab) leaves the car facing right at Home. Stops in the middle keep the car as it arrived; Contact is always reached facing right.
+- Cost: arriving at Home from the right takes 1.3 s longer before the stage is at rest. The content is there at the click, as always.
+- Checked: four unit tests and one smoke test (two turns, facing right, near-lane pose shown); captures `captures/system/home-turning-*.png` and `home-arrived-*.png` at 390 and 1440. Not measured: frame times of the second turn (same frames as the first, already in the DOM by then).
+- Skills on Over mij, from Andreas's message and his projects: Svelte and SvelteKit, Astro, Flutter and Rust added; "Data and databases" became "Data and AI" (machine learning, training his own models); tools now list Visual Studio, the JetBrains IDEs, Claude Code, Codex and Antigravity. My assumptions, for him to correct: Astro, Flutter and Rust (from the project pages), "PhpStorm" folded into JetBrains, the spelling "Antigravity".
+
 ## 2026-11-22: Look C is the design system (Andreas: "Ik vind C wel erg leuk")
 
 - **The system is in `src/app.css` and described in `docs/DESIGN-SYSTEM.md`**: the light of the stop (a tint per stop, Contact dark), and the parts `title-2`, `marking`, `plate`, `band`, `panel` as Tailwind utilities, with a `surface` colour role so cards work on the dark page. The spike file and its `?look` switch are gone.

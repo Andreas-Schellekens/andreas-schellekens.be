@@ -34,15 +34,15 @@ skills:
   intro: Wat ik vandaag gebruik en kan.
   groups:
     - title: Front-end development
-      items: [React, HTML, CSS]
+      items: [Svelte en SvelteKit, React, Astro, Flutter, HTML, CSS]
     - title: Back-end development
-      items: [Java, .NET, PHP (Laravel)]
+      items: [Rust, Java, .NET, PHP (Laravel)]
     - title: API development
       items: [Python, Java, .NET]
-    - title: Data en databases
-      items: [MySQL, Basis data science]
+    - title: Data en AI
+      items: [Machine learning, Eigen modellen trainen, Data science, MySQL]
     - title: Tools en technologieën
-      items: [Git en version control, VS Code, PhpStorm]
+      items: [Git en version control, VS Code, Visual Studio, JetBrains IDE's, Claude Code, Codex, Antigravity]
     - title: Soft skills
       items:
         - Sterke communicatieve vaardigheden

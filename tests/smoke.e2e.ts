@@ -533,7 +533,7 @@ test('driving back makes a rendered U-turn, then shows the far-lane pose', async
 					let turnFrames = 0;
 					let posesDuringTurn = 0;
 					let started = false;
-					document.querySelector<HTMLElement>('a[href="/nl"]')!.click();
+					document.querySelector<HTMLElement>('a[href="/nl/over-mij"]')!.click();
 					const tick = () => {
 						started ||= window.__stage!.running;
 						if (window.__stage!.state.turning) {
@@ -560,6 +560,40 @@ test('driving back makes a rendered U-turn, then shows the far-lane pose', async
 	expect(result.l).toBe(1);
 	expect(result.r).toBe(0);
 	expect(result.framesAfter).toBe(0);
+});
+
+test('a car that drives back to Home turns round on arrival and stands facing the route', async ({ page }) => {
+	await page.goto('/nl/over-mij');
+	await hydrated(page);
+	const result = await page.evaluate(
+		() =>
+			new Promise<{ facing: number; turns: number; r: number; l: number }>((resolve) => {
+				const stage = document.querySelector('[data-stage]')!;
+				const opacity = (el: HTMLElement) => Number(el.style.opacity || getComputedStyle(el).opacity);
+				let started = false;
+				let turns = 0;
+				let turning = false;
+				document.querySelector<HTMLElement>('a[href="/nl"]')!.click();
+				const tick = () => {
+					started ||= window.__stage!.running;
+					if (window.__stage!.state.turning && !turning) turns++;
+					turning = window.__stage!.state.turning;
+					if (!started || window.__stage!.running) return requestAnimationFrame(tick);
+					resolve({
+						facing: window.__stage!.state.facing,
+						turns,
+						r: opacity(stage.querySelector<HTMLElement>('[data-pose="R"]')!),
+						l: opacity(stage.querySelector<HTMLElement>('[data-pose="L"]')!)
+					});
+				};
+				requestAnimationFrame(tick);
+			})
+	);
+	// One U-turn to drive back, one at Home.
+	expect(result.turns).toBe(2);
+	expect(result.facing).toBe(1);
+	expect(result.r).toBe(1);
+	expect(result.l).toBe(0);
 });
 
 test('the camera moves in while driving and is back at the rendered framing at rest', async ({ page }) => {

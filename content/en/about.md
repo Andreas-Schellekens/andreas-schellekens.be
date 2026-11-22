@@ -34,15 +34,15 @@ skills:
   intro: What I use and can do today.
   groups:
     - title: Front-end development
-      items: [React, HTML, CSS]
+      items: [Svelte and SvelteKit, React, Astro, Flutter, HTML, CSS]
     - title: Back-end development
-      items: [Java, .NET, PHP (Laravel)]
+      items: [Rust, Java, .NET, PHP (Laravel)]
     - title: API development
       items: [Python, Java, .NET]
-    - title: Data and databases
-      items: [MySQL, Basic data science]
+    - title: Data and AI
+      items: [Machine learning, Training my own models, Data science, MySQL]
     - title: Tools and technologies
-      items: [Git and version control, VS Code, PhpStorm]
+      items: [Git and version control, VS Code, Visual Studio, JetBrains IDEs, Claude Code, Codex, Antigravity]
     - title: Soft skills
       items:
         - Strong communication skills

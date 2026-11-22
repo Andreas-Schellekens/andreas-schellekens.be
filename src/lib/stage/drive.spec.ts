@@ -121,10 +121,52 @@ describe('direction', () => {
 		run(drive, TURN_TIME / 2);
 		expect(drive.turning).toBe(true);
 		expect(drive.s).toBe(0);
-		run(drive);
+		run(drive, 2);
 		expect(drive.facing).toBe(-1);
 		expect(drive.s).toBeLessThan(0);
+	});
+
+	it('turn mode turns the car round again when it arrives at the first stop', () => {
+		const drive = new Drive('about', PRESETS.b, 'turn', SCENE_LAYERS, STOP_GRID);
+		drive.driveTo('home', PHONE_VIEW);
+		const target = drive.targetPlacement.s;
+		let turnedAt = Infinity;
+		const samples = run(drive, 12, (t) => {
+			if (drive.turning && drive.facing === -1) turnedAt = Math.min(turnedAt, t);
+		});
+		// The second turn starts only once the car has arrived.
+		expect(turnedAt).toBeGreaterThan(arrivalTime(samples, target) - 0.1);
+		expect(drive.facing).toBe(1);
+		expect(drive.s).toBe(target);
 		expect(drive.settled).toBe(true);
+	});
+
+	it('turn mode leaves the car facing left at a stop in the middle of the route', () => {
+		const drive = new Drive('contact', PRESETS.b, 'turn', SCENE_LAYERS, STOP_GRID);
+		drive.driveTo('about', PHONE_VIEW);
+		run(drive);
+		expect(drive.facing).toBe(-1);
+		expect(drive.settled).toBe(true);
+	});
+
+	it('a click during the turn at the first stop finishes the turn and drives on', () => {
+		const drive = new Drive('about', PRESETS.b, 'turn', SCENE_LAYERS, STOP_GRID);
+		drive.driveTo('home', PHONE_VIEW);
+		for (let t = 0; t < 12 && !(drive.turning && drive.facing === -1); t += FRAME) drive.step(FRAME);
+		run(drive, TURN_TIME / 2);
+		drive.driveTo('projects', PHONE_VIEW);
+		run(drive);
+		expect(drive.facing).toBe(1);
+		expect(drive.targetStop).toBe('projects');
+		expect(drive.s).toBe(drive.targetPlacement.s);
+		expect(drive.settled).toBe(true);
+	});
+
+	it('snapping to the first stop leaves the car facing the route', () => {
+		const drive = new Drive('about', PRESETS.b, 'turn', SCENE_LAYERS, STOP_GRID);
+		drive.driveTo('home', PHONE_VIEW);
+		drive.snap();
+		expect(drive.facing).toBe(1);
 	});
 
 	it('turn mode turns back when the stop ahead is clicked again mid-turn', () => {

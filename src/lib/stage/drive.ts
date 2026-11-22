@@ -18,7 +18,8 @@ import { stopIndex, type StopId } from '#lib/stops.ts';
 /**
  * 'forward': the car always drives right. 'turn': the car drives toward the stop's side of the
  * route; to go back it stops, makes a U-turn across the road (TURN_TIME) and drives on. It never
- * reverses.
+ * reverses. At the first stop the road ends: a car that arrives there turns round again, so it
+ * stands facing the route (Andreas, 2026-11-22). At the last stop it already does.
  */
 export type DriveMode = 'forward' | 'turn';
 
@@ -184,6 +185,7 @@ export class Drive {
 	get settled(): boolean {
 		return (
 			!this.turning &&
+			!this.wrongWay() &&
 			Math.abs(this.s - this.targetPlacement.s) < 1e-3 &&
 			Math.abs(this.v) < 1e-2 &&
 			Math.abs(this.pitch) < 0.02 &&
@@ -226,6 +228,7 @@ export class Drive {
 	/** Jumps to the target and stops all motion, as if any U-turn on the way had been made. */
 	snap(): void {
 		if (this.mode === 'turn' && this.targetBehind()) this.facing = this.facing === 1 ? -1 : 1;
+		if (this.wrongWay()) this.facing = 1;
 		this.turning = false;
 		this.turn = 0;
 		this.s = this.targetPlacement.s;
@@ -286,8 +289,9 @@ export class Drive {
 		const { stiffness, dampingRatio, maxAccel, maxBrake, maxSpeed, pitchGain } = this.params;
 		const damping = 2 * dampingRatio * Math.sqrt(stiffness);
 		const previous = this.v;
+		const turnsRound = this.turnsRoundHere();
 
-		if (this.mode === 'turn' && (this.turning || this.targetBehind())) {
+		if (this.mode === 'turn' && !turnsRound && (this.turning || this.targetBehind())) {
 			if (!this.targetBehind()) {
 				// Clicked back to the way the car came from, mid-turn: turn back.
 				this.turn = Math.max(0, this.turn - h / TURN_TIME);
@@ -317,6 +321,19 @@ export class Drive {
 		}
 
 		this.s += this.v * h;
+		if (turnsRound) {
+			// Arrived at the first stop facing away from the route: turn round where the car stands.
+			// The spring above keeps easing it onto the stop meanwhile.
+			this.turning = true;
+			this.turn = Math.min(1, this.turn + h / TURN_TIME);
+			if (this.turn >= 1) {
+				this.facing = 1;
+				this.turn = 0;
+				this.turning = false;
+				this.s = this.targetPlacement.s;
+				this.v = 0;
+			}
+		}
 		this.a = (this.v - previous) / h;
 
 		const pitchTarget = pitchGain * this.a * this.facing;
@@ -336,6 +353,20 @@ export class Drive {
 	/** True when the target lies behind the way the car faces. */
 	private targetBehind(): boolean {
 		return (this.targetPlacement.s - this.s) * this.facing < -AT_TARGET;
+	}
+
+	/** True when the car faces left with the first stop as its target: it has to turn round there. */
+	private wrongWay(): boolean {
+		return this.mode === 'turn' && this.facing === -1 && stopIndex(this.targetStop) === 0;
+	}
+
+	/** True once that car has all but stopped at the first stop, until its turn is done. */
+	private turnsRoundHere(): boolean {
+		return (
+			this.wrongWay() &&
+			Math.abs(this.targetPlacement.s - this.s) < AT_TARGET &&
+			(this.turning || Math.abs(this.v) < STOP_SPEED)
+		);
 	}
 
 	private findReusable(stop: StopId): Placement | undefined {

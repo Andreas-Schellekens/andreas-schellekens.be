@@ -236,7 +236,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
 
 ### Map for a cold start
 - **Stage** (`src/lib/stage/`):
-  - `drive.ts`: a spring on a virtual road with retargeting. Pure TS, with unit tests.
+  - `drive.ts`: a spring on a virtual road with retargeting. Pure TS, with unit tests. A car that arrives at Home facing left turns round there (Andreas, 2026-11-22).
   - `controller.ts`: writes the transforms per frame, handles the car poses and the U-turn, and crossfades the art sets (which are mounted, their weights, when one may fade in).
   - `loop.ts`: the one rAF loop.
   - `scene.ts`: which art each stop shows (`STOP_ART`), which stop has a landmark instead of a sign (`LANDMARK`), the frame all art sets share (`FRAME`), parallax factors, the stop grid, the sign position that dodges the poles, and the dolly.
@@ -271,8 +271,8 @@ Do them in order. Do not start the next one before the exit criteria are met and
 ### Commands and measuring
 - **Checks**:
   - `npm run check` (types).
-  - `npx vitest --run` (77 unit tests).
-  - `npm run test:e2e` (53 smoke tests). It builds and serves on port 4174, so nothing else may hold that port; set `E2E_PORT` to use another.
+  - `npx vitest --run` (81 unit tests).
+  - `npm run test:e2e` (54 smoke tests). It builds and serves on port 4174, so nothing else may hold that port; set `E2E_PORT` to use another.
 - **Preview on a phone**:
   - `npm run build`, then `npm run preview:lan`, then open `http://<laptop IP>:4173/nl` on the phone.
   - The IP changes per Wi-Fi network; read it from the terminal.
