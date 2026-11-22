@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '../app.css';
+	import '#lib/spike/looks.css';
 	import textFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 	import displayFont from '@fontsource-variable/syne/files/syne-latin-wght-normal.woff2?url';
 	import { fade } from 'svelte/transition';
@@ -99,7 +100,8 @@
 	<RouteStrip {locale} current={stop} />
 {/if}
 
-<main id="inhoud">
+<!-- data-look: the spike looks (src/lib/spike/looks.css), off unless ?look is given. -->
+<main id="inhoud" data-stop={stop} data-look={stageState.variants && stageState.variants.look !== 'off' ? stageState.variants.look : undefined}>
 	{#if stop === 'home'}
 		<HomeHero {locale} copy={stopMeta(locale, 'home')} />
 	{/if}

@@ -13,7 +13,7 @@
 </script>
 
 <!-- Wide screens: the road on the left, and why beside it, staying in view while the road scrolls. -->
-<div class="mt-14 md:mt-20 lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-x-24">
+<div data-part="top" class="mt-14 md:mt-20 lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-x-24">
 	<section aria-labelledby="journey">
 		<h2 id="journey" class={h2}>{content.journey.title}</h2>
 		<ol class="road mt-8 md:mt-10">
@@ -28,14 +28,14 @@
 		</ol>
 	</section>
 
-	<section aria-labelledby="why" class="reveal mt-16 md:mt-24 lg:sticky lg:top-28 lg:mt-0 lg:self-start">
+	<section aria-labelledby="why" data-part="why" class="reveal mt-16 md:mt-24 lg:sticky lg:top-28 lg:mt-0 lg:self-start">
 		<h2 id="why" class={h2}>{content.why.title}</h2>
 		<p class="mt-5 max-w-[46rem] text-[1.1875rem] leading-[1.6] text-ink md:text-[1.375rem]">{content.why.text}</p>
 	</section>
 </div>
 
 <!-- Three ambitions and the skills: plain lists. No cards, numbers or pills: none of them added anything the words did not say. -->
-<section aria-labelledby="ambitions" class="mt-16 md:mt-24">
+<section aria-labelledby="ambitions" data-part="ambitions" class="mt-16 md:mt-24">
 	<h2 id="ambitions" class={h2}>{content.ambitions.title}</h2>
 	<ul class="mt-6 max-w-3xl border-b border-line md:mt-8">
 		{#each content.ambitions.items as item (item)}
@@ -44,7 +44,7 @@
 	</ul>
 </section>
 
-<section aria-labelledby="skills" class="mt-16 md:mt-24">
+<section aria-labelledby="skills" data-part="skills" class="mt-16 md:mt-24">
 	<h2 id="skills" class={h2}>{content.skills.title}</h2>
 	<p class="mt-3 max-w-[38rem] leading-relaxed text-muted">{content.skills.intro}</p>
 	<dl class="mt-6 grid max-w-5xl gap-x-16 border-b border-line md:mt-8 md:grid-cols-2">

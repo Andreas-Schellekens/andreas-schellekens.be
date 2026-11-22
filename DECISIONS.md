@@ -2,6 +2,20 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-22: A design system that comes from the render: three looks to choose from (waiting for Andreas)
+
+Andreas: the site is tidy but he wants it livelier, with a real design system that takes the render into account. My condition, which he accepted: no generic decoration (he had just had eyebrows, pills and numbered cards removed); the character must come from what the site already owns.
+
+Looked first (CLAUDE.md 10.3): rivian.com (borrowed: the page takes its tone from the photograph above it), lucidmotors.com (borrowed: a dark page under dark footage, large editorial type), koenigsegg.com/about (borrowed: one strong band across a quiet grid), and the site's own road sign and route map.
+
+- **Built behind `?look=a|b|c`, off by default** (`src/lib/spike/looks.css`, CSS only, no JS beyond the switch), shown on Over mij and Contact:
+  - **a, the light of the stop**: the page under the stage takes the stop's light. Over mij a shade lighter; **Contact dark**, in the dusk of its scene, with text in Mist (contrast on den-800: Mist 13.6:1, den-300 7.2:1). The header and the sky stay light. Headings a step larger.
+  - **b, a plus the road and the sign**: a road marking (three dashes) above each section title; the periods of the journey and the skill groups as small road signs, like the one in the landscape; the ambitions as the road ahead, a dashed line with a ring at each.
+  - **c, b plus material from the scene**: "why" as a dark band across the whole window with the stop's own building standing on its lower edge (the landmark image the stage has already loaded, so no new bytes); the skills on a panel.
+- **My reading**: b is the system. Its three parts (marking, sign, dashed road) are few, belong to this site only, and work on every page. a alone is too quiet on a light stop, though its dark Contact is the strongest single move and I would keep it in any case. c's band is striking once; on every page it would become the next template, so I would use it at most once per stop.
+- Not built yet: Home, Projecten and the case pages in each look; the tokens and a page that documents the system. That follows the pick.
+- Known flaw, older than the looks: on a 360 px phone the e-mail address on Contact breaks in the middle of a word.
+
 ## 2026-11-22: The same pass over the design: template tells removed (Andreas: eyebrows, needless enumerations)
 
 - **Eyebrows are gone.** Every small uppercase, letter-spaced label is now plain small text in sentence case (`text-sm text-muted`), and the ones that stood above a title moved below it or went: the line above the name on Home ("Stop 1 van 4 · vertrek") is deleted with its content field, year and status stand under a card's and a case's title, "Uitgelicht" and "In cijfers" are ordinary headings like their neighbours.
