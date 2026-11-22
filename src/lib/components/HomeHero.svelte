@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { fade } from 'svelte/transition';
 	import DriveOn from '#lib/components/DriveOn.svelte';
-	import type { HomeContent } from '#lib/content/schema.ts';
+	import type { HomeMeta } from '#lib/content/schema.ts';
 	import { stopHref, type Locale } from '#lib/stops.ts';
 
-	let { locale, copy }: { locale: Locale; copy: Omit<HomeContent, 'html'> } = $props();
+	let { locale, copy }: { locale: Locale; copy: HomeMeta } = $props();
 </script>
 
 <!--

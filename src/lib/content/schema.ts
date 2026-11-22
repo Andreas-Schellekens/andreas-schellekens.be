@@ -20,17 +20,68 @@ export const StopPage = v.strictObject({
 	lead: text
 });
 
-/** Home adds the hero above the landscape (presentation C): a line above the heading and two calls to action. */
+/**
+ * Home adds the hero above the landscape (presentation C): a line above the heading and two calls
+ * to action; and, under the landscape, how Andreas works as a few steps (HowIWork.svelte).
+ */
 export const HomePage = v.strictObject({
 	...StopPage.entries,
 	eyebrow: text,
 	primary: text,
-	secondary: text
+	secondary: text,
+	steps: v.strictObject({
+		title: text,
+		intro: text,
+		items: v.pipe(v.array(v.strictObject({ title: text, text })), v.minLength(1))
+	})
 });
+
+/** Over mij: the journey as stops on a road, why, the ambitions and the skills (AboutSections.svelte). */
+export const AboutPage = v.strictObject({
+	...StopPage.entries,
+	journey: v.strictObject({
+		title: text,
+		/** In the order of the road: earliest first. */
+		stops: v.pipe(v.array(v.strictObject({ period: text, title: text, text })), v.minLength(1))
+	}),
+	why: v.strictObject({ title: text, text }),
+	ambitions: v.strictObject({ title: text, items: v.pipe(v.array(text), v.minLength(1)) }),
+	skills: v.strictObject({
+		title: text,
+		intro: text,
+		groups: v.pipe(v.array(v.strictObject({ title: text, items: v.pipe(v.array(text), v.minLength(1)) })), v.minLength(1))
+	})
+});
+
+/** Contact: a line of text and the ways to reach Andreas (ContactLinks.svelte). */
+export const ContactPage = v.strictObject({
+	...StopPage.entries,
+	note: text,
+	links: v.pipe(
+		v.array(v.strictObject({ label: text, value: text, href: v.pipe(text, v.regex(/^(https:\/\/|mailto:)\S+$/)) })),
+		v.minLength(1)
+	)
+});
+
+/**
+ * What every page's code carries of a stop page (the `?meta` build of a content file, pages.ts):
+ * the heading, the lead and the hero's lines. The rest loads with the page itself.
+ */
+export const META_FIELDS = ['title', 'description', 'lead', 'eyebrow', 'primary', 'secondary'] as const;
 
 /** A stop page as the app sees it: the frontmatter plus the body as HTML. */
 export type StopContent = v.InferOutput<typeof StopPage> & { html: string };
 export type HomeContent = v.InferOutput<typeof HomePage> & { html: string };
+export type AboutContent = v.InferOutput<typeof AboutPage> & { html: string };
+export type ContactContent = v.InferOutput<typeof ContactPage> & { html: string };
+export interface StopContents {
+	home: HomeContent;
+	about: AboutContent;
+	projects: StopContent;
+	contact: ContactContent;
+}
+export type StopMeta = Pick<StopContent, 'title' | 'description' | 'lead'>;
+export type HomeMeta = Pick<HomeContent, (typeof META_FIELDS)[number]>;
 
 /**
  * A case: `content/<locale>/cases/<slug>.md`, one file per language with the same slug (the slug

@@ -2,6 +2,22 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-22: Livelier content under the stage: the journey as a road, steps, skills, contact links (waiting for Andreas's reaction)
+
+Andreas: first the content and "hoe het er nog wat leuker en dynamischer kan uitzien", tests and optimizing after. The LCP comparison is parked: seven builds were made but not measured (the laptop was on battery); its temporary server and worktree are removed. To redo it: build `b6d2e93` and each later commit in a worktree, serve them the same way, run Lighthouse interleaved on mains.
+
+Looked first (CLAUDE.md 10.3): the site's own route map (borrowed: the pale road with a dashed centre, rings for stops, the ember light for the car), and the journey sites in `docs/REFERENCES.md` (borrowed: a story told as stops along one line).
+
+- **One idea, used three times: the road.** Over mij shows the journey as a road with five stops, earliest first (the old site listed them newest first; a road reads from where it starts). Home shows how Andreas works as three numbered stops on a stretch of road. The light on the journey is CSS only: `position: sticky` keeps it at mid-screen while the road scrolls, so it travels the road as the visitor reads. No script, no scroll listener, native scroll untouched (hard UX rule 2).
+- **Reveal on scroll** (`.reveal` in `app.css`): a block rises 18 px and fades in as it enters the screen, driven by the browser's scroll timeline (`animation-timeline: view()`), transform and opacity only. Its job is orientation: what just came into view. Without support, with reduced motion or with motion off, the block is simply there.
+- **Over mij on wide screens**: the road on the left, "why" beside it and sticky, so the width is used and the text stays while the road passes. Then the ambitions as three numbered cards and the skills as groups of labels.
+- **Contact**: the three ways to reach him as large rows, each one link, across the column.
+- **The content is structured frontmatter now**, not Markdown prose: `steps` on Home, `journey`, `why`, `ambitions` and `skills` on Over mij, `note` and `links` on Contact (`schema.ts`; a link takes only `https:` or `mailto:`). A page still needs its content file only. Only the heading, lead and hero lines of each page are in every page's bundle (`META_FIELDS`); the sections load with the page.
+- Skills: "Front-end development: React, HTML, CSS" became a group with three labels. Same words, regrouped.
+- Initial JS: 65.7 KB on Home, Over mij and Contact (was 63.7; the three section components share one route node), 69.6 KB on Projecten.
+- Checked at 360x800, 390x844, 1440x900 and 1920x1080, and Over mij mid-scroll with motion on. Without JS the sections are in the HTML. Not checked: the reveal and the travelling light in motion on a real phone; Firefox and Safari (the reveal needs scroll timelines, the light does not); Lighthouse.
+- Not done, and candidates if he wants more: the same treatment for a case page; hover motion on the project cards and covers; idle life in the stage (section 4).
+
 ## 2026-11-22: Covers on the featured cards; two cases added; LCP over budget again (waiting for Andreas)
 
 - **Andreas**: spuddy.be and Hyperdrive Festival are school work; Topobinder is personal (kind `own`, as it was); featured cards should show real pictures of the sites; Schellekens Digital (his own web agency) and Broodkast are new.

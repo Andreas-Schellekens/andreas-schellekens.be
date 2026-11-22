@@ -1,8 +1,21 @@
 <script lang="ts">
+	import AboutSections from '#lib/components/AboutSections.svelte';
+	import ContactLinks from '#lib/components/ContactLinks.svelte';
+	import HowIWork from '#lib/components/HowIWork.svelte';
 	import StopPage from '#lib/components/StopPage.svelte';
+	import type { AboutContent, ContactContent, HomeContent } from '#lib/content/schema.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 </script>
 
-<StopPage locale={data.locale} stop={data.stop} content={data.content} />
+<!-- What each stop shows under its heading comes from its content file; the stop decides the shape. -->
+<StopPage locale={data.locale} stop={data.stop} content={data.content}>
+	{#if data.stop === 'home'}
+		<HowIWork steps={(data.content as HomeContent).steps} />
+	{:else if data.stop === 'about'}
+		<AboutSections content={data.content as AboutContent} />
+	{:else if data.stop === 'contact'}
+		<ContactLinks content={data.content as ContactContent} />
+	{/if}
+</StopPage>

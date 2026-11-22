@@ -2,10 +2,15 @@
 title: Contact
 description: Vertel kort over je project, timing en doelen. Ik antwoord normaal binnen 1-2 werkdagen.
 lead: Vertel kort over je project, timing en doelen.
+note: Ik antwoord normaal binnen 1-2 werkdagen.
+links:
+  - label: E-mail
+    value: andreas.schellekens8@gmail.com
+    href: "mailto:andreas.schellekens8@gmail.com"
+  - label: LinkedIn
+    value: andreas-schellekens
+    href: "https://www.linkedin.com/in/andreas-schellekens/"
+  - label: GitHub
+    value: Andreas-Schellekens
+    href: "https://github.com/Andreas-Schellekens"
 ---
-
-Ik antwoord normaal binnen 1-2 werkdagen. Je kan me bereiken via onderstaande links.
-
-- E-mail: [andreas.schellekens8@gmail.com](mailto:andreas.schellekens8@gmail.com)
-- [LinkedIn](https://www.linkedin.com/in/andreas-schellekens/)
-- [GitHub](https://github.com/Andreas-Schellekens)

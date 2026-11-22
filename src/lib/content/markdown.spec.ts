@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { compileContent } from './markdown';
 
 const STOP = `---
-title: Over mij
+title: Projecten
 description: Een zin.
 lead: De zin onder de titel.
 ---
@@ -12,9 +12,9 @@ Eerste alinea.
 
 describe('content files', () => {
 	it('compile to the frontmatter plus the body as HTML', () => {
-		const page = compileContent(STOP, '/repo/content/nl/about.md');
+		const page = compileContent(STOP, '/repo/content/nl/projects.md');
 		expect(page).toEqual({
-			title: 'Over mij',
+			title: 'Projecten',
 			description: 'Een zin.',
 			lead: 'De zin onder de titel.',
 			html: '<p>Eerste alinea.</p>\n'
@@ -23,25 +23,45 @@ describe('content files', () => {
 
 	it('fail on a missing field, naming the file and the field', () => {
 		const source = STOP.replace('lead: De zin onder de titel.\n', '');
-		expect(() => compileContent(source, '/repo/content/nl/about.md')).toThrow(/content\/nl\/about\.md[\s\S]*lead/);
+		expect(() => compileContent(source, '/repo/content/nl/projects.md')).toThrow(/content\/nl\/projects\.md[\s\S]*lead/);
 	});
 
 	it('fail on a misspelt field', () => {
 		const source = STOP.replace('lead:', 'laed:');
-		expect(() => compileContent(source, '/repo/content/nl/about.md')).toThrow(/laed/);
+		expect(() => compileContent(source, '/repo/content/nl/projects.md')).toThrow(/laed/);
 	});
 
 	it('fail on an empty field', () => {
-		const source = STOP.replace('title: Over mij', 'title: ""');
-		expect(() => compileContent(source, '/repo/content/nl/about.md')).toThrow(/title/);
+		const source = STOP.replace('title: Projecten', 'title: ""');
+		expect(() => compileContent(source, '/repo/content/nl/projects.md')).toThrow(/title/);
 	});
 
 	it('hold Home to the hero fields too', () => {
 		expect(() => compileContent(STOP, '/repo/content/nl/home.md')).toThrow(/eyebrow/);
 	});
 
+	it('hold Over mij and Contact to their sections too', () => {
+		expect(() => compileContent(STOP, '/repo/content/nl/about.md')).toThrow(/journey/);
+		expect(() => compileContent(STOP, '/repo/content/nl/contact.md')).toThrow(/links/);
+	});
+
+	const CONTACT = STOP.replace('---\n\nEerste', 'note: Een zin.\nlinks:\n  - label: E-mail\n    value: iemand\n    href: "HREF"\n---\n\nEerste');
+
+	it('take only https and mailto links on Contact', () => {
+		const contact = (href: string) => CONTACT.replace('HREF', href);
+		expect(() => compileContent(contact('mailto:iemand@example.com'), '/repo/content/nl/contact.md')).not.toThrow();
+		expect(() => compileContent(contact('https://example.com/'), '/repo/content/nl/contact.md')).not.toThrow();
+		expect(() => compileContent(contact('http://example.com/'), '/repo/content/nl/contact.md')).toThrow(/href/);
+		expect(() => compileContent(contact('javascript:alert(1)'), '/repo/content/nl/contact.md')).toThrow(/href/);
+	});
+
+	it('compile, with meta, to what every page carries: no sections and no body', () => {
+		const source = CONTACT.replace('HREF', 'mailto:iemand@example.com');
+		expect(compileContent(source, '/repo/content/nl/contact.md', false, true)).toEqual({ title: 'Projecten', description: 'Een zin.', lead: 'De zin onder de titel.' });
+	});
+
 	it('fail without frontmatter', () => {
-		expect(() => compileContent('Alleen tekst.', '/repo/content/nl/about.md')).toThrow(/frontmatter/);
+		expect(() => compileContent('Alleen tekst.', '/repo/content/nl/projects.md')).toThrow(/frontmatter/);
 	});
 });
 

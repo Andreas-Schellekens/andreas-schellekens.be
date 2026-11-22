@@ -907,3 +907,34 @@ test.describe('route strip', () => {
 		});
 	});
 });
+
+test.describe('the sections of a stop come from its content file', () => {
+	test.describe('without JavaScript', () => {
+		test.use({ javaScriptEnabled: false });
+
+		test('Home shows how Andreas works, Over mij the journey and the skills, Contact its links', async ({ page }) => {
+			await page.goto('/nl');
+			await expect(page.getByRole('heading', { name: 'Hoe ik werk' })).toBeVisible();
+			await expect(page.locator('.step')).toHaveCount(3);
+
+			await page.goto('/nl/over-mij');
+			await expect(page.locator('.road .stop')).toHaveCount(5);
+			await expect(page.locator('.road .stop').first()).toContainText('Voor 2024');
+			await expect(page.getByRole('heading', { name: 'Skills', exact: true })).toBeVisible();
+
+			await page.goto('/nl/contact');
+			await expect(page.getByRole('link', { name: /E-mail/ })).toHaveAttribute('href', /^mailto:/);
+			await expect(page.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute('href', /^https:\/\/www\.linkedin\.com\//);
+		});
+	});
+
+	test.describe('reduced motion', () => {
+		test.use({ reducedMotion: 'reduce' });
+		test('no travelling light on the journey, and every block is in place', async ({ page }) => {
+			await page.goto('/nl/over-mij');
+			await hydrated(page);
+			await expect(page.locator('.road .marker')).toBeHidden();
+			for (const block of await page.locator('.reveal').all()) await expect(block).toHaveCSS('opacity', '1');
+		});
+	});
+});

@@ -2,7 +2,7 @@ import { marked } from 'marked';
 import * as v from 'valibot';
 import type { Plugin } from 'vite';
 import { parse } from 'yaml';
-import { CARD_FIELDS, CasePage, HomePage, ShortProject, StopPage } from './schema.ts';
+import { AboutPage, CARD_FIELDS, CasePage, ContactPage, HomePage, META_FIELDS, ShortProject, StopPage } from './schema.ts';
 
 /** `content/<locale>/<page>.md`, `content/<locale>/cases/<slug>.md` or `content/<locale>/projects/<slug>.md`, with forward slashes. */
 const CONTENT_FILE = /\/content\/[a-z]{2}\/(?:(cases|projects)\/)?([a-z0-9-]+)\.md$/;
@@ -18,7 +18,8 @@ export function compileContent(source: string, file: string, card = false, meta 
 	const [, folder, page] = CONTENT_FILE.exec(file) ?? [];
 	const frontmatter = FRONTMATTER.exec(source);
 	if (!page || !frontmatter) throw new Error(`${file}: expected content/<locale>/<page>.md starting with --- frontmatter ---`);
-	const schema = folder === 'cases' ? CasePage : folder === 'projects' ? ShortProject : page === 'home' ? HomePage : StopPage;
+	const PAGES: Record<string, v.GenericSchema> = { home: HomePage, about: AboutPage, contact: ContactPage };
+	const schema = folder === 'cases' ? CasePage : folder === 'projects' ? ShortProject : (PAGES[page] ?? StopPage);
 	const result = v.safeParse(schema, parse(frontmatter[1]) ?? {});
 	if (!result.success) throw new Error(`${file}: frontmatter does not match the schema\n${v.summarize(result.issues)}`);
 	if (folder && (result.output as { slug: string }).slug !== page) {
@@ -27,7 +28,7 @@ export function compileContent(source: string, file: string, card = false, meta 
 	const output = result.output as Record<string, unknown>;
 	if (folder === 'projects') return output;
 	if (folder === 'cases' && card) return Object.fromEntries(CARD_FIELDS.map((field) => [field, output[field]]));
-	if (!folder && meta) return output;
+	if (!folder && meta) return Object.fromEntries(META_FIELDS.filter((field) => field in output).map((field) => [field, output[field]]));
 	const html = marked(source.slice(frontmatter[0].length), { async: false });
 	return { ...output, html };
 }
