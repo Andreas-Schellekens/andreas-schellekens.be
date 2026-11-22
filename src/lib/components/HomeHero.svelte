@@ -16,7 +16,6 @@
 	in:fade={{ duration: 150 }}
 	class="relative z-10 mx-auto flex max-w-[1440px] flex-col justify-center gap-3.5 px-5 pt-4 pb-2 md:min-h-[calc(100svh-4.75rem-0.86*var(--stage-h))] md:gap-4 md:px-12 md:pt-6 md:pb-6"
 >
-	<p class="text-[13px] font-semibold tracking-[0.09em] text-muted uppercase">{copy.eyebrow}</p>
 	<h1
 		tabindex="-1"
 		class="font-display text-[clamp(2.5rem,5.8vw,6.5rem)] leading-none font-bold tracking-[-0.015em] text-heading max-[379px]:text-4xl"

@@ -1,7 +1,6 @@
 ---
 title: Andreas Schellekens
 description: I design digital products with engineering precision and the energy of a creative brand.
-eyebrow: Stop 1 of 4 · departure
 lead: I design digital products with engineering precision and the energy of a creative brand.
 primary: Start driving
 secondary: Contact

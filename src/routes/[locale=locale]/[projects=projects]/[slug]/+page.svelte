@@ -10,7 +10,7 @@
 	const work = $derived(data.content);
 	const words = $derived(DICTIONARY[data.locale].cases);
 	const status = $derived(work.status in words.statuses ? words.statuses[work.status as keyof typeof words.statuses] : work.status);
-	const label = 'text-[13px] font-semibold tracking-[0.09em] text-muted uppercase';
+	const label = 'text-sm text-muted';
 </script>
 
 <PageMeta locale={data.locale} stop="projects" {work} />
@@ -23,10 +23,10 @@
 <article>
 	<header class="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-20">
 		<div>
-			<p class={label}>{work.year} · {status}</p>
-			<h1 tabindex="-1" class="mt-2 font-display text-[clamp(2.25rem,4.5vw,4rem)] leading-none font-bold tracking-[-0.015em] text-heading">
+			<h1 tabindex="-1" class="font-display text-[clamp(2.25rem,4.5vw,4rem)] leading-none font-bold tracking-[-0.015em] text-heading">
 				{work.title}
 			</h1>
+			<p class="mt-2 {label} tabular-nums">{work.year} · {status}</p>
 			<p class="mt-4 max-w-[38rem] text-[17px] leading-[1.55] text-muted md:text-[1.3125rem]">{work.summary}</p>
 		</div>
 		<div class="lg:pt-7">
@@ -51,7 +51,7 @@
 
 	{#if work.metrics.length > 0}
 		<section aria-labelledby="metrics" class="mt-10 md:mt-14">
-			<h2 id="metrics" class={label}>{words.metrics}</h2>
+			<h2 id="metrics" class="font-display text-2xl leading-tight font-bold text-heading md:text-3xl">{words.metrics}</h2>
 			<ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 				{#each work.metrics as metric (metric.label)}
 					<li class="reveal rounded-2xl border border-line bg-white p-5">

@@ -1,7 +1,6 @@
 ---
 title: Andreas Schellekens
 description: Ik ontwerp digitale producten met de precisie van engineering en de energie van een creatief merk.
-eyebrow: Stop 1 van 4 · vertrek
 lead: Ik ontwerp digitale producten met de precisie van engineering en de energie van een creatief merk.
 primary: Start met rijden
 secondary: Contact

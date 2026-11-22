@@ -6,8 +6,6 @@
 	 * (side by side on wide screens, one under the other on a phone). From the content file's frontmatter.
 	 */
 	let { steps }: { steps: HomeContent['steps'] } = $props();
-
-	const two = (n: number) => String(n).padStart(2, '0');
 </script>
 
 <section aria-labelledby="how" class="mt-6 md:mt-10">
@@ -16,7 +14,7 @@
 	<ol class="steps mt-8 grid gap-8 md:mt-12 md:grid-cols-3 md:gap-10">
 		{#each steps.items as step, i (step.title)}
 			<li class="step reveal">
-				<p class="number" aria-hidden="true">{two(i + 1)}</p>
+				<p class="number" aria-hidden="true">{i + 1}</p>
 				<h3 class="mt-4 font-display text-xl leading-snug font-bold text-heading md:text-2xl">{step.title}</h3>
 				<p class="mt-2 max-w-[26rem] leading-relaxed text-ink">{step.text}</p>
 			</li>

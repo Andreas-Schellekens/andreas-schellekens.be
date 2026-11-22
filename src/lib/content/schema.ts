@@ -21,12 +21,10 @@ export const StopPage = v.strictObject({
 });
 
 /**
- * Home adds the hero above the landscape (presentation C): a line above the heading and two calls
- * to action; and, under the landscape, how Andreas works as a few steps (HowIWork.svelte).
+ * Home adds the hero above the landscape (presentation C): two calls to action; and, under the landscape, how Andreas works as a few steps (HowIWork.svelte).
  */
 export const HomePage = v.strictObject({
 	...StopPage.entries,
-	eyebrow: text,
 	primary: text,
 	secondary: text,
 	steps: v.strictObject({
@@ -70,7 +68,7 @@ export const ContactPage = v.strictObject({
  * What every page's code carries of a stop page (the `?meta` build of a content file, pages.ts):
  * the heading, the lead and the hero's lines. The rest loads with the page itself.
  */
-export const META_FIELDS = ['title', 'description', 'lead', 'eyebrow', 'primary', 'secondary'] as const;
+export const META_FIELDS = ['title', 'description', 'lead', 'primary', 'secondary'] as const;
 
 /** A stop page as the app sees it: the frontmatter plus the body as HTML. */
 export type StopContent = v.InferOutput<typeof StopPage> & { html: string };

@@ -2,6 +2,17 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-22: The same pass over the design: template tells removed (Andreas: eyebrows, needless enumerations)
+
+- **Eyebrows are gone.** Every small uppercase, letter-spaced label is now plain small text in sentence case (`text-sm text-muted`), and the ones that stood above a title moved below it or went: the line above the name on Home ("Stop 1 van 4 · vertrek") is deleted with its content field, year and status stand under a card's and a case's title, "Uitgelicht" and "In cijfers" are ordinary headings like their neighbours.
+- **Decorative numbering is gone.** The ambitions were three cards numbered 01 to 03 though they have no order: now a plain list. The steps on Home keep their numbers (they are a sequence) as 1, 2, 3.
+- **Pills are gone where they held plain words.** Skills are a label with its items as a line of text (the soft skills were sentences squeezed into pills); a card's technology is a line of text, still a list in the markup. The section links on Projecten on a phone stay pills: they are buttons.
+- **Counts beside headings are gone** ("School 4"); the section index keeps them, where the number tells how much there is.
+- There was no italic text to remove.
+- **Rejected for this site, so they are not proposed again**: uppercase letter-spaced labels, zero-padded numbers on things without an order, a row of three equal cards for three sentences, pills for anything that is not a control.
+- Left alone, his call: the second button on Home ("Contact" beside "Start met rijden"), which repeats the navigation.
+- Checked at 360x800, 390x844, 1440x900 and 1920x1080 on all five page types. Initial JS: 66.5 KB on Home, 67.8 KB preloaded on Projecten.
+
 ## 2026-11-22: Unslop pass over the copy (CLAUDE.md section 8; Andreas ran it)
 
 - Edited in both languages, each change a vague phrase swapped for what the site already states elsewhere, or a filler word cut: the intro and the three steps of "Hoe ik werk" (a "not X but Y" opener, "moderne webtechnologie" now names SvelteKit and Astro, two adjective triads), the 2026 stop of the journey (now names Topobinder, Skolio and the Schellekens Digital site with their stacks, instead of "moderne webtechnologie, performance en schaalbare architectuur"), "past perfect", the skills intro (a defence against office software nobody asked about), "Teamwork en samenwerking", the closing question on Projecten, and the sentences of spuddy.be and Hyperdrive Festival.

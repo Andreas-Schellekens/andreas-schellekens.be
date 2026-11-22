@@ -10,7 +10,6 @@
 	let { content }: { content: AboutContent } = $props();
 
 	const h2 = 'font-display text-[clamp(1.625rem,2.6vw,2.25rem)] leading-tight font-bold tracking-[-0.01em] text-heading';
-	const two = (n: number) => String(n).padStart(2, '0');
 </script>
 
 <!-- Wide screens: the road on the left, and why beside it, staying in view while the road scrolls. -->
@@ -21,7 +20,7 @@
 			<li class="marker" aria-hidden="true"><span></span></li>
 			{#each content.journey.stops as stop (stop.title)}
 				<li class="stop reveal">
-					<p class="text-[13px] font-semibold tracking-[0.09em] text-muted uppercase tabular-nums">{stop.period}</p>
+					<p class="text-sm text-muted tabular-nums">{stop.period}</p>
 					<h3 class="mt-1.5 font-display text-xl leading-snug font-bold text-heading md:text-2xl">{stop.title}</h3>
 					<p class="mt-2 max-w-[38rem] leading-relaxed text-ink">{stop.text}</p>
 				</li>
@@ -35,33 +34,27 @@
 	</section>
 </div>
 
+<!-- Three ambitions and the skills: plain lists. No cards, numbers or pills: none of them added anything the words did not say. -->
 <section aria-labelledby="ambitions" class="mt-16 md:mt-24">
 	<h2 id="ambitions" class={h2}>{content.ambitions.title}</h2>
-	<ol class="mt-6 grid gap-4 md:mt-8 md:grid-cols-3 md:gap-6">
-		{#each content.ambitions.items as item, i (item)}
-			<li class="reveal rounded-2xl border border-line bg-white p-5 md:p-7">
-				<p class="font-display text-[2rem] leading-none font-bold text-den-500 tabular-nums" aria-hidden="true">{two(i + 1)}</p>
-				<p class="mt-4 leading-relaxed text-ink">{item}</p>
-			</li>
+	<ul class="mt-6 max-w-3xl border-b border-line md:mt-8">
+		{#each content.ambitions.items as item (item)}
+			<li class="reveal border-t border-line py-4 text-[17px] leading-relaxed text-ink md:py-5 md:text-lg">{item}</li>
 		{/each}
-	</ol>
+	</ul>
 </section>
 
 <section aria-labelledby="skills" class="mt-16 md:mt-24">
 	<h2 id="skills" class={h2}>{content.skills.title}</h2>
 	<p class="mt-3 max-w-[38rem] leading-relaxed text-muted">{content.skills.intro}</p>
-	<ul class="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2 md:mt-8 lg:grid-cols-3">
+	<dl class="mt-6 grid max-w-5xl gap-x-16 border-b border-line md:mt-8 md:grid-cols-2">
 		{#each content.skills.groups as group (group.title)}
-			<li class="reveal border-t border-line pt-4">
-				<h3 class="text-[13px] font-semibold tracking-[0.09em] text-muted uppercase">{group.title}</h3>
-				<ul class="mt-3 flex flex-wrap gap-2">
-					{#each group.items as item (item)}
-						<li class="rounded-full border border-line bg-white px-3 py-1 text-[15px] text-ink">{item}</li>
-					{/each}
-				</ul>
-			</li>
+			<div class="reveal border-t border-line py-4">
+				<dt class="font-semibold text-heading">{group.title}</dt>
+				<dd class="mt-1 leading-relaxed text-ink">{group.items.join(', ')}</dd>
+			</div>
 		{/each}
-	</ul>
+	</dl>
 </section>
 
 <style>

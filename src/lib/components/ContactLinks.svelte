@@ -38,7 +38,7 @@
 					{/if}
 				</span>
 				<span class="min-w-0 flex-1">
-					<span class="block text-[13px] font-semibold tracking-[0.09em] text-muted uppercase">{link.label}</span>
+					<span class="block text-sm text-muted">{link.label}</span>
 					<span class="mt-1 block font-display text-[clamp(1.0625rem,4.3vw,1.75rem)] leading-tight font-bold break-words text-heading">{link.value}</span>
 				</span>
 				<svg

@@ -37,7 +37,7 @@ describe('content files', () => {
 	});
 
 	it('hold Home to the hero fields too', () => {
-		expect(() => compileContent(STOP, '/repo/content/nl/home.md')).toThrow(/eyebrow/);
+		expect(() => compileContent(STOP, '/repo/content/nl/home.md')).toThrow(/primary/);
 	});
 
 	it('hold Over mij and Contact to their sections too', () => {

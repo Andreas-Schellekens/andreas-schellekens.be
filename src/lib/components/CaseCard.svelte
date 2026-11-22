@@ -36,10 +36,10 @@
 		</picture>
 	{/if}
 	<div>
-		<p class="text-[13px] font-semibold tracking-[0.09em] text-muted uppercase">{work.year} · {status}</p>
-		<h2 class="mt-2 font-display text-[clamp(1.5rem,2.4vw,2.25rem)] leading-tight font-bold tracking-[-0.01em] text-heading">
+		<h2 class="font-display text-[clamp(1.5rem,2.4vw,2.25rem)] leading-tight font-bold tracking-[-0.01em] text-heading">
 			<a href={caseHref(locale, work.slug)} class="no-underline after:absolute after:inset-0 after:content-['']">{work.title}</a>
 		</h2>
+		<p class="mt-1.5 text-sm text-muted tabular-nums">{work.year} · {status}</p>
 		<p class="mt-3 max-w-[38rem] text-[17px] leading-[1.55] text-ink">{work.summary}</p>
 	</div>
 	<CaseFacts {work} {words} />
