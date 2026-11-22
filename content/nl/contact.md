@@ -4,13 +4,16 @@ description: Vertel kort over je project, timing en doelen. Ik antwoord normaal 
 lead: Vertel kort over je project, timing en doelen.
 note: Ik antwoord normaal binnen 1-2 werkdagen.
 links:
-  - label: E-mail
+  - icon: mail
+    label: E-mail
     value: andreas.schellekens8@gmail.com
     href: "mailto:andreas.schellekens8@gmail.com"
-  - label: LinkedIn
+  - icon: linkedin
+    label: LinkedIn
     value: andreas-schellekens
     href: "https://www.linkedin.com/in/andreas-schellekens/"
-  - label: GitHub
+  - icon: github
+    label: GitHub
     value: Andreas-Schellekens
     href: "https://github.com/Andreas-Schellekens"
 ---

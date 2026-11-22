@@ -4,7 +4,9 @@ Every asset shipped with the site: file, source, license, attribution, date. No 
 
 | File | Source | License | Attribution | Added |
 |---|---|---|---|---|
-| `static/favicon.svg` | Own work (placeholder) | Own | None | 2026-11-17 |
+| `static/favicon.svg`, `static/logo.svg`, `static/apple-touch-icon.png` (the A mark: a serif A over a short bar, Mist `#EEF5F3` on Den `#24483E`, bar in Gloed `#B4432A`) | Own drawing, 2026-11-22, modelled on Andreas's own Schellekens Digital mark (an S over a bar). Built from straight segments in an 800 box: apex at x 400, top 183, baseline 545, feet 138 either side; logo strokes 17 and 66 wide with 12 high serifs; favicon strokes 44 and 96 with 30 high serifs on a tile with radius 110. No font outline is used | Own | None | 2026-11-22 |
+| The LinkedIn and GitHub icons on Contact (SVG paths in `src/lib/components/ContactLinks.svelte`) | Simple Icons, https://simpleicons.org (paths written from the published icons) | CC0 1.0 for the icon files; the marks themselves are trademarks of LinkedIn and GitHub, shown only as links to Andreas's profiles on those services | None required | 2026-11-22 |
+| The envelope icon on Contact | Own drawing | Own | None | 2026-11-22 |
 | `static/cases/topobinder/cover.{avif,webp}` (1280x800) | Screenshot of https://topobinder.com/ (Andreas's own product), 2026-11-22, the left 800x500 CSS px of the home page at 1440x900, 2x, Dutch. The crop leaves out the Pokémon card images and set logos shown at the right | Own site, own screenshot | None | 2026-11-22 |
 | `static/cases/schellekens-digital/cover.{avif,webp}` (1280x800) | Screenshot of https://schellekensdigital.be/ (Andreas's own agency site), 2026-11-22, the first view at 1440x900, 2x | Own site, own screenshot | None | 2026-11-22 |
 | `static/cases/broodkast/cover.{avif,webp}` (1280x800) | Screenshot of https://broodkast.schellekensdigital.be/ (Andreas's own Discord bot site), 2026-11-22, the first view at 1440x900, 2x. The text names VRT NWS, Twitch and Discord; no logos of theirs are in the picture | Own site, own screenshot | None | 2026-11-22 |

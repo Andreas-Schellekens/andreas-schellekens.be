@@ -22,8 +22,10 @@
 	<div class="mx-auto flex max-w-[1440px] flex-wrap items-center md:h-19 md:flex-nowrap md:gap-8 md:px-12">
 		<a
 			href={stopHref(locale, 'home')}
-			class="flex h-14 flex-1 items-center pl-5 font-display text-[clamp(11px,calc((100vw-178px)/16),13px)] font-bold tracking-[0.08em] whitespace-nowrap text-heading no-underline md:h-auto md:flex-none md:pl-0 md:text-[15px] md:tracking-[0.12em]"
+			class="flex h-14 flex-1 items-center gap-3 pl-5 font-display text-[clamp(11px,calc((100vw-178px)/16),13px)] font-bold tracking-[0.08em] whitespace-nowrap text-heading no-underline md:h-auto md:flex-none md:pl-0 md:text-[15px] md:tracking-[0.12em]"
 		>
+			<!-- The mark, from 768 px: on a phone the row has no room to spare. -->
+			<span class="mark hidden size-8 shrink-0 md:block" aria-hidden="true"></span>
 			ANDREAS SCHELLEKENS
 		</a>
 		<div class="order-last w-full px-3 md:order-none md:flex md:w-auto md:flex-1 md:justify-center md:px-0">

@@ -226,6 +226,7 @@ export class StageController {
 			return;
 		}
 		if (!this.recorder.recording) this.recorder.start(performance.now());
+		this.pauseIdle(true);
 		this.loop.start();
 	}
 
@@ -275,6 +276,7 @@ export class StageController {
 		if (this.loop.running) return;
 		if (id !== STOP_ART[this.drive.targetStop]) return this.render();
 		if (this.motion && this.visible) {
+			this.pauseIdle(true);
 			this.loop.start();
 		} else {
 			this.showNow();
@@ -305,7 +307,16 @@ export class StageController {
 		return this.onScreen && !document.hidden;
 	}
 
+	/**
+	 * Idle life (the drifting haze, CSS in Stage.svelte) holds still during a drive, which then
+	 * costs what it did without it, and while nobody can see the stage.
+	 */
+	private pauseIdle(moving: boolean): void {
+		this.els.root.toggleAttribute('data-idle-paused', moving || !this.visible);
+	}
+
 	private updateVisibility(): void {
+		this.pauseIdle(this.loop.running);
 		if (!this.visible && this.loop.running) this.finishNow();
 	}
 
@@ -384,6 +395,7 @@ export class StageController {
 	/** Ends any motion at once: hidden tab, stage scrolled away, or motion switched off. */
 	private finishNow(): void {
 		this.loop.stop();
+		this.pauseIdle(false);
 		this.recorder.finish();
 		this.drive.snap();
 		this.drive.prune(this.view());
@@ -425,6 +437,7 @@ export class StageController {
 
 		const done = this.drive.settled && !fading;
 		if (done) {
+			this.pauseIdle(false);
 			const stats = this.recorder.finish();
 			if (stats) this.callbacks.driveEnd(stats);
 		}

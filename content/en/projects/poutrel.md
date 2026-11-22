@@ -10,5 +10,5 @@ tech:
   - Scrum
   - Jira
 link: "https://poutrel.quintedev.be/"
-order: 1
+order: 2
 ---

@@ -8,5 +8,5 @@ summary: "Sport buddy matching platform met onboarding flows, slimme filtering e
 tech:
   - "TODO(andreas): gebruikte technologie"
 link: "https://spuddy.be/"
-order: 2
+order: 4
 ---

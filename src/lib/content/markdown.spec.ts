@@ -45,7 +45,7 @@ describe('content files', () => {
 		expect(() => compileContent(STOP, '/repo/content/nl/contact.md')).toThrow(/links/);
 	});
 
-	const CONTACT = STOP.replace('---\n\nEerste', 'note: Een zin.\nlinks:\n  - label: E-mail\n    value: iemand\n    href: "HREF"\n---\n\nEerste');
+	const CONTACT = STOP.replace('---\n\nEerste', 'note: Een zin.\nlinks:\n  - icon: mail\n    label: E-mail\n    value: iemand\n    href: "HREF"\n---\n\nEerste');
 
 	it('take only https and mailto links on Contact', () => {
 		const contact = (href: string) => CONTACT.replace('HREF', href);

@@ -53,12 +53,15 @@ export const AboutPage = v.strictObject({
 	})
 });
 
+/** The icons a contact link can show (ContactLinks.svelte draws them). */
+export const CONTACT_ICONS = ['mail', 'linkedin', 'github'] as const;
+
 /** Contact: a line of text and the ways to reach Andreas (ContactLinks.svelte). */
 export const ContactPage = v.strictObject({
 	...StopPage.entries,
 	note: text,
 	links: v.pipe(
-		v.array(v.strictObject({ label: text, value: text, href: v.pipe(text, v.regex(/^(https:\/\/|mailto:)\S+$/)) })),
+		v.array(v.strictObject({ icon: v.picklist(CONTACT_ICONS), label: text, value: text, href: v.pipe(text, v.regex(/^(https:\/\/|mailto:)\S+$/)) })),
 		v.minLength(1)
 	)
 });

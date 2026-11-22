@@ -266,13 +266,13 @@ Do them in order. Do not start the next one before the exit criteria are met and
 - **SEO**:
   - `src/lib/components/PageMeta.svelte`: title, description, canonical, hreflang, OG, and the Person JSON-LD.
   - Also `src/routes/sitemap.xml/`, `static/robots.txt`, and `src/lib/site.ts` for `SITE_URL`.
-- **Header and nav** (`src/lib/components/`): `SiteHeader.svelte`, `SiteNav.svelte` (route map, geometry in `routeLine.ts`), `MotionToggle.svelte`, `HomeHero.svelte`.
+- **Header and nav** (`src/lib/components/`): `SiteHeader.svelte` (the A mark beside the wordmark is `.mark` in `app.css`; the files are `static/logo.svg` and `static/favicon.svg`), `SiteNav.svelte` (route map, geometry in `routeLine.ts`), `MotionToggle.svelte`, `HomeHero.svelte`.
 
 ### Commands and measuring
 - **Checks**:
   - `npm run check` (types).
   - `npx vitest --run` (77 unit tests).
-  - `npm run test:e2e` (53 smoke tests). It builds and serves on port 4174, so nothing else may hold that port; set `E2E_PORT` to use another.
+  - `npm run test:e2e` (55 smoke tests). It builds and serves on port 4174, so nothing else may hold that port; set `E2E_PORT` to use another.
 - **Preview on a phone**:
   - `npm run build`, then `npm run preview:lan`, then open `http://<laptop IP>:4173/nl` on the phone.
   - The IP changes per Wi-Fi network; read it from the terminal.
@@ -299,7 +299,8 @@ Do them in order. Do not start the next one before the exit criteria are met and
   - Hosting, the contact approach, and analytics.
 - Copy: taken over from the live site on 2026-11-22 (Andreas; `DECISIONS.md`), both languages. Still his: the role of every project, the rest of Topobinder, the kinds I assumed for three projects, and the unslop pass and Dutch read-through of section 8.
 - **LCP is over budget** (2026-11-22 afternoon, `PERF.md`): 2.56 s on Home, Over mij and Projecten, 2.41 s on Contact; the other three categories are 100. Cause not found. Andreas parked it: content and looks first, then tests and optimizing. How to redo the comparison is in `DECISIONS.md`. Not re-measured since the livelier sections went in.
-- His reaction to the livelier content sections (2026-11-22, `DECISIONS.md`), and whether he wants more of it.
+- **The haze (idle life, 2026-11-22) has no frame-time measurement yet**: measure on mains (`npm run capture:gpu`, three runs) before calling it done (`DECISIONS.md`).
+- Fieldcast's role, and whether its year (2026) is right.
 - Projecten's JS is 69.6 of 70 KB in all (68.0 preloaded plus the Dutch list and the body at hydration; the list loads per language since 2026-11-22). The next case or feature there goes over: the optimizing round has to find room first (`PERF.md`).
 - Whether Schellekens Digital and Broodkast stay featured cases or become rows, and their content.
 

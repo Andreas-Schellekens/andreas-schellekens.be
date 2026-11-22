@@ -2,6 +2,19 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-22: Idle life (haze), the A mark, icons on Contact, Fieldcast (Andreas)
+
+- **Haze drifts over the tree line at every stop** (`.haze` in `Stage.svelte`): two bands of soft patches, CSS gradients in Mist (in the dusk horizon colour at Contact), sliding at one frame width per 75 s and per 130 s in opposite directions. Transform only, no script. Behind the landmark and the car, in each art set's own group. Its job is delight at a stop (section 4, idle life).
+  - It fades in 1.5 s after its layers: the layered frame replaces the poster unseen, and haze popping in at that moment showed (a smoke test caught it).
+  - It holds still during a drive and while the stage is off screen (`pauseIdle` in `controller.ts` sets `data-idle-paused`), and does not exist with motion off or in Tier 0.
+  - No mask: a first version masked the two moving bands, which is drawn again every frame; now every patch fades out inside its band.
+  - **Not measured: frame times.** One batch ran, but the laptop went onto battery during it and other work ran beside it; its numbers (9 to 63 long frames per 10 drives) are not a measurement and are not in `PERF.md`. That batch had the masked version, drifting during drives. Measure on mains before calling this done; if it costs frames, the haze goes or gets one band.
+  - Considered and not built: engine idle vibration and a pulsing light at the phone box (both need the controller to hand over to CSS and back), grass movement (needs layers of its own).
+- **The mark** (Andreas: after the Schellekens Digital mark, in this site's colours, an A): a high-contrast serif A over a short bar, Mist on Den with the bar in Gloed. Own drawing, built from straight segments by a script (the parameters are in `ASSETS.md`); no font is involved. `static/logo.svg` is the fine version; `static/favicon.svg` the same drawing with heavier strokes on a rounded tile, so it holds at 16 px; `static/apple-touch-icon.png` 180 px. It stands beside the wordmark in the header from 768 px (a CSS background as a data URI, so no request and no JS); on a phone that row has no room.
+- **Icons on Contact** (`icon: mail | linkedin | github` in the content file): the envelope is an own drawing; the LinkedIn and GitHub marks are the paths of Simple Icons, used only to point at his profiles there (`ASSETS.md`).
+- **Projects**: Portfolio Webdesign and Bed and Breakfast Chez Natalie are removed (Andreas: they no longer exist). Fieldcast is added as school work, from its own page: a web app around three models (mushroom edibility, Citi Bike), year 2026 assumed from the site, role `TODO(andreas)`.
+- Initial JS: 66.8 KB on Home, Over mij and Contact (the two brand paths cost 1 KB there), 68.1 KB preloaded on Projecten.
+
 ## 2026-11-22: The same on Projecten and the case pages; the project list loads per language (Andreas: "Ja, ga zo door")
 
 - **Cards**: under the pointer a featured card lifts 2 px, its picture moves in to 1.03 and its arrow steps 4 px; a row's arrow steps too. The job is feedback: the whole card is the link. 200 to 300 ms, ease-out, nothing with motion off (checked: `translate` and `scale` read 0 and 1 then). Tailwind v4 writes these as the `translate` and `scale` properties, which is the transform the motion rules mean.
