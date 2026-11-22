@@ -2,6 +2,18 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-22 (evening): initial JS after the livelier content and the list per language
+
+`npm run size` counts what a page preloads. A page also fetches, at hydration, the chunks its own load needs; those are listed beside it here.
+
+| Page | Preloaded | Fetched at hydration | In all |
+|---|---|---|---|
+| `/nl`, `/nl/over-mij`, `/nl/contact` | 65.8 KB in 10 files | the page's sections: 0.3 to 1.3 KB | 66.1 to 67.1 KB |
+| `/nl/projecten` | 68.0 KB in 11 files | the list in Dutch 1.3 KB, the body 0.3 KB | **69.6 KB** (budget 70) |
+| `/nl/projecten/topobinder` | 66.5 KB in 10 files | the case: not measured | not measured |
+
+Projecten makes 15 script requests at load. Not measured: Lighthouse (LCP was 2.56 s on three pages this afternoon, parked by Andreas), frame times.
+
 ## 2026-11-22 (afternoon): Lighthouse after Tier 0, the route strip, the copy and the covers. LCP is over budget on three pages.
 
 On mains (BatteryStatus 2 before and after). Lighthouse 13.6.0, mobile preset, headless Chromium 1255, `vite preview`, HTTP/1.1, local; three runs each.

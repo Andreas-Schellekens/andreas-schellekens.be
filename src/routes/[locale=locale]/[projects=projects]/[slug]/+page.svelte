@@ -34,12 +34,27 @@
 		</div>
 	</header>
 
+	<!-- The work itself, right under what it is and what came of it (those stay above the fold on a phone). -->
+	{#if work.cover}
+		<picture class="reveal mt-10 block overflow-hidden rounded-2xl border border-line md:mt-14">
+			<source type="image/avif" srcset={work.cover.src} />
+			<img
+				src={work.cover.src.replace(/\.avif$/, '.webp')}
+				alt={work.cover.alt}
+				width={work.cover.width}
+				height={work.cover.height}
+				decoding="async"
+				class="block h-auto w-full"
+			/>
+		</picture>
+	{/if}
+
 	{#if work.metrics.length > 0}
 		<section aria-labelledby="metrics" class="mt-10 md:mt-14">
 			<h2 id="metrics" class={label}>{words.metrics}</h2>
 			<ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 				{#each work.metrics as metric (metric.label)}
-					<li class="rounded-2xl border border-line bg-white p-5">
+					<li class="reveal rounded-2xl border border-line bg-white p-5">
 						<p class="font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-tight font-bold tracking-[-0.01em] text-heading [font-variant-numeric:tabular-nums]">
 							{metric.value}
 						</p>
@@ -52,11 +67,11 @@
 	{/if}
 
 	<div class="mt-10 grid gap-10 md:mt-14 lg:grid-cols-2 lg:gap-20">
-		<section aria-labelledby="problem">
+		<section aria-labelledby="problem" class="reveal">
 			<h2 id="problem" class="font-display text-2xl leading-tight font-bold text-heading md:text-3xl">{words.problem}</h2>
 			<p class="mt-3 max-w-[38rem] text-[17px] leading-[1.6] text-ink">{work.problem}</p>
 		</section>
-		<section aria-labelledby="approach">
+		<section aria-labelledby="approach" class="reveal">
 			<h2 id="approach" class="font-display text-2xl leading-tight font-bold text-heading md:text-3xl">{words.approach}</h2>
 			<p class="mt-3 max-w-[38rem] text-[17px] leading-[1.6] text-ink">{work.approach}</p>
 		</section>
@@ -74,7 +89,7 @@
 			<h2 id="media" class="sr-only">{words.media}</h2>
 			<div class="grid gap-6 md:grid-cols-2">
 				{#each work.media as item (item.src)}
-					<figure>
+					<figure class="reveal">
 						<img
 							src={item.src}
 							alt={item.alt}
@@ -96,11 +111,21 @@
 			<a
 				href={link.href}
 				class={i === 0
-					? 'inline-flex h-12.5 items-center gap-2.5 rounded-full bg-ember px-5.5 text-base font-semibold text-white no-underline'
-					: 'inline-flex h-12.5 items-center rounded-full border border-line px-5.5 text-base font-medium text-ink no-underline hover:border-muted'}
+					? 'group inline-flex h-12.5 items-center gap-2.5 rounded-full bg-ember px-5.5 text-base font-semibold text-white no-underline'
+					: 'group inline-flex h-12.5 items-center gap-2.5 rounded-full border border-line px-5.5 text-base font-medium text-ink no-underline hover:border-muted'}
 			>
 				{link.label}
-				<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+				<svg
+					class="transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-off:group-hover:translate-0"
+					width="16"
+					height="16"
+					viewBox="0 0 16 16"
+					aria-hidden="true"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.8"
+					stroke-linecap="round"
+				>
 					<path d="M5 11l6-6M6 5h5v5" />
 				</svg>
 			</a>

@@ -25,7 +25,7 @@
 
 {#snippet row(project: ProjectRow)}
 	<li
-		class="relative grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1.5 border-t border-line py-4 md:grid-cols-[4rem_minmax(0,1.4fr)_minmax(0,1fr)_1.25rem] md:py-5 {project.href ? 'hover:border-muted' : ''}"
+		class="group reveal relative grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1.5 border-t border-line py-4 md:grid-cols-[4rem_minmax(0,1.4fr)_minmax(0,1fr)_1.25rem] md:py-5 {project.href ? 'hover:border-muted' : ''}"
 	>
 		<p class="order-2 text-[15px] text-muted tabular-nums md:order-none">{project.year}</p>
 		<div class="order-1 md:order-none">
@@ -49,7 +49,16 @@
 		</p>
 		<p class="hidden text-ink md:block" aria-hidden="true">
 			{#if project.href}
-				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+				<svg
+					class="transition-transform duration-200 ease-out {project.external ? 'group-hover:translate-x-0.5 group-hover:-translate-y-0.5' : 'group-hover:translate-x-1'} motion-off:group-hover:translate-0"
+					width="16"
+					height="16"
+					viewBox="0 0 16 16"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.8"
+					stroke-linecap="round"
+				>
 					<path d={project.external ? 'M5 11l6-6M6 5h5v5' : 'M3 8h10M9 4l4 4-4 4'} />
 				</svg>
 			{/if}
@@ -80,7 +89,7 @@
 				<h2 id="featured-title" class={eyebrow}>{words.featured}</h2>
 				<ul class="mt-4 grid gap-5 md:gap-6 {projects.featured.length > 1 ? 'xl:grid-cols-2' : ''}">
 					{#each projects.featured as work (work.slug)}
-						<li><CaseCard {locale} {work} wide={projects.featured.length === 1} /></li>
+						<li class="reveal"><CaseCard {locale} {work} wide={projects.featured.length === 1} /></li>
 					{/each}
 				</ul>
 			</section>

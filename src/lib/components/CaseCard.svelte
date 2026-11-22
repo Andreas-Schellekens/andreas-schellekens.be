@@ -14,9 +14,11 @@
 <!--
 	A card never lacks its role, tech and result (the schema requires them). The title link
 	stretches over the whole card, so the card is one tap target and one link for a screen reader.
+	Under the pointer the card lifts 2 px, its picture moves in a little and its arrow steps
+	forward: feedback that the whole card is the link. Transform only; nothing with motion off.
 -->
 <article
-	class="relative flex h-full flex-col gap-5 {wide ? 'lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-x-20' : ''} rounded-2xl border border-line bg-white p-5 transition-colors duration-200 hover:border-muted focus-within:border-muted md:p-8"
+	class="group relative flex h-full flex-col gap-5 {wide ? 'lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-x-20' : ''} rounded-2xl border border-line bg-white p-5 transition-[translate,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-muted focus-within:border-muted motion-off:hover:translate-y-0 md:p-8"
 >
 	{#if work.cover}
 		<!-- A picture of the work itself. Decorative beside the title for the link; described for who asks. -->
@@ -29,7 +31,7 @@
 				height={work.cover.height}
 				loading="lazy"
 				decoding="async"
-				class="block h-auto w-full"
+				class="block h-auto w-full transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-off:group-hover:scale-100"
 			/>
 		</picture>
 	{/if}
@@ -43,7 +45,16 @@
 	<CaseFacts {work} {words} />
 	<p class="mt-auto inline-flex {wide ? 'lg:col-span-2' : ''} items-center gap-2 text-base font-semibold text-ink" aria-hidden="true">
 		{words.read}
-		<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+		<svg
+			class="transition-transform duration-200 ease-out group-hover:translate-x-1 motion-off:group-hover:translate-x-0"
+			width="16"
+			height="16"
+			viewBox="0 0 16 16"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.8"
+			stroke-linecap="round"
+		>
 			<path d="M3 8h10M9 4l4 4-4 4" />
 		</svg>
 	</p>

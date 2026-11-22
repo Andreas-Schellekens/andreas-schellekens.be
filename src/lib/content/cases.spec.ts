@@ -14,6 +14,27 @@ describe('case order', () => {
 	});
 });
 
+describe('the real short project files', () => {
+	const files = (locale: string) => readdirSync(`content/${locale}/projects`).filter((f) => f.endsWith('.md')).sort();
+
+	// The build does not check this pair (cases.ts loads one language's list at a time).
+	it('exist in every language under the same name, and none is also a case', () => {
+		expect(files('en')).toEqual(files('nl'));
+		const cases = readdirSync('content/nl/cases');
+		expect(files('nl').filter((f) => cases.includes(f))).toEqual([]);
+	});
+
+	it('all pass the schema, and agree on kind, year and order across languages', () => {
+		for (const file of files('nl')) {
+			const [nl, en] = ['nl', 'en'].map((locale) => {
+				const path = `content/${locale}/projects/${file}`;
+				return compileContent(readFileSync(path, 'utf8'), `/repo/${path}`);
+			});
+			expect([en.kind, en.year, en.order], file).toEqual([nl.kind, nl.year, nl.order]);
+		}
+	});
+});
+
 describe('the real case files', () => {
 	const files = (locale: string) => readdirSync(`content/${locale}/cases`).filter((f) => f.endsWith('.md')).sort();
 

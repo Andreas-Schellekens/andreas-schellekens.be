@@ -3,7 +3,7 @@
 	import textFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 	import displayFont from '@fontsource-variable/syne/files/syne-latin-wght-normal.woff2?url';
 	import { fade } from 'svelte/transition';
-	import { afterNavigate, beforeNavigate, preloadCode } from '$app/navigation';
+	import { afterNavigate, beforeNavigate, preloadData } from '$app/navigation';
 	import { page } from '$app/state';
 	import HomeHero from '#lib/components/HomeHero.svelte';
 	import RouteStrip from '#lib/components/RouteStrip.svelte';
@@ -47,7 +47,8 @@
 		const later = () => {
 			timer = setTimeout(() => {
 				preloadBodies(locale);
-				void preloadCode(stopHref(locale, 'projects') as Parameters<typeof preloadCode>[0]).catch(() => {});
+				// Its code and what its load needs (the list in this language), in one go.
+				void preloadData(stopHref(locale, 'projects')).catch(() => {});
 			}, PRELOAD_AFTER_LOAD_MS);
 		};
 		if (document.readyState === 'complete') later();

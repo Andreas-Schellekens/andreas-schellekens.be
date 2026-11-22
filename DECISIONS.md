@@ -2,6 +2,15 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-22: The same on Projecten and the case pages; the project list loads per language (Andreas: "Ja, ga zo door")
+
+- **Cards**: under the pointer a featured card lifts 2 px, its picture moves in to 1.03 and its arrow steps 4 px; a row's arrow steps too. The job is feedback: the whole card is the link. 200 to 300 ms, ease-out, nothing with motion off (checked: `translate` and `scale` read 0 and 1 then). Tailwind v4 writes these as the `translate` and `scale` properties, which is the transform the motion rules mean.
+- **Rows and cards rise in on scroll** (`.reveal`), like the other stops.
+- **Case page**: the cover of the work stands full width under the title and the facts (those stay above the fold on a phone); metrics, problem, approach and media rise in.
+- **The project list is a chunk per language** (`src/lib/content/lists/<locale>.ts`). `projectsFor` is async; the layout preloads Projecten with `preloadData` three seconds after load, which fetches its code and the list. A first attempt imported the list code into the layout and cost every page 1 KB; and a glob of every language's short project files put each file in a chunk of its own (eight requests): both undone. That short projects exist in both languages is now a unit test, not a build failure (`cases.spec.ts`).
+- **Honest JS figure for Projecten** (`PERF.md`): 68.0 KB preloaded, plus 1.6 KB (the list and the body) fetched at hydration, 69.6 KB in all against the 70 KB budget. Before this change it was 69.8 plus 0.3. The gain is half a KB: real room has to come from the optimizing round Andreas put after the content work.
+- Not done: idle life in the stage (drifting haze, light), the third candidate. It is stage work and needs frame-time measuring on mains.
+
 ## 2026-11-22: Livelier content under the stage: the journey as a road, steps, skills, contact links (waiting for Andreas's reaction)
 
 Andreas: first the content and "hoe het er nog wat leuker en dynamischer kan uitzien", tests and optimizing after. The LCP comparison is parked: seven builds were made but not measured (the laptop was on battery); its temporary server and worktree are removed. To redo it: build `b6d2e93` and each later commit in a worktree, serve them the same way, run Lighthouse interleaved on mains.

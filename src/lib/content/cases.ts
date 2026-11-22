@@ -8,15 +8,23 @@ import type { CaseCardContent, CaseContent, ShortContent } from './schema.ts';
  * (content/<locale>/projects/<slug>.md, a line on Projecten). Adding one is adding its file in
  * each language, nothing else.
  *
- * What Projecten lists is bundled with the pages, like the stop pages: a click on Projecten must
- * not wait for a chunk (hard UX rule 1). The rest of a case (problem, approach, numbers, media,
- * story) is a chunk of its own that loads with the case page; SvelteKit fetches it when the link
- * is hovered or touched. So the list can grow without the initial JavaScript growing with it by
- * more than a few lines per project.
+ * What Projecten lists is a chunk per language (lists/<locale>.ts): a page in Dutch never needs
+ * the English cards, and with both in Projecten's own code every case cost that page 0.45 KB of
+ * its 70 KB budget (PERF.md, 2026-11-22). The chunk loads with Projecten; SvelteKit fetches it
+ * when the link is hovered or touched, and the layout fetches it a few seconds after the first
+ * view (`preloadData` in routes/+layout.svelte), so a click on Projecten still waits for nothing (hard UX rule 1). The
+ * rest of a case (problem, approach, numbers, media, story) is a chunk of its own that loads with
+ * the case page.
  */
-const CARDS = import.meta.glob<CaseCardContent>('/content/*/cases/*.md', { eager: true, import: 'default', query: '?card' });
+interface Lists {
+	cards: Record<string, CaseCardContent>;
+	shorts: Record<string, ShortContent>;
+}
+const LISTS: Record<Locale, () => Promise<Lists>> = {
+	nl: () => import('./lists/nl.ts'),
+	en: () => import('./lists/en.ts')
+};
 const FULL = import.meta.glob<CaseContent>('/content/*/cases/*.md', { import: 'default' });
-const SHORTS = import.meta.glob<ShortContent>('/content/*/projects/*.md', { eager: true, import: 'default' });
 
 const FILE = /^\/content\/([a-z]{2})\/(?:cases|projects)\/([a-z0-9-]+)\.md$/;
 
@@ -46,7 +54,7 @@ function slugs(files: Record<string, unknown>, what: string): string[] {
 
 /** The slugs of all cases, each a page under Projecten. */
 export function caseSlugs(): string[] {
-	return slugs(CARDS, 'Cases');
+	return slugs(FULL, 'Cases');
 }
 
 /** A whole case, for its own page. */
@@ -86,9 +94,12 @@ export function compareRows(a: ProjectRow, b: ProjectRow): number {
 	return a.order - b.order || year(b) - year(a) || a.slug.localeCompare(b.slug);
 }
 
-export function projectsFor(locale: Locale): ProjectList {
-	const cases = caseSlugs().map((slug) => CARDS[`/content/${locale}/cases/${slug}.md`]);
-	const shorts = slugs(SHORTS, 'Short projects').map((slug) => SHORTS[`/content/${locale}/projects/${slug}.md`]);
+export async function projectsFor(locale: Locale): Promise<ProjectList> {
+	const lists = await LISTS[locale]();
+	const cases = caseSlugs().map((slug) => lists.cards[`/content/${locale}/cases/${slug}.md`]);
+	// A short project missing in one language is caught by a unit test (cases.spec.ts): a glob of
+	// every language's files here would put each file in a chunk of its own.
+	const shorts = Object.values(lists.shorts);
 	const clash = shorts.find((short) => cases.some((work) => work.slug === short.slug));
 	if (clash) throw new Error(`"${clash.slug}" is both a case and a short project`);
 	const rows = (kind: ProjectKind): ProjectRow[] =>

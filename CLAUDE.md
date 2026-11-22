@@ -255,7 +255,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
   - `landmark.py`: builds the landmark of Over mij (house, workshop, office) or Contact (phone box) after `stop_scene.py` and renders `layer_landmark.png`.
   - `stop_scene.py`: derives a stop's scene from `home.blend`, headless (`STOP=about|projects|contact`, `SAVE=1` writes `art/<stop>/<stop>.blend`): the sun, the fog, which landmarks are gone, the car's lights. For Projecten, then `render_layers.py` with `LAYER_ONLY=ridge,hills,trees,road,grass,front` (about 15 minutes), `composite.mjs projects --car=home`, `export_stage.mjs projects --car=home`.
 - **Content**:
-  - Pages live in `content/{nl,en}/{home,about,projects,contact}.md`. Home, Over mij and Contact are structured frontmatter (steps; journey, why, ambitions, skills; note and links: `schema.ts`), shown by `HowIWork.svelte`, `AboutSections.svelte` and `ContactLinks.svelte`. Only the heading, lead and hero lines are in every page's bundle; the rest is a chunk per page (`pages.ts`). Blocks marked `.reveal` rise in on scroll (`app.css`), cases in `content/{nl,en}/cases/<slug>.md` (each with a page, route `[projects=projects]/[slug]`) and short projects in `content/{nl,en}/projects/<slug>.md` (a row on Projecten only). `src/lib/content/cases.ts` loads them; `ProjectIndex.svelte` lists them per kind (client, own, school). Only the card fields of a case are in the page bundle; the rest loads with the case page.
+  - Pages live in `content/{nl,en}/{home,about,projects,contact}.md`. Home, Over mij and Contact are structured frontmatter (steps; journey, why, ambitions, skills; note and links: `schema.ts`), shown by `HowIWork.svelte`, `AboutSections.svelte` and `ContactLinks.svelte`. Only the heading, lead and hero lines are in every page's bundle; the rest is a chunk per page (`pages.ts`). Blocks marked `.reveal` rise in on scroll (`app.css`), cases in `content/{nl,en}/cases/<slug>.md` (each with a page, route `[projects=projects]/[slug]`) and short projects in `content/{nl,en}/projects/<slug>.md` (a row on Projecten only). `src/lib/content/cases.ts` loads them, the list as a chunk per language (`lists/<locale>.ts`); `ProjectIndex.svelte` lists them per kind (client, own, school). Only the card fields of a case are in the page bundle; the rest loads with the case page.
   - Every stop has one button that drives on to the next stop (`DriveOn.svelte`).
   - A Vite plugin (`src/lib/content/markdown.ts`) checks them against `src/lib/content/schema.ts`. A missing field fails the build.
   - Placeholders are written as `TODO(andreas): ...`. `npm run check:launch` lists them and fails while any remain.
@@ -271,7 +271,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
 ### Commands and measuring
 - **Checks**:
   - `npm run check` (types).
-  - `npx vitest --run` (75 unit tests).
+  - `npx vitest --run` (77 unit tests).
   - `npm run test:e2e` (53 smoke tests). It builds and serves on port 4174, so nothing else may hold that port; set `E2E_PORT` to use another.
 - **Preview on a phone**:
   - `npm run build`, then `npm run preview:lan`, then open `http://<laptop IP>:4173/nl` on the phone.
@@ -300,7 +300,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
 - Copy: taken over from the live site on 2026-11-22 (Andreas; `DECISIONS.md`), both languages. Still his: the role of every project, the rest of Topobinder, the kinds I assumed for three projects, and the unslop pass and Dutch read-through of section 8.
 - **LCP is over budget** (2026-11-22 afternoon, `PERF.md`): 2.56 s on Home, Over mij and Projecten, 2.41 s on Contact; the other three categories are 100. Cause not found. Andreas parked it: content and looks first, then tests and optimizing. How to redo the comparison is in `DECISIONS.md`. Not re-measured since the livelier sections went in.
 - His reaction to the livelier content sections (2026-11-22, `DECISIONS.md`), and whether he wants more of it.
-- Projecten's initial JS is 69.6 of 70 KB: load the project cards per language before adding a case.
+- Projecten's JS is 69.6 of 70 KB in all (68.0 preloaded plus the Dutch list and the body at hydration; the list loads per language since 2026-11-22). The next case or feature there goes over: the optimizing round has to find room first (`PERF.md`).
 - Whether Schellekens Digital and Broodkast stay featured cases or become rows, and their content.
 
 ### Next: M4, riskiest first
