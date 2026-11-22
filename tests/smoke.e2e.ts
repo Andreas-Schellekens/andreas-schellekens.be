@@ -718,16 +718,74 @@ test.describe('art per stop', () => {
 	test.describe('reduced motion', () => {
 		test.use({ reducedMotion: 'reduce' });
 
-		test('the art swaps in place, without a frame of animation', async ({ page }) => {
+		const posterFolders = (page: Page) =>
+			page.evaluate(() => [
+				...new Set(
+					[...document.querySelectorAll<HTMLImageElement>('[data-stage] .poster img')].map((img) => img.currentSrc.split('/stage/')[1]?.split('/')[0])
+				)
+			]);
+		const stageImages = (page: Page) =>
+			page.evaluate(() =>
+				performance
+					.getEntriesByType('resource')
+					.map((entry) => entry.name)
+					.filter((name) => name.includes('/stage/'))
+					.map((name) => name.split('/stage/')[1])
+			);
+
+		test('Tier 0: the stage is the poster of the stop and loads nothing else', async ({ page }) => {
 			await page.goto('/nl');
 			await hydrated(page);
-			// A click without a hover before it: the art loads after the swap of the page.
+			await page.waitForLoadState('load');
+			await page.waitForTimeout(500);
+			await expect(page.locator('[data-stage] .layer')).toHaveCount(0);
+			await expect(page.locator('[data-stage] .car')).toHaveCount(0);
+			const loaded = await stageImages(page);
+			expect(loaded).toHaveLength(2);
+			expect(loaded.every((name) => name.startsWith('home/poster-'))).toBe(true);
+		});
+
+		test('Tier 0: a page change swaps the poster in place, without a frame of animation', async ({ page }) => {
+			await page.goto('/nl');
+			await hydrated(page);
+			// A click without a hover before it: the poster loads after the swap of the page.
 			await page.evaluate(() => document.querySelector<HTMLElement>('a[href="/nl/projecten"]')!.click());
 			await page.waitForFunction(() => window.__stage!.art.weights.projects === 1);
 			await expect(page.locator('[data-stage] .stack')).toHaveCount(2);
-			expect(await layerFolders(page)).toEqual(['projects']);
+			expect(await posterFolders(page)).toEqual(['projects']);
+			expect(await layerFolders(page)).toEqual([]);
 			expect((await stageState(page)).frames).toBe(0);
+			// The station is part of the poster: no sign beside it. Back at Home the sign returns.
+			await expect(page.locator('[data-stage] .scene .sign')).toHaveCount(0);
+			await page.evaluate(() => document.querySelector<HTMLElement>('a[href="/nl"]')!.click());
+			await page.waitForFunction(() => window.__stage!.art.weights.home === 1);
+			await expect(page.locator('[data-stage] .stack')).toHaveCount(2);
+			expect(await posterFolders(page)).toEqual(['home']);
+			await expect(page.locator('[data-stage] .scene .sign')).toHaveCount(1);
 		});
+
+		test('Tier 0: turning motion on mounts the layered stage at the stop shown, and it drives', async ({ page }) => {
+			await page.goto('/nl');
+			await hydrated(page);
+			await page.evaluate(() => document.querySelector<HTMLElement>('a[href="/nl/contact"]')!.click());
+			await page.waitForFunction(() => window.__stage!.art.weights.contact === 1);
+			await page.getByRole('button', { name: 'Beweging' }).click();
+			await expect(page.locator('[data-stage] .car')).toHaveCount(1);
+			await page.waitForFunction(() => document.querySelectorAll('[data-stage] .poster').length === 0);
+			expect(await layerFolders(page)).toEqual(['contact']);
+			await page.evaluate(() => document.querySelector<HTMLElement>('a[href="/nl/projecten"]')!.click());
+			await page.waitForFunction(() => window.__stage!.running);
+		});
+	});
+
+	test('save-data counts as motion off: the poster only', async ({ page }) => {
+		await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true }, configurable: true }));
+		await page.goto('/nl/over-mij');
+		await hydrated(page);
+		await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
+		await page.waitForLoadState('load');
+		await page.waitForTimeout(500);
+		await expect(page.locator('[data-stage] .layer')).toHaveCount(0);
 	});
 });
 

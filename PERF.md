@@ -2,6 +2,18 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-22: Tier 0 (motion off, reduced motion, save-data) loads the poster only
+
+Counted from the resource timings of a production build (`vite preview`, local), reduced motion, after the load event and after visiting all four stops.
+
+| | Before | Now |
+|---|---|---|
+| Stage images on a direct landing | the poster, then the layers and the car: 670 to 940 KB | the poster: 2 images |
+| Stage images after visiting all four stops, phone | not measured | 8 images, 292 KB (73 KB a stop) |
+| Stage images after visiting all four stops, desktop | not measured | 8 images, 800 KB (200 KB a stop) |
+
+Initial JS on Home: 63.3 KB gzip in 10 files (budget 70). Not re-measured: Lighthouse, and the "before" column is the figure from the carried-over note, not a fresh run.
+
 ## 2026-11-22: what the remaining long drive frames are made of
 
 On mains (BatteryStatus 2 before and after every batch). Same test as the entry below: `npm run capture:gpu`, frame-time test only, 10 drives per viewport, 3 interrupted, 4x CPU.

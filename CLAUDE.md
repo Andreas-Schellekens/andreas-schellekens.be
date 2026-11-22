@@ -272,7 +272,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
 - **Checks**:
   - `npm run check` (types).
   - `npx vitest --run` (72 unit tests).
-  - `npm run test:e2e` (45 smoke tests). It builds and serves on port 4174, so nothing else may hold that port; set `E2E_PORT` to use another.
+  - `npm run test:e2e` (48 smoke tests). It builds and serves on port 4174, so nothing else may hold that port; set `E2E_PORT` to use another.
 - **Preview on a phone**:
   - `npm run build`, then `npm run preview:lan`, then open `http://<laptop IP>:4173/nl` on the phone.
   - The IP changes per Wi-Fi network; read it from the terminal.
@@ -288,7 +288,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
 ### Carried over (open, not forgotten)
 1. **Screen reader pass by Andreas.** The checklist is `docs/A11Y-CHECK.md`. Section 9 asks for one per milestone, and M3 closed without it.
 2. **Drive numbers on a real mid-range Android.** Open since M1. Andreas's Galaxy S26 is a flagship, so the 4x CPU-throttled runs stand in for now. The compositor cost of the image stage stays unmeasured until then.
-3. **Tier 0 for reduced motion, toggle off and save-data.** Section 5 says these users get the poster only. Today they still load the layers after the poster (670 to 940 KB). Fix this once every stop has its own art.
+3. **Tier 0 for reduced motion, toggle off and save-data: done 2026-11-22.** With motion off at load the stage is the poster only (`showPoster` in `Stage.svelte`); save-data counts as motion off (`app.html`). See `DECISIONS.md` and `PERF.md`.
 4. **Route strip.** The slim stage with a mini route map on scroll (section 3), moved out of M3.
 5. **Phone tab order.** It runs wordmark, then the route row, then the language and motion controls. Minor.
 6. **LCP margin.** Locally the margin is under 0.1 s. Re-run Lighthouse after any change to the first view.

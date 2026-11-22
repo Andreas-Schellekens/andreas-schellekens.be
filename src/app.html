@@ -14,7 +14,9 @@
 				try {
 					var stored = localStorage.getItem('motion');
 					var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-					if (stored === 'off' || (stored !== 'on' && reduce)) root.dataset.motion = 'off';
+					// Save-data counts as motion off (the poster only), unless the visitor turned motion on.
+					var save = navigator.connection && navigator.connection.saveData;
+					if (stored === 'off' || (stored !== 'on' && (reduce || save))) root.dataset.motion = 'off';
 				} catch (e) {}
 			})();
 		</script>

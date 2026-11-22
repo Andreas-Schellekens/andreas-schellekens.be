@@ -2,11 +2,12 @@
 	import { onMount, tick, untrack } from 'svelte';
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { navigating, page } from '$app/state';
-	import { stopFromPath, type Locale, type StopId } from '#lib/stops.ts';
+	import { stopFromPath, stopIndex, type Locale, type StopId } from '#lib/stops.ts';
 	import type { ArtLayer, Densities, StopArt, TurnArt } from './art/types';
 	import { POSES, StageController, TURNS, type CarElements, type PoseElements, type SceneEntry, type StackElements } from './controller';
 	import type { Placement } from './drive';
 	import RoadSign from './RoadSign.svelte';
+	import { emitRoute } from './route';
 	import { ARTS, ART_CAR, ART_IDS, CARS, CAR_IDS, FRAME, LANDMARK, SIGN, SKY, STOP_ART, TURN_LOADERS, signPost, type ArtId, type CarId } from './scene';
 	import { initMotion, stageState } from './state.svelte';
 	import { readVariants } from './variants';
@@ -43,6 +44,17 @@
 	 */
 	const cars = $derived(CAR_IDS.filter((id) => mounted.some((art) => ART_CAR[art] === id && (built[art] ?? 0) >= ARTS[art].layers.length)));
 	let wanted: ArtId[] = [initialArt];
+	/**
+	 * Tier 0 (CLAUDE.md section 5): with motion off (the toggle, reduced motion, save-data) the
+	 * stage is the poster of the stop and nothing else. No layers, no car, no controller; a page
+	 * change fades the next stop's poster in. Turning motion on mounts the layered stage.
+	 */
+	let tier0 = $state(false);
+	/** The stop and art the poster shows: the first view's, or in Tier 0 the last one swapped in. */
+	let posterStop: StopId = initialStop;
+	let posterArt = $state<ArtId>(initialArt);
+	/** Tier 0: the art sets whose poster is in the picture (the others are loading, at opacity 0). */
+	let opaque = $state.raw<ArtId[]>([initialArt]);
 	let navigations = 0;
 	function setArts(next: ArtId[]) {
 		wanted = next;
@@ -110,7 +122,6 @@
 	 * 400 ms, by which time the layers had replaced it). Mounting before that would mean the page never
 	 * showed the poster, nor counted it as its largest paint. See posterShown.
 	 */
-	const POSTER = ARTS[initialArt].poster;
 	/** An art set's layers behind the road sign, or in front of it (the car goes between), as far as they are built. */
 	function layersOf(id: ArtId, side: 'back' | 'front') {
 		const art = ARTS[id];
@@ -163,9 +174,37 @@
 		});
 	}
 
+	/**
+	 * Tier 0: shows the poster of a stop. Its two images load in a group at opacity 0 on top of the
+	 * one shown, which then fades in (CSS, 180 ms) together with the swap of the sign; the poster
+	 * underneath goes once it is covered. The route map jumps at once.
+	 */
+	const POSTER_FADE_MS = 200;
+	let swaps = 0;
+	async function showPoster(stop: StopId) {
+		if (stop === posterStop) return;
+		posterStop = stop;
+		emitRoute(stopIndex(stop));
+		const art = STOP_ART[stop];
+		const swap = ++swaps;
+		if (!mounted.includes(art)) mounted = [...mounted, art];
+		await tick();
+		const images = [stackEls[art].back, stackEls[art].front].flatMap((el) => [...(el?.querySelectorAll('img') ?? [])]);
+		await Promise.all(images.map((img) => settled(img).then(() => img.decode().catch(() => {}))));
+		if (swap !== swaps) return;
+		mounted = [...mounted.filter((id) => id !== art), art];
+		opaque = [...opaque.filter((id) => id !== art), art];
+		placements = [{ id: 0, stop, s: 0 }];
+		posterArt = art;
+		await new Promise((resolve) => setTimeout(resolve, POSTER_FADE_MS));
+		if (swap !== swaps) return;
+		mounted = opaque = [art];
+	}
+
 	/** Mounts the layered stage and starts the controller; resolves once it can drive. */
 	function mountLayers(): Promise<void> {
 		mounting ??= (async () => {
+			built = { ...built, [posterArt]: Infinity };
 			layered = true;
 			await tick();
 			startController();
@@ -268,8 +307,11 @@
 
 	const TOUCH_HOLD_MS = 80;
 
-	/** A stack mounted after the first view starts invisible; the controller fades it in. */
-	const stackOpacity = () => (controller ? 0 : 1);
+	/**
+	 * A stack (or a car) mounted after the first view starts invisible; the controller fades it in.
+	 * Without a controller (the first view, and Tier 0 throughout) a stack shows once its poster is in.
+	 */
+	const stackOpacity = (id?: ArtId) => (controller || (id && !opaque.includes(id)) ? 0 : 1);
 
 	/**
 	 * Builds an art set's layers (one per frame, unless it is the first view's), then registers its
@@ -313,7 +355,7 @@
 			{ root, car, cars: carEls },
 			scenes,
 			stacks,
-			initialStop,
+			posterStop,
 			variants,
 			stageState.motion,
 			{
@@ -346,12 +388,30 @@
 
 	onMount(() => {
 		initMotion();
-		stageState.variants = readVariants();
-		const posters = [...(root?.querySelectorAll<HTMLImageElement>('.poster img') ?? [])];
-		const decoded = (img: HTMLImageElement) => settled(img).then(() => img.decode().catch(() => {}));
-		Promise.all(posters.map(decoded))
-			.then(posterShown)
-			.then(() => void mountLayers());
+		const variants = (stageState.variants = readVariants());
+		if (!stageState.motion) {
+			tier0 = true;
+			// The same read-only hook as the layered stage (app.d.ts), for the tests: nothing moves.
+			window.__stage = {
+				frames: 0,
+				running: false,
+				get state() {
+					return { s: 0, v: 0, facing: 1 as const, turning: false, turn: 0, dolly: 0, targetStop: posterStop, placements: [{ id: 0, stop: posterStop, s: 0 }] };
+				},
+				get art() {
+					const weights = Object.fromEntries(ART_IDS.map((id) => [id, id === posterArt ? 1 : 0])) as Record<ArtId, number>;
+					return { shown: posterArt, weights };
+				},
+				drives: [],
+				variants
+			};
+		} else {
+			const posters = [...(root?.querySelectorAll<HTMLImageElement>('.poster img') ?? [])];
+			const decoded = (img: HTMLImageElement) => settled(img).then(() => img.decode().catch(() => {}));
+			Promise.all(posters.map(decoded))
+				.then(posterShown)
+				.then(() => void mountLayers());
+		}
 		// A link to a stop that is hovered, focused or touched: get that stop's art ready. Not on
 		// save-data, where nothing is fetched before it is asked for, and not while the first view's
 		// own images are still held back: a set mounted then would count its blank placeholders as
@@ -387,6 +447,14 @@
 	});
 
 	$effect(() => {
+		if (tier0 && stageState.motion) {
+			// Motion turned on: from the poster to the layered stage, at the stop the poster shows.
+			tier0 = false;
+			swaps++;
+			wanted = [posterArt];
+			mounted = opaque = [posterArt];
+			void mountLayers();
+		}
 		controller?.setMotion(stageState.motion);
 	});
 
@@ -394,6 +462,15 @@
 		if (navigation.willUnload || !navigation.to) return;
 		const stop = stopFromPath(navigation.to.url.pathname);
 		if (!stop) return;
+		if (tier0) {
+			void showPoster(stop);
+			// Cancelled or failed: the poster of where the visitor ends up.
+			navigation.complete.catch(() => {
+				const back = stopFromPath((navigating.to?.url ?? page.url).pathname);
+				if (back && tier0) void showPoster(back);
+			});
+			return;
+		}
 		navigations++;
 		// Start at the click, in parallel with loading the page. Never wait for the drive.
 		const drive = () => {
@@ -421,7 +498,8 @@
 	// ends up shown, the car goes to its stop; a no-op when it is already heading there.
 	afterNavigate(({ to }) => {
 		const stop = to && stopFromPath(to.url.pathname);
-		if (stop) controller?.driveTo(stop);
+		if (stop && tier0) void showPoster(stop);
+		else if (stop) controller?.driveTo(stop);
 	});
 </script>
 
@@ -453,7 +531,8 @@
 {/snippet}
 
 <!-- One poster part, cropped for portrait phones or for everything else (the crops differ in width). -->
-{#snippet poster(part: 'back' | 'front')}
+{#snippet poster(id: ArtId, part: 'back' | 'front')}
+	{@const POSTER = ARTS[id].poster}
 	{#if !posterGone}
 		<div
 			class="poster"
@@ -473,7 +552,7 @@
 					alt=""
 					width={POSTER.desktop[part].size[0]}
 					height={POSTER.desktop[part].size[1]}
-					fetchpriority={part === 'back' ? 'high' : 'auto'}
+					fetchpriority={part === 'back' && id === initialArt ? 'high' : 'auto'}
 					elementtiming="poster"
 					draggable="false"
 				/>
@@ -516,10 +595,10 @@
 >
 	<!-- Behind the car, one group per art set: its sky and its layers, opaque as a whole. -->
 	{#each mounted as id (id)}
-		<div class="stack" bind:this={stackEls[id].back} style:opacity={stackOpacity()}>
+		<div class="stack" bind:this={stackEls[id].back} style:opacity={stackOpacity(id)}>
 			<div class="sky" style:background={SKY[id]}></div>
-			{#if id === initialArt}
-				{@render poster('back')}
+			{#if !layered || id === posterArt}
+				{@render poster(id, 'back')}
 			{/if}
 			{#if layered}
 				{#each layersOf(id, 'back') as { layer, i } (layer.id)}
@@ -666,14 +745,14 @@
 
 	<!-- In front of the car, one group per art set. -->
 	{#each mounted as id (id)}
-		<div class="stack" bind:this={stackEls[id].front} style:opacity={stackOpacity()} {@attach attachStack(id)}>
+		<div class="stack" bind:this={stackEls[id].front} style:opacity={stackOpacity(id)} {@attach attachStack(id)}>
 			{#if layered}
 				{#each layersOf(id, 'front') as { layer, i } (layer.id)}
 					{@render layerRows(id, layer, i)}
 				{/each}
 			{/if}
-			{#if id === initialArt}
-				{@render poster('front')}
+			{#if !layered || id === posterArt}
+				{@render poster(id, 'front')}
 			{/if}
 		</div>
 	{/each}

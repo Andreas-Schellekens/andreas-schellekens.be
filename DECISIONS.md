@@ -2,6 +2,15 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-22: Tier 0 is the poster only (carried-over item 3; CLAUDE.md section 5)
+
+- **Built**: with motion off at load (the toggle, reduced motion, save-data) the stage mounts no layers, no car and no controller. It shows the poster of the stop. A page change loads the next stop's poster in a group at opacity 0 on top, then fades it in over 180 ms (the existing CSS for motion off) together with the sign; the route map jumps at once. `showPoster` in `Stage.svelte`.
+- **Save-data counts as motion off** (inline script in `app.html`), unless the visitor stored "on" with the toggle. Assumption, mine: section 5 names save-data for Tier 0 but not how the toggle should read; this way the toggle shows "uit" and one tap gets the full stage. Andreas can overrule.
+- **Turning motion on in Tier 0** mounts the layered stage at the stop the poster shows. Turning motion off after the layers are in keeps them (they are downloaded already); that path is unchanged.
+- The debug hook `window.__stage` exists in Tier 0 too, with the same shape and nothing moving, so the smoke tests wait on one signal.
+- Considered: keeping the controller and giving it a poster mode. Not done: the controller is about layers and a car, and Tier 0 needs neither.
+- Measured in `PERF.md`. Looked at 360x800, 390x844, 1440x900 and 1920x1080 for every stop after a swap: the poster fills the frame, the landmark or the sign sits where the layered stage has it.
+
 ## 2026-11-22: Long drive frames, second round: what is left is the page change at the click (Andreas: no mid-range phone, go on)
 
 - **Built**: U-turn frames mount in slices of six, in idle time, while parked (`attachTurn`, an attachment on the car's group, so they go and come with the car); an early hover is remembered until the first view's images are through (`pointed`).
