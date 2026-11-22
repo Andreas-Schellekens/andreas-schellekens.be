@@ -85,7 +85,7 @@
 	<div class={indexed ? 'mt-8 lg:mt-0' : ''}>
 		{#if projects.featured.length > 0}
 			<section id="featured" aria-labelledby="featured-title" class="scroll-mt-6">
-				<h2 id="featured-title" class="font-display text-2xl font-bold tracking-[-0.01em] text-heading md:text-[1.75rem]">{words.featured}</h2>
+				<h2 id="featured-title" class="title-2 marking">{words.featured}</h2>
 				<ul class="mt-5 grid gap-5 md:gap-6 {projects.featured.length > 1 ? 'xl:grid-cols-2' : ''}">
 					{#each projects.featured as work (work.slug)}
 						<li class="reveal"><CaseCard {locale} {work} wide={projects.featured.length === 1} /></li>
@@ -95,7 +95,7 @@
 		{/if}
 		{#each projects.kinds as { kind, rows } (kind)}
 			<section id={kind} aria-labelledby="{kind}-title" class="mt-12 scroll-mt-6 md:mt-14">
-				<h2 id="{kind}-title" class="font-display text-2xl font-bold tracking-[-0.01em] text-heading md:text-[1.75rem]">
+				<h2 id="{kind}-title" class="title-2 marking">
 					{words.kinds[kind]}
 				</h2>
 				<ul class="mt-4 border-b border-line">

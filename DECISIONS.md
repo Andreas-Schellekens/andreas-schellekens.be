@@ -2,7 +2,19 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
-## 2026-11-22: A design system that comes from the render: three looks to choose from (waiting for Andreas)
+## 2026-11-22: Look C is the design system (Andreas: "Ik vind C wel erg leuk")
+
+- **The system is in `src/app.css` and described in `docs/DESIGN-SYSTEM.md`**: the light of the stop (a tint per stop, Contact dark), and the parts `title-2`, `marking`, `plate`, `band`, `panel` as Tailwind utilities, with a `surface` colour role so cards work on the dark page. The spike file and its `?look` switch are gone.
+- **Applied to every page**: road markings above every section title; plates for the periods of the journey, the skill groups and the year of a case; Over mij has its band ("why", with the house and workshop) and the skills on a panel; Projecten closes with its band (the last words beside the station); case pages and Home take the titles and markings; Contact is the dark page.
+- **One band per stop**, as agreed when he picked: Over mij and Projecten have one, Home and Contact none (Contact is dark as a whole).
+- **The band's image waits for the load event** (`.loaded` on `<html>`, set by the inline script in `app.html`). As a plain CSS background it was fetched with the page, before the poster had landed and also without JS; a smoke test caught it. After load the stage has usually fetched the same file already.
+- `main` clips sideways overflow: the band is `100vw` wide, which on Windows includes the scrollbar.
+- **Favicon** (Andreas: "pas ook de favicon van de site aan"): the A mark was already the favicon, but under the old address, which browsers keep cached; it is now `/icon.svg` with a 32 px PNG beside it, so the old placeholder goes. My reading of his words; if he meant a different drawing or colour, that is a small change.
+- The e-mail address on Contact breaks before its @ now, not in the middle of a word.
+- Checked: all five page types at 360x800, 390x844, 1440x900 and 1920x1080, no sideways scrolling; Lighthouse accessibility 100 on Home, Over mij, Projecten, Contact and a case page. Initial JS 66.2 KB on Home, 67.5 KB preloaded on Projecten.
+- Not measured since: Lighthouse performance (LCP was over budget this afternoon) and drive frames.
+
+## 2026-11-22: A design system that comes from the render: three looks to choose from (Andreas picked c, entry above)
 
 Andreas: the site is tidy but he wants it livelier, with a real design system that takes the render into account. My condition, which he accepted: no generic decoration (he had just had eyebrows, pills and numbered cards removed); the character must come from what the site already owns.
 

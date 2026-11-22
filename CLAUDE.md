@@ -7,7 +7,7 @@ How to use this file:
 - Section 12 lists OPEN decisions. Never decide those yourself. Prepare options and ask.
 - Section 10 is the working method. It is not optional and applies to every session.
 - Section 13 is the current status and WHERE TO PICK UP. Read it before starting work, and update it at the end of every session that changes the state of the project.
-- Companion files: `docs/REFERENCES.md` (reference sites, read before visual work), `DECISIONS.md` (log of choices and why), `ASSETS.md` (every asset with source and license), `PERF.md` (measurements per milestone). Create them if missing.
+- Companion files: `docs/REFERENCES.md` (reference sites, read before visual work), `docs/DESIGN-SYSTEM.md` (the design system: read before adding a page or a component), `DECISIONS.md` (log of choices and why), `ASSETS.md` (every asset with source and license), `PERF.md` (measurements per milestone). Create them if missing.
 - Talk to Andreas in informal Belgian Dutch. Code, comments, commits and docs in English. Never use em dashes in copy.
 
 ## 1. What this is

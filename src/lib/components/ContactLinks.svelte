@@ -25,7 +25,7 @@
 				class="group flex items-center gap-4 border-t border-line py-5 no-underline hover:border-muted md:gap-6 md:py-7"
 			>
 				<span
-					class="flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-white text-heading transition-colors duration-200 group-hover:border-ember group-hover:text-ember md:size-14"
+					class="flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-heading transition-colors duration-200 group-hover:border-ember group-hover:text-ember md:size-14"
 					aria-hidden="true"
 				>
 					{#if link.icon === 'mail'}
@@ -39,7 +39,10 @@
 				</span>
 				<span class="min-w-0 flex-1">
 					<span class="block text-sm text-muted">{link.label}</span>
-					<span class="mt-1 block font-display text-[clamp(1.0625rem,4.3vw,1.75rem)] leading-tight font-bold break-words text-heading">{link.value}</span>
+					<span class="mt-1 block font-display text-[clamp(1.0625rem,4.3vw,1.75rem)] leading-tight font-bold break-words text-heading">
+						<!-- An address breaks before its @, not in the middle of a word. -->
+						{#each link.value.split('@') as part, n (n)}{#if n}<wbr />@{/if}{part}{/each}
+					</span>
 				</span>
 				<svg
 					aria-hidden="true"

@@ -1,57 +1,56 @@
 <script lang="ts">
 	import type { AboutContent } from '#lib/content/schema.ts';
+	import { LANDMARK } from '#lib/stage/scene.ts';
 
 	/**
-	 * Over mij under the stage: the journey as a road with its stops (the site's own idea, once
-	 * more: DECISIONS.md 2026-11-22), then why, the ambitions and the skills. All from the content
-	 * file's frontmatter. The lit marker on the road is CSS only: it sticks to the middle of the
-	 * screen while the road scrolls past, so it travels the road as the visitor reads.
+	 * Over mij under the stage: the journey as a road with its stops, why as the stop's band (with
+	 * the house and workshop of the scene), the ambitions as the road ahead and the skills on a
+	 * panel. All from the content file's frontmatter. The lit marker on the road is CSS only: it
+	 * sticks to the middle of the screen while the road scrolls past, so it travels the road as the
+	 * visitor reads.
 	 */
 	let { content }: { content: AboutContent } = $props();
 
-	const h2 = 'font-display text-[clamp(1.625rem,2.6vw,2.25rem)] leading-tight font-bold tracking-[-0.01em] text-heading';
+	const building = LANDMARK.about?.image.x1.avif;
 </script>
 
-<!-- Wide screens: the road on the left, and why beside it, staying in view while the road scrolls. -->
-<div data-part="top" class="mt-14 md:mt-20 lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-x-24">
-	<section aria-labelledby="journey">
-		<h2 id="journey" class={h2}>{content.journey.title}</h2>
-		<ol class="road mt-8 md:mt-10">
-			<li class="marker" aria-hidden="true"><span></span></li>
-			{#each content.journey.stops as stop (stop.title)}
-				<li class="stop reveal">
-					<p class="text-sm text-muted tabular-nums">{stop.period}</p>
-					<h3 class="mt-1.5 font-display text-xl leading-snug font-bold text-heading md:text-2xl">{stop.title}</h3>
-					<p class="mt-2 max-w-[38rem] leading-relaxed text-ink">{stop.text}</p>
-				</li>
-			{/each}
-		</ol>
-	</section>
+<section aria-labelledby="journey" class="mt-14 md:mt-20">
+	<h2 id="journey" class="title-2 marking">{content.journey.title}</h2>
+	<ol class="road mt-8 max-w-3xl md:mt-10">
+		<li class="marker" aria-hidden="true"><span></span></li>
+		{#each content.journey.stops as stop (stop.title)}
+			<li class="stop reveal">
+				<p class="plate tabular-nums">{stop.period}</p>
+				<h3 class="mt-2 font-display text-xl leading-snug font-bold text-heading md:text-2xl">{stop.title}</h3>
+				<p class="mt-2 max-w-[38rem] leading-relaxed text-ink">{stop.text}</p>
+			</li>
+		{/each}
+	</ol>
+</section>
 
-	<section aria-labelledby="why" data-part="why" class="reveal mt-16 md:mt-24 lg:sticky lg:top-28 lg:mt-0 lg:self-start">
-		<h2 id="why" class={h2}>{content.why.title}</h2>
-		<p class="mt-5 max-w-[46rem] text-[1.1875rem] leading-[1.6] text-ink md:text-[1.375rem]">{content.why.text}</p>
-	</section>
-</div>
+<section aria-labelledby="why" class="band mt-16 md:mt-24" style:--band-image={building ? `url(${building})` : undefined}>
+	<h2 id="why" class="title-2 marking md:text-[clamp(2.25rem,4.2vw,3.5rem)]">{content.why.title}</h2>
+	<p class="mt-5 max-w-[44rem] text-[clamp(1.25rem,2vw,1.75rem)] leading-[1.45] md:max-w-[min(44rem,52%)]">{content.why.text}</p>
+</section>
 
-<!-- Three ambitions and the skills: plain lists. No cards, numbers or pills: none of them added anything the words did not say. -->
-<section aria-labelledby="ambitions" data-part="ambitions" class="mt-16 md:mt-24">
-	<h2 id="ambitions" class={h2}>{content.ambitions.title}</h2>
-	<ul class="mt-6 max-w-3xl border-b border-line md:mt-8">
+<!-- The ambitions are the road ahead: a dashed line, not yet driven, with a ring at each. -->
+<section aria-labelledby="ambitions" class="mt-16 md:mt-24">
+	<h2 id="ambitions" class="title-2 marking">{content.ambitions.title}</h2>
+	<ul class="ahead mt-6 max-w-3xl md:mt-8">
 		{#each content.ambitions.items as item (item)}
-			<li class="reveal border-t border-line py-4 text-[17px] leading-relaxed text-ink md:py-5 md:text-lg">{item}</li>
+			<li class="reveal text-[clamp(1.0625rem,1.5vw,1.3125rem)] leading-relaxed text-ink">{item}</li>
 		{/each}
 	</ul>
 </section>
 
-<section aria-labelledby="skills" data-part="skills" class="mt-16 md:mt-24">
-	<h2 id="skills" class={h2}>{content.skills.title}</h2>
+<section aria-labelledby="skills" class="panel mt-16 md:mt-24">
+	<h2 id="skills" class="title-2 marking">{content.skills.title}</h2>
 	<p class="mt-3 max-w-[38rem] leading-relaxed text-muted">{content.skills.intro}</p>
-	<dl class="mt-6 grid max-w-5xl gap-x-16 border-b border-line md:mt-8 md:grid-cols-2">
+	<dl class="mt-6 grid max-w-5xl gap-x-16 border-b border-den-300 md:mt-8 md:grid-cols-2">
 		{#each content.skills.groups as group (group.title)}
-			<div class="reveal border-t border-line py-4">
-				<dt class="font-semibold text-heading">{group.title}</dt>
-				<dd class="mt-1 leading-relaxed text-ink">{group.items.join(', ')}</dd>
+			<div class="reveal border-t border-den-300 py-4">
+				<dt class="plate">{group.title}</dt>
+				<dd class="mt-2 leading-relaxed text-ink">{group.items.join(', ')}</dd>
 			</div>
 		{/each}
 	</dl>
@@ -124,6 +123,38 @@
 		border-radius: 9999px;
 		background: var(--color-ember);
 		box-shadow: 0 0 14px 3px oklch(53.5% 0.152 34 / 0.5);
+	}
+
+	.ahead {
+		position: relative;
+		padding-left: 2.5rem;
+	}
+
+	.ahead::before {
+		content: '';
+		position: absolute;
+		top: 0.75rem;
+		bottom: 0.75rem;
+		left: calc(0.4375rem + 2px);
+		width: 3px;
+		background: repeating-linear-gradient(to bottom, var(--color-den-300) 0 0.625rem, transparent 0.625rem 1.125rem);
+	}
+
+	.ahead li {
+		position: relative;
+		padding: 0.625rem 0;
+	}
+
+	.ahead li::before {
+		content: '';
+		position: absolute;
+		top: 1.05rem;
+		left: calc(-2.5rem + 0.4375rem + 3.5px - 0.375rem);
+		width: 0.75rem;
+		height: 0.75rem;
+		border: 2px solid var(--color-muted);
+		border-radius: 9999px;
+		background: var(--color-paper);
 	}
 
 	/* Motion off: no travelling light. */

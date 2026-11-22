@@ -927,7 +927,8 @@
 	.fade {
 		top: auto;
 		height: 9%;
-		background: linear-gradient(transparent, var(--color-paper));
+		/* Into the page below, which has the light of the stop (app.css). */
+		background: linear-gradient(transparent, var(--stop-paper, var(--color-paper)));
 	}
 
 	:global([data-motion='off']) .stack,

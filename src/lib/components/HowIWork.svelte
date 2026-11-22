@@ -9,7 +9,7 @@
 </script>
 
 <section aria-labelledby="how" class="mt-6 md:mt-10">
-	<h2 id="how" class="font-display text-[clamp(1.625rem,2.6vw,2.25rem)] leading-tight font-bold tracking-[-0.01em] text-heading">{steps.title}</h2>
+	<h2 id="how" class="title-2 marking">{steps.title}</h2>
 	<p class="mt-3 max-w-[40rem] text-[17px] leading-[1.55] text-muted md:text-[1.1875rem]">{steps.intro}</p>
 	<ol class="steps mt-8 grid gap-8 md:mt-12 md:grid-cols-3 md:gap-10">
 		{#each steps.items as step, i (step.title)}

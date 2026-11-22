@@ -18,7 +18,7 @@
 	forward: feedback that the whole card is the link. Transform only; nothing with motion off.
 -->
 <article
-	class="group relative flex h-full flex-col gap-5 {wide ? 'lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-x-20' : ''} rounded-2xl border border-line bg-white p-5 transition-[translate,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-muted focus-within:border-muted motion-off:hover:translate-y-0 md:p-8"
+	class="group relative flex h-full flex-col gap-5 {wide ? 'lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-x-20' : ''} rounded-2xl border border-line bg-surface p-5 transition-[translate,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-muted focus-within:border-muted motion-off:hover:translate-y-0 md:p-8"
 >
 	{#if work.cover}
 		<!-- A picture of the work itself. Decorative beside the title for the link; described for who asks. -->
@@ -39,7 +39,7 @@
 		<h2 class="font-display text-[clamp(1.5rem,2.4vw,2.25rem)] leading-tight font-bold tracking-[-0.01em] text-heading">
 			<a href={caseHref(locale, work.slug)} class="no-underline after:absolute after:inset-0 after:content-['']">{work.title}</a>
 		</h2>
-		<p class="mt-1.5 text-sm text-muted tabular-nums">{work.year} · {status}</p>
+		<p class="mt-2.5 flex items-center gap-2.5"><span class="plate tabular-nums">{work.year}</span><span class="text-sm text-muted">{status}</span></p>
 		<p class="mt-3 max-w-[38rem] text-[17px] leading-[1.55] text-ink">{work.summary}</p>
 	</div>
 	<CaseFacts {work} {words} />

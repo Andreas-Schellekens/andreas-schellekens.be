@@ -31,6 +31,8 @@
 	--color-heading: var(--color-den-700);
 	--color-muted: var(--color-den-600);
 	--color-line: var(--color-den-200);
+	/* Cards and icon discs: white on a light page, a step lighter than the page on the dark one. */
+	--color-surface: var(--color-white);
 	/* Stage sky: from Mist at the top of the frame to this at the horizon (no seam with the page). */
 	--color-horizon: oklch(91.4% 0.014 169.2); /* #DAE6E1 */
 	--color-horizon-late-morning: oklch(92.1% 0.014 169.2); /* #DCE8E3, Over mij */
@@ -43,7 +45,133 @@
 	--font-display: 'Syne Variable', 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
 }
 
+/*
+ * The design system (docs/DESIGN-SYSTEM.md; DECISIONS.md, 2026-11-22). Its parts all come from the
+ * site's own world: the road, the road sign, the stops' buildings and the light of the day.
+ * Nothing here is decoration from outside it.
+ */
+
+/* A section title, with the road marking (three dashes) that opens every section. */
+@utility title-2 {
+	font-family: var(--font-display);
+	font-size: clamp(1.875rem, 3.1vw, 2.75rem);
+	font-weight: 700;
+	line-height: 1.05;
+	letter-spacing: -0.02em;
+	color: var(--color-heading);
+}
+
+@utility marking {
+	&::before {
+		content: '';
+		display: block;
+		width: 4.25rem;
+		height: 4px;
+		margin-bottom: 1.25rem;
+		background: repeating-linear-gradient(to right, var(--color-den-400) 0 1rem, transparent 1rem 1.625rem);
+	}
+}
+
+/* A small road sign, like the one in the landscape: for a year, a period, the name of a group. */
+@utility plate {
+	display: inline-block;
+	padding: 0.1875rem 0.5rem;
+	border: 1.5px solid var(--color-den-900);
+	border-radius: 0.25rem;
+	background: var(--color-white);
+	color: var(--color-den-900);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	line-height: 1.1;
+}
+
+/*
+ * A dark band across the whole window, with the stop's own building standing on its lower edge
+ * (--band-image: the landmark of the stage). The image shows only once the page has loaded
+ * (.loaded on <html>, set in app.html): before that it would compete with the poster, and by
+ * then the stage has usually fetched it already. Without JS the band has no image. At most one
+ * per stop.
+ * Contrast on den-800: Mist 13.6:1, den-100 12.2:1.
+ */
+@utility band {
+	--color-heading: var(--color-den-50);
+	--color-ink: var(--color-den-100);
+	--color-muted: var(--color-den-300);
+	--color-line: var(--color-den-600);
+	margin-inline: calc(50% - 50vw);
+	padding: 3.5rem max(1.25rem, calc(50vw - 672px)) 9.5rem;
+	background:
+		var(--band-shown, none) right max(1.25rem, calc(50vw - 672px)) bottom 0 / auto 7.5rem no-repeat,
+		var(--color-den-800);
+	color: var(--color-ink);
+
+	@media (min-width: 48rem) {
+		padding: 5rem max(3rem, calc(50vw - 672px));
+		background:
+			var(--band-shown, none) right max(3rem, calc(50vw - 672px)) bottom 0 / auto 11rem no-repeat,
+			var(--color-den-800);
+	}
+}
+
+:root.loaded .band {
+	--band-shown: var(--band-image);
+}
+
+/* A quiet panel, a step darker than the page: for reference material (the skills). */
+@utility panel {
+	margin-inline: -1.25rem;
+	padding: 2rem 1.25rem;
+	background: var(--color-den-100);
+
+	@media (min-width: 48rem) {
+		margin-inline: -3rem;
+		padding: 3rem;
+		border-radius: 1rem;
+	}
+}
+
 @layer base {
+	/*
+	 * The light of the stop: the page under the stage takes the light of its scene. Home is Mist
+	 * (early morning), Over mij a shade lighter (late morning), Projecten a shade warmer
+	 * (afternoon), Contact the dark of dusk with text in Mist. The header and the sky above the
+	 * stage stay Mist. Contrast on den-800: Mist 13.6:1, den-300 7.2:1.
+	 */
+	main {
+		/* The band is as wide as the window including the scrollbar: clip it, do not scroll. */
+		overflow-x: clip;
+	}
+
+	main[data-stop='about'] {
+		--stop-paper: oklch(97.6% 0.006 172);
+	}
+
+	main[data-stop='projects'] {
+		--stop-paper: oklch(97% 0.009 165);
+	}
+
+	main[data-stop='contact'] {
+		--stop-paper: var(--color-den-800);
+	}
+
+	main[data-stop] > div {
+		background: var(--stop-paper, var(--color-paper));
+	}
+
+	main[data-stop] > div > div:last-child {
+		--color-paper: var(--stop-paper, var(--color-den-50));
+	}
+
+	main[data-stop='contact'] > div > div:last-child {
+		--color-ink: var(--color-den-50);
+		--color-heading: var(--color-den-50);
+		--color-muted: var(--color-den-300);
+		--color-line: var(--color-den-600);
+		--color-surface: var(--color-den-700);
+		min-height: 60svh;
+		color: var(--color-ink);
+	}
+
 	/* Height of the stage frame (DECISIONS.md, presentation C and B). One value per breakpoint, the same on every stop. */
 	:root {
 		--stage-h: 42svh;

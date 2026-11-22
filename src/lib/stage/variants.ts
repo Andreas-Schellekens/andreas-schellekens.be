@@ -4,14 +4,9 @@ import { DOLLY, type DepthId } from './scene';
 /**
  * Spike-only switches, read from the query string and kept for the session so they
  * survive client-side navigation and reloads:
- * `?drive=a|b|c`, `?dir=turn|forward`, `?depth=off|a|b|c`, `?look=off|a|b|c`, `?perf`.
+ * `?drive=a|b|c`, `?dir=turn|forward`, `?depth=off|a|b|c`, `?perf`.
  */
-/** The looks for the design system (src/lib/spike/looks.css): off until Andreas picks one. */
-export type LookId = 'off' | 'a' | 'b' | 'c';
-const LOOKS: readonly string[] = ['off', 'a', 'b', 'c'];
-
 export interface Variants {
-	look: LookId;
 	preset: PresetId;
 	mode: DriveMode;
 	depth: DepthId;
@@ -20,15 +15,13 @@ export interface Variants {
 
 
 const KEY = 'stage-variants';
-const DEFAULTS: Variants = { look: 'off', preset: 'b', mode: 'turn', depth: 'b', perf: false };
+const DEFAULTS: Variants = { preset: 'b', mode: 'turn', depth: 'b', perf: false };
 
 function parse(search: URLSearchParams, base: Variants): Variants {
 	const preset = search.get('drive');
 	const mode = search.get('dir');
 	const depth = search.get('depth');
-	const look = search.get('look');
 	return {
-		look: look && LOOKS.includes(look) ? (look as LookId) : base.look,
 		preset: preset && preset in PRESETS ? (preset as PresetId) : base.preset,
 		mode: mode === 'turn' || mode === 'forward' ? mode : base.mode,
 		depth: depth && depth in DOLLY ? (depth as DepthId) : base.depth,

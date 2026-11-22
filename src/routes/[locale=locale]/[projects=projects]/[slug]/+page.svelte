@@ -23,10 +23,10 @@
 <article>
 	<header class="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-20">
 		<div>
-			<h1 tabindex="-1" class="font-display text-[clamp(2.25rem,4.5vw,4rem)] leading-none font-bold tracking-[-0.015em] text-heading">
+			<h1 tabindex="-1" class="font-display text-[clamp(2.75rem,7vw,6.5rem)] leading-none font-bold tracking-[-0.02em] text-heading">
 				{work.title}
 			</h1>
-			<p class="mt-2 {label} tabular-nums">{work.year} · {status}</p>
+			<p class="mt-4 flex items-center gap-2.5"><span class="plate tabular-nums">{work.year}</span><span class={label}>{status}</span></p>
 			<p class="mt-4 max-w-[38rem] text-[17px] leading-[1.55] text-muted md:text-[1.3125rem]">{work.summary}</p>
 		</div>
 		<div class="lg:pt-7">
@@ -51,10 +51,10 @@
 
 	{#if work.metrics.length > 0}
 		<section aria-labelledby="metrics" class="mt-10 md:mt-14">
-			<h2 id="metrics" class="font-display text-2xl leading-tight font-bold text-heading md:text-3xl">{words.metrics}</h2>
+			<h2 id="metrics" class="title-2 marking">{words.metrics}</h2>
 			<ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 				{#each work.metrics as metric (metric.label)}
-					<li class="reveal rounded-2xl border border-line bg-white p-5">
+					<li class="reveal rounded-2xl border border-line bg-surface p-5">
 						<p class="font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-tight font-bold tracking-[-0.01em] text-heading [font-variant-numeric:tabular-nums]">
 							{metric.value}
 						</p>
@@ -68,11 +68,11 @@
 
 	<div class="mt-10 grid gap-10 md:mt-14 lg:grid-cols-2 lg:gap-20">
 		<section aria-labelledby="problem" class="reveal">
-			<h2 id="problem" class="font-display text-2xl leading-tight font-bold text-heading md:text-3xl">{words.problem}</h2>
+			<h2 id="problem" class="title-2 marking">{words.problem}</h2>
 			<p class="mt-3 max-w-[38rem] text-[17px] leading-[1.6] text-ink">{work.problem}</p>
 		</section>
 		<section aria-labelledby="approach" class="reveal">
-			<h2 id="approach" class="font-display text-2xl leading-tight font-bold text-heading md:text-3xl">{words.approach}</h2>
+			<h2 id="approach" class="title-2 marking">{words.approach}</h2>
 			<p class="mt-3 max-w-[38rem] text-[17px] leading-[1.6] text-ink">{work.approach}</p>
 		</section>
 	</div>

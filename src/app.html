@@ -4,7 +4,8 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
-		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32" />
+		<link rel="icon" href="/icon.svg" type="image/svg+xml" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<script>
 			// Runs before first paint: marks JS as available and applies the motion preference,
@@ -12,6 +13,10 @@
 			(function () {
 				var root = document.documentElement;
 				root.classList.add('js');
+				// Once the page has loaded: pictures that must not compete with the first view (app.css, .band).
+				addEventListener('load', function () {
+					root.classList.add('loaded');
+				});
 				try {
 					var stored = localStorage.getItem('motion');
 					var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

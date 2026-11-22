@@ -1,0 +1,56 @@
+# Design system
+
+Chosen by Andreas on 2026-11-22 (look C; `DECISIONS.md`). Read this before adding a page or a component.
+
+The rule behind every part: **it comes from the site's own world** (the road, the road sign, the buildings at the stops, the light of the day). Decoration from outside that world is out: no uppercase letter-spaced labels, no pills for words, no numbered cards, no counts beside headings (rejected 2026-11-22).
+
+## Tokens (`src/app.css`, `@theme`)
+
+- **Colour**: one hue, Den, in steps `den-50` (Mist) to `den-950`, plus one accent, Gloed (`ember`).
+  - Roles: `paper` (page), `ink` (body text), `heading`, `muted` (labels), `line` (rules), `surface` (cards and icon discs).
+  - Gloed is for light sources and the primary action only: the car's light on the route, the main button, the focus ring.
+- **Type**: Syne for display, Instrument Sans for text. Never a monospace face; numbers use tabular figures.
+  - Page title: `clamp(2.75rem, 7vw, 6.5rem)`, tracking -0.02em.
+  - Section title: the `title-2` utility, `clamp(1.875rem, 3.1vw, 2.75rem)`.
+  - Lead under a page title: `clamp(1.125rem, 1.7vw, 1.5rem)`, in `muted`.
+  - Small label: `text-sm text-muted`, sentence case.
+
+## The light of the stop
+
+The page under the stage takes the light of its scene (`main[data-stop]` in `app.css`). The header and the sky above the stage stay Mist.
+
+| Stop | Light | Page |
+|---|---|---|
+| Home | early morning | Mist |
+| Over mij | late morning | a shade lighter than Mist |
+| Projecten (and its cases) | afternoon | a shade warmer |
+| Contact | dusk | dark (`den-800`), text in Mist |
+
+On the dark page the role tokens change (`ink`, `heading`, `muted`, `line`, `surface`), so a component that uses the roles works on both. Contrast on `den-800`: Mist 13.6:1, `den-300` 7.2:1.
+
+## Parts
+
+| Part | What it is | Where it comes from | How to use it |
+|---|---|---|---|
+| Road marking | three dashes above a section title | the centre line of the road | `class="title-2 marking"` on every section's `h2` |
+| Plate | a small sign with a dark border | the road sign in the landscape | `class="plate"` for a year, a period, the name of a group. Not for running text, not for controls |
+| Road | a pale line with a dashed centre and a ring per stop | the route map in the navigation | a sequence that has happened: the journey on Over mij, the steps on Home |
+| Road ahead | a dashed line with a ring per item | the road not yet driven | things that lie ahead: the ambitions |
+| Band | a dark strip across the whole window, with the stop's building on its lower edge | the buildings at the stops | `class="band"` with `--band-image`. **At most one per stop.** The image shows after the page has loaded |
+| Panel | a block a step darker than the page | the concrete of the forecourts | `class="panel"` for reference material (the skills) |
+| Card | a white (`surface`) block with a thin border, the cover on top | the work itself | featured cases only |
+| The car's light | a small disc in Gloed with a glow | the car | marks where the visitor is: on the route, on the journey |
+
+## Motion
+
+- Transform and opacity only; UI motion 150 to 300 ms, ease-out.
+- `reveal`: a block rises 28 px into place as it enters the screen. It does not fade (a half-faded block fails contrast).
+- Under the pointer a card lifts 2 px, its picture moves in to 1.03 and its arrow steps forward.
+- With motion off, reduced motion or save-data, nothing moves and the stage is the poster.
+
+## Checks before a part ships
+
+- Looked at on 360x800, 390x844, 1440x900 and 1920x1080.
+- Lighthouse accessibility 100 on the page that uses it (contrast is computed, not judged by eye).
+- No sideways scrolling: the band is as wide as the window, and `main` clips it.
+- An image below the first view must not load before the poster (see the band).
