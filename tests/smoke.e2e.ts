@@ -870,3 +870,28 @@ test('no layout shift on load or during navigation', async ({ page }) => {
 	const shift = await page.evaluate(() => (window as unknown as { __shift: number }).__shift);
 	expect(shift).toBeLessThan(0.01);
 });
+
+test.describe('route strip (variants behind ?strip, off by default)', () => {
+	test('off by default', async ({ page }) => {
+		await page.goto('/nl/projecten');
+		await hydrated(page);
+		await expect(page.locator('[data-route-strip]')).toHaveCount(0);
+	});
+
+	for (const variant of ['a', 'b', 'c']) {
+		test(`variant ${variant}: hidden and inert at the top, shown once the header has scrolled away, and it navigates`, async ({ page }) => {
+			await page.setViewportSize({ width: 390, height: 600 });
+			await page.goto(`/nl/over-mij?strip=${variant}`);
+			await hydrated(page);
+			const strip = page.locator('[data-route-strip]');
+			await expect(strip).toHaveAttribute('data-shown', 'false');
+			await expect(strip).toHaveAttribute('inert', '');
+			await page.mouse.wheel(0, 700);
+			await expect(strip).toHaveAttribute('data-shown', 'true');
+			await expect(strip).not.toHaveAttribute('inert', '');
+			await strip.getByRole('link', { name: 'Contact' }).click();
+			await expect(heading(page)).toHaveText('Contact');
+			await expect(strip).toHaveAttribute('data-shown', 'false');
+		});
+	}
+});

@@ -12,6 +12,8 @@ export interface Dictionary {
 	skipLink: string;
 	/** Accessible name of the primary navigation. */
 	nav: string;
+	/** The second navigation: the route strip that shows once the header has scrolled away. */
+	navStrip: string;
 	/** Stop names in the route and on the road signs. */
 	stops: Record<StopId, string>;
 	motion: { label: string; on: string; off: string };
@@ -48,6 +50,7 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
 		lang: 'nl',
 		skipLink: 'Naar de inhoud',
 		nav: 'Hoofdnavigatie',
+		navStrip: 'Route',
 		stops: { home: 'Home', about: 'Over mij', projects: 'Projecten', contact: 'Contact' },
 		motion: { label: 'Beweging', on: 'aan', off: 'uit' },
 		drive: { to: (stop) => `Rij naar ${stop}`, restart: 'Terug naar het begin' },
@@ -76,6 +79,7 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
 		lang: 'en',
 		skipLink: 'Skip to content',
 		nav: 'Main navigation',
+		navStrip: 'Route',
 		stops: { home: 'Home', about: 'About', projects: 'Projects', contact: 'Contact' },
 		motion: { label: 'Motion', on: 'on', off: 'off' },
 		drive: { to: (stop) => `Drive to ${stop}`, restart: 'Back to the start' },

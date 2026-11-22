@@ -6,6 +6,7 @@
 	import { afterNavigate, beforeNavigate, preloadCode } from '$app/navigation';
 	import { page } from '$app/state';
 	import HomeHero from '#lib/components/HomeHero.svelte';
+	import RouteStrip from '#lib/components/RouteStrip.svelte';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import { stopContent } from '#lib/content/pages.ts';
 	import { DICTIONARY, otherLocale } from '#lib/i18n.ts';
@@ -90,9 +91,14 @@
 		{words.skipLink}
 	</a>
 	<SiteHeader {locale} current={stop} {switchHref} />
+	{@const strip = stageState.variants?.strip ?? 'off'}
+	{#if strip !== 'off'}
+		<RouteStrip {locale} current={stop} variant={strip} />
+	{/if}
 {/if}
 
-<main id="inhoud">
+<!-- A strip that is a bar across the top (variants a and b): what sticks below it leaves room. -->
+<main id="inhoud" style:--strip-h={['a', 'b'].includes(stageState.variants?.strip ?? '') ? '3.5rem' : null}>
 	{#if stop === 'home'}
 		<HomeHero {locale} copy={stopContent(locale, 'home')} />
 	{/if}

@@ -2,6 +2,18 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-22: Route strip, three variants (waiting for Andreas to pick)
+
+Looked first (CLAUDE.md 10.3): nio.com (borrowed: a quiet bar that takes the header's place) for a; the stage itself for b (CLAUDE.md section 3: "the stage may shrink to a slim strip with a mini route map"); phone apps with the navigation under the thumb for c.
+
+- **Built behind `?strip=a|b|c`, off by default** (`RouteStrip.svelte`, `variants.ts`). The strip shows once the header has left the screen (an IntersectionObserver, no scroll listener), slides in with transform and opacity, is `inert` while hidden, and only fades with motion off. It holds the same route map as the header in a compact size (`SiteNav` with `compact`), as a second navigation named "Route"; the marker follows the car in both. A click scrolls to the top as any navigation does, so the visitor sees the drive.
+- **a**: a bar across the top with the route; from 768 px the wordmark at the left. 44 px on a phone, 56 px on desktop.
+- **b**: a, with a letterbox of the stop's landscape (the road and the car, rows 64% to 94% of the stop's poster): a 40 px band above the route on a phone (84 px in all), at the left of the bar from 1180 px. It loads the stop's wide poster the first time the strip shows: about 200 KB, also on a phone, where the phone crop is too narrow for a band this low.
+- **c**: a floating pill: at the bottom on a phone, top centre on desktop.
+- **My reading of the screenshots** (360, 390, 1440 and 1920, Projecten with the sample list): a is the calmest and costs nothing. b is the only one that carries the landscape along, at the price of 84 px on a phone and 200 KB. c is good on a phone (under the thumb, the content keeps its top edge) and poor on desktop, where it covers headings. A mix of c on phones and a on desktop is possible.
+- The sticky section index on Projecten leaves room below a bar (`--strip-h`, set for a and b).
+- Not done: the car moving in the letterbox during a drive (the visitor is at the top of the page then, where the strip is hidden).
+
 ## 2026-11-22: Tier 0 is the poster only (carried-over item 3; CLAUDE.md section 5)
 
 - **Built**: with motion off at load (the toggle, reduced motion, save-data) the stage mounts no layers, no car and no controller. It shows the poster of the stop. A page change loads the next stop's poster in a group at opacity 0 on top, then fades it in over 180 ms (the existing CSS for motion off) together with the sign; the route map jumps at once. `showPoster` in `Stage.svelte`.

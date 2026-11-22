@@ -5,7 +5,8 @@
 	import { STOPS, stopHref, stopIndex, type Locale, type StopId } from '#lib/stops.ts';
 	import { routePath, routeWalker, type Point } from './routeLine.ts';
 
-	let { locale, current }: { locale: Locale; current: StopId } = $props();
+	/** `compact`: the smaller route of the strip on scroll; `label` names that second navigation. */
+	let { locale, current, compact = false, label }: { locale: Locale; current: StopId; compact?: boolean; label?: string } = $props();
 
 	let box = $state<HTMLElement>();
 	let marker = $state<HTMLElement>();
@@ -58,7 +59,7 @@
 	road in step with the drive. Without JS the current dot itself is lit and there is no road.
 	Eager code preload: the four stop routes are tiny, so a click never waits for a chunk.
 -->
-<nav aria-label={DICTIONARY[locale].nav} data-sveltekit-preload-code="eager">
+<nav aria-label={label ?? DICTIONARY[locale].nav} data-sveltekit-preload-code="eager">
 	<div bind:this={box} class="relative">
 		{#if route.d}
 			<svg
@@ -71,13 +72,16 @@
 				<path d={route.d} fill="none" stroke="var(--color-paper)" stroke-width="1" stroke-dasharray="3 4" />
 			</svg>
 		{/if}
-		<ol class="relative grid grid-cols-4 md:w-[30rem]">
+		<ol class={['relative grid grid-cols-4', compact ? 'md:w-[26rem]' : 'md:w-[30rem]']}>
 			{#each STOPS as stop, i (stop)}
 				<li class="flex justify-center">
 					<a
 						href={stopHref(locale, stop)}
 						aria-current={stop === current ? 'page' : undefined}
-						class="group flex min-h-13 flex-col items-center justify-center gap-2 px-1 text-[13px] font-medium text-muted hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink md:min-h-11 md:text-[15px]"
+						class={[
+							'group flex flex-col items-center justify-center px-1 font-medium text-muted hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink',
+							compact ? 'min-h-11 gap-1 text-[12px] md:text-[13px]' : 'min-h-13 gap-2 text-[13px] md:min-h-11 md:text-[15px]'
+						]}
 					>
 						<span
 							bind:this={dots[i]}

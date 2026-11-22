@@ -18,7 +18,7 @@
 	Desktop: one row, the route centred, inside the same 1440 px column as the content.
 	The stage frame tucks its clear sky under this header.
 -->
-<header class="relative z-10">
+<header class="relative z-10" data-site-header>
 	<div class="mx-auto flex max-w-[1440px] flex-wrap items-center md:h-19 md:flex-nowrap md:gap-8 md:px-12">
 		<a
 			href={stopHref(locale, 'home')}
