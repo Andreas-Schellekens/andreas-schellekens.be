@@ -12,9 +12,9 @@ const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/;
  * Compiles one content file to a module that exports its frontmatter and its body as HTML.
  * Throws with the file and the failing fields when the frontmatter does not match its schema.
  * With `card`, a case compiles to the fields Projecten lists (schema.ts, CARD_FIELDS); a short
- * project has no body.
+ * project has no body. With `meta`, a stop page compiles to its frontmatter without the body.
  */
-export function compileContent(source: string, file: string, card = false): Record<string, unknown> {
+export function compileContent(source: string, file: string, card = false, meta = false): Record<string, unknown> {
 	const [, folder, page] = CONTENT_FILE.exec(file) ?? [];
 	const frontmatter = FRONTMATTER.exec(source);
 	if (!page || !frontmatter) throw new Error(`${file}: expected content/<locale>/<page>.md starting with --- frontmatter ---`);
@@ -27,6 +27,7 @@ export function compileContent(source: string, file: string, card = false): Reco
 	const output = result.output as Record<string, unknown>;
 	if (folder === 'projects') return output;
 	if (folder === 'cases' && card) return Object.fromEntries(CARD_FIELDS.map((field) => [field, output[field]]));
+	if (!folder && meta) return output;
 	const html = marked(source.slice(frontmatter[0].length), { async: false });
 	return { ...output, html };
 }
@@ -43,7 +44,8 @@ export function markdownContent(): Plugin {
 			const file = path.replaceAll('\\', '/');
 			if (!CONTENT_FILE.test(file)) return;
 			try {
-				return { code: `export default ${JSON.stringify(compileContent(source, file, query.split('&').includes('card')))};`, map: null };
+				const flags = query.split('&');
+				return { code: `export default ${JSON.stringify(compileContent(source, file, flags.includes('card'), flags.includes('meta')))};`, map: null };
 			} catch (error) {
 				this.error(error instanceof Error ? error.message : String(error));
 			}

@@ -2,6 +2,16 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-22: initial JS with the live site's copy
+
+| Page | Copy bundled with every page | Bodies as chunks per page |
+|---|---|---|
+| `/nl`, `/nl/over-mij`, `/nl/contact` | 66.1 KB in 10 files | 63.7 KB in 10 files |
+| `/nl/projecten` | **71.1 KB in 11 files (over the 70 KB budget)** | 68.7 KB in 11 files |
+| `/nl/projecten/topobinder` | not measured | 67.3 KB in 10 files |
+
+Not in these figures: the page's own body chunk, fetched at hydration (Over mij, the longest: 1.3 KB gzip). **Lighthouse was not run today** (the laptop was on battery at this point) after Tier 0, the route strip and this change; the LCP margin was 0.08 s, so run it on mains before relying on it.
+
 ## 2026-11-22: Tier 0 (motion off, reduced motion, save-data) loads the poster only
 
 Counted from the resource timings of a production build (`vite preview`, local), reduced motion, after the load event and after visiting all four stops.

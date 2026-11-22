@@ -1,11 +1,11 @@
 ---
 title: Topobinder
 slug: topobinder
-year: "TODO(andreas): jaar of jaren van het project"
-status: "TODO(andreas): status (live, in ontwikkeling of gearchiveerd)"
+year: 2025
+status: live
 kind: own
 role: "TODO(andreas): wat ik zelf deed, in één zin"
-summary: "TODO(andreas): één zin: wat is Topobinder en voor wie?"
+summary: Platform voor verzamelaars met focus op overzicht, snelheid en gebruiksgemak voor dagelijks beheer.
 problem: "TODO(andreas): welk probleem Topobinder oplost, en voor wie."
 approach: "TODO(andreas): hoe ik de herbouw in Rust en Svelte aanpakte."
 tech:

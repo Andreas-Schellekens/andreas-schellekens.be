@@ -32,6 +32,8 @@
 {@render children?.()}
 
 <!-- Body from content/<locale>/<stop>.md, compiled at build time from Andreas's own Markdown. -->
-<div class="max-w-2xl *:mt-6 *:leading-relaxed *:text-ink [&_a]:underline">
+<div
+	class="max-w-2xl *:mt-6 *:leading-relaxed *:text-ink [&_a]:underline [&_h2]:mt-14 [&_h2]:font-display [&_h2]:text-[1.625rem] [&_h2]:leading-tight [&_h2]:font-bold [&_h2]:text-heading [&_h3]:mt-8 [&_h3]:text-[1.0625rem] [&_h3]:font-semibold [&_h3]:text-heading [&_h3+*]:mt-2 [&_li]:mt-1.5 [&_ul]:list-disc [&_ul]:pl-5"
+>
 	{@html content.html}
 </div>

@@ -1,7 +1,9 @@
 ---
 title: Projects
-description: "TODO(andreas): one sentence on Projects, after the final Dutch."
-lead: "TODO(andreas): the line under the heading, after the final Dutch."
+description: A selection of what I have built, from live products to ongoing team work.
+lead: A selection of what I have built, from live products to ongoing team work.
 ---
 
-TODO(andreas): English text for Projects, translated from the final Dutch.
+## Your project soon?
+
+Do you have an idea you want to shape into a strong digital product? I would love to help. [Go to contact](/en/contact).

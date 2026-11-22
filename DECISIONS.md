@@ -2,6 +2,23 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-22: Copy taken over from the live site (Andreas: "neem het gewoon over van andreas-schellekens.be")
+
+Read from the live site on 2026-11-22: `/nl`, `/nl/about`, `/nl/projects`, `/nl/contact` and the `/en` pages. Both languages come from there, so English is not a fresh translation.
+
+- **Taken over as written**: the hero line, "Hoe ik werk" (Home's body), the whole Over mij page (journey, why, ambitions, skills), the projects with their year, sentence and link, the contact lines.
+- **Changed, and why** (the old site's mistakes, CLAUDE.md section 1):
+  - "We finetunen" and "We turn your idea" became "Ik" and "I": always first person singular. Poutrel's "We werken met Scrum en Jira om ... te groeien" became one sentence without "we".
+  - Left out: the mixed-language labels above the three steps ("IDEE -> PLAN", "BUILD + TEST", "LAUNCH-READY"), the typed-out line under the hero ("Ik bouw ervaringen die ..."), the tag words that are not technology ("WEB APP", "FRONTEND", "PLATFORM", "STARTUP").
+  - Left out because the new site has no such thing yet: the CV page and PDF, and the contact form ("Gebruik dit formulier"). Contact shows the e-mail address, LinkedIn and GitHub; the contact approach is still an open section 12 decision.
+  - The lead of Projecten is the line above the featured projects on the old Home; the old Projecten lead described a scroll stack that does not exist here.
+- **Projects**: Topobinder (the old site still calls it Binderbase) got its year (2025), status (live) and one-sentence summary. The other five are short projects: spuddy.be and Hyperdrive Festival under own work; Poutrel, Bed and Breakfast Chez Natalie and Portfolio Webdesign under school.
+  - **My assumptions, for Andreas to correct**: the kind of spuddy.be, Hyperdrive Festival and Portfolio Webdesign (the old site does not say; Portfolio Webdesign is on the school's student hosting), and that the old Binderbase line still describes Topobinder after the rebuild.
+- **Never invented**: the old site names no role for any project and no technology for spuddy.be, so those stay `TODO(andreas)` (28 placeholders left in `npm run check:launch`: 16 for Topobinder, 12 for the short projects).
+- Not done: the unslop pass and the manual Dutch read-through that section 8 asks for. This is the old copy moved over, not the final copy.
+- **Bodies load per page.** With real copy, the bodies of all stop pages in both languages cost every page 2.5 KB gzip and put Projecten at 71.1 KB (budget 70). Now the frontmatter stays in the bundle and each body is a chunk (Over mij: 1.3 KB gzip), loaded with its page, on hover or touch of a link, and for the current language 3 s after load (`pages.ts`). The stop's own body chunk is fetched at hydration and is not in the "initial JS" figure, which counts preloaded modules.
+- The body of a stop page now styles headings and lists (`StopPage.svelte`).
+
 ## 2026-11-22: Route strip: the pill on phones, the bar on desktop (Andreas: "c telefoon, a desktop")
 
 - **Decided and built**: below 768 px the strip is the floating pill at the bottom (variant c), from 768 px the bar across the top with the wordmark (variant a). It is on for every stop and case page; `RouteStrip.svelte`.

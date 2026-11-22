@@ -8,7 +8,7 @@
 	import HomeHero from '#lib/components/HomeHero.svelte';
 	import RouteStrip from '#lib/components/RouteStrip.svelte';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
-	import { stopContent } from '#lib/content/pages.ts';
+	import { preloadBodies, stopMeta } from '#lib/content/pages.ts';
 	import { DICTIONARY, otherLocale } from '#lib/i18n.ts';
 	import PerfHud from '#lib/stage/PerfHud.svelte';
 	import Stage from '#lib/stage/Stage.svelte';
@@ -31,6 +31,7 @@
 	});
 
 	/**
+	 * Ahead of a click: the bodies of the stop pages in this language (pages.ts), and Projecten's code.
 	 * Projecten has a chunk of its own (the project list). It is fetched a few seconds after the
 	 * page has loaded, so a click on Projecten changes the page at once (hard UX rule 1) without
 	 * that code being part of any other page's first load. Not right at the load event: fetched
@@ -44,7 +45,10 @@
 		if (saveData) return;
 		let timer: ReturnType<typeof setTimeout>;
 		const later = () => {
-			timer = setTimeout(() => void preloadCode(stopHref(locale, 'projects') as Parameters<typeof preloadCode>[0]).catch(() => {}), PRELOAD_AFTER_LOAD_MS);
+			timer = setTimeout(() => {
+				preloadBodies(locale);
+				void preloadCode(stopHref(locale, 'projects') as Parameters<typeof preloadCode>[0]).catch(() => {});
+			}, PRELOAD_AFTER_LOAD_MS);
 		};
 		if (document.readyState === 'complete') later();
 		else addEventListener('load', later, { once: true });
@@ -96,7 +100,7 @@
 
 <main id="inhoud">
 	{#if stop === 'home'}
-		<HomeHero {locale} copy={stopContent(locale, 'home')} />
+		<HomeHero {locale} copy={stopMeta(locale, 'home')} />
 	{/if}
 	<div bind:this={below}>
 		{#if stop}

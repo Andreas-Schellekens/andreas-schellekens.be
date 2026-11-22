@@ -1,11 +1,11 @@
 ---
 title: Topobinder
 slug: topobinder
-year: "TODO(andreas): year or years of the project"
-status: "TODO(andreas): status (live, in development or archived)"
+year: 2025
+status: live
 kind: own
 role: "TODO(andreas): what I did myself, in one sentence, after the final Dutch"
-summary: "TODO(andreas): one sentence on what Topobinder is and for whom, after the final Dutch"
+summary: "Collector platform focused on clarity, speed, and everyday usability for collection management."
 problem: "TODO(andreas): the problem Topobinder solves, and for whom, after the final Dutch."
 approach: "TODO(andreas): how I approached the Rust and Svelte rebuild, after the final Dutch."
 tech:

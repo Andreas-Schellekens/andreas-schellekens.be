@@ -8,9 +8,9 @@ const HERE = STOPS.filter((stop) => stop !== 'projects');
 export const entries: EntryGenerator = () =>
 	LOCALES.flatMap((locale) => HERE.map((stop) => ({ locale, stop: stopSlug(locale, stop) || undefined })));
 
-export const load: PageLoad = ({ params }) => {
+export const load: PageLoad = async ({ params }) => {
 	const stop = stopFromSlug(params.locale, params.stop);
 	// Projecten is served by the route beside this one, which SvelteKit tries first.
 	if (!stop || stop === 'projects') error(404, 'Not found');
-	return { locale: params.locale, stop, content: stopContent(params.locale, stop) };
+	return { locale: params.locale, stop, content: await stopContent(params.locale, stop) };
 };

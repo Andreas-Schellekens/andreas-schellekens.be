@@ -255,7 +255,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
   - `landmark.py`: builds the landmark of Over mij (house, workshop, office) or Contact (phone box) after `stop_scene.py` and renders `layer_landmark.png`.
   - `stop_scene.py`: derives a stop's scene from `home.blend`, headless (`STOP=about|projects|contact`, `SAVE=1` writes `art/<stop>/<stop>.blend`): the sun, the fog, which landmarks are gone, the car's lights. For Projecten, then `render_layers.py` with `LAYER_ONLY=ridge,hills,trees,road,grass,front` (about 15 minutes), `composite.mjs projects --car=home`, `export_stage.mjs projects --car=home`.
 - **Content**:
-  - Pages live in `content/{nl,en}/{home,about,projects,contact}.md`, cases in `content/{nl,en}/cases/<slug>.md` (each with a page, route `[projects=projects]/[slug]`) and short projects in `content/{nl,en}/projects/<slug>.md` (a row on Projecten only). `src/lib/content/cases.ts` loads them; `ProjectIndex.svelte` lists them per kind (client, own, school). Only the card fields of a case are in the page bundle; the rest loads with the case page.
+  - Pages live in `content/{nl,en}/{home,about,projects,contact}.md` (frontmatter in the bundle, the body a chunk per page, `pages.ts`), cases in `content/{nl,en}/cases/<slug>.md` (each with a page, route `[projects=projects]/[slug]`) and short projects in `content/{nl,en}/projects/<slug>.md` (a row on Projecten only). `src/lib/content/cases.ts` loads them; `ProjectIndex.svelte` lists them per kind (client, own, school). Only the card fields of a case are in the page bundle; the rest loads with the case page.
   - Every stop has one button that drives on to the next stop (`DriveOn.svelte`).
   - A Vite plugin (`src/lib/content/markdown.ts`) checks them against `src/lib/content/schema.ts`. A missing field fails the build.
   - Placeholders are written as `TODO(andreas): ...`. `npm run check:launch` lists them and fails while any remain.
@@ -297,7 +297,8 @@ Do them in order. Do not start the next one before the exit criteria are met and
 - Section 12 decisions:
   - The 3 to 4 cases besides Topobinder. Per case: four sentences, real numbers with a source, screenshots, and written permission for client work.
   - Hosting, the contact approach, and analytics.
-- Real Dutch copy for every page (section 8: Dutch first, then an unslop pass, then English).
+- Copy: taken over from the live site on 2026-11-22 (Andreas; `DECISIONS.md`), both languages. Still his: the role of every project, the rest of Topobinder, the kinds I assumed for three projects, and the unslop pass and Dutch read-through of section 8.
+- Lighthouse has not been run since Tier 0, the route strip and the copy went in (2026-11-22); run it on mains.
 
 ### Next: M4, riskiest first
 1. **Two different stops in one drive: built, waiting for Andreas.** Export per stop, a rough Projecten stop, and a crossfade between art sets with only the sets in use mounted. Measured in `PERF.md` (2026-11-20): memory 38 MB parked and 66 MB at the peak of a drive at 1x (71 and 126 MB at 2x).

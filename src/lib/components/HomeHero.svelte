@@ -4,7 +4,7 @@
 	import type { HomeContent } from '#lib/content/schema.ts';
 	import { stopHref, type Locale } from '#lib/stops.ts';
 
-	let { locale, copy }: { locale: Locale; copy: HomeContent } = $props();
+	let { locale, copy }: { locale: Locale; copy: Omit<HomeContent, 'html'> } = $props();
 </script>
 
 <!--
