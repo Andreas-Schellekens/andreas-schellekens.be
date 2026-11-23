@@ -2,6 +2,22 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-23: the covers on Projecten and the band's image wait for the first paint
+
+Lighthouse mobile, one run per page (the simulation gave identical numbers three times over on 2026-11-22). **Measured while the laptop was in use** (on mains, no game running at that moment, a browser and Discord open): the simulated LCP follows from which requests start before the first paint, so it should hold, but re-run it on a quiet machine before relying on the hundredths.
+
+| Page | Before (`b1408a8`) | Now | Requests before the first paint |
+|---|---|---|---|
+| Home | 2.42 s | 2.42 s | 20, 229 KB |
+| Over mij | 2.49 s | 2.41 s | 20, 222 KB (was 21: the band's image) |
+| Projecten | 2.64 s | **2.57 s** | 21, 229 KB (was 24, 307 KB: the covers and the band's image) |
+| Contact | 2.41 s | 2.41 s | 20, 215 KB |
+| Case (Topobinder) | 2.71 s | **2.57 s** | 20, 252 KB (its cover, 27 KB, is in the first view) |
+
+- What changed: the `loaded` class on `<html>` is set two frames and 300 ms after the load event (it was set at the load event, which on a fast connection is before the first paint), and the card covers are `display: none` until then (`.late`), with their place held by an aspect-ratio. Layout shift on Projecten stays under 0.01 (smoke test).
+- Still 0.07 s over on Projecten and the case page. Projecten has the same bytes as Home but one script file more before the first paint (the chunk shared by the Projecten and case nodes, and the project list); the case page has its cover. Not chased further.
+- Drive frames: a batch on the morning of 2026-11-23 is void (Roblox, an Epic overlay, Discord and Firefox were running: 9 to 285 long frames for one commit). The numbers of the evening of 2026-11-22 are in doubt for the same reason. To redo on a quiet machine: `e2c884d` against the current commit, three runs each, before any bisect.
+
 ## 2026-11-22 (night): every check after the design system and the turn at Home (Andreas: "Je mag van mij nu al je checks runnen")
 
 On mains throughout (`BatteryStatus` 2, checked before, between and after). Commit `8cf41b2`, then the fix below.

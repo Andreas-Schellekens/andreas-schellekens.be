@@ -13,9 +13,18 @@
 			(function () {
 				var root = document.documentElement;
 				root.classList.add('js');
-				// Once the page has loaded: pictures that must not compete with the first view (app.css, .band).
+				// Once the first picture is on screen: pictures that must not compete with the first view
+				// (app.css: .band, .late). Two frames after the load event and a moment more, because on a
+				// fast connection the load event comes before the first paint, and whatever is requested
+				// before that paint counts against the LCP in Lighthouse (PERF.md, 2026-11-22).
 				addEventListener('load', function () {
-					root.classList.add('loaded');
+					requestAnimationFrame(function () {
+						requestAnimationFrame(function () {
+							setTimeout(function () {
+								root.classList.add('loaded');
+							}, 300);
+						});
+					});
 				});
 				try {
 					var stored = localStorage.getItem('motion');

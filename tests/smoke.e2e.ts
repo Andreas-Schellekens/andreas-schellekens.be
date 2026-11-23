@@ -973,3 +973,41 @@ test.describe('the sections of a stop come from its content file', () => {
 		});
 	});
 });
+
+test.describe('covers on Projecten', () => {
+	test('they are fetched after the first paint and take their place without a shift', async ({ page }) => {
+		await page.goto('/nl/projecten');
+		await hydrated(page);
+		const cover = page.locator('article picture img').first();
+		await cover.scrollIntoViewIfNeeded();
+		await page.waitForFunction(() => {
+			const images = [...document.querySelectorAll<HTMLImageElement>('article picture img')];
+			return images.length > 0 && images.every((i) => i.complete && i.naturalWidth > 1);
+		});
+		const result = await page.evaluate(
+			() =>
+				new Promise<{ paint: number; firstCover: number; shift: number }>((resolve) => {
+					let shift = 0;
+					new PerformanceObserver((list) => {
+						for (const entry of list.getEntries() as (PerformanceEntry & { value: number; hadRecentInput: boolean })[]) {
+							if (!entry.hadRecentInput) shift += entry.value;
+						}
+					}).observe({ type: 'layout-shift', buffered: true });
+					const paint = performance.getEntriesByName('first-contentful-paint')[0].startTime;
+					const covers = performance.getEntriesByType('resource').filter((r) => r.name.includes('/cases/'));
+					setTimeout(() => resolve({ paint, firstCover: Math.min(...covers.map((r) => r.startTime)), shift }), 100);
+				})
+		);
+		expect(result.firstCover).toBeGreaterThan(result.paint);
+		expect(result.shift).toBeLessThan(0.01);
+	});
+
+	test.describe('without JavaScript', () => {
+		test.use({ javaScriptEnabled: false });
+
+		test('the covers are ordinary images', async ({ page }) => {
+			await page.goto('/nl/projecten');
+			await expect(page.locator('article picture img').first()).toBeVisible();
+		});
+	});
+});

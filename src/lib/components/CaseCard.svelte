@@ -21,8 +21,14 @@
 	class="group relative flex h-full flex-col gap-5 {wide ? 'lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-x-20' : ''} rounded-2xl border border-line bg-surface p-5 transition-[translate,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-muted focus-within:border-muted motion-off:hover:translate-y-0 md:p-8"
 >
 	{#if work.cover}
-		<!-- A picture of the work itself. Decorative beside the title for the link; described for who asks. -->
-		<picture class="block overflow-hidden rounded-xl border border-line {wide ? 'lg:col-span-2' : ''}">
+		<!--
+			A picture of the work itself. Decorative beside the title for the link; described for who asks.
+			It waits for the first paint (`late` in app.css); the picture holds its place meanwhile.
+		-->
+		<picture
+			class="block overflow-hidden rounded-xl border border-line {wide ? 'lg:col-span-2' : ''}"
+			style:aspect-ratio="{work.cover.width} / {work.cover.height}"
+		>
 			<source type="image/avif" srcset={work.cover.src} />
 			<img
 				src={work.cover.src.replace(/\.avif$/, '.webp')}
@@ -31,7 +37,7 @@
 				height={work.cover.height}
 				loading="lazy"
 				decoding="async"
-				class="block h-auto w-full transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-off:group-hover:scale-100"
+				class="late block h-auto w-full transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-off:group-hover:scale-100"
 			/>
 		</picture>
 	{/if}

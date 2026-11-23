@@ -2,6 +2,13 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-23: The covers on Projecten load after the first paint (Andreas: "Ja, doe maar")
+
+- Option 1 of the entry below, built with CSS instead of a script: `.late` in `app.css` keeps a lazy image out of the layout until `<html>` has the class `loaded`; without a box the browser does not fetch it. The `<picture>` holds the place with an aspect-ratio. Without JS the class `js` is absent and the cover is an ordinary lazy image, so no `<noscript>` copy is needed.
+- `loaded` now comes two frames and 300 ms after the load event (`app.html`). At the load event itself it was before the first paint on a fast connection, so the band's image on Over mij and Projecten still counted against the LCP.
+- Result (`PERF.md`): Over mij 2.41 s, Projecten 2.57 s, a case page 2.57 s. Projecten and the case page are still 0.07 s over. Left for them: one script file fewer on Projecten (merge the chunk the Projecten and case nodes share), a smaller cover for phones on the case page, or measure on Cloudflare Pages and decide there. Andreas's call.
+- Visible effect: on a wide screen the covers appear about a third of a second after the page.
+
 ## 2026-11-22 (night): The LCP cause is found: code requested before the first paint; Projecten and the case page still over (waiting for Andreas)
 
 - Found while running every check (`PERF.md`): the navigation's `data-sveltekit-preload-code="eager"` (proposed in milestone 0, so a click never waits for code) asked for the other route node while the page hydrated. Lighthouse's simulation counts every request that starts before the first paint; those two files cost Home and Over mij 0.14 s.

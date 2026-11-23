@@ -113,6 +113,15 @@
 	}
 }
 
+/*
+ * A picture below the first view that waits for the first paint (the covers on Projecten). Without
+ * a box a lazy image is not fetched; its parent keeps the place with an aspect-ratio, so nothing
+ * shifts when it arrives. Without JS it is an ordinary lazy image.
+ */
+:root.js:not(.loaded) .late {
+	display: none;
+}
+
 :root.loaded .band {
 	--band-shown: var(--band-image);
 }

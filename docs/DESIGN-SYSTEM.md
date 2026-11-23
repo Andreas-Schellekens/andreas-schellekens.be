@@ -53,4 +53,4 @@ On the dark page the role tokens change (`ink`, `heading`, `muted`, `line`, `sur
 - Looked at on 360x800, 390x844, 1440x900 and 1920x1080.
 - Lighthouse accessibility 100 on the page that uses it (contrast is computed, not judged by eye).
 - No sideways scrolling: the band is as wide as the window, and `main` clips it.
-- An image below the first view must not load before the poster (see the band).
+- An image below the first view must not load before the first paint: give an `<img>` the class `late` and its parent an aspect-ratio (the card covers), or show a background through `:root.loaded` (the band).

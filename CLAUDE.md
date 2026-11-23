@@ -272,7 +272,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
 - **Checks**:
   - `npm run check` (types).
   - `npx vitest --run` (81 unit tests).
-  - `npm run test:e2e` (54 smoke tests). It builds and serves on port 4174, so nothing else may hold that port; set `E2E_PORT` to use another.
+  - `npm run test:e2e` (56 smoke tests). It builds and serves on port 4174, so nothing else may hold that port; set `E2E_PORT` to use another.
 - **Preview on a phone**:
   - `npm run build`, then `npm run preview:lan`, then open `http://<laptop IP>:4173/nl` on the phone.
   - The IP changes per Wi-Fi network; read it from the terminal.
@@ -298,8 +298,8 @@ Do them in order. Do not start the next one before the exit criteria are met and
   - The 3 to 4 cases besides Topobinder. Per case: four sentences, real numbers with a source, screenshots, and written permission for client work.
   - The contact approach and analytics (hosting is decided: Cloudflare Pages).
 - Copy: taken over from the live site on 2026-11-22 (Andreas; `DECISIONS.md`), both languages. Still his: the role of every project, the rest of Topobinder, the kinds I assumed for three projects, and the unslop pass and Dutch read-through of section 8.
-- **LCP** (2026-11-22 night, `PERF.md`): the cause was code requested before the first paint (the navigation's eager preload); fixed. Now 2.42 s on Home, 2.49 s on Over mij, 2.41 s on Contact. **Still over: Projecten 2.64 s and a case page 2.71 s** (covers in or near the first view). Three options are in `DECISIONS.md`; the choice is Andreas's.
-- **Drive frames are over budget and worse than a day before** (15 to 22 frames over 32 ms per 10 drives at 4x CPU, was 5 to 6). Not caused by the design system or the turn at Home as far as two runs each can tell; a bisect over the content commits of 2026-11-22 is the next step (`PERF.md`, `DECISIONS.md`).
+- **LCP** (2026-11-23, `PERF.md`): the cause was requests that start before the first paint (the navigation's eager code preload, the band's image, the covers on Projecten); all three now wait. 2.41 to 2.42 s on Home, Over mij and Contact. **Still 0.07 s over: Projecten and a case page, 2.57 s.** Options in `DECISIONS.md`; Andreas's call. Pictures below the first view take the class `late` (`app.css`).
+- **Drive frames: unknown.** The evening of 2026-11-22 gave 15 to 22 frames over 32 ms per 10 drives (was 5 to 6), but a batch the next morning was void because games and a browser were running, and that evening is in doubt for the same reason. Measure only on a quiet machine (no game, browser or Discord open, on mains): first `e2c884d` against the current commit, three runs each, then bisect only if they differ (`PERF.md`). Andreas has to free the laptop for about 40 minutes.
 - Idle life: a drifting haze was built and removed on 2026-11-22; it cost frames in two A/B batches (`PERF.md`, `DECISIONS.md`). Do not rebuild it as CSS layers.
 - Content still his: the story of Schellekens Digital (problem, approach, result), more media for Topobinder, a number with a source for Topobinder, whether Fieldcast's year (2026) is right.
 - Projecten's JS is 69.6 of 70 KB in all (68.0 preloaded plus the Dutch list and the body at hydration; the list loads per language since 2026-11-22). The next case or feature there goes over: the optimizing round has to find room first (`PERF.md`).
