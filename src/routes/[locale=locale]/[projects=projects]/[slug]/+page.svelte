@@ -79,7 +79,7 @@
 
 	<!-- Optional story from the case file's own body. -->
 	{#if work.html.trim()}
-		<div class="mt-10 max-w-2xl *:mt-6 *:leading-relaxed *:text-ink md:mt-14 [&_a]:underline">
+		<div class="story reveal mt-12 max-w-[38rem] text-[17px] *:mt-5 *:leading-[1.6] *:text-ink md:mt-16 [&_a]:underline [&>h2]:mt-0 [&>h2+p]:mt-3 [&>p+h2]:mt-12">
 			{@html work.html}
 		</div>
 	{/if}

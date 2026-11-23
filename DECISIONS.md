@@ -2,6 +2,13 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-23: The Schellekens Digital case is filled from schellekensdigital.be (Andreas: "je kan eventueel op de site van schellekensdigital kijken")
+
+- Andreas confirmed the skills I had filled in (Rust, Astro, Flutter, "Antigravity") and the turn at Home ("dit is goed").
+- Problem, approach, result and a short story ("Goud in de naden", kintsugi) of the case are taken from the home and Over pages of schellekensdigital.be, rewritten in the first person, both languages. Nothing was added that the site does not say: no client names, no numbers. The result says plainly that client sites follow once they are live. The prices on the site (from 950 euro, 29 euro a month) are left out: they would go stale here.
+- Still his: more images of the agency site (one `TODO(andreas)` per language), and the manual Dutch read-through of this text.
+- The body of a case file can now carry `##` headings: `.story h2` in `app.css` gives them the section title and the road marking.
+
 ## 2026-11-23: The covers on Projecten load after the first paint (Andreas: "Ja, doe maar")
 
 - Option 1 of the entry below, built with CSS instead of a script: `.late` in `app.css` keeps a lazy image out of the layout until `<html>` has the class `loaded`; without a box the browser does not fetch it. The `<picture>` holds the place with an aspect-ratio. Without JS the class `js` is absent and the cover is an ordinary lazy image, so no `<noscript>` copy is needed.
