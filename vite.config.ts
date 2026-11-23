@@ -14,7 +14,10 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter()
+			adapter: adapter(),
+			// Absolute addresses for scripts and styles. /404.html is served for unknown addresses at
+			// any depth (/nl/x, /a/b/c): with relative ones it would look for its code beside them.
+			paths: { relative: false }
 		})
 	],
 	// Fewer script files in the first load. Left alone, the bundler makes a chunk for every set of

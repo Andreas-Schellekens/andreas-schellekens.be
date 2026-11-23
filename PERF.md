@@ -2,6 +2,16 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-23 (later): the 404 page; late loading tied to the first paint
+
+Measured while the laptop was in use, so only the request counts are firm; the LCP hundredths move between runs (Home gave 2.56 and 2.42 s in one batch with the same 20 requests and 230 KB; the case page 2.57 and 2.71 s).
+
+- Requests before the first paint: 20 on Home, Over mij, Contact and a case page, 21 on Projecten, 17 on the 404 page. Same as before the 404 page was added.
+- The 404 page: Lighthouse Performance 100, LCP 0.77 s, Accessibility 100, Best Practices 100; 64.3 KB of JS in 10 files.
+- Initial JS: 66.8 KB on Home, 68.1 KB on Projecten (budget 70).
+- Two regressions found and removed on the way: the error node pulled the 404 component and a stylesheet into every page (22 requests before the paint), and the timer-based late loading fired before a late first paint on Home (26 requests).
+- To redo on a quiet machine: Lighthouse on the five page types, three runs each.
+
 ## 2026-11-23: the covers on Projecten and the band's image wait for the first paint
 
 Lighthouse mobile, one run per page (the simulation gave identical numbers three times over on 2026-11-22). **Measured while the laptop was in use** (on mains, no game running at that moment, a browser and Discord open): the simulated LCP follows from which requests start before the first paint, so it should hold, but re-run it on a quiet machine before relying on the hundredths.

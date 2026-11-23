@@ -31,49 +31,29 @@
 	});
 
 	/**
-	 * Ahead of a click: the bodies of the stop pages in this language (pages.ts), and Projecten's code.
-	 * Projecten has a chunk of its own (the project list). It is fetched a few seconds after the
-	 * page has loaded, so a click on Projecten changes the page at once (hard UX rule 1) without
-	 * that code being part of any other page's first load. Not right at the load event: fetched
-	 * there it competed with the first view and cost 0.15 s of LCP in Lighthouse (PERF.md). A
-	 * click before it has arrived still finds it on the way: SvelteKit fetches a link's code when
-	 * it is hovered or touched. Not on save-data.
+	 * Ahead of a click, so that a click changes the page at once (hard UX rule 1): the code of the
+	 * four stops, the bodies of the stop pages in this language (pages.ts), and what Projecten's
+	 * load needs (the project list in this language). None of it is part of a page's first load.
 	 *
-	 * The code of the stop pages themselves comes sooner: once the first picture is on screen
-	 * (two frames after the load event, then a moment). The navigation used to ask for it while
-	 * the page hydrated (`data-sveltekit-preload-code="eager"`); those requests started before the
-	 * first paint and cost Home 0.14 s of LCP in Lighthouse (PERF.md, 2026-11-22).
+	 * When: once the first picture is on screen (the event `firstview`, app.html). Whatever is
+	 * requested before the first paint counts against the LCP in Lighthouse: asked for while the
+	 * page hydrated (`data-sveltekit-preload-code="eager"` on the navigation) or at the load event,
+	 * this cost 0.14 to 0.15 s (PERF.md, 2026-11-22). A click before it has arrived still finds the
+	 * code on the way: SvelteKit fetches a link's code when it is hovered or touched. Not on save-data.
 	 */
-	const PRELOAD_AFTER_LOAD_MS = 3000;
-	const CODE_AFTER_PAINT_MS = 300;
 	$effect(() => {
 		const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 		if (saveData) return;
-		let timer: ReturnType<typeof setTimeout>;
-		let codeTimer: ReturnType<typeof setTimeout>;
-		const later = () => {
-			requestAnimationFrame(() =>
-				requestAnimationFrame(() => {
-					codeTimer = setTimeout(() => {
-						// The type wants a route pattern; a real path is what the function takes at run time.
-						type CodePath = Parameters<typeof preloadCode>[0];
-						for (const id of STOPS) void preloadCode(stopHref(locale, id) as CodePath).catch(() => {});
-					}, CODE_AFTER_PAINT_MS);
-				})
-			);
-			timer = setTimeout(() => {
-				preloadBodies(locale);
-				// Its code and what its load needs (the list in this language), in one go.
-				void preloadData(stopHref(locale, 'projects')).catch(() => {});
-			}, PRELOAD_AFTER_LOAD_MS);
+		const preload = () => {
+			// The type wants a route pattern; a real path is what the function takes at run time.
+			type CodePath = Parameters<typeof preloadCode>[0];
+			for (const id of STOPS) void preloadCode(stopHref(locale, id) as CodePath).catch(() => {});
+			preloadBodies(locale);
+			void preloadData(stopHref(locale, 'projects')).catch(() => {});
 		};
-		if (document.readyState === 'complete') later();
-		else addEventListener('load', later, { once: true });
-		return () => {
-			clearTimeout(timer);
-			clearTimeout(codeTimer);
-			removeEventListener('load', later);
-		};
+		if (document.documentElement.classList.contains('loaded')) preload();
+		else addEventListener('firstview', preload, { once: true });
+		return () => removeEventListener('firstview', preload);
 	});
 
 	/**

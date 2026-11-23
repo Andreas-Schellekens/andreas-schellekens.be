@@ -72,12 +72,12 @@
 	}
 }
 
-/* A small road sign, like the one in the landscape: for a year, a period, the name of a group. */
 /* The story in a case file's own body (Markdown): its headings are section titles like any other. */
 .story h2 {
 	@apply title-2 marking;
 }
 
+/* A small road sign, like the one in the landscape: for a year, a period, the name of a group. */
 @utility plate {
 	display: inline-block;
 	padding: 0.1875rem 0.5rem;

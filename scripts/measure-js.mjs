@@ -14,7 +14,8 @@ const hrefs = new Set([
 let raw = 0;
 let gzip = 0;
 for (const href of hrefs) {
-	const file = readFileSync(join(dirname(page), href));
+	// Addresses are absolute (kit.paths.relative is false): from the build folder, not from the page.
+	const file = readFileSync(href.startsWith('/') ? join('build', href) : join(dirname(page), href));
 	raw += file.length;
 	gzip += gzipSync(file, { level: 9 }).length;
 }

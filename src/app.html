@@ -13,18 +13,32 @@
 			(function () {
 				var root = document.documentElement;
 				root.classList.add('js');
-				// Once the first picture is on screen: pictures that must not compete with the first view
-				// (app.css: .band, .late). Two frames after the load event and a moment more, because on a
-				// fast connection the load event comes before the first paint, and whatever is requested
-				// before that paint counts against the LCP in Lighthouse (PERF.md, 2026-11-22).
+				// Once the first picture is on screen: the class `loaded` and the event `firstview`, for
+				// pictures and code that must not compete with the first view (app.css: .band, .late;
+				// +layout.svelte). That is: the page has loaded and the browser reports its first paint,
+				// then a moment more. Not at the load event alone: on a fast connection it comes before
+				// the first paint, and whatever is requested before that paint counts against the LCP in
+				// Lighthouse (PERF.md, 2026-11-22). Without a paint report, three seconds after loading.
+				var loaded = false, painted = false, marked = false;
+				function mark() {
+					if (marked) return;
+					marked = true;
+					setTimeout(function () {
+						root.classList.add('loaded');
+						dispatchEvent(new Event('firstview'));
+					}, 300);
+				}
+				try {
+					new PerformanceObserver(function (list) {
+						if (!list.getEntriesByName('first-contentful-paint').length) return;
+						painted = true;
+						if (loaded) mark();
+					}).observe({ type: 'paint', buffered: true });
+				} catch (e) {}
 				addEventListener('load', function () {
-					requestAnimationFrame(function () {
-						requestAnimationFrame(function () {
-							setTimeout(function () {
-								root.classList.add('loaded');
-							}, 300);
-						});
-					});
+					loaded = true;
+					if (painted) mark();
+					else setTimeout(mark, 3000);
 				});
 				try {
 					var stored = localStorage.getItem('motion');

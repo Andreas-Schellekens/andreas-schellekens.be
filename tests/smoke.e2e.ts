@@ -398,6 +398,10 @@ test('the stage survives client-side navigation', async ({ page }) => {
 test('content changes at once while the car is still driving', async ({ page }) => {
 	await page.goto('/nl');
 	await hydrated(page);
+	// The code and the data of the other stops are fetched just after the first paint
+	// (+layout.svelte): a visitor cannot click sooner than that, so the test does not either.
+	await page.waitForFunction(() => document.documentElement.classList.contains('loaded'));
+	await page.waitForLoadState('networkidle');
 	const result = await page.evaluate(
 		() =>
 			new Promise<{ ms: number; driving: boolean }>((resolve) => {
@@ -1009,5 +1013,57 @@ test.describe('covers on Projecten', () => {
 			await page.goto('/nl/projecten');
 			await expect(page.locator('article picture img').first()).toBeVisible();
 		});
+	});
+});
+
+test.describe('404', () => {
+	/** A static host serves /404.html, with status 404, for every address it does not know. */
+	async function unknown(page: Page, path: string) {
+		const body = await (await page.request.get('/404')).text();
+		await page.route(`**${path}`, (route) => route.fulfill({ status: 404, contentType: 'text/html', body }));
+		await page.goto(path);
+	}
+
+	test.describe('without JavaScript', () => {
+		test.use({ javaScriptEnabled: false });
+
+		test('the page says what happened and leads back to every stop', async ({ page }) => {
+			await unknown(page, '/nl/bestaat-niet');
+			await expect(page.locator('h1')).toHaveText('Verkeerde afslag');
+			for (const href of ['/nl', '/nl/over-mij', '/nl/projecten', '/nl/contact']) {
+				await expect(page.locator(`main a[href="${href}"]`).first()).toBeVisible();
+			}
+			await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+		});
+	});
+
+	test('an unknown Dutch address keeps the page after hydration, without errors', async ({ page }) => {
+		const errors: string[] = [];
+		page.on('pageerror', (error) => errors.push(error.message));
+		await unknown(page, '/nl/bestaat-niet');
+		await page.waitForFunction(() => document.documentElement.classList.contains('loaded'));
+		await expect(page.locator('h1')).toHaveText('Verkeerde afslag');
+		expect(errors).toEqual([]);
+	});
+
+	test('an unknown English address turns the page English', async ({ page }) => {
+		await unknown(page, '/en/does-not-exist');
+		await expect(page.locator('h1')).toHaveText('Wrong turn');
+		await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+		await expect(page.locator('main a[href="/en/projects"]')).toBeVisible();
+	});
+
+	test('the way back works: Home is one click away', async ({ page }) => {
+		await unknown(page, '/nl/bestaat-niet');
+		await page.waitForFunction(() => document.documentElement.classList.contains('loaded'));
+		await page.locator('main a[href="/nl"]').filter({ hasText: 'Terug naar Home' }).click();
+		await expect(page).toHaveURL(/\/nl$/);
+		await expect(page.locator('h1')).toHaveText('Andreas Schellekens');
+	});
+
+	test('no horizontal overflow on a phone', async ({ page }) => {
+		await page.setViewportSize({ width: 360, height: 800 });
+		await unknown(page, '/nl/bestaat-niet');
+		expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 	});
 });

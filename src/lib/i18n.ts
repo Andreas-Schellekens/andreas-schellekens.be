@@ -43,6 +43,10 @@ export interface Dictionary {
 		read: string;
 		back: string;
 	};
+	/** The page for an address that does not exist: the car took a wrong turn. `route` heads the list of stops. */
+	notFound: { title: string; text: string; home: string; route: string };
+	/** Any other error. */
+	error: { title: string; text: string };
 }
 
 export const DICTIONARY: Record<Locale, Dictionary> = {
@@ -73,7 +77,14 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
 			media: 'Beeld',
 			read: 'Lees de case',
 			back: 'Alle projecten'
-		}
+		},
+		notFound: {
+			title: 'Verkeerde afslag',
+			text: 'Deze pagina bestaat niet of is verhuisd. Keer om en rij verder vanaf een van de stops.',
+			home: 'Terug naar Home',
+			route: 'De route'
+		},
+		error: { title: 'Er ging iets mis', text: 'Probeer het opnieuw, of rij verder vanaf een van de stops.' }
 	},
 	en: {
 		lang: 'en',
@@ -102,7 +113,14 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
 			media: 'Images',
 			read: 'Read the case',
 			back: 'All projects'
-		}
+		},
+		notFound: {
+			title: 'Wrong turn',
+			text: 'This page does not exist or has moved. Turn round and drive on from one of the stops.',
+			home: 'Back to Home',
+			route: 'The route'
+		},
+		error: { title: 'Something went wrong', text: 'Try again, or drive on from one of the stops.' }
 	}
 };
 

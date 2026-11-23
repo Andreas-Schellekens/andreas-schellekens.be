@@ -2,6 +2,18 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-23: The 404 page (Andreas: "Nu nog een 404 pagina"); late loading follows the real first paint
+
+- CLAUDE.md section 9: the car took a wrong turn, keep it short. One component, `NotFound.svelte`: a plate with the status, the heading "Verkeerde afslag" / "Wrong turn", one sentence, the button back to Home, a U-turn road sign (decoration, inline SVG) and the four stops as links. No stage and no header: the page is not a stop.
+- How it is served: the route `/404` is prerendered to `build/404.html`, real HTML that works without JS. Cloudflare Pages serves that file with status 404 for every unknown address. The adapter's `fallback` option was not used: it writes an empty shell that needs JS (hard UX rule 7).
+- Language: the server cannot know the language of an unknown address, so the file is Dutch; after hydration an address under `/en` turns it English (and sets `<html lang>`). Without JS an English visitor reads Dutch. Accepted: the alternative is two languages on one page.
+- `kit.paths.relative` is now `false`: the 404 file is served at any depth (`/nl/x`), and with relative addresses it looked for its scripts beside that address. Every page now links its scripts and styles from the root. `scripts/measure-js.mjs` follows.
+- `+error.svelte` (a broken link inside the site, or any other error) shows the same component, imported on demand. SvelteKit loads the error node with every page; a static import added a script and a stylesheet ahead of every first view.
+- Late loading (`loaded` on `<html>`, the event `firstview`): now when the page has loaded and the browser has reported its first paint, plus 300 ms; without a paint report, 3 s after loading. The fixed "two frames and 300 ms after load" of the day before was too early on Home when the first paint came late (26 requests before the paint instead of 20).
+- Preloading ahead of a click is one moment now (`firstview`): the code of the four stops, the page bodies and Projecten's list. The list and the bodies used to wait 3 s; a click on Projecten between the first paint and those 3 s waited for the list.
+- Correction to the entry of 2026-11-22 (night): "the smoke test that allows 100 ms stays green" was wrong on a busy machine (104 ms, three runs of four). The test clicked before the code had been fetched, which no visitor can do; it now waits for `loaded` and a quiet network first.
+- Not done: the 301 redirects of the old site's addresses (section 1) and Cloudflare's own redirect file; they belong to the launch (M7).
+
 ## 2026-11-23: The Schellekens Digital case is filled from schellekensdigital.be (Andreas: "je kan eventueel op de site van schellekensdigital kijken")
 
 - Andreas confirmed the skills I had filled in (Rust, Astro, Flutter, "Antigravity") and the turn at Home ("dit is goed").
