@@ -6,7 +6,7 @@ Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
 On mains throughout (`BatteryStatus` 2, checked before, between and after). Commit `8cf41b2`, then the fix below.
 
-**Green**: types 0 errors; 81 unit tests; 54 smoke tests (one test, "driving back makes a rendered U-turn", failed once in three full runs and passed four of four alone: it can start before every turn frame slice is mounted; not fixed).
+**Green**: types 0 errors; 81 unit tests; 54 smoke tests (one test, "driving back makes a rendered U-turn", failed once in three full runs and passed four of four alone: it could start before every turn frame slice was mounted; fixed on 2026-11-23: the test waits for `window.__stage.turnReady`).
 
 **Initial JS (gzip, budget 70)**: Home, Over mij and Contact 66.4 KB in 10 files; Projecten 67.6 KB in 11; a case page 65.9 KB.
 

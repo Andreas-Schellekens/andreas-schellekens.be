@@ -515,10 +515,11 @@ test('the wheels roll with the road and blur at speed', async ({ page }) => {
 test('driving back makes a rendered U-turn, then shows the far-lane pose', async ({ page }) => {
 	await page.goto('/nl/contact');
 	await hydrated(page);
-	// The turn frames mount and load after the page; the test is about showing them, so wait.
+	// The turn frames mount in slices and load after the page; the test is about showing them, so
+	// wait until the last slice is in (the images of an earlier slice alone are not enough).
 	await page.waitForFunction(() => {
 		const images = [...document.querySelectorAll<HTMLImageElement>('[data-stage] .frame img')];
-		return images.length > 0 && images.every((i) => i.complete && i.naturalWidth > 1);
+		return window.__stage?.turnReady && images.every((i) => i.complete && i.naturalWidth > 1);
 	});
 	const result = await page.evaluate(
 		() =>

@@ -382,6 +382,10 @@
 			get drives() {
 				return $state.snapshot(stageState.drives);
 			},
+			get turnReady() {
+				const mounted = CAR_IDS.filter((id) => carEls[id].bodies);
+				return mounted.length > 0 && mounted.every((id) => carEls[id].turnReady);
+			},
 			variants
 		};
 	}
@@ -403,6 +407,7 @@
 					return { shown: posterArt, weights };
 				},
 				drives: [],
+				turnReady: false,
 				variants
 			};
 		} else {

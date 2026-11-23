@@ -26,6 +26,8 @@ declare global {
 			/** The art set the picture moves toward, and each set's share of the picture now. */
 			readonly art: { shown: ArtId; weights: Record<ArtId, number> };
 			readonly drives: DriveStats[];
+			/** Every car in the DOM has all its U-turn frames mounted (they mount in slices). */
+			readonly turnReady: boolean;
 			variants: Variants;
 		};
 	}
