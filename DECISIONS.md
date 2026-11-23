@@ -8,6 +8,7 @@ Log of choices and why. Newest first. Each research entry lists its sources so t
 - `loaded` now comes two frames and 300 ms after the load event (`app.html`). At the load event itself it was before the first paint on a fast connection, so the band's image on Over mij and Projecten still counted against the LCP.
 - Result (`PERF.md`): Over mij 2.41 s, Projecten 2.57 s, a case page 2.57 s. Projecten and the case page are still 0.07 s over. Left for them: one script file fewer on Projecten (merge the chunk the Projecten and case nodes share), a smaller cover for phones on the case page, or measure on Cloudflare Pages and decide there. Andreas's call.
 - Visible effect: on a wide screen the covers appear about a third of a second after the page.
+- **Decided by Andreas, 2026-11-23 ("Meet later op Cloudflare")**: the last 0.07 s on Projecten and the case page is not chased locally. Measure both on Cloudflare Pages (HTTP/2, brotli) once the site is deployed there, and act only if they are still over 2.5 s.
 
 ## 2026-11-22 (night): The LCP cause is found: code requested before the first paint; Projecten and the case page still over (waiting for Andreas)
 
