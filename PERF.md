@@ -2,6 +2,32 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-24: drive frames, the regression located: the light of the stop (fix committed, not yet confirmed)
+
+On mains, laptop quiet for the first three batches (no test browser of another session, Roblox idle, GPU free). Frames over 32 ms per 10 drives at 4x CPU, 360x800 / 1440x900.
+
+| Commit | 360 | 1440 |
+|---|---|---|
+| `e2c884d` (2026-11-22 morning), three runs | 6, 6, 6 | 5, 4, 5 |
+| `a44b2a5` route strip | 5 | 8 |
+| `72f787f` covers | 8 | 4 |
+| `db2b247` livelier sections | 8 | 4 |
+| `56913bb` cards and case pages | 9 | 6 |
+| `82a394a` haze removed | 7 | 6 |
+| `d09af06` before the design system | 10 | 7 |
+| `dcb6308` looks spike (`data-stop` on `main`) | 13 | 7 |
+| `4cccff8` design system | 16 | 14 |
+| `8cf41b2` turn at Home | 17 | 14 |
+| `b1408a8` preload after paint | 16 | 14 |
+| `7909fb8` late covers | 16 | 14 |
+| `5ffefd9` 404 page, three runs | 18, 16, 18 | 15, 16, 15 |
+
+- The content of 2026-11-22 crept from 6 to 10 on phones; the design system added 6 to 7 at both sizes. The turn at Home, the preload change and the late covers added nothing.
+- Cause (by reading the code, not traced): look C set `--stop-paper` and a background on `main` and on the wrapper that holds the stage. Every click changed a custom property on an ancestor of the stage, so the browser restyled every layer of the landscape in the click frame.
+- Fix, `a6e694a`: `data-light` on the content under the stage and on the stage's bottom fade only. Page colours and the seam are unchanged (computed colours checked on five pages at 390 and 1440).
+- **Not confirmed.** The batch that should confirm it was disturbed (the commit before the design system gave 24 and 34 where it gave 10 and 7 half an hour earlier, worst frames of 1.5 s): 5ffefd9 16/24 and 41/36, the fix 28/20 and 21/27, `d09af06` 24/34 and one more. Redo on a quiet machine: `d09af06`, `5ffefd9` and `a6e694a`, three runs each, interleaved (the script used is described in `DECISIONS.md`).
+- Earlier batches of 2026-11-23 were void: games and a browser in the morning, another Claude session's headless browser (project FactoryGame, `node check.mjs`) in the evening.
+
 ## 2026-11-23 (later): the 404 page; late loading tied to the first paint
 
 Measured while the laptop was in use, so only the request counts are firm; the LCP hundredths move between runs (Home gave 2.56 and 2.42 s in one batch with the same 20 requests and 230 KB; the case page 2.57 and 2.71 s).

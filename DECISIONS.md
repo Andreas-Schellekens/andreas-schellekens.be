@@ -2,6 +2,14 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-24: Drive frames: the light of the stop moved off the stage's ancestor; launch prep still to do (Andreas: "regel alles wat je nu zelf nog kan regelen")
+
+- Bisect on a quiet laptop (`PERF.md`): the design system (look C) took the frames over 32 ms from 10 and 7 to 16 and 14 per 10 drives. Fix `a6e694a`: the light is set by `data-light` on the content wrapper (`.light`) and on the stage's fade, not by `data-stop` on `main`. Confirmation is still owed: the batch for it was disturbed.
+- How to measure: check out a commit, wait until no foreign `chrome-headless-shell` runs and the CPU load is under 15%, run `npx playwright test --project capture-gpu -g "(360x800|1440x900) frame times"`, note the load before and foreign browsers after; interleave the commits per round. A commit that measures far from its earlier number marks the batch as disturbed.
+- Andreas allowed stopping unimportant processes that get in the way of this test only. Nothing was stopped: in the quiet batches nothing was in the way, and what disturbed the last one was not identified.
+- Still to do from his request, not started (he had to shut the laptop down): room in Projecten's JS budget (68.1 of 70 KB; the other stops' manifests on demand), Cloudflare Pages files (`_redirects` for the old addresses, `_headers` for caching), a share image per stop, then the full test round and Lighthouse three runs per page.
+- The old site's addresses, from its sitemap on 2026-11-24: `/nl`, `/en`, and under each `/about`, `/projects`, `/contact`, `/cv`; `/`, `/about`, `/projects` and `/contact` redirect to `/nl/...` there. The new site has no CV page: send `/cv` to Over mij unless Andreas wants one.
+
 ## 2026-11-23: The 404 page (Andreas: "Nu nog een 404 pagina"); late loading follows the real first paint
 
 - CLAUDE.md section 9: the car took a wrong turn, keep it short. One component, `NotFound.svelte`: a plate with the status, the heading "Verkeerde afslag" / "Wrong turn", one sentence, the button back to Home, a U-turn road sign (decoration, inline SVG) and the four stops as links. No stage and no header: the page is not a stop.
