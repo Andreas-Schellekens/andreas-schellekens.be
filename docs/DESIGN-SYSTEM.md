@@ -17,7 +17,7 @@ The rule behind every part: **it comes from the site's own world** (the road, th
 
 ## The light of the stop
 
-The page under the stage takes the light of its scene (`main[data-stop]` in `app.css`). The header and the sky above the stage stay Mist.
+The page under the stage takes the light of its scene (`data-light` on the content under the stage and on the stage's bottom fade, `app.css`; never on an element the stage sits in). The header and the sky above the stage stay Mist.
 
 | Stop | Light | Page |
 |---|---|---|

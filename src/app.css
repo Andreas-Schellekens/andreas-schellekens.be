@@ -150,33 +150,35 @@
 	 * (early morning), Over mij a shade lighter (late morning), Projecten a shade warmer
 	 * (afternoon), Contact the dark of dusk with text in Mist. The header and the sky above the
 	 * stage stay Mist. Contrast on den-800: Mist 13.6:1, den-300 7.2:1.
+	 *
+	 * `data-light` goes on the content under the stage (`.light`, +layout.svelte) and on the stage's
+	 * bottom fade, never on an element the stage sits in: a property that changes on an ancestor of
+	 * the stage makes the browser restyle every layer of the landscape at the click, which cost 6 to 7
+	 * frames over 32 ms per 10 drives (PERF.md, 2026-11-24).
 	 */
 	main {
 		/* The band is as wide as the window including the scrollbar: clip it, do not scroll. */
 		overflow-x: clip;
 	}
 
-	main[data-stop='about'] {
+	[data-light='about'] {
 		--stop-paper: oklch(97.6% 0.006 172);
 	}
 
-	main[data-stop='projects'] {
+	[data-light='projects'] {
 		--stop-paper: oklch(97% 0.009 165);
 	}
 
-	main[data-stop='contact'] {
+	[data-light='contact'] {
 		--stop-paper: var(--color-den-800);
 	}
 
-	main[data-stop] > div {
-		background: var(--stop-paper, var(--color-paper));
-	}
-
-	main[data-stop] > div > div:last-child {
+	.light {
 		--color-paper: var(--stop-paper, var(--color-den-50));
+		background: var(--color-paper);
 	}
 
-	main[data-stop='contact'] > div > div:last-child {
+	.light[data-light='contact'] {
 		--color-ink: var(--color-den-50);
 		--color-heading: var(--color-den-50);
 		--color-muted: var(--color-den-300);

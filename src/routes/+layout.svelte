@@ -96,8 +96,7 @@
 	<RouteStrip {locale} current={stop} />
 {/if}
 
-<!-- data-stop: the page under the stage takes the light of its stop (app.css, "the light of the stop"). -->
-<main id="inhoud" data-stop={stop}>
+<main id="inhoud">
 	{#if stop === 'home'}
 		<HomeHero {locale} copy={stopMeta(locale, 'home')} />
 	{/if}
@@ -108,9 +107,12 @@
 				<Stage {locale} />
 			</div>
 		{/if}
+		<!-- The page under the stage takes the light of its stop (app.css, "the light of the stop"). -->
 		{#key page.url.pathname}
-			<div in:fade={{ duration: 150 }} class="mx-auto max-w-[1440px] px-5 pt-6 pb-24 md:px-12 md:pt-10">
-				{@render children()}
+			<div in:fade={{ duration: 150 }} class="light" data-light={stop}>
+				<div class="mx-auto max-w-[1440px] px-5 pt-6 pb-24 md:px-12 md:pt-10">
+					{@render children()}
+				</div>
 			</div>
 		{/key}
 	</div>

@@ -761,7 +761,7 @@
 			{/if}
 		</div>
 	{/each}
-	<div class="fade"></div>
+	<div class="fade" data-light={stopFromPath(page.url.pathname)}></div>
 </div>
 
 <style>
@@ -932,7 +932,7 @@
 	.fade {
 		top: auto;
 		height: 9%;
-		/* Into the page below, which has the light of the stop (app.css). */
+		/* Into the page below, which has the light of the stop (app.css, data-light). */
 		background: linear-gradient(transparent, var(--stop-paper, var(--color-paper)));
 	}
 
