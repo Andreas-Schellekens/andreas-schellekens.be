@@ -4,6 +4,15 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "andreas-schellekens-be",
 	"compatibility_date": "2026-11-25",
+	// The site's own addresses; Cloudflare makes the DNS records and the certificates for them.
+	// Waiting for the old DNS records of both names to be removed (they point to the old host):
+	// "routes": [
+	// 	{ "pattern": "andreas-schellekens.be", "custom_domain": true },
+	// 	{ "pattern": "www.andreas-schellekens.be", "custom_domain": true }
+	// ],
+	// The test address, on until the site's own addresses are connected.
+	"workers_dev": true,
+	"preview_urls": false,
 	"assets": {
 		"directory": "./build",
 		"not_found_handling": "404-page",

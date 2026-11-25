@@ -15,12 +15,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-00@1x.a48cc32f.avif",
-						"webp": "/stage/contact/turn-rl-00@1x.2addf327.webp"
+						"avif": "/stage/contact/turn-rl-00_1x.a48cc32f.avif",
+						"webp": "/stage/contact/turn-rl-00_1x.2addf327.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-00@2x.311900d1.avif",
-						"webp": "/stage/contact/turn-rl-00@2x.98da60bd.webp"
+						"avif": "/stage/contact/turn-rl-00_2x.311900d1.avif",
+						"webp": "/stage/contact/turn-rl-00_2x.98da60bd.webp"
 					}
 				}
 			},
@@ -35,12 +35,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-00@1x.148a16bf.avif",
-						"webp": "/stage/contact/turnshadow-rl-00@1x.df124b51.webp"
+						"avif": "/stage/contact/turnshadow-rl-00_1x.148a16bf.avif",
+						"webp": "/stage/contact/turnshadow-rl-00_1x.df124b51.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-00@1x.148a16bf.avif",
-						"webp": "/stage/contact/turnshadow-rl-00@1x.df124b51.webp"
+						"avif": "/stage/contact/turnshadow-rl-00_1x.148a16bf.avif",
+						"webp": "/stage/contact/turnshadow-rl-00_1x.df124b51.webp"
 					}
 				}
 			}
@@ -57,12 +57,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-01@1x.085ff710.avif",
-						"webp": "/stage/contact/turn-rl-01@1x.d1d74e92.webp"
+						"avif": "/stage/contact/turn-rl-01_1x.085ff710.avif",
+						"webp": "/stage/contact/turn-rl-01_1x.d1d74e92.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-01@2x.08453fe6.avif",
-						"webp": "/stage/contact/turn-rl-01@2x.ea1514bd.webp"
+						"avif": "/stage/contact/turn-rl-01_2x.08453fe6.avif",
+						"webp": "/stage/contact/turn-rl-01_2x.ea1514bd.webp"
 					}
 				}
 			},
@@ -77,12 +77,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-01@1x.5eb56eaa.avif",
-						"webp": "/stage/contact/turnshadow-rl-01@1x.dd5807dc.webp"
+						"avif": "/stage/contact/turnshadow-rl-01_1x.5eb56eaa.avif",
+						"webp": "/stage/contact/turnshadow-rl-01_1x.dd5807dc.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-01@1x.5eb56eaa.avif",
-						"webp": "/stage/contact/turnshadow-rl-01@1x.dd5807dc.webp"
+						"avif": "/stage/contact/turnshadow-rl-01_1x.5eb56eaa.avif",
+						"webp": "/stage/contact/turnshadow-rl-01_1x.dd5807dc.webp"
 					}
 				}
 			}
@@ -99,12 +99,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-02@1x.eca41971.avif",
-						"webp": "/stage/contact/turn-rl-02@1x.ead0d3b2.webp"
+						"avif": "/stage/contact/turn-rl-02_1x.eca41971.avif",
+						"webp": "/stage/contact/turn-rl-02_1x.ead0d3b2.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-02@2x.32408b52.avif",
-						"webp": "/stage/contact/turn-rl-02@2x.c3ed3f04.webp"
+						"avif": "/stage/contact/turn-rl-02_2x.32408b52.avif",
+						"webp": "/stage/contact/turn-rl-02_2x.c3ed3f04.webp"
 					}
 				}
 			},
@@ -119,12 +119,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-02@1x.ca1b8803.avif",
-						"webp": "/stage/contact/turnshadow-rl-02@1x.8d5543c8.webp"
+						"avif": "/stage/contact/turnshadow-rl-02_1x.ca1b8803.avif",
+						"webp": "/stage/contact/turnshadow-rl-02_1x.8d5543c8.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-02@1x.ca1b8803.avif",
-						"webp": "/stage/contact/turnshadow-rl-02@1x.8d5543c8.webp"
+						"avif": "/stage/contact/turnshadow-rl-02_1x.ca1b8803.avif",
+						"webp": "/stage/contact/turnshadow-rl-02_1x.8d5543c8.webp"
 					}
 				}
 			}
@@ -141,12 +141,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-03@1x.3c499c80.avif",
-						"webp": "/stage/contact/turn-rl-03@1x.ff54a701.webp"
+						"avif": "/stage/contact/turn-rl-03_1x.3c499c80.avif",
+						"webp": "/stage/contact/turn-rl-03_1x.ff54a701.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-03@2x.4b70e1d2.avif",
-						"webp": "/stage/contact/turn-rl-03@2x.f47f6a33.webp"
+						"avif": "/stage/contact/turn-rl-03_2x.4b70e1d2.avif",
+						"webp": "/stage/contact/turn-rl-03_2x.f47f6a33.webp"
 					}
 				}
 			},
@@ -161,12 +161,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-03@1x.365296c6.avif",
-						"webp": "/stage/contact/turnshadow-rl-03@1x.68081e2f.webp"
+						"avif": "/stage/contact/turnshadow-rl-03_1x.365296c6.avif",
+						"webp": "/stage/contact/turnshadow-rl-03_1x.68081e2f.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-03@1x.365296c6.avif",
-						"webp": "/stage/contact/turnshadow-rl-03@1x.68081e2f.webp"
+						"avif": "/stage/contact/turnshadow-rl-03_1x.365296c6.avif",
+						"webp": "/stage/contact/turnshadow-rl-03_1x.68081e2f.webp"
 					}
 				}
 			}
@@ -183,12 +183,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-04@1x.58167d0c.avif",
-						"webp": "/stage/contact/turn-rl-04@1x.89ef39c2.webp"
+						"avif": "/stage/contact/turn-rl-04_1x.58167d0c.avif",
+						"webp": "/stage/contact/turn-rl-04_1x.89ef39c2.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-04@2x.3e9de750.avif",
-						"webp": "/stage/contact/turn-rl-04@2x.1db22b96.webp"
+						"avif": "/stage/contact/turn-rl-04_2x.3e9de750.avif",
+						"webp": "/stage/contact/turn-rl-04_2x.1db22b96.webp"
 					}
 				}
 			},
@@ -203,12 +203,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-04@1x.a31c2816.avif",
-						"webp": "/stage/contact/turnshadow-rl-04@1x.b9f0956c.webp"
+						"avif": "/stage/contact/turnshadow-rl-04_1x.a31c2816.avif",
+						"webp": "/stage/contact/turnshadow-rl-04_1x.b9f0956c.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-04@1x.a31c2816.avif",
-						"webp": "/stage/contact/turnshadow-rl-04@1x.b9f0956c.webp"
+						"avif": "/stage/contact/turnshadow-rl-04_1x.a31c2816.avif",
+						"webp": "/stage/contact/turnshadow-rl-04_1x.b9f0956c.webp"
 					}
 				}
 			}
@@ -225,12 +225,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-05@1x.84c301ca.avif",
-						"webp": "/stage/contact/turn-rl-05@1x.dceb9dfd.webp"
+						"avif": "/stage/contact/turn-rl-05_1x.84c301ca.avif",
+						"webp": "/stage/contact/turn-rl-05_1x.dceb9dfd.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-05@2x.fa08e8ed.avif",
-						"webp": "/stage/contact/turn-rl-05@2x.8529f6c6.webp"
+						"avif": "/stage/contact/turn-rl-05_2x.fa08e8ed.avif",
+						"webp": "/stage/contact/turn-rl-05_2x.8529f6c6.webp"
 					}
 				}
 			},
@@ -245,12 +245,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-05@1x.97575582.avif",
-						"webp": "/stage/contact/turnshadow-rl-05@1x.1178b011.webp"
+						"avif": "/stage/contact/turnshadow-rl-05_1x.97575582.avif",
+						"webp": "/stage/contact/turnshadow-rl-05_1x.1178b011.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-05@1x.97575582.avif",
-						"webp": "/stage/contact/turnshadow-rl-05@1x.1178b011.webp"
+						"avif": "/stage/contact/turnshadow-rl-05_1x.97575582.avif",
+						"webp": "/stage/contact/turnshadow-rl-05_1x.1178b011.webp"
 					}
 				}
 			}
@@ -267,12 +267,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-06@1x.30f7e8ee.avif",
-						"webp": "/stage/contact/turn-rl-06@1x.62e6d87a.webp"
+						"avif": "/stage/contact/turn-rl-06_1x.30f7e8ee.avif",
+						"webp": "/stage/contact/turn-rl-06_1x.62e6d87a.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-06@2x.2e807b74.avif",
-						"webp": "/stage/contact/turn-rl-06@2x.94f875f6.webp"
+						"avif": "/stage/contact/turn-rl-06_2x.2e807b74.avif",
+						"webp": "/stage/contact/turn-rl-06_2x.94f875f6.webp"
 					}
 				}
 			},
@@ -287,12 +287,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-06@1x.f468e26f.avif",
-						"webp": "/stage/contact/turnshadow-rl-06@1x.12dab3c3.webp"
+						"avif": "/stage/contact/turnshadow-rl-06_1x.f468e26f.avif",
+						"webp": "/stage/contact/turnshadow-rl-06_1x.12dab3c3.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-06@1x.f468e26f.avif",
-						"webp": "/stage/contact/turnshadow-rl-06@1x.12dab3c3.webp"
+						"avif": "/stage/contact/turnshadow-rl-06_1x.f468e26f.avif",
+						"webp": "/stage/contact/turnshadow-rl-06_1x.12dab3c3.webp"
 					}
 				}
 			}
@@ -309,12 +309,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-07@1x.7aa8cea0.avif",
-						"webp": "/stage/contact/turn-rl-07@1x.d89f9659.webp"
+						"avif": "/stage/contact/turn-rl-07_1x.7aa8cea0.avif",
+						"webp": "/stage/contact/turn-rl-07_1x.d89f9659.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-07@2x.8cbd0ec7.avif",
-						"webp": "/stage/contact/turn-rl-07@2x.5e55a159.webp"
+						"avif": "/stage/contact/turn-rl-07_2x.8cbd0ec7.avif",
+						"webp": "/stage/contact/turn-rl-07_2x.5e55a159.webp"
 					}
 				}
 			},
@@ -329,12 +329,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-07@1x.b0b7b498.avif",
-						"webp": "/stage/contact/turnshadow-rl-07@1x.8c54bcb9.webp"
+						"avif": "/stage/contact/turnshadow-rl-07_1x.b0b7b498.avif",
+						"webp": "/stage/contact/turnshadow-rl-07_1x.8c54bcb9.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-07@1x.b0b7b498.avif",
-						"webp": "/stage/contact/turnshadow-rl-07@1x.8c54bcb9.webp"
+						"avif": "/stage/contact/turnshadow-rl-07_1x.b0b7b498.avif",
+						"webp": "/stage/contact/turnshadow-rl-07_1x.8c54bcb9.webp"
 					}
 				}
 			}
@@ -351,12 +351,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-08@1x.3709e034.avif",
-						"webp": "/stage/contact/turn-rl-08@1x.c870250f.webp"
+						"avif": "/stage/contact/turn-rl-08_1x.3709e034.avif",
+						"webp": "/stage/contact/turn-rl-08_1x.c870250f.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-08@2x.666e1b7f.avif",
-						"webp": "/stage/contact/turn-rl-08@2x.9ae69435.webp"
+						"avif": "/stage/contact/turn-rl-08_2x.666e1b7f.avif",
+						"webp": "/stage/contact/turn-rl-08_2x.9ae69435.webp"
 					}
 				}
 			},
@@ -371,12 +371,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-08@1x.8b91239e.avif",
-						"webp": "/stage/contact/turnshadow-rl-08@1x.6add06f3.webp"
+						"avif": "/stage/contact/turnshadow-rl-08_1x.8b91239e.avif",
+						"webp": "/stage/contact/turnshadow-rl-08_1x.6add06f3.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-08@1x.8b91239e.avif",
-						"webp": "/stage/contact/turnshadow-rl-08@1x.6add06f3.webp"
+						"avif": "/stage/contact/turnshadow-rl-08_1x.8b91239e.avif",
+						"webp": "/stage/contact/turnshadow-rl-08_1x.6add06f3.webp"
 					}
 				}
 			}
@@ -393,12 +393,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-09@1x.aaeeb082.avif",
-						"webp": "/stage/contact/turn-rl-09@1x.877ac2ef.webp"
+						"avif": "/stage/contact/turn-rl-09_1x.aaeeb082.avif",
+						"webp": "/stage/contact/turn-rl-09_1x.877ac2ef.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-09@2x.480a3eb1.avif",
-						"webp": "/stage/contact/turn-rl-09@2x.364dd5a8.webp"
+						"avif": "/stage/contact/turn-rl-09_2x.480a3eb1.avif",
+						"webp": "/stage/contact/turn-rl-09_2x.364dd5a8.webp"
 					}
 				}
 			},
@@ -413,12 +413,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-09@1x.8aea3f07.avif",
-						"webp": "/stage/contact/turnshadow-rl-09@1x.ef144543.webp"
+						"avif": "/stage/contact/turnshadow-rl-09_1x.8aea3f07.avif",
+						"webp": "/stage/contact/turnshadow-rl-09_1x.ef144543.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-09@1x.8aea3f07.avif",
-						"webp": "/stage/contact/turnshadow-rl-09@1x.ef144543.webp"
+						"avif": "/stage/contact/turnshadow-rl-09_1x.8aea3f07.avif",
+						"webp": "/stage/contact/turnshadow-rl-09_1x.ef144543.webp"
 					}
 				}
 			}
@@ -435,12 +435,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-10@1x.c2afc9a9.avif",
-						"webp": "/stage/contact/turn-rl-10@1x.483a1d19.webp"
+						"avif": "/stage/contact/turn-rl-10_1x.c2afc9a9.avif",
+						"webp": "/stage/contact/turn-rl-10_1x.483a1d19.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-10@2x.09363ba7.avif",
-						"webp": "/stage/contact/turn-rl-10@2x.8ea04ec6.webp"
+						"avif": "/stage/contact/turn-rl-10_2x.09363ba7.avif",
+						"webp": "/stage/contact/turn-rl-10_2x.8ea04ec6.webp"
 					}
 				}
 			},
@@ -455,12 +455,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-10@1x.cddad17f.avif",
-						"webp": "/stage/contact/turnshadow-rl-10@1x.4bc302ee.webp"
+						"avif": "/stage/contact/turnshadow-rl-10_1x.cddad17f.avif",
+						"webp": "/stage/contact/turnshadow-rl-10_1x.4bc302ee.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-10@1x.cddad17f.avif",
-						"webp": "/stage/contact/turnshadow-rl-10@1x.4bc302ee.webp"
+						"avif": "/stage/contact/turnshadow-rl-10_1x.cddad17f.avif",
+						"webp": "/stage/contact/turnshadow-rl-10_1x.4bc302ee.webp"
 					}
 				}
 			}
@@ -477,12 +477,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-11@1x.a6425b16.avif",
-						"webp": "/stage/contact/turn-rl-11@1x.664bcd68.webp"
+						"avif": "/stage/contact/turn-rl-11_1x.a6425b16.avif",
+						"webp": "/stage/contact/turn-rl-11_1x.664bcd68.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-11@2x.d2e64a7e.avif",
-						"webp": "/stage/contact/turn-rl-11@2x.0dbdec6c.webp"
+						"avif": "/stage/contact/turn-rl-11_2x.d2e64a7e.avif",
+						"webp": "/stage/contact/turn-rl-11_2x.0dbdec6c.webp"
 					}
 				}
 			},
@@ -497,12 +497,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-11@1x.d356db5b.avif",
-						"webp": "/stage/contact/turnshadow-rl-11@1x.8622e930.webp"
+						"avif": "/stage/contact/turnshadow-rl-11_1x.d356db5b.avif",
+						"webp": "/stage/contact/turnshadow-rl-11_1x.8622e930.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-11@1x.d356db5b.avif",
-						"webp": "/stage/contact/turnshadow-rl-11@1x.8622e930.webp"
+						"avif": "/stage/contact/turnshadow-rl-11_1x.d356db5b.avif",
+						"webp": "/stage/contact/turnshadow-rl-11_1x.8622e930.webp"
 					}
 				}
 			}
@@ -519,12 +519,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-12@1x.028c8337.avif",
-						"webp": "/stage/contact/turn-rl-12@1x.b484305d.webp"
+						"avif": "/stage/contact/turn-rl-12_1x.028c8337.avif",
+						"webp": "/stage/contact/turn-rl-12_1x.b484305d.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-12@2x.5971d3d9.avif",
-						"webp": "/stage/contact/turn-rl-12@2x.c6619938.webp"
+						"avif": "/stage/contact/turn-rl-12_2x.5971d3d9.avif",
+						"webp": "/stage/contact/turn-rl-12_2x.c6619938.webp"
 					}
 				}
 			},
@@ -539,12 +539,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-12@1x.db84e28f.avif",
-						"webp": "/stage/contact/turnshadow-rl-12@1x.02cac188.webp"
+						"avif": "/stage/contact/turnshadow-rl-12_1x.db84e28f.avif",
+						"webp": "/stage/contact/turnshadow-rl-12_1x.02cac188.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-12@1x.db84e28f.avif",
-						"webp": "/stage/contact/turnshadow-rl-12@1x.02cac188.webp"
+						"avif": "/stage/contact/turnshadow-rl-12_1x.db84e28f.avif",
+						"webp": "/stage/contact/turnshadow-rl-12_1x.02cac188.webp"
 					}
 				}
 			}
@@ -561,12 +561,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-13@1x.ead06f80.avif",
-						"webp": "/stage/contact/turn-rl-13@1x.ee1da90d.webp"
+						"avif": "/stage/contact/turn-rl-13_1x.ead06f80.avif",
+						"webp": "/stage/contact/turn-rl-13_1x.ee1da90d.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-13@2x.8699ed01.avif",
-						"webp": "/stage/contact/turn-rl-13@2x.00f42f8f.webp"
+						"avif": "/stage/contact/turn-rl-13_2x.8699ed01.avif",
+						"webp": "/stage/contact/turn-rl-13_2x.00f42f8f.webp"
 					}
 				}
 			},
@@ -581,12 +581,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-13@1x.19a9549f.avif",
-						"webp": "/stage/contact/turnshadow-rl-13@1x.7e1e46dc.webp"
+						"avif": "/stage/contact/turnshadow-rl-13_1x.19a9549f.avif",
+						"webp": "/stage/contact/turnshadow-rl-13_1x.7e1e46dc.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-13@1x.19a9549f.avif",
-						"webp": "/stage/contact/turnshadow-rl-13@1x.7e1e46dc.webp"
+						"avif": "/stage/contact/turnshadow-rl-13_1x.19a9549f.avif",
+						"webp": "/stage/contact/turnshadow-rl-13_1x.7e1e46dc.webp"
 					}
 				}
 			}
@@ -603,12 +603,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-14@1x.6f1e7323.avif",
-						"webp": "/stage/contact/turn-rl-14@1x.3b883536.webp"
+						"avif": "/stage/contact/turn-rl-14_1x.6f1e7323.avif",
+						"webp": "/stage/contact/turn-rl-14_1x.3b883536.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-14@2x.7bea7ebe.avif",
-						"webp": "/stage/contact/turn-rl-14@2x.b3228a02.webp"
+						"avif": "/stage/contact/turn-rl-14_2x.7bea7ebe.avif",
+						"webp": "/stage/contact/turn-rl-14_2x.b3228a02.webp"
 					}
 				}
 			},
@@ -623,12 +623,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-14@1x.0ee0f0c1.avif",
-						"webp": "/stage/contact/turnshadow-rl-14@1x.a80e1441.webp"
+						"avif": "/stage/contact/turnshadow-rl-14_1x.0ee0f0c1.avif",
+						"webp": "/stage/contact/turnshadow-rl-14_1x.a80e1441.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-14@1x.0ee0f0c1.avif",
-						"webp": "/stage/contact/turnshadow-rl-14@1x.a80e1441.webp"
+						"avif": "/stage/contact/turnshadow-rl-14_1x.0ee0f0c1.avif",
+						"webp": "/stage/contact/turnshadow-rl-14_1x.a80e1441.webp"
 					}
 				}
 			}
@@ -645,12 +645,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-15@1x.911e5525.avif",
-						"webp": "/stage/contact/turn-rl-15@1x.65cd2d6a.webp"
+						"avif": "/stage/contact/turn-rl-15_1x.911e5525.avif",
+						"webp": "/stage/contact/turn-rl-15_1x.65cd2d6a.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-15@2x.0f27e08f.avif",
-						"webp": "/stage/contact/turn-rl-15@2x.be7fc425.webp"
+						"avif": "/stage/contact/turn-rl-15_2x.0f27e08f.avif",
+						"webp": "/stage/contact/turn-rl-15_2x.be7fc425.webp"
 					}
 				}
 			},
@@ -665,12 +665,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-15@1x.d58a70eb.avif",
-						"webp": "/stage/contact/turnshadow-rl-15@1x.be11e679.webp"
+						"avif": "/stage/contact/turnshadow-rl-15_1x.d58a70eb.avif",
+						"webp": "/stage/contact/turnshadow-rl-15_1x.be11e679.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-15@1x.d58a70eb.avif",
-						"webp": "/stage/contact/turnshadow-rl-15@1x.be11e679.webp"
+						"avif": "/stage/contact/turnshadow-rl-15_1x.d58a70eb.avif",
+						"webp": "/stage/contact/turnshadow-rl-15_1x.be11e679.webp"
 					}
 				}
 			}
@@ -687,12 +687,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-16@1x.215c81d7.avif",
-						"webp": "/stage/contact/turn-rl-16@1x.b87dfdc9.webp"
+						"avif": "/stage/contact/turn-rl-16_1x.215c81d7.avif",
+						"webp": "/stage/contact/turn-rl-16_1x.b87dfdc9.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-16@2x.ee13bd06.avif",
-						"webp": "/stage/contact/turn-rl-16@2x.54fd6025.webp"
+						"avif": "/stage/contact/turn-rl-16_2x.ee13bd06.avif",
+						"webp": "/stage/contact/turn-rl-16_2x.54fd6025.webp"
 					}
 				}
 			},
@@ -707,12 +707,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-16@1x.b943f740.avif",
-						"webp": "/stage/contact/turnshadow-rl-16@1x.4e86f2ad.webp"
+						"avif": "/stage/contact/turnshadow-rl-16_1x.b943f740.avif",
+						"webp": "/stage/contact/turnshadow-rl-16_1x.4e86f2ad.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-16@1x.b943f740.avif",
-						"webp": "/stage/contact/turnshadow-rl-16@1x.4e86f2ad.webp"
+						"avif": "/stage/contact/turnshadow-rl-16_1x.b943f740.avif",
+						"webp": "/stage/contact/turnshadow-rl-16_1x.4e86f2ad.webp"
 					}
 				}
 			}
@@ -729,12 +729,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-17@1x.6529351c.avif",
-						"webp": "/stage/contact/turn-rl-17@1x.55b37690.webp"
+						"avif": "/stage/contact/turn-rl-17_1x.6529351c.avif",
+						"webp": "/stage/contact/turn-rl-17_1x.55b37690.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-17@2x.bbb146ef.avif",
-						"webp": "/stage/contact/turn-rl-17@2x.cc52ab2d.webp"
+						"avif": "/stage/contact/turn-rl-17_2x.bbb146ef.avif",
+						"webp": "/stage/contact/turn-rl-17_2x.cc52ab2d.webp"
 					}
 				}
 			},
@@ -749,12 +749,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-17@1x.23ce4b25.avif",
-						"webp": "/stage/contact/turnshadow-rl-17@1x.762322f9.webp"
+						"avif": "/stage/contact/turnshadow-rl-17_1x.23ce4b25.avif",
+						"webp": "/stage/contact/turnshadow-rl-17_1x.762322f9.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-17@1x.23ce4b25.avif",
-						"webp": "/stage/contact/turnshadow-rl-17@1x.762322f9.webp"
+						"avif": "/stage/contact/turnshadow-rl-17_1x.23ce4b25.avif",
+						"webp": "/stage/contact/turnshadow-rl-17_1x.762322f9.webp"
 					}
 				}
 			}
@@ -771,12 +771,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-18@1x.3e3b13bf.avif",
-						"webp": "/stage/contact/turn-rl-18@1x.d8ce4bee.webp"
+						"avif": "/stage/contact/turn-rl-18_1x.3e3b13bf.avif",
+						"webp": "/stage/contact/turn-rl-18_1x.d8ce4bee.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-18@2x.df8399f8.avif",
-						"webp": "/stage/contact/turn-rl-18@2x.b634c722.webp"
+						"avif": "/stage/contact/turn-rl-18_2x.df8399f8.avif",
+						"webp": "/stage/contact/turn-rl-18_2x.b634c722.webp"
 					}
 				}
 			},
@@ -791,12 +791,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-18@1x.d6cc9730.avif",
-						"webp": "/stage/contact/turnshadow-rl-18@1x.1f935061.webp"
+						"avif": "/stage/contact/turnshadow-rl-18_1x.d6cc9730.avif",
+						"webp": "/stage/contact/turnshadow-rl-18_1x.1f935061.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-18@1x.d6cc9730.avif",
-						"webp": "/stage/contact/turnshadow-rl-18@1x.1f935061.webp"
+						"avif": "/stage/contact/turnshadow-rl-18_1x.d6cc9730.avif",
+						"webp": "/stage/contact/turnshadow-rl-18_1x.1f935061.webp"
 					}
 				}
 			}
@@ -813,12 +813,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-19@1x.ad56bfcd.avif",
-						"webp": "/stage/contact/turn-rl-19@1x.81b70194.webp"
+						"avif": "/stage/contact/turn-rl-19_1x.ad56bfcd.avif",
+						"webp": "/stage/contact/turn-rl-19_1x.81b70194.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-19@2x.b8612b15.avif",
-						"webp": "/stage/contact/turn-rl-19@2x.4dcc443c.webp"
+						"avif": "/stage/contact/turn-rl-19_2x.b8612b15.avif",
+						"webp": "/stage/contact/turn-rl-19_2x.4dcc443c.webp"
 					}
 				}
 			},
@@ -833,12 +833,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-19@1x.c592ac56.avif",
-						"webp": "/stage/contact/turnshadow-rl-19@1x.b3a564b8.webp"
+						"avif": "/stage/contact/turnshadow-rl-19_1x.c592ac56.avif",
+						"webp": "/stage/contact/turnshadow-rl-19_1x.b3a564b8.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-19@1x.c592ac56.avif",
-						"webp": "/stage/contact/turnshadow-rl-19@1x.b3a564b8.webp"
+						"avif": "/stage/contact/turnshadow-rl-19_1x.c592ac56.avif",
+						"webp": "/stage/contact/turnshadow-rl-19_1x.b3a564b8.webp"
 					}
 				}
 			}
@@ -855,12 +855,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-20@1x.e9ddc661.avif",
-						"webp": "/stage/contact/turn-rl-20@1x.8afac7b4.webp"
+						"avif": "/stage/contact/turn-rl-20_1x.e9ddc661.avif",
+						"webp": "/stage/contact/turn-rl-20_1x.8afac7b4.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-20@2x.72820d76.avif",
-						"webp": "/stage/contact/turn-rl-20@2x.4f14b1f0.webp"
+						"avif": "/stage/contact/turn-rl-20_2x.72820d76.avif",
+						"webp": "/stage/contact/turn-rl-20_2x.4f14b1f0.webp"
 					}
 				}
 			},
@@ -875,12 +875,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-20@1x.28b4822e.avif",
-						"webp": "/stage/contact/turnshadow-rl-20@1x.46ffdd23.webp"
+						"avif": "/stage/contact/turnshadow-rl-20_1x.28b4822e.avif",
+						"webp": "/stage/contact/turnshadow-rl-20_1x.46ffdd23.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-20@1x.28b4822e.avif",
-						"webp": "/stage/contact/turnshadow-rl-20@1x.46ffdd23.webp"
+						"avif": "/stage/contact/turnshadow-rl-20_1x.28b4822e.avif",
+						"webp": "/stage/contact/turnshadow-rl-20_1x.46ffdd23.webp"
 					}
 				}
 			}
@@ -897,12 +897,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-21@1x.329194f6.avif",
-						"webp": "/stage/contact/turn-rl-21@1x.e3670341.webp"
+						"avif": "/stage/contact/turn-rl-21_1x.329194f6.avif",
+						"webp": "/stage/contact/turn-rl-21_1x.e3670341.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-21@2x.e9f983fc.avif",
-						"webp": "/stage/contact/turn-rl-21@2x.9cc902e6.webp"
+						"avif": "/stage/contact/turn-rl-21_2x.e9f983fc.avif",
+						"webp": "/stage/contact/turn-rl-21_2x.9cc902e6.webp"
 					}
 				}
 			},
@@ -917,12 +917,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-21@1x.ece035f5.avif",
-						"webp": "/stage/contact/turnshadow-rl-21@1x.7bf17584.webp"
+						"avif": "/stage/contact/turnshadow-rl-21_1x.ece035f5.avif",
+						"webp": "/stage/contact/turnshadow-rl-21_1x.7bf17584.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-21@1x.ece035f5.avif",
-						"webp": "/stage/contact/turnshadow-rl-21@1x.7bf17584.webp"
+						"avif": "/stage/contact/turnshadow-rl-21_1x.ece035f5.avif",
+						"webp": "/stage/contact/turnshadow-rl-21_1x.7bf17584.webp"
 					}
 				}
 			}
@@ -939,12 +939,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-22@1x.83a0878a.avif",
-						"webp": "/stage/contact/turn-rl-22@1x.02202b51.webp"
+						"avif": "/stage/contact/turn-rl-22_1x.83a0878a.avif",
+						"webp": "/stage/contact/turn-rl-22_1x.02202b51.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-22@2x.15365f0f.avif",
-						"webp": "/stage/contact/turn-rl-22@2x.78397693.webp"
+						"avif": "/stage/contact/turn-rl-22_2x.15365f0f.avif",
+						"webp": "/stage/contact/turn-rl-22_2x.78397693.webp"
 					}
 				}
 			},
@@ -959,12 +959,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-22@1x.2ca0242d.avif",
-						"webp": "/stage/contact/turnshadow-rl-22@1x.ef2051b3.webp"
+						"avif": "/stage/contact/turnshadow-rl-22_1x.2ca0242d.avif",
+						"webp": "/stage/contact/turnshadow-rl-22_1x.ef2051b3.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-22@1x.2ca0242d.avif",
-						"webp": "/stage/contact/turnshadow-rl-22@1x.ef2051b3.webp"
+						"avif": "/stage/contact/turnshadow-rl-22_1x.2ca0242d.avif",
+						"webp": "/stage/contact/turnshadow-rl-22_1x.ef2051b3.webp"
 					}
 				}
 			}
@@ -981,12 +981,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-rl-23@1x.7fa1c4aa.avif",
-						"webp": "/stage/contact/turn-rl-23@1x.4e5c0d88.webp"
+						"avif": "/stage/contact/turn-rl-23_1x.7fa1c4aa.avif",
+						"webp": "/stage/contact/turn-rl-23_1x.4e5c0d88.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-rl-23@2x.b08e7d4a.avif",
-						"webp": "/stage/contact/turn-rl-23@2x.94bcd01b.webp"
+						"avif": "/stage/contact/turn-rl-23_2x.b08e7d4a.avif",
+						"webp": "/stage/contact/turn-rl-23_2x.94bcd01b.webp"
 					}
 				}
 			},
@@ -1001,12 +1001,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-rl-23@1x.80e66064.avif",
-						"webp": "/stage/contact/turnshadow-rl-23@1x.7e262ea2.webp"
+						"avif": "/stage/contact/turnshadow-rl-23_1x.80e66064.avif",
+						"webp": "/stage/contact/turnshadow-rl-23_1x.7e262ea2.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-rl-23@1x.80e66064.avif",
-						"webp": "/stage/contact/turnshadow-rl-23@1x.7e262ea2.webp"
+						"avif": "/stage/contact/turnshadow-rl-23_1x.80e66064.avif",
+						"webp": "/stage/contact/turnshadow-rl-23_1x.7e262ea2.webp"
 					}
 				}
 			}
@@ -1025,12 +1025,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-00@1x.c64433be.avif",
-						"webp": "/stage/contact/turn-lr-00@1x.9c9543c5.webp"
+						"avif": "/stage/contact/turn-lr-00_1x.c64433be.avif",
+						"webp": "/stage/contact/turn-lr-00_1x.9c9543c5.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-00@2x.b08e7d4a.avif",
-						"webp": "/stage/contact/turn-lr-00@2x.a915b1b3.webp"
+						"avif": "/stage/contact/turn-lr-00_2x.b08e7d4a.avif",
+						"webp": "/stage/contact/turn-lr-00_2x.a915b1b3.webp"
 					}
 				}
 			},
@@ -1045,12 +1045,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-00@1x.80e66064.avif",
-						"webp": "/stage/contact/turnshadow-lr-00@1x.84ce759b.webp"
+						"avif": "/stage/contact/turnshadow-lr-00_1x.80e66064.avif",
+						"webp": "/stage/contact/turnshadow-lr-00_1x.84ce759b.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-00@1x.80e66064.avif",
-						"webp": "/stage/contact/turnshadow-lr-00@1x.84ce759b.webp"
+						"avif": "/stage/contact/turnshadow-lr-00_1x.80e66064.avif",
+						"webp": "/stage/contact/turnshadow-lr-00_1x.84ce759b.webp"
 					}
 				}
 			}
@@ -1067,12 +1067,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-01@1x.7d14b6ad.avif",
-						"webp": "/stage/contact/turn-lr-01@1x.f783e649.webp"
+						"avif": "/stage/contact/turn-lr-01_1x.7d14b6ad.avif",
+						"webp": "/stage/contact/turn-lr-01_1x.f783e649.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-01@2x.c77dc6a1.avif",
-						"webp": "/stage/contact/turn-lr-01@2x.8bf4d6c6.webp"
+						"avif": "/stage/contact/turn-lr-01_2x.c77dc6a1.avif",
+						"webp": "/stage/contact/turn-lr-01_2x.8bf4d6c6.webp"
 					}
 				}
 			},
@@ -1087,12 +1087,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-01@1x.a22dd5b0.avif",
-						"webp": "/stage/contact/turnshadow-lr-01@1x.07f75837.webp"
+						"avif": "/stage/contact/turnshadow-lr-01_1x.a22dd5b0.avif",
+						"webp": "/stage/contact/turnshadow-lr-01_1x.07f75837.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-01@1x.a22dd5b0.avif",
-						"webp": "/stage/contact/turnshadow-lr-01@1x.07f75837.webp"
+						"avif": "/stage/contact/turnshadow-lr-01_1x.a22dd5b0.avif",
+						"webp": "/stage/contact/turnshadow-lr-01_1x.07f75837.webp"
 					}
 				}
 			}
@@ -1109,12 +1109,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-02@1x.4510e81d.avif",
-						"webp": "/stage/contact/turn-lr-02@1x.ea307ff5.webp"
+						"avif": "/stage/contact/turn-lr-02_1x.4510e81d.avif",
+						"webp": "/stage/contact/turn-lr-02_1x.ea307ff5.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-02@2x.3c567751.avif",
-						"webp": "/stage/contact/turn-lr-02@2x.3af67214.webp"
+						"avif": "/stage/contact/turn-lr-02_2x.3c567751.avif",
+						"webp": "/stage/contact/turn-lr-02_2x.3af67214.webp"
 					}
 				}
 			},
@@ -1129,12 +1129,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-02@1x.1c368232.avif",
-						"webp": "/stage/contact/turnshadow-lr-02@1x.27cf562d.webp"
+						"avif": "/stage/contact/turnshadow-lr-02_1x.1c368232.avif",
+						"webp": "/stage/contact/turnshadow-lr-02_1x.27cf562d.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-02@1x.1c368232.avif",
-						"webp": "/stage/contact/turnshadow-lr-02@1x.27cf562d.webp"
+						"avif": "/stage/contact/turnshadow-lr-02_1x.1c368232.avif",
+						"webp": "/stage/contact/turnshadow-lr-02_1x.27cf562d.webp"
 					}
 				}
 			}
@@ -1151,12 +1151,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-03@1x.761b25db.avif",
-						"webp": "/stage/contact/turn-lr-03@1x.0b9f8862.webp"
+						"avif": "/stage/contact/turn-lr-03_1x.761b25db.avif",
+						"webp": "/stage/contact/turn-lr-03_1x.0b9f8862.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-03@2x.ae7cd3a5.avif",
-						"webp": "/stage/contact/turn-lr-03@2x.71708a84.webp"
+						"avif": "/stage/contact/turn-lr-03_2x.ae7cd3a5.avif",
+						"webp": "/stage/contact/turn-lr-03_2x.71708a84.webp"
 					}
 				}
 			},
@@ -1171,12 +1171,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-03@1x.248106d2.avif",
-						"webp": "/stage/contact/turnshadow-lr-03@1x.39789014.webp"
+						"avif": "/stage/contact/turnshadow-lr-03_1x.248106d2.avif",
+						"webp": "/stage/contact/turnshadow-lr-03_1x.39789014.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-03@1x.248106d2.avif",
-						"webp": "/stage/contact/turnshadow-lr-03@1x.39789014.webp"
+						"avif": "/stage/contact/turnshadow-lr-03_1x.248106d2.avif",
+						"webp": "/stage/contact/turnshadow-lr-03_1x.39789014.webp"
 					}
 				}
 			}
@@ -1193,12 +1193,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-04@1x.35a1d45d.avif",
-						"webp": "/stage/contact/turn-lr-04@1x.fed4a44d.webp"
+						"avif": "/stage/contact/turn-lr-04_1x.35a1d45d.avif",
+						"webp": "/stage/contact/turn-lr-04_1x.fed4a44d.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-04@2x.58efc652.avif",
-						"webp": "/stage/contact/turn-lr-04@2x.847ccd57.webp"
+						"avif": "/stage/contact/turn-lr-04_2x.58efc652.avif",
+						"webp": "/stage/contact/turn-lr-04_2x.847ccd57.webp"
 					}
 				}
 			},
@@ -1213,12 +1213,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-04@1x.738a3de6.avif",
-						"webp": "/stage/contact/turnshadow-lr-04@1x.446ca283.webp"
+						"avif": "/stage/contact/turnshadow-lr-04_1x.738a3de6.avif",
+						"webp": "/stage/contact/turnshadow-lr-04_1x.446ca283.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-04@1x.738a3de6.avif",
-						"webp": "/stage/contact/turnshadow-lr-04@1x.446ca283.webp"
+						"avif": "/stage/contact/turnshadow-lr-04_1x.738a3de6.avif",
+						"webp": "/stage/contact/turnshadow-lr-04_1x.446ca283.webp"
 					}
 				}
 			}
@@ -1235,12 +1235,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-05@1x.33eec95f.avif",
-						"webp": "/stage/contact/turn-lr-05@1x.d0f495c8.webp"
+						"avif": "/stage/contact/turn-lr-05_1x.33eec95f.avif",
+						"webp": "/stage/contact/turn-lr-05_1x.d0f495c8.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-05@2x.c8728768.avif",
-						"webp": "/stage/contact/turn-lr-05@2x.575096b1.webp"
+						"avif": "/stage/contact/turn-lr-05_2x.c8728768.avif",
+						"webp": "/stage/contact/turn-lr-05_2x.575096b1.webp"
 					}
 				}
 			},
@@ -1255,12 +1255,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-05@1x.2234ec2d.avif",
-						"webp": "/stage/contact/turnshadow-lr-05@1x.d40312e7.webp"
+						"avif": "/stage/contact/turnshadow-lr-05_1x.2234ec2d.avif",
+						"webp": "/stage/contact/turnshadow-lr-05_1x.d40312e7.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-05@1x.2234ec2d.avif",
-						"webp": "/stage/contact/turnshadow-lr-05@1x.d40312e7.webp"
+						"avif": "/stage/contact/turnshadow-lr-05_1x.2234ec2d.avif",
+						"webp": "/stage/contact/turnshadow-lr-05_1x.d40312e7.webp"
 					}
 				}
 			}
@@ -1277,12 +1277,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-06@1x.4945f327.avif",
-						"webp": "/stage/contact/turn-lr-06@1x.7b027c1f.webp"
+						"avif": "/stage/contact/turn-lr-06_1x.4945f327.avif",
+						"webp": "/stage/contact/turn-lr-06_1x.7b027c1f.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-06@2x.dcdb18ce.avif",
-						"webp": "/stage/contact/turn-lr-06@2x.ce2e6213.webp"
+						"avif": "/stage/contact/turn-lr-06_2x.dcdb18ce.avif",
+						"webp": "/stage/contact/turn-lr-06_2x.ce2e6213.webp"
 					}
 				}
 			},
@@ -1297,12 +1297,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-06@1x.6f841674.avif",
-						"webp": "/stage/contact/turnshadow-lr-06@1x.d82c7b81.webp"
+						"avif": "/stage/contact/turnshadow-lr-06_1x.6f841674.avif",
+						"webp": "/stage/contact/turnshadow-lr-06_1x.d82c7b81.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-06@1x.6f841674.avif",
-						"webp": "/stage/contact/turnshadow-lr-06@1x.d82c7b81.webp"
+						"avif": "/stage/contact/turnshadow-lr-06_1x.6f841674.avif",
+						"webp": "/stage/contact/turnshadow-lr-06_1x.d82c7b81.webp"
 					}
 				}
 			}
@@ -1319,12 +1319,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-07@1x.8414cbff.avif",
-						"webp": "/stage/contact/turn-lr-07@1x.d3accde5.webp"
+						"avif": "/stage/contact/turn-lr-07_1x.8414cbff.avif",
+						"webp": "/stage/contact/turn-lr-07_1x.d3accde5.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-07@2x.882c271a.avif",
-						"webp": "/stage/contact/turn-lr-07@2x.588935d7.webp"
+						"avif": "/stage/contact/turn-lr-07_2x.882c271a.avif",
+						"webp": "/stage/contact/turn-lr-07_2x.588935d7.webp"
 					}
 				}
 			},
@@ -1339,12 +1339,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-07@1x.adb07799.avif",
-						"webp": "/stage/contact/turnshadow-lr-07@1x.2137bea6.webp"
+						"avif": "/stage/contact/turnshadow-lr-07_1x.adb07799.avif",
+						"webp": "/stage/contact/turnshadow-lr-07_1x.2137bea6.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-07@1x.adb07799.avif",
-						"webp": "/stage/contact/turnshadow-lr-07@1x.2137bea6.webp"
+						"avif": "/stage/contact/turnshadow-lr-07_1x.adb07799.avif",
+						"webp": "/stage/contact/turnshadow-lr-07_1x.2137bea6.webp"
 					}
 				}
 			}
@@ -1361,12 +1361,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-08@1x.5f9983c6.avif",
-						"webp": "/stage/contact/turn-lr-08@1x.2d825bf0.webp"
+						"avif": "/stage/contact/turn-lr-08_1x.5f9983c6.avif",
+						"webp": "/stage/contact/turn-lr-08_1x.2d825bf0.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-08@2x.ce20bd71.avif",
-						"webp": "/stage/contact/turn-lr-08@2x.8a593a8b.webp"
+						"avif": "/stage/contact/turn-lr-08_2x.ce20bd71.avif",
+						"webp": "/stage/contact/turn-lr-08_2x.8a593a8b.webp"
 					}
 				}
 			},
@@ -1381,12 +1381,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-08@1x.86614f6e.avif",
-						"webp": "/stage/contact/turnshadow-lr-08@1x.3ef98b68.webp"
+						"avif": "/stage/contact/turnshadow-lr-08_1x.86614f6e.avif",
+						"webp": "/stage/contact/turnshadow-lr-08_1x.3ef98b68.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-08@1x.86614f6e.avif",
-						"webp": "/stage/contact/turnshadow-lr-08@1x.3ef98b68.webp"
+						"avif": "/stage/contact/turnshadow-lr-08_1x.86614f6e.avif",
+						"webp": "/stage/contact/turnshadow-lr-08_1x.3ef98b68.webp"
 					}
 				}
 			}
@@ -1403,12 +1403,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-09@1x.e57f086a.avif",
-						"webp": "/stage/contact/turn-lr-09@1x.d9dc350b.webp"
+						"avif": "/stage/contact/turn-lr-09_1x.e57f086a.avif",
+						"webp": "/stage/contact/turn-lr-09_1x.d9dc350b.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-09@2x.0ef44c88.avif",
-						"webp": "/stage/contact/turn-lr-09@2x.928a08c9.webp"
+						"avif": "/stage/contact/turn-lr-09_2x.0ef44c88.avif",
+						"webp": "/stage/contact/turn-lr-09_2x.928a08c9.webp"
 					}
 				}
 			},
@@ -1423,12 +1423,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-09@1x.a5accc9e.avif",
-						"webp": "/stage/contact/turnshadow-lr-09@1x.40a68acf.webp"
+						"avif": "/stage/contact/turnshadow-lr-09_1x.a5accc9e.avif",
+						"webp": "/stage/contact/turnshadow-lr-09_1x.40a68acf.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-09@1x.a5accc9e.avif",
-						"webp": "/stage/contact/turnshadow-lr-09@1x.40a68acf.webp"
+						"avif": "/stage/contact/turnshadow-lr-09_1x.a5accc9e.avif",
+						"webp": "/stage/contact/turnshadow-lr-09_1x.40a68acf.webp"
 					}
 				}
 			}
@@ -1445,12 +1445,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-10@1x.ff55af0a.avif",
-						"webp": "/stage/contact/turn-lr-10@1x.2bbc09b4.webp"
+						"avif": "/stage/contact/turn-lr-10_1x.ff55af0a.avif",
+						"webp": "/stage/contact/turn-lr-10_1x.2bbc09b4.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-10@2x.05b4d448.avif",
-						"webp": "/stage/contact/turn-lr-10@2x.c5425a82.webp"
+						"avif": "/stage/contact/turn-lr-10_2x.05b4d448.avif",
+						"webp": "/stage/contact/turn-lr-10_2x.c5425a82.webp"
 					}
 				}
 			},
@@ -1465,12 +1465,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-10@1x.aa1b353a.avif",
-						"webp": "/stage/contact/turnshadow-lr-10@1x.7e2ef30a.webp"
+						"avif": "/stage/contact/turnshadow-lr-10_1x.aa1b353a.avif",
+						"webp": "/stage/contact/turnshadow-lr-10_1x.7e2ef30a.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-10@1x.aa1b353a.avif",
-						"webp": "/stage/contact/turnshadow-lr-10@1x.7e2ef30a.webp"
+						"avif": "/stage/contact/turnshadow-lr-10_1x.aa1b353a.avif",
+						"webp": "/stage/contact/turnshadow-lr-10_1x.7e2ef30a.webp"
 					}
 				}
 			}
@@ -1487,12 +1487,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-11@1x.2a606a4d.avif",
-						"webp": "/stage/contact/turn-lr-11@1x.25eb9fb0.webp"
+						"avif": "/stage/contact/turn-lr-11_1x.2a606a4d.avif",
+						"webp": "/stage/contact/turn-lr-11_1x.25eb9fb0.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-11@2x.b96af373.avif",
-						"webp": "/stage/contact/turn-lr-11@2x.b12273ad.webp"
+						"avif": "/stage/contact/turn-lr-11_2x.b96af373.avif",
+						"webp": "/stage/contact/turn-lr-11_2x.b12273ad.webp"
 					}
 				}
 			},
@@ -1507,12 +1507,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-11@1x.d7599b17.avif",
-						"webp": "/stage/contact/turnshadow-lr-11@1x.eec21c80.webp"
+						"avif": "/stage/contact/turnshadow-lr-11_1x.d7599b17.avif",
+						"webp": "/stage/contact/turnshadow-lr-11_1x.eec21c80.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-11@1x.d7599b17.avif",
-						"webp": "/stage/contact/turnshadow-lr-11@1x.eec21c80.webp"
+						"avif": "/stage/contact/turnshadow-lr-11_1x.d7599b17.avif",
+						"webp": "/stage/contact/turnshadow-lr-11_1x.eec21c80.webp"
 					}
 				}
 			}
@@ -1529,12 +1529,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-12@1x.e75aa7b2.avif",
-						"webp": "/stage/contact/turn-lr-12@1x.a25c6584.webp"
+						"avif": "/stage/contact/turn-lr-12_1x.e75aa7b2.avif",
+						"webp": "/stage/contact/turn-lr-12_1x.a25c6584.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-12@2x.def90a43.avif",
-						"webp": "/stage/contact/turn-lr-12@2x.84315cde.webp"
+						"avif": "/stage/contact/turn-lr-12_2x.def90a43.avif",
+						"webp": "/stage/contact/turn-lr-12_2x.84315cde.webp"
 					}
 				}
 			},
@@ -1549,12 +1549,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-12@1x.98e6f722.avif",
-						"webp": "/stage/contact/turnshadow-lr-12@1x.83cf1b01.webp"
+						"avif": "/stage/contact/turnshadow-lr-12_1x.98e6f722.avif",
+						"webp": "/stage/contact/turnshadow-lr-12_1x.83cf1b01.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-12@1x.98e6f722.avif",
-						"webp": "/stage/contact/turnshadow-lr-12@1x.83cf1b01.webp"
+						"avif": "/stage/contact/turnshadow-lr-12_1x.98e6f722.avif",
+						"webp": "/stage/contact/turnshadow-lr-12_1x.83cf1b01.webp"
 					}
 				}
 			}
@@ -1571,12 +1571,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-13@1x.446bad9b.avif",
-						"webp": "/stage/contact/turn-lr-13@1x.ad287c68.webp"
+						"avif": "/stage/contact/turn-lr-13_1x.446bad9b.avif",
+						"webp": "/stage/contact/turn-lr-13_1x.ad287c68.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-13@2x.eaaef0cb.avif",
-						"webp": "/stage/contact/turn-lr-13@2x.ad47c6df.webp"
+						"avif": "/stage/contact/turn-lr-13_2x.eaaef0cb.avif",
+						"webp": "/stage/contact/turn-lr-13_2x.ad47c6df.webp"
 					}
 				}
 			},
@@ -1591,12 +1591,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-13@1x.5246405f.avif",
-						"webp": "/stage/contact/turnshadow-lr-13@1x.21b31f35.webp"
+						"avif": "/stage/contact/turnshadow-lr-13_1x.5246405f.avif",
+						"webp": "/stage/contact/turnshadow-lr-13_1x.21b31f35.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-13@1x.5246405f.avif",
-						"webp": "/stage/contact/turnshadow-lr-13@1x.21b31f35.webp"
+						"avif": "/stage/contact/turnshadow-lr-13_1x.5246405f.avif",
+						"webp": "/stage/contact/turnshadow-lr-13_1x.21b31f35.webp"
 					}
 				}
 			}
@@ -1613,12 +1613,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-14@1x.d562143f.avif",
-						"webp": "/stage/contact/turn-lr-14@1x.ebb80b88.webp"
+						"avif": "/stage/contact/turn-lr-14_1x.d562143f.avif",
+						"webp": "/stage/contact/turn-lr-14_1x.ebb80b88.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-14@2x.c4e13872.avif",
-						"webp": "/stage/contact/turn-lr-14@2x.19bed942.webp"
+						"avif": "/stage/contact/turn-lr-14_2x.c4e13872.avif",
+						"webp": "/stage/contact/turn-lr-14_2x.19bed942.webp"
 					}
 				}
 			},
@@ -1633,12 +1633,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-14@1x.1da6420e.avif",
-						"webp": "/stage/contact/turnshadow-lr-14@1x.a9b96127.webp"
+						"avif": "/stage/contact/turnshadow-lr-14_1x.1da6420e.avif",
+						"webp": "/stage/contact/turnshadow-lr-14_1x.a9b96127.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-14@1x.1da6420e.avif",
-						"webp": "/stage/contact/turnshadow-lr-14@1x.a9b96127.webp"
+						"avif": "/stage/contact/turnshadow-lr-14_1x.1da6420e.avif",
+						"webp": "/stage/contact/turnshadow-lr-14_1x.a9b96127.webp"
 					}
 				}
 			}
@@ -1655,12 +1655,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-15@1x.e327f047.avif",
-						"webp": "/stage/contact/turn-lr-15@1x.4ce1b5cf.webp"
+						"avif": "/stage/contact/turn-lr-15_1x.e327f047.avif",
+						"webp": "/stage/contact/turn-lr-15_1x.4ce1b5cf.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-15@2x.1801667a.avif",
-						"webp": "/stage/contact/turn-lr-15@2x.b4fda53e.webp"
+						"avif": "/stage/contact/turn-lr-15_2x.1801667a.avif",
+						"webp": "/stage/contact/turn-lr-15_2x.b4fda53e.webp"
 					}
 				}
 			},
@@ -1675,12 +1675,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-15@1x.4c05bacb.avif",
-						"webp": "/stage/contact/turnshadow-lr-15@1x.71a7d4b0.webp"
+						"avif": "/stage/contact/turnshadow-lr-15_1x.4c05bacb.avif",
+						"webp": "/stage/contact/turnshadow-lr-15_1x.71a7d4b0.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-15@1x.4c05bacb.avif",
-						"webp": "/stage/contact/turnshadow-lr-15@1x.71a7d4b0.webp"
+						"avif": "/stage/contact/turnshadow-lr-15_1x.4c05bacb.avif",
+						"webp": "/stage/contact/turnshadow-lr-15_1x.71a7d4b0.webp"
 					}
 				}
 			}
@@ -1697,12 +1697,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-16@1x.1f141900.avif",
-						"webp": "/stage/contact/turn-lr-16@1x.9707b362.webp"
+						"avif": "/stage/contact/turn-lr-16_1x.1f141900.avif",
+						"webp": "/stage/contact/turn-lr-16_1x.9707b362.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-16@2x.b788fa24.avif",
-						"webp": "/stage/contact/turn-lr-16@2x.e7b97c29.webp"
+						"avif": "/stage/contact/turn-lr-16_2x.b788fa24.avif",
+						"webp": "/stage/contact/turn-lr-16_2x.e7b97c29.webp"
 					}
 				}
 			},
@@ -1717,12 +1717,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-16@1x.f8b5895b.avif",
-						"webp": "/stage/contact/turnshadow-lr-16@1x.0104047d.webp"
+						"avif": "/stage/contact/turnshadow-lr-16_1x.f8b5895b.avif",
+						"webp": "/stage/contact/turnshadow-lr-16_1x.0104047d.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-16@1x.f8b5895b.avif",
-						"webp": "/stage/contact/turnshadow-lr-16@1x.0104047d.webp"
+						"avif": "/stage/contact/turnshadow-lr-16_1x.f8b5895b.avif",
+						"webp": "/stage/contact/turnshadow-lr-16_1x.0104047d.webp"
 					}
 				}
 			}
@@ -1739,12 +1739,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-17@1x.ea9f2c6a.avif",
-						"webp": "/stage/contact/turn-lr-17@1x.cae0a6ee.webp"
+						"avif": "/stage/contact/turn-lr-17_1x.ea9f2c6a.avif",
+						"webp": "/stage/contact/turn-lr-17_1x.cae0a6ee.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-17@2x.b896c2ee.avif",
-						"webp": "/stage/contact/turn-lr-17@2x.f41ee173.webp"
+						"avif": "/stage/contact/turn-lr-17_2x.b896c2ee.avif",
+						"webp": "/stage/contact/turn-lr-17_2x.f41ee173.webp"
 					}
 				}
 			},
@@ -1759,12 +1759,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-17@1x.f001db08.avif",
-						"webp": "/stage/contact/turnshadow-lr-17@1x.db956636.webp"
+						"avif": "/stage/contact/turnshadow-lr-17_1x.f001db08.avif",
+						"webp": "/stage/contact/turnshadow-lr-17_1x.db956636.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-17@1x.f001db08.avif",
-						"webp": "/stage/contact/turnshadow-lr-17@1x.db956636.webp"
+						"avif": "/stage/contact/turnshadow-lr-17_1x.f001db08.avif",
+						"webp": "/stage/contact/turnshadow-lr-17_1x.db956636.webp"
 					}
 				}
 			}
@@ -1781,12 +1781,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-18@1x.7bea311c.avif",
-						"webp": "/stage/contact/turn-lr-18@1x.15937313.webp"
+						"avif": "/stage/contact/turn-lr-18_1x.7bea311c.avif",
+						"webp": "/stage/contact/turn-lr-18_1x.15937313.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-18@2x.36e29c06.avif",
-						"webp": "/stage/contact/turn-lr-18@2x.322ddad9.webp"
+						"avif": "/stage/contact/turn-lr-18_2x.36e29c06.avif",
+						"webp": "/stage/contact/turn-lr-18_2x.322ddad9.webp"
 					}
 				}
 			},
@@ -1801,12 +1801,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-18@1x.d7edfab9.avif",
-						"webp": "/stage/contact/turnshadow-lr-18@1x.ba8a8a70.webp"
+						"avif": "/stage/contact/turnshadow-lr-18_1x.d7edfab9.avif",
+						"webp": "/stage/contact/turnshadow-lr-18_1x.ba8a8a70.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-18@1x.d7edfab9.avif",
-						"webp": "/stage/contact/turnshadow-lr-18@1x.ba8a8a70.webp"
+						"avif": "/stage/contact/turnshadow-lr-18_1x.d7edfab9.avif",
+						"webp": "/stage/contact/turnshadow-lr-18_1x.ba8a8a70.webp"
 					}
 				}
 			}
@@ -1823,12 +1823,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-19@1x.7e2572a9.avif",
-						"webp": "/stage/contact/turn-lr-19@1x.9941cc77.webp"
+						"avif": "/stage/contact/turn-lr-19_1x.7e2572a9.avif",
+						"webp": "/stage/contact/turn-lr-19_1x.9941cc77.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-19@2x.d35148bf.avif",
-						"webp": "/stage/contact/turn-lr-19@2x.e2b18acf.webp"
+						"avif": "/stage/contact/turn-lr-19_2x.d35148bf.avif",
+						"webp": "/stage/contact/turn-lr-19_2x.e2b18acf.webp"
 					}
 				}
 			},
@@ -1843,12 +1843,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-19@1x.80f9af03.avif",
-						"webp": "/stage/contact/turnshadow-lr-19@1x.5d44aff0.webp"
+						"avif": "/stage/contact/turnshadow-lr-19_1x.80f9af03.avif",
+						"webp": "/stage/contact/turnshadow-lr-19_1x.5d44aff0.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-19@1x.80f9af03.avif",
-						"webp": "/stage/contact/turnshadow-lr-19@1x.5d44aff0.webp"
+						"avif": "/stage/contact/turnshadow-lr-19_1x.80f9af03.avif",
+						"webp": "/stage/contact/turnshadow-lr-19_1x.5d44aff0.webp"
 					}
 				}
 			}
@@ -1865,12 +1865,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-20@1x.19974c75.avif",
-						"webp": "/stage/contact/turn-lr-20@1x.8f4f36a9.webp"
+						"avif": "/stage/contact/turn-lr-20_1x.19974c75.avif",
+						"webp": "/stage/contact/turn-lr-20_1x.8f4f36a9.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-20@2x.c7280321.avif",
-						"webp": "/stage/contact/turn-lr-20@2x.e533aa2c.webp"
+						"avif": "/stage/contact/turn-lr-20_2x.c7280321.avif",
+						"webp": "/stage/contact/turn-lr-20_2x.e533aa2c.webp"
 					}
 				}
 			},
@@ -1885,12 +1885,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-20@1x.291af0cb.avif",
-						"webp": "/stage/contact/turnshadow-lr-20@1x.dc217373.webp"
+						"avif": "/stage/contact/turnshadow-lr-20_1x.291af0cb.avif",
+						"webp": "/stage/contact/turnshadow-lr-20_1x.dc217373.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-20@1x.291af0cb.avif",
-						"webp": "/stage/contact/turnshadow-lr-20@1x.dc217373.webp"
+						"avif": "/stage/contact/turnshadow-lr-20_1x.291af0cb.avif",
+						"webp": "/stage/contact/turnshadow-lr-20_1x.dc217373.webp"
 					}
 				}
 			}
@@ -1907,12 +1907,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-21@1x.ddcc11d5.avif",
-						"webp": "/stage/contact/turn-lr-21@1x.c67c8e6c.webp"
+						"avif": "/stage/contact/turn-lr-21_1x.ddcc11d5.avif",
+						"webp": "/stage/contact/turn-lr-21_1x.c67c8e6c.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-21@2x.89bb0b64.avif",
-						"webp": "/stage/contact/turn-lr-21@2x.c6337c97.webp"
+						"avif": "/stage/contact/turn-lr-21_2x.89bb0b64.avif",
+						"webp": "/stage/contact/turn-lr-21_2x.c6337c97.webp"
 					}
 				}
 			},
@@ -1927,12 +1927,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-21@1x.1186fff7.avif",
-						"webp": "/stage/contact/turnshadow-lr-21@1x.fe81c444.webp"
+						"avif": "/stage/contact/turnshadow-lr-21_1x.1186fff7.avif",
+						"webp": "/stage/contact/turnshadow-lr-21_1x.fe81c444.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-21@1x.1186fff7.avif",
-						"webp": "/stage/contact/turnshadow-lr-21@1x.fe81c444.webp"
+						"avif": "/stage/contact/turnshadow-lr-21_1x.1186fff7.avif",
+						"webp": "/stage/contact/turnshadow-lr-21_1x.fe81c444.webp"
 					}
 				}
 			}
@@ -1949,12 +1949,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-22@1x.0af4fe8e.avif",
-						"webp": "/stage/contact/turn-lr-22@1x.e13e3b4b.webp"
+						"avif": "/stage/contact/turn-lr-22_1x.0af4fe8e.avif",
+						"webp": "/stage/contact/turn-lr-22_1x.e13e3b4b.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-22@2x.fd6cacd5.avif",
-						"webp": "/stage/contact/turn-lr-22@2x.522e9cd1.webp"
+						"avif": "/stage/contact/turn-lr-22_2x.fd6cacd5.avif",
+						"webp": "/stage/contact/turn-lr-22_2x.522e9cd1.webp"
 					}
 				}
 			},
@@ -1969,12 +1969,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-22@1x.bed45da6.avif",
-						"webp": "/stage/contact/turnshadow-lr-22@1x.72d81d8b.webp"
+						"avif": "/stage/contact/turnshadow-lr-22_1x.bed45da6.avif",
+						"webp": "/stage/contact/turnshadow-lr-22_1x.72d81d8b.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-22@1x.bed45da6.avif",
-						"webp": "/stage/contact/turnshadow-lr-22@1x.72d81d8b.webp"
+						"avif": "/stage/contact/turnshadow-lr-22_1x.bed45da6.avif",
+						"webp": "/stage/contact/turnshadow-lr-22_1x.72d81d8b.webp"
 					}
 				}
 			}
@@ -1991,12 +1991,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turn-lr-23@1x.3b9983fe.avif",
-						"webp": "/stage/contact/turn-lr-23@1x.ca0b55e3.webp"
+						"avif": "/stage/contact/turn-lr-23_1x.3b9983fe.avif",
+						"webp": "/stage/contact/turn-lr-23_1x.ca0b55e3.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turn-lr-23@2x.5c3ec7a8.avif",
-						"webp": "/stage/contact/turn-lr-23@2x.ad2fdf72.webp"
+						"avif": "/stage/contact/turn-lr-23_2x.5c3ec7a8.avif",
+						"webp": "/stage/contact/turn-lr-23_2x.ad2fdf72.webp"
 					}
 				}
 			},
@@ -2011,12 +2011,12 @@ export const turn: TurnArt = {
 				],
 				"image": {
 					"x1": {
-						"avif": "/stage/contact/turnshadow-lr-23@1x.287b801b.avif",
-						"webp": "/stage/contact/turnshadow-lr-23@1x.97659072.webp"
+						"avif": "/stage/contact/turnshadow-lr-23_1x.287b801b.avif",
+						"webp": "/stage/contact/turnshadow-lr-23_1x.97659072.webp"
 					},
 					"x2": {
-						"avif": "/stage/contact/turnshadow-lr-23@1x.287b801b.avif",
-						"webp": "/stage/contact/turnshadow-lr-23@1x.97659072.webp"
+						"avif": "/stage/contact/turnshadow-lr-23_1x.287b801b.avif",
+						"webp": "/stage/contact/turnshadow-lr-23_1x.97659072.webp"
 					}
 				}
 			}

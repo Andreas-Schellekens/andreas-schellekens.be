@@ -359,8 +359,9 @@ async function densities(name, img, left, top, width, height, scale) {
 		height
 	});
 	const resized = (f) => base.clone().resize(Math.round(width * f), Math.round(height * f), { kernel: 'lanczos3' });
-	const x1 = await write(`${name}@1x`, resized(0.5), 'x1');
-	const x2 = scale === null ? x1 : await write(`${name}@2x`, scale === 1 ? base.clone() : resized(scale), 'x2');
+	// `_1x`, not `@1x`: Cloudflare redirects an address with an @ to its encoded form, a round trip per image.
+	const x1 = await write(`${name}_1x`, resized(0.5), 'x1');
+	const x2 = scale === null ? x1 : await write(`${name}_2x`, scale === 1 ? base.clone() : resized(scale), 'x2');
 	return { x1, x2 };
 }
 
@@ -654,17 +655,17 @@ const kb = (n) => `${(n / 1024).toFixed(0)} KB`;
 const total = (test) => kb(written.filter((w) => w.file.endsWith('.avif') && test(w.file)).reduce((n, w) => n + w.bytes, 0));
 console.log('files', written.length);
 for (const id of ['ridge', 'hills', 'trees', 'poles', 'road', 'grass', 'front', 'station', 'landmark', 'car', 'shadow', 'wheel', 'car-L', 'shadow-L', 'wheel-L', 'turn', 'turnshadow']) {
-	const own = (f) => f.split('@')[0].replace('-blur', '').replace(/-(rl|lr)-\d+$/, '').replace(/-\d+$/, '') === id;
+	const own = (f) => f.split(/_[12]x\./)[0].replace('-blur', '').replace(/-(rl|lr)-\d+$/, '').replace(/-\d+$/, '') === id;
 	console.log(
 		id.padEnd(6),
-		`1x avif ${total((f) => own(f) && !f.includes('blur') && f.includes('@1x.'))},`,
-		`2x avif ${total((f) => own(f) && !f.includes('blur') && f.includes('@2x.'))},`,
+		`1x avif ${total((f) => own(f) && !f.includes('blur') && f.includes('_1x.'))},`,
+		`2x avif ${total((f) => own(f) && !f.includes('blur') && f.includes('_2x.'))},`,
 		`blur avif ${total((f) => own(f) && f.includes('blur'))}`
 	);
 }
 // First paint: the poster. The layers and the parked car follow once it has loaded; the blurred
 // copies, pose L and the turn frames after the load event.
-for (const crop of Object.keys(POSTER_CROPS)) console.log(`poster ${crop}: avif ${total((f) => f.startsWith('poster-') && f.includes(`-${crop}@`))}`);
+for (const crop of Object.keys(POSTER_CROPS)) console.log(`poster ${crop}: avif ${total((f) => f.startsWith('poster-') && f.includes(`-${crop}_`))}`);
 const deferred = (f) => f.includes('blur') || f.includes('-L') || f.startsWith('turn') || f.startsWith('poster');
-const layered = (d) => (f) => !deferred(f) && f.includes(`@${d}.`);
-console.log(`after the poster: 1x avif ${total(layered('1x'))}, 2x avif ${total(layered('2x'))}; after load 1x avif ${total((f) => deferred(f) && !f.startsWith('poster') && f.includes('@1x.'))}`);
+const layered = (d) => (f) => !deferred(f) && f.includes(`_${d}.`);
+console.log(`after the poster: 1x avif ${total(layered('1x'))}, 2x avif ${total(layered('2x'))}; after load 1x avif ${total((f) => deferred(f) && !f.startsWith('poster') && f.includes('_1x.'))}`);

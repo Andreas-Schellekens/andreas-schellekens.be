@@ -20,42 +20,42 @@ export const art: StopArt = {
 			"slices": [
 				{
 					"x1": {
-						"avif": "/stage/projects/ridge-0@1x.f7175821.avif",
-						"webp": "/stage/projects/ridge-0@1x.a510d7a8.webp"
+						"avif": "/stage/projects/ridge-0_1x.f7175821.avif",
+						"webp": "/stage/projects/ridge-0_1x.a510d7a8.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/ridge-0@1x.f7175821.avif",
-						"webp": "/stage/projects/ridge-0@1x.a510d7a8.webp"
+						"avif": "/stage/projects/ridge-0_1x.f7175821.avif",
+						"webp": "/stage/projects/ridge-0_1x.a510d7a8.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/ridge-1@1x.c5088d12.avif",
-						"webp": "/stage/projects/ridge-1@1x.47179d7b.webp"
+						"avif": "/stage/projects/ridge-1_1x.c5088d12.avif",
+						"webp": "/stage/projects/ridge-1_1x.47179d7b.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/ridge-1@1x.c5088d12.avif",
-						"webp": "/stage/projects/ridge-1@1x.47179d7b.webp"
+						"avif": "/stage/projects/ridge-1_1x.c5088d12.avif",
+						"webp": "/stage/projects/ridge-1_1x.47179d7b.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/ridge-2@1x.f86398af.avif",
-						"webp": "/stage/projects/ridge-2@1x.32d83813.webp"
+						"avif": "/stage/projects/ridge-2_1x.f86398af.avif",
+						"webp": "/stage/projects/ridge-2_1x.32d83813.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/ridge-2@1x.f86398af.avif",
-						"webp": "/stage/projects/ridge-2@1x.32d83813.webp"
+						"avif": "/stage/projects/ridge-2_1x.f86398af.avif",
+						"webp": "/stage/projects/ridge-2_1x.32d83813.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/ridge-3@1x.d10eb633.avif",
-						"webp": "/stage/projects/ridge-3@1x.d7f96e3a.webp"
+						"avif": "/stage/projects/ridge-3_1x.d10eb633.avif",
+						"webp": "/stage/projects/ridge-3_1x.d7f96e3a.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/ridge-3@1x.d10eb633.avif",
-						"webp": "/stage/projects/ridge-3@1x.d7f96e3a.webp"
+						"avif": "/stage/projects/ridge-3_1x.d10eb633.avif",
+						"webp": "/stage/projects/ridge-3_1x.d7f96e3a.webp"
 					}
 				}
 			]
@@ -71,42 +71,42 @@ export const art: StopArt = {
 			"slices": [
 				{
 					"x1": {
-						"avif": "/stage/projects/hills-0@1x.b1638c52.avif",
-						"webp": "/stage/projects/hills-0@1x.d64d8c13.webp"
+						"avif": "/stage/projects/hills-0_1x.b1638c52.avif",
+						"webp": "/stage/projects/hills-0_1x.d64d8c13.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/hills-0@1x.b1638c52.avif",
-						"webp": "/stage/projects/hills-0@1x.d64d8c13.webp"
+						"avif": "/stage/projects/hills-0_1x.b1638c52.avif",
+						"webp": "/stage/projects/hills-0_1x.d64d8c13.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/hills-1@1x.59255111.avif",
-						"webp": "/stage/projects/hills-1@1x.dee13052.webp"
+						"avif": "/stage/projects/hills-1_1x.59255111.avif",
+						"webp": "/stage/projects/hills-1_1x.dee13052.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/hills-1@1x.59255111.avif",
-						"webp": "/stage/projects/hills-1@1x.dee13052.webp"
+						"avif": "/stage/projects/hills-1_1x.59255111.avif",
+						"webp": "/stage/projects/hills-1_1x.dee13052.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/hills-2@1x.4e8abe15.avif",
-						"webp": "/stage/projects/hills-2@1x.2980727e.webp"
+						"avif": "/stage/projects/hills-2_1x.4e8abe15.avif",
+						"webp": "/stage/projects/hills-2_1x.2980727e.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/hills-2@1x.4e8abe15.avif",
-						"webp": "/stage/projects/hills-2@1x.2980727e.webp"
+						"avif": "/stage/projects/hills-2_1x.4e8abe15.avif",
+						"webp": "/stage/projects/hills-2_1x.2980727e.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/hills-3@1x.c7d55cbd.avif",
-						"webp": "/stage/projects/hills-3@1x.7603722f.webp"
+						"avif": "/stage/projects/hills-3_1x.c7d55cbd.avif",
+						"webp": "/stage/projects/hills-3_1x.7603722f.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/hills-3@1x.c7d55cbd.avif",
-						"webp": "/stage/projects/hills-3@1x.7603722f.webp"
+						"avif": "/stage/projects/hills-3_1x.c7d55cbd.avif",
+						"webp": "/stage/projects/hills-3_1x.7603722f.webp"
 					}
 				}
 			]
@@ -122,42 +122,42 @@ export const art: StopArt = {
 			"slices": [
 				{
 					"x1": {
-						"avif": "/stage/projects/trees-0@1x.d7ec51fc.avif",
-						"webp": "/stage/projects/trees-0@1x.64a3d3d9.webp"
+						"avif": "/stage/projects/trees-0_1x.d7ec51fc.avif",
+						"webp": "/stage/projects/trees-0_1x.64a3d3d9.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/trees-0@2x.086e4fa8.avif",
-						"webp": "/stage/projects/trees-0@2x.b7a0aa02.webp"
+						"avif": "/stage/projects/trees-0_2x.086e4fa8.avif",
+						"webp": "/stage/projects/trees-0_2x.b7a0aa02.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/trees-1@1x.25fe60a7.avif",
-						"webp": "/stage/projects/trees-1@1x.8a57fe16.webp"
+						"avif": "/stage/projects/trees-1_1x.25fe60a7.avif",
+						"webp": "/stage/projects/trees-1_1x.8a57fe16.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/trees-1@2x.61bd3c18.avif",
-						"webp": "/stage/projects/trees-1@2x.980e5f36.webp"
+						"avif": "/stage/projects/trees-1_2x.61bd3c18.avif",
+						"webp": "/stage/projects/trees-1_2x.980e5f36.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/trees-2@1x.7bdf7e15.avif",
-						"webp": "/stage/projects/trees-2@1x.c01bb8f6.webp"
+						"avif": "/stage/projects/trees-2_1x.7bdf7e15.avif",
+						"webp": "/stage/projects/trees-2_1x.c01bb8f6.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/trees-2@2x.91cc0a8c.avif",
-						"webp": "/stage/projects/trees-2@2x.ea28a8a3.webp"
+						"avif": "/stage/projects/trees-2_2x.91cc0a8c.avif",
+						"webp": "/stage/projects/trees-2_2x.ea28a8a3.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/trees-3@1x.98b7095f.avif",
-						"webp": "/stage/projects/trees-3@1x.63264c0c.webp"
+						"avif": "/stage/projects/trees-3_1x.98b7095f.avif",
+						"webp": "/stage/projects/trees-3_1x.63264c0c.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/trees-3@2x.ca5b7426.avif",
-						"webp": "/stage/projects/trees-3@2x.d856187f.webp"
+						"avif": "/stage/projects/trees-3_2x.ca5b7426.avif",
+						"webp": "/stage/projects/trees-3_2x.d856187f.webp"
 					}
 				}
 			]
@@ -173,84 +173,84 @@ export const art: StopArt = {
 			"slices": [
 				{
 					"x1": {
-						"avif": "/stage/projects/poles-0@1x.60e84ba9.avif",
-						"webp": "/stage/projects/poles-0@1x.1be7e174.webp"
+						"avif": "/stage/projects/poles-0_1x.60e84ba9.avif",
+						"webp": "/stage/projects/poles-0_1x.1be7e174.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/poles-0@2x.131434f9.avif",
-						"webp": "/stage/projects/poles-0@2x.b8fdba15.webp"
+						"avif": "/stage/projects/poles-0_2x.131434f9.avif",
+						"webp": "/stage/projects/poles-0_2x.b8fdba15.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/poles-1@1x.f8f7a6d7.avif",
-						"webp": "/stage/projects/poles-1@1x.cb2b5a99.webp"
+						"avif": "/stage/projects/poles-1_1x.f8f7a6d7.avif",
+						"webp": "/stage/projects/poles-1_1x.cb2b5a99.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/poles-1@2x.80517227.avif",
-						"webp": "/stage/projects/poles-1@2x.1e8ccbbb.webp"
+						"avif": "/stage/projects/poles-1_2x.80517227.avif",
+						"webp": "/stage/projects/poles-1_2x.1e8ccbbb.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/poles-2@1x.1e8240b8.avif",
-						"webp": "/stage/projects/poles-2@1x.b90f24ab.webp"
+						"avif": "/stage/projects/poles-2_1x.1e8240b8.avif",
+						"webp": "/stage/projects/poles-2_1x.b90f24ab.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/poles-2@2x.1efb8e0c.avif",
-						"webp": "/stage/projects/poles-2@2x.853e49ee.webp"
+						"avif": "/stage/projects/poles-2_2x.1efb8e0c.avif",
+						"webp": "/stage/projects/poles-2_2x.853e49ee.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/poles-3@1x.4545890a.avif",
-						"webp": "/stage/projects/poles-3@1x.7e29365b.webp"
+						"avif": "/stage/projects/poles-3_1x.4545890a.avif",
+						"webp": "/stage/projects/poles-3_1x.7e29365b.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/poles-3@2x.7a006aac.avif",
-						"webp": "/stage/projects/poles-3@2x.6054f8d9.webp"
+						"avif": "/stage/projects/poles-3_2x.7a006aac.avif",
+						"webp": "/stage/projects/poles-3_2x.6054f8d9.webp"
 					}
 				}
 			],
 			"blur": [
 				{
 					"x1": {
-						"avif": "/stage/projects/poles-blur-0@1x.ff75b2c8.avif",
-						"webp": "/stage/projects/poles-blur-0@1x.4452a1be.webp"
+						"avif": "/stage/projects/poles-blur-0_1x.ff75b2c8.avif",
+						"webp": "/stage/projects/poles-blur-0_1x.4452a1be.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/poles-blur-0@1x.ff75b2c8.avif",
-						"webp": "/stage/projects/poles-blur-0@1x.4452a1be.webp"
+						"avif": "/stage/projects/poles-blur-0_1x.ff75b2c8.avif",
+						"webp": "/stage/projects/poles-blur-0_1x.4452a1be.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/poles-blur-1@1x.8cdca022.avif",
-						"webp": "/stage/projects/poles-blur-1@1x.dc7792ad.webp"
+						"avif": "/stage/projects/poles-blur-1_1x.8cdca022.avif",
+						"webp": "/stage/projects/poles-blur-1_1x.dc7792ad.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/poles-blur-1@1x.8cdca022.avif",
-						"webp": "/stage/projects/poles-blur-1@1x.dc7792ad.webp"
+						"avif": "/stage/projects/poles-blur-1_1x.8cdca022.avif",
+						"webp": "/stage/projects/poles-blur-1_1x.dc7792ad.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/poles-blur-2@1x.f8640fb3.avif",
-						"webp": "/stage/projects/poles-blur-2@1x.23916868.webp"
+						"avif": "/stage/projects/poles-blur-2_1x.f8640fb3.avif",
+						"webp": "/stage/projects/poles-blur-2_1x.23916868.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/poles-blur-2@1x.f8640fb3.avif",
-						"webp": "/stage/projects/poles-blur-2@1x.23916868.webp"
+						"avif": "/stage/projects/poles-blur-2_1x.f8640fb3.avif",
+						"webp": "/stage/projects/poles-blur-2_1x.23916868.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/poles-blur-3@1x.e8d3f35a.avif",
-						"webp": "/stage/projects/poles-blur-3@1x.0d0c9a30.webp"
+						"avif": "/stage/projects/poles-blur-3_1x.e8d3f35a.avif",
+						"webp": "/stage/projects/poles-blur-3_1x.0d0c9a30.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/poles-blur-3@1x.e8d3f35a.avif",
-						"webp": "/stage/projects/poles-blur-3@1x.0d0c9a30.webp"
+						"avif": "/stage/projects/poles-blur-3_1x.e8d3f35a.avif",
+						"webp": "/stage/projects/poles-blur-3_1x.0d0c9a30.webp"
 					}
 				}
 			]
@@ -266,84 +266,84 @@ export const art: StopArt = {
 			"slices": [
 				{
 					"x1": {
-						"avif": "/stage/projects/road-0@1x.a3e792be.avif",
-						"webp": "/stage/projects/road-0@1x.998d2fe1.webp"
+						"avif": "/stage/projects/road-0_1x.a3e792be.avif",
+						"webp": "/stage/projects/road-0_1x.998d2fe1.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/road-0@2x.7459ecdc.avif",
-						"webp": "/stage/projects/road-0@2x.49a9e6fb.webp"
+						"avif": "/stage/projects/road-0_2x.7459ecdc.avif",
+						"webp": "/stage/projects/road-0_2x.49a9e6fb.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/road-1@1x.317b2a54.avif",
-						"webp": "/stage/projects/road-1@1x.9c91ab0a.webp"
+						"avif": "/stage/projects/road-1_1x.317b2a54.avif",
+						"webp": "/stage/projects/road-1_1x.9c91ab0a.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/road-1@2x.95e775d8.avif",
-						"webp": "/stage/projects/road-1@2x.f353275b.webp"
+						"avif": "/stage/projects/road-1_2x.95e775d8.avif",
+						"webp": "/stage/projects/road-1_2x.f353275b.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/road-2@1x.3d85da18.avif",
-						"webp": "/stage/projects/road-2@1x.91587654.webp"
+						"avif": "/stage/projects/road-2_1x.3d85da18.avif",
+						"webp": "/stage/projects/road-2_1x.91587654.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/road-2@2x.e882d21d.avif",
-						"webp": "/stage/projects/road-2@2x.0993a306.webp"
+						"avif": "/stage/projects/road-2_2x.e882d21d.avif",
+						"webp": "/stage/projects/road-2_2x.0993a306.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/road-3@1x.a940eae7.avif",
-						"webp": "/stage/projects/road-3@1x.41645701.webp"
+						"avif": "/stage/projects/road-3_1x.a940eae7.avif",
+						"webp": "/stage/projects/road-3_1x.41645701.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/road-3@2x.9bc91af3.avif",
-						"webp": "/stage/projects/road-3@2x.9a8af9f8.webp"
+						"avif": "/stage/projects/road-3_2x.9bc91af3.avif",
+						"webp": "/stage/projects/road-3_2x.9a8af9f8.webp"
 					}
 				}
 			],
 			"blur": [
 				{
 					"x1": {
-						"avif": "/stage/projects/road-blur-0@1x.1b77f751.avif",
-						"webp": "/stage/projects/road-blur-0@1x.c353cbf0.webp"
+						"avif": "/stage/projects/road-blur-0_1x.1b77f751.avif",
+						"webp": "/stage/projects/road-blur-0_1x.c353cbf0.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/road-blur-0@1x.1b77f751.avif",
-						"webp": "/stage/projects/road-blur-0@1x.c353cbf0.webp"
+						"avif": "/stage/projects/road-blur-0_1x.1b77f751.avif",
+						"webp": "/stage/projects/road-blur-0_1x.c353cbf0.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/road-blur-1@1x.fd2ad547.avif",
-						"webp": "/stage/projects/road-blur-1@1x.0f4a98a4.webp"
+						"avif": "/stage/projects/road-blur-1_1x.fd2ad547.avif",
+						"webp": "/stage/projects/road-blur-1_1x.0f4a98a4.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/road-blur-1@1x.fd2ad547.avif",
-						"webp": "/stage/projects/road-blur-1@1x.0f4a98a4.webp"
+						"avif": "/stage/projects/road-blur-1_1x.fd2ad547.avif",
+						"webp": "/stage/projects/road-blur-1_1x.0f4a98a4.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/road-blur-2@1x.aa19901c.avif",
-						"webp": "/stage/projects/road-blur-2@1x.2f294d26.webp"
+						"avif": "/stage/projects/road-blur-2_1x.aa19901c.avif",
+						"webp": "/stage/projects/road-blur-2_1x.2f294d26.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/road-blur-2@1x.aa19901c.avif",
-						"webp": "/stage/projects/road-blur-2@1x.2f294d26.webp"
+						"avif": "/stage/projects/road-blur-2_1x.aa19901c.avif",
+						"webp": "/stage/projects/road-blur-2_1x.2f294d26.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/road-blur-3@1x.16aab6c8.avif",
-						"webp": "/stage/projects/road-blur-3@1x.5c16d159.webp"
+						"avif": "/stage/projects/road-blur-3_1x.16aab6c8.avif",
+						"webp": "/stage/projects/road-blur-3_1x.5c16d159.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/road-blur-3@1x.16aab6c8.avif",
-						"webp": "/stage/projects/road-blur-3@1x.5c16d159.webp"
+						"avif": "/stage/projects/road-blur-3_1x.16aab6c8.avif",
+						"webp": "/stage/projects/road-blur-3_1x.5c16d159.webp"
 					}
 				}
 			]
@@ -359,84 +359,84 @@ export const art: StopArt = {
 			"slices": [
 				{
 					"x1": {
-						"avif": "/stage/projects/grass-0@1x.913594e0.avif",
-						"webp": "/stage/projects/grass-0@1x.69604539.webp"
+						"avif": "/stage/projects/grass-0_1x.913594e0.avif",
+						"webp": "/stage/projects/grass-0_1x.69604539.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/grass-0@2x.a3593b5d.avif",
-						"webp": "/stage/projects/grass-0@2x.d470a510.webp"
+						"avif": "/stage/projects/grass-0_2x.a3593b5d.avif",
+						"webp": "/stage/projects/grass-0_2x.d470a510.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/grass-1@1x.699b6c0a.avif",
-						"webp": "/stage/projects/grass-1@1x.692b8ff1.webp"
+						"avif": "/stage/projects/grass-1_1x.699b6c0a.avif",
+						"webp": "/stage/projects/grass-1_1x.692b8ff1.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/grass-1@2x.c02e7832.avif",
-						"webp": "/stage/projects/grass-1@2x.7548ba5d.webp"
+						"avif": "/stage/projects/grass-1_2x.c02e7832.avif",
+						"webp": "/stage/projects/grass-1_2x.7548ba5d.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/grass-2@1x.bbbc5aa1.avif",
-						"webp": "/stage/projects/grass-2@1x.f74f42ed.webp"
+						"avif": "/stage/projects/grass-2_1x.bbbc5aa1.avif",
+						"webp": "/stage/projects/grass-2_1x.f74f42ed.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/grass-2@2x.f8c78bb8.avif",
-						"webp": "/stage/projects/grass-2@2x.5f118126.webp"
+						"avif": "/stage/projects/grass-2_2x.f8c78bb8.avif",
+						"webp": "/stage/projects/grass-2_2x.5f118126.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/grass-3@1x.53352f5b.avif",
-						"webp": "/stage/projects/grass-3@1x.c250cc24.webp"
+						"avif": "/stage/projects/grass-3_1x.53352f5b.avif",
+						"webp": "/stage/projects/grass-3_1x.c250cc24.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/grass-3@2x.740148ac.avif",
-						"webp": "/stage/projects/grass-3@2x.10bf1a9c.webp"
+						"avif": "/stage/projects/grass-3_2x.740148ac.avif",
+						"webp": "/stage/projects/grass-3_2x.10bf1a9c.webp"
 					}
 				}
 			],
 			"blur": [
 				{
 					"x1": {
-						"avif": "/stage/projects/grass-blur-0@1x.6f4ecfc2.avif",
-						"webp": "/stage/projects/grass-blur-0@1x.b2bd401c.webp"
+						"avif": "/stage/projects/grass-blur-0_1x.6f4ecfc2.avif",
+						"webp": "/stage/projects/grass-blur-0_1x.b2bd401c.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/grass-blur-0@1x.6f4ecfc2.avif",
-						"webp": "/stage/projects/grass-blur-0@1x.b2bd401c.webp"
+						"avif": "/stage/projects/grass-blur-0_1x.6f4ecfc2.avif",
+						"webp": "/stage/projects/grass-blur-0_1x.b2bd401c.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/grass-blur-1@1x.ce4576f8.avif",
-						"webp": "/stage/projects/grass-blur-1@1x.cd61524f.webp"
+						"avif": "/stage/projects/grass-blur-1_1x.ce4576f8.avif",
+						"webp": "/stage/projects/grass-blur-1_1x.cd61524f.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/grass-blur-1@1x.ce4576f8.avif",
-						"webp": "/stage/projects/grass-blur-1@1x.cd61524f.webp"
+						"avif": "/stage/projects/grass-blur-1_1x.ce4576f8.avif",
+						"webp": "/stage/projects/grass-blur-1_1x.cd61524f.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/grass-blur-2@1x.6e8d00b6.avif",
-						"webp": "/stage/projects/grass-blur-2@1x.5d9f2134.webp"
+						"avif": "/stage/projects/grass-blur-2_1x.6e8d00b6.avif",
+						"webp": "/stage/projects/grass-blur-2_1x.5d9f2134.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/grass-blur-2@1x.6e8d00b6.avif",
-						"webp": "/stage/projects/grass-blur-2@1x.5d9f2134.webp"
+						"avif": "/stage/projects/grass-blur-2_1x.6e8d00b6.avif",
+						"webp": "/stage/projects/grass-blur-2_1x.5d9f2134.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/grass-blur-3@1x.693c2442.avif",
-						"webp": "/stage/projects/grass-blur-3@1x.0dcc15c9.webp"
+						"avif": "/stage/projects/grass-blur-3_1x.693c2442.avif",
+						"webp": "/stage/projects/grass-blur-3_1x.0dcc15c9.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/grass-blur-3@1x.693c2442.avif",
-						"webp": "/stage/projects/grass-blur-3@1x.0dcc15c9.webp"
+						"avif": "/stage/projects/grass-blur-3_1x.693c2442.avif",
+						"webp": "/stage/projects/grass-blur-3_1x.0dcc15c9.webp"
 					}
 				}
 			]
@@ -452,84 +452,84 @@ export const art: StopArt = {
 			"slices": [
 				{
 					"x1": {
-						"avif": "/stage/projects/front-0@1x.5404bb9f.avif",
-						"webp": "/stage/projects/front-0@1x.328cee2d.webp"
+						"avif": "/stage/projects/front-0_1x.5404bb9f.avif",
+						"webp": "/stage/projects/front-0_1x.328cee2d.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/front-0@2x.1e42a8e9.avif",
-						"webp": "/stage/projects/front-0@2x.7f37e87f.webp"
+						"avif": "/stage/projects/front-0_2x.1e42a8e9.avif",
+						"webp": "/stage/projects/front-0_2x.7f37e87f.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/front-1@1x.c69f44eb.avif",
-						"webp": "/stage/projects/front-1@1x.313c0e6a.webp"
+						"avif": "/stage/projects/front-1_1x.c69f44eb.avif",
+						"webp": "/stage/projects/front-1_1x.313c0e6a.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/front-1@2x.1fda9ef1.avif",
-						"webp": "/stage/projects/front-1@2x.cd8a8d9c.webp"
+						"avif": "/stage/projects/front-1_2x.1fda9ef1.avif",
+						"webp": "/stage/projects/front-1_2x.cd8a8d9c.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/front-2@1x.6a10784b.avif",
-						"webp": "/stage/projects/front-2@1x.26e388b1.webp"
+						"avif": "/stage/projects/front-2_1x.6a10784b.avif",
+						"webp": "/stage/projects/front-2_1x.26e388b1.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/front-2@2x.d9e4c69d.avif",
-						"webp": "/stage/projects/front-2@2x.f7609dd6.webp"
+						"avif": "/stage/projects/front-2_2x.d9e4c69d.avif",
+						"webp": "/stage/projects/front-2_2x.f7609dd6.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/front-3@1x.28289392.avif",
-						"webp": "/stage/projects/front-3@1x.1d57575d.webp"
+						"avif": "/stage/projects/front-3_1x.28289392.avif",
+						"webp": "/stage/projects/front-3_1x.1d57575d.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/front-3@2x.cf77cab6.avif",
-						"webp": "/stage/projects/front-3@2x.e66b496c.webp"
+						"avif": "/stage/projects/front-3_2x.cf77cab6.avif",
+						"webp": "/stage/projects/front-3_2x.e66b496c.webp"
 					}
 				}
 			],
 			"blur": [
 				{
 					"x1": {
-						"avif": "/stage/projects/front-blur-0@1x.3b8a3785.avif",
-						"webp": "/stage/projects/front-blur-0@1x.7ab0dd70.webp"
+						"avif": "/stage/projects/front-blur-0_1x.3b8a3785.avif",
+						"webp": "/stage/projects/front-blur-0_1x.7ab0dd70.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/front-blur-0@1x.3b8a3785.avif",
-						"webp": "/stage/projects/front-blur-0@1x.7ab0dd70.webp"
+						"avif": "/stage/projects/front-blur-0_1x.3b8a3785.avif",
+						"webp": "/stage/projects/front-blur-0_1x.7ab0dd70.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/front-blur-1@1x.fcd54013.avif",
-						"webp": "/stage/projects/front-blur-1@1x.284b4a15.webp"
+						"avif": "/stage/projects/front-blur-1_1x.fcd54013.avif",
+						"webp": "/stage/projects/front-blur-1_1x.284b4a15.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/front-blur-1@1x.fcd54013.avif",
-						"webp": "/stage/projects/front-blur-1@1x.284b4a15.webp"
+						"avif": "/stage/projects/front-blur-1_1x.fcd54013.avif",
+						"webp": "/stage/projects/front-blur-1_1x.284b4a15.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/front-blur-2@1x.6a10784b.avif",
-						"webp": "/stage/projects/front-blur-2@1x.26e388b1.webp"
+						"avif": "/stage/projects/front-blur-2_1x.6a10784b.avif",
+						"webp": "/stage/projects/front-blur-2_1x.26e388b1.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/front-blur-2@1x.6a10784b.avif",
-						"webp": "/stage/projects/front-blur-2@1x.26e388b1.webp"
+						"avif": "/stage/projects/front-blur-2_1x.6a10784b.avif",
+						"webp": "/stage/projects/front-blur-2_1x.26e388b1.webp"
 					}
 				},
 				{
 					"x1": {
-						"avif": "/stage/projects/front-blur-3@1x.2b614b0b.avif",
-						"webp": "/stage/projects/front-blur-3@1x.722c94fc.webp"
+						"avif": "/stage/projects/front-blur-3_1x.2b614b0b.avif",
+						"webp": "/stage/projects/front-blur-3_1x.722c94fc.webp"
 					},
 					"x2": {
-						"avif": "/stage/projects/front-blur-3@1x.2b614b0b.avif",
-						"webp": "/stage/projects/front-blur-3@1x.722c94fc.webp"
+						"avif": "/stage/projects/front-blur-3_1x.2b614b0b.avif",
+						"webp": "/stage/projects/front-blur-3_1x.722c94fc.webp"
 					}
 				}
 			]
@@ -546,12 +546,12 @@ export const art: StopArt = {
 		],
 		"image": {
 			"x1": {
-				"avif": "/stage/projects/station@1x.f1438a25.avif",
-				"webp": "/stage/projects/station@1x.56a7d480.webp"
+				"avif": "/stage/projects/station_1x.f1438a25.avif",
+				"webp": "/stage/projects/station_1x.56a7d480.webp"
 			},
 			"x2": {
-				"avif": "/stage/projects/station@2x.2085c772.avif",
-				"webp": "/stage/projects/station@2x.91f93ab5.webp"
+				"avif": "/stage/projects/station_2x.2085c772.avif",
+				"webp": "/stage/projects/station_2x.91f93ab5.webp"
 			}
 		}
 	},
@@ -568,16 +568,16 @@ export const art: StopArt = {
 			"left": -0.6999999999999996,
 			"width": 1.4,
 			"back": {
-				"avif": "/stage/projects/poster-back-phone@1x.02d7bfde.avif",
-				"webp": "/stage/projects/poster-back-phone@1x.50c04392.webp",
+				"avif": "/stage/projects/poster-back-phone_1x.02d7bfde.avif",
+				"webp": "/stage/projects/poster-back-phone_1x.50c04392.webp",
 				"size": [
 					910,
 					546
 				]
 			},
 			"front": {
-				"avif": "/stage/projects/poster-front-phone@1x.16a0c199.avif",
-				"webp": "/stage/projects/poster-front-phone@1x.26e7fbb4.webp",
+				"avif": "/stage/projects/poster-front-phone_1x.16a0c199.avif",
+				"webp": "/stage/projects/poster-front-phone_1x.26e7fbb4.webp",
 				"size": [
 					910,
 					421
@@ -588,16 +588,16 @@ export const art: StopArt = {
 			"left": -1.7507692307692304,
 			"width": 3.1507692307692308,
 			"back": {
-				"avif": "/stage/projects/poster-back-desktop@1x.6d428b37.avif",
-				"webp": "/stage/projects/poster-back-desktop@1x.c2272bca.webp",
+				"avif": "/stage/projects/poster-back-desktop_1x.6d428b37.avif",
+				"webp": "/stage/projects/poster-back-desktop_1x.c2272bca.webp",
 				"size": [
 					2048,
 					546
 				]
 			},
 			"front": {
-				"avif": "/stage/projects/poster-front-desktop@1x.067985b1.avif",
-				"webp": "/stage/projects/poster-front-desktop@1x.c8e7aeb5.webp",
+				"avif": "/stage/projects/poster-front-desktop_1x.067985b1.avif",
+				"webp": "/stage/projects/poster-front-desktop_1x.c8e7aeb5.webp",
 				"size": [
 					2048,
 					421

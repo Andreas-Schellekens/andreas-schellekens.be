@@ -317,7 +317,7 @@ test.describe('Tier 0 poster', () => {
 					})
 				)
 		);
-		expect(lcp).toMatch(/\/stage\/about\/poster-(back|front)-phone@1x\.[0-9a-f]+\.avif$/);
+		expect(lcp).toMatch(/\/stage\/about\/poster-(back|front)-phone_1x\.[0-9a-f]+\.avif$/);
 
 		// Same frame: the difference is compression and resampling, no shift (measured: mean 4.3, p99 26 of 255).
 		const a = await sharp(withPoster).raw().toBuffer({ resolveWithObject: true });
@@ -726,7 +726,7 @@ test.describe('art per stop', () => {
 		await expect(page.locator('[data-stage] .poster')).toHaveCount(0, { timeout: 15_000 });
 		expect(await cars()).toEqual([['contact', 1]]);
 		for (const img of await page.locator('[data-stage] [data-car] [data-pose="R"] .body img').all()) {
-			expect(await img.evaluate((el: HTMLImageElement) => el.currentSrc)).toContain('/stage/contact/car@');
+			expect(await img.evaluate((el: HTMLImageElement) => el.currentSrc)).toContain('/stage/contact/car_');
 		}
 
 		await page.evaluate(() => document.querySelector<HTMLElement>('a[href="/nl/projecten"]')!.click());
