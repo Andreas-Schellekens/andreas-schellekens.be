@@ -22,6 +22,7 @@
 		"size": "node scripts/measure-js.mjs build/nl.html",
 		"first-view": "node scripts/measure-first-view.mjs",
 		"check:launch": "node scripts/check-launch.mjs",
+		"deploy": "npm run check:launch && npm run build && wrangler deploy",
 		"preview:lan": "vite preview --host --port 4173"
 	},
 	"devDependencies": {
@@ -42,6 +43,7 @@
 		"valibot": "^1.5.0",
 		"vite": "^8.3.0",
 		"vitest": "^4.1.8",
+		"wrangler": "^4.168.0",
 		"yaml": "^2.9.1"
 	}
 }

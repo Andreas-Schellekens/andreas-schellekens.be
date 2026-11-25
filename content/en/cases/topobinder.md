@@ -25,5 +25,3 @@ media: []
 featured: true
 order: 1
 ---
-
-TODO(andreas): screenshots or screen recordings of Topobinder, and optionally more of the story around the speed of the rebuild.

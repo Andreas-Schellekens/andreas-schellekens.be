@@ -30,5 +30,3 @@ order: 2
 De site van het bureau volgt het idee van kintsugi. In Japan herstellen ambachtslieden gebroken schalen met lak en bladgoud. De breuk blijft zichtbaar als een gouden lijn die toont dat iemand er met zorg aan gewerkt heeft.
 
 Zo kijk ik ook naar websites. Een site is nooit echt af: de zaak groeit, er komen foto's bij, er gaat iets weg. Ik pas aan en herstel met dezelfde aandacht als op de eerste dag. Daarom loopt er hier en daar een gouden naad door de site.
-
-TODO(andreas): meer beelden van Schellekens Digital.

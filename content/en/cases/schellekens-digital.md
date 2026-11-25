@@ -30,5 +30,3 @@ order: 2
 The agency's site follows the idea of kintsugi. In Japan, craftspeople repair broken bowls with lacquer and gold leaf. The break stays visible as a golden line that shows someone worked on it with care.
 
 That is how I look at websites too. A site is never really finished: the business grows, photos are added, something goes. I adjust and repair with the same attention as on the first day. That is why a golden seam runs through the site here and there.
-
-TODO(andreas): more images of Schellekens Digital.

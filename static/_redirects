@@ -1,0 +1,11 @@
+# Cloudflare reads this file. The addresses of the old site (its sitemap, 2026-11-24) lead to the
+# page that took their place; the old site had a CV page, the new one tells that on Over mij.
+/ /nl 302
+/nl/about /nl/over-mij 301
+/nl/projects /nl/projecten 301
+/nl/cv /nl/over-mij 301
+/en/cv /en/about 301
+/about /nl/over-mij 301
+/projects /nl/projecten 301
+/contact /nl/contact 301
+/cv /nl/over-mij 301

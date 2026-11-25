@@ -25,5 +25,3 @@ media: []
 featured: true
 order: 1
 ---
-
-TODO(andreas): screenshots of schermopnames van Topobinder, en eventueel meer verhaal rond de snelheid van de herbouw.
