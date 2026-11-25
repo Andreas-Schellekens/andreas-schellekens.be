@@ -2,6 +2,23 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-25: on Cloudflare (the test address, HTTP/2 and brotli)
+
+Lighthouse 13.6.0 mobile, simulated throttling, two runs per page, on mains, against `andreas-schellekens-be.schellekens-digital.workers.dev`.
+
+| Page | LCP | Performance | Requests before the first paint |
+|---|---|---|---|
+| Home | 2.00, 1.99 s | 99 | 18 to 19, 233 KB |
+| Over mij | 1.99, 2.00 s | 99 | 18, 226 KB |
+| Projecten | 1.85, 2.00 s | 100, 99 | 18, 233 KB |
+| Contact | 1.84, 1.84 s | 100 | 18 to 19, 221 KB |
+| Case (Topobinder) | 2.15, 2.15 s | 99 | 18, 256 KB |
+
+- Every page is under the 2.5 s budget, Projecten and the case page included (they were 2.57 s locally: Andreas's call of 2026-11-23 to measure here was right). FCP 0.94 to 0.95 s. Accessibility, Best Practices and SEO are 100 on all five.
+- **Measure remote sites with Playwright's `chrome-headless-shell`** (`CHROME_PATH` to that binary, `--chrome-flags="--headless"`). The full Chromium build that the local runs use adds requests of its own on any https page (a 131 KB script, a 43 KB stylesheet and more; seen on example.com too): with it these pages read 3.1 s. On localhost it adds nothing, so the local numbers in this file stand.
+- Found by this deploy: Cloudflare answered every stage image whose name held an `@` with a 307 to the encoded address, one extra round trip per image. The images are now named `_1x` and `_2x`.
+- Initial JS (gzip): 66.9 KB Home, 68.2 KB Projecten, 66.5 KB a case page.
+
 ## 2026-11-24: drive frames, the regression located: the light of the stop (fix committed, not yet confirmed)
 
 On mains, laptop quiet for the first three batches (no test browser of another session, Roblox idle, GPU free). Frames over 32 ms per 10 drives at 4x CPU, 360x800 / 1440x900.

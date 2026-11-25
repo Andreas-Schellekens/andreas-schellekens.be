@@ -2,6 +2,17 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-25: Deployed to Cloudflare; the domain waits for four DNS records to go (Andreas: "andreas-schellekens.be staat nu bij cloudflare de site mag daarheen")
+
+- **How it is hosted**: Cloudflare Workers static assets, not a Pages project: it is what Cloudflare now recommends for a static site, with the same `_redirects`, `_headers` and 404 behaviour. `wrangler.jsonc` points at `./build` with `not_found_handling: "404-page"`. Deploy with `npm run deploy` (launch check, build, `wrangler deploy`). No git remote is needed: the build is uploaded from this laptop.
+- **New dependency**: `wrangler` 4.168.0 (dev only, nothing of it ships), Cloudflare's deploy tool, MIT or Apache-2.0, released 2026-11-24. The newer `cf` tool was not used for the upload: on a project without its own config it reconfigures the framework (it would have swapped the static adapter); it is used for account commands (DNS).
+- **Redirects** (`static/_redirects`): `/` to `/nl` (302), and 301s for the old site's addresses: `/nl/about`, `/nl/projects`, `/about`, `/projects`, `/contact`, and the CV pages to Over mij (the new site has no CV page; Andreas did not answer whether he wants one, so this is my default). Checked on the test address: every one answers as written, an unknown address gives 404 with the 404 page.
+- **Headers** (`static/_headers`): a year of caching for the hashed files (`/_app/immutable/*`, `/stage/*`), `nosniff` and a referrer policy for everything.
+- **Placeholders**: the four `TODO(andreas)` lines left asked for more images; they are out of the public pages and stay on the list in `CLAUDE.md`. `npm run check:launch` passes.
+- **Stage images renamed** from `@1x`/`@2x` to `_1x`/`_2x` (files, manifests, the export script): Cloudflare redirected every address with an `@`.
+- **The domain is not connected yet.** The zone holds A records for `andreas-schellekens.be` and `www` that point to the old host (Vercel): apex 216.198.79.1 and 216.198.79.65, www 216.198.79.1 and 64.29.17.65. Cloudflare refuses a custom domain while they exist, and deleting them was blocked for me by the app's permission check. Once they are gone: uncomment `routes` in `wrangler.jsonc`, set `workers_dev` to false, `npm run deploy`. Left alone on purpose: the wildcard A records and `_domainconnect` (Vercel's), and the CAA records.
+- Until then the old site keeps answering on the domain and the new one is on the test address.
+
 ## 2026-11-24: Drive frames: the light of the stop moved off the stage's ancestor; launch prep still to do (Andreas: "regel alles wat je nu zelf nog kan regelen")
 
 - Bisect on a quiet laptop (`PERF.md`): the design system (look C) took the frames over 32 ms from 10 and 7 to 16 and 14 per 10 drives. Fix `a6e694a`: the light is set by `data-light` on the content wrapper (`.light`) and on the stage's fade, not by `data-stop` on `main`. Confirmation is still owed: the batch for it was disturbed.
