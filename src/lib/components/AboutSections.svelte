@@ -1,5 +1,8 @@
 <script lang="ts">
+	import { getContext } from 'svelte';
 	import type { AboutContent } from '#lib/content/schema.ts';
+	import { motion } from '#lib/motion/gsap.ts';
+	import { journey } from '#lib/motion/journey.ts';
 	import { LANDMARK } from '#lib/stage/scene.ts';
 
 	/**
@@ -7,22 +10,36 @@
 	 * the house and workshop of the scene), the ambitions as the road ahead and the skills on a
 	 * panel. All from the content file's frontmatter. The lit marker on the road is CSS only: it
 	 * sticks to the middle of the screen while the road scrolls past, so it travels the road as the
-	 * visitor reads.
+	 * visitor reads. With motion on, GSAP fills the road behind it and brings each stop in
+	 * (motion/journey.ts); without it the road and its stops simply stand there.
 	 */
 	let { content }: { content: AboutContent } = $props();
+
+	// The motion preference, from the layout. Through context, not an import of the stage's state:
+	// a module that two pages' code share becomes a script file of its own, one more request ahead
+	// of the first paint (0.15 s of LCP, PERF.md 2026-11-28).
+	const motionOn = getContext<() => boolean>('motion');
+	let road = $state<HTMLElement>();
+
+	$effect(() => {
+		if (!motionOn() || !road) return;
+		return motion(road, journey);
+	});
 
 	const building = LANDMARK.about?.image.x1.avif;
 </script>
 
 <section aria-labelledby="journey" class="mt-14 md:mt-20">
 	<h2 id="journey" class="title-2 marking">{content.journey.title}</h2>
-	<ol class="road mt-8 max-w-3xl md:mt-10">
+	<ol bind:this={road} class="road mt-8 max-w-3xl md:mt-10">
+		<li class="driven" aria-hidden="true"></li>
 		<li class="marker" aria-hidden="true"><span></span></li>
 		{#each content.journey.stops as stop (stop.title)}
-			<li class="stop reveal">
+			<li class="stop">
+				<span class="ring" aria-hidden="true"></span>
 				<p class="plate tabular-nums">{stop.period}</p>
-				<h3 class="mt-2 font-display text-xl leading-snug font-bold text-heading md:text-2xl">{stop.title}</h3>
-				<p class="mt-2 max-w-[38rem] leading-relaxed text-ink">{stop.text}</p>
+				<h3 class="rise mt-2 font-display text-xl leading-snug font-bold text-heading md:text-2xl">{stop.title}</h3>
+				<p class="rise mt-2 max-w-[38rem] leading-relaxed text-ink">{stop.text}</p>
 			</li>
 		{/each}
 	</ol>
@@ -84,6 +101,19 @@
 		background: repeating-linear-gradient(to bottom, var(--color-paper) 0 3px, transparent 3px 7px);
 	}
 
+	/* The road already driven: grows from the top to the car's light (motion/journey.ts). */
+	.driven {
+		position: absolute;
+		top: 0.25rem;
+		bottom: 0.25rem;
+		left: calc(0.4375rem + 2px);
+		width: 3px;
+		border-radius: 9999px 9999px 0 0;
+		background: var(--color-heading);
+		transform: scaleY(0);
+		transform-origin: top;
+	}
+
 	.stop {
 		position: relative;
 	}
@@ -93,8 +123,7 @@
 	}
 
 	/* A stop on the road: the ring of the navigation's dots. */
-	.stop::before {
-		content: '';
+	.ring {
 		position: absolute;
 		z-index: 1;
 		top: 0.125rem;
@@ -104,6 +133,15 @@
 		border: 2px solid var(--color-muted);
 		border-radius: 9999px;
 		background: var(--color-paper);
+		transition:
+			background-color 200ms ease-out,
+			border-color 200ms ease-out;
+	}
+
+	/* The light has passed this stop. */
+	.stop:global(.passed) > .ring {
+		border-color: var(--color-heading);
+		background: var(--color-heading);
 	}
 
 	/* The car's light. No height of its own; sticky keeps it at mid-screen while it is on the road. */

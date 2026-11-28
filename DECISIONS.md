@@ -2,6 +2,24 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-28: More motion, with GSAP (Andreas: "het mag langer duren, van mij mag gsap er gerust bij")
+
+Andreas found the site neat but bland and pointed at gsap.com. He chose, from three options, GSAP in the project and looser motion rules. CLAUDE.md sections 4 and 7 are changed to match.
+
+- **What changed in the rules** (his words, my wording in CLAUDE.md): UI motion may run longer than 300 ms; GSAP is allowed and the JS budget may grow "as long as the site does not get ultra slow"; no text fading and the LCP margin stay the aim but are not binding where it is solved neatly. Unchanged: nothing new moves in or above the stage during a drive, no scroll hijacking (so no pinned sections), motion off and reduced motion show everything in place.
+- **Borrowed from gsap.com** (ideas, not copies): text that rises from behind a mask letter by letter or line by line; a line that draws with the scroll; elastic and back eases on small things. Not taken: pinned sections, the loose playful shapes.
+- **New dependency**: `gsap` 3.15.1 (GSAP's standard no-charge license; released 2026-11-11). Replaces nothing. Used: core, ScrollTrigger, SplitText: 27.2 + 17.4 + 3.4 KB gzip, in chunks of their own.
+- **GSAP is never in a page's first load** (`src/lib/motion/gsap.ts`): it is imported after the event `firstview`, once per visit. What has to move at the first paint is CSS. `motion(scope, build)` runs a builder in a GSAP context and returns the teardown for an `$effect`; when GSAP arrives late, what is already on screen is left standing instead of vanishing and coming back.
+- **First slice, for Andreas to judge on his phone and desktop**:
+  - Home's hero (`HomeHero.svelte`, CSS): the title's letters rise from behind a mask with a small turn (900 ms, 28 ms apart), then the lead and the buttons come up (these two do fade: it is over within 1.4 s of the first paint). The h1 carries the title as `aria-label`; the letters are `aria-hidden`.
+  - The journey on Over mij (`motion/journey.ts`): the road fills behind the car's light with the scroll (scrub), a stop's ring closes with an elastic pop when the light passes it, and a stop's plate pops and its lines rise from a mask when it comes into view. `.reveal` is gone from those stops.
+- **Found on the way**:
+  - A selector inside a GSAP context is looked up inside the scope, so the scope itself is not found by its class: pass the element.
+  - ScrollTrigger measures its triggers once; a `ResizeObserver` on the body refreshes it when the page changes height.
+  - Importing the stage's state into a page component made the bundler split it off as a script file of its own (two entries share it): one more request before the first paint, 0.15 s of LCP on every stop. The motion preference now reaches pages through Svelte context (`'motion'`, set in `+layout.svelte`).
+  - The browser pane of the desktop app does not advance animations while it is hidden (the document timeline stays at 0): judge motion from Playwright captures, not from that pane.
+- **Open**: Home's LCP reads 2.56 s locally (was 2.41), see `PERF.md`; measure on Cloudflare after a deploy. Not deployed. The rest of the site (section titles, Hoe ik werk, Projecten, Contact, hovers, the page change) waits for his judgement of this slice.
+
 ## 2026-11-25: Deployed to Cloudflare; the domain waits for four DNS records to go (Andreas: "andreas-schellekens.be staat nu bij cloudflare de site mag daarheen")
 
 - **How it is hosted**: Cloudflare Workers static assets, not a Pages project: it is what Cloudflare now recommends for a static site, with the same `_redirects`, `_headers` and 404 behaviour. `wrangler.jsonc` points at `./build` with `not_found_handling: "404-page"`. Deploy with `npm run deploy` (launch check, build, `wrangler deploy`). No git remote is needed: the build is uploaded from this laptop.

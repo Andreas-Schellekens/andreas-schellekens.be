@@ -2,6 +2,7 @@
 	import '../app.css';
 	import textFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 	import displayFont from '@fontsource-variable/syne/files/syne-latin-wght-normal.woff2?url';
+	import { setContext } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { afterNavigate, beforeNavigate, preloadCode, preloadData } from '$app/navigation';
 	import { page } from '$app/state';
@@ -17,6 +18,9 @@
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+
+	// For motion in the pages (AboutSections.svelte reads it, and says why it is context).
+	setContext('motion', () => stageState.motion);
 
 	const stop = $derived(stopFromPath(page.url.pathname));
 	const locale = $derived(localeFromPath(page.url.pathname) ?? 'nl');

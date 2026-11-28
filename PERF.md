@@ -2,6 +2,25 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-28: GSAP and the first motion slice (Home's hero, the journey on Over mij)
+
+Local preview, Lighthouse 13.6.0 mobile as before, on mains. Not a quiet-machine batch: read the LCP figures as two states, not as milliseconds.
+
+| | before (`ebdc24c`) | after |
+| --- | --- | --- |
+| Initial JS, Home and Over mij | 10 files | 10 files, 68.1 KB gzip |
+| Initial JS, Projecten | 11 files | 11 files, 68.5 KB gzip |
+| GSAP (core, ScrollTrigger, SplitText), after the first view | none | 48.0 KB gzip in 3 files |
+| LCP, Home | 2.41, 2.42 s | 2.56 s (6 runs) |
+| LCP, Over mij | 2.41, 2.41 s | 2.41, 2.41 s, then 2.56, 2.56 s in a later batch |
+| Performance / Accessibility / Best Practices / SEO | 98 / 100 / 100 / 100 | 97 to 98 / 100 / 100 / 100 |
+| CLS | 0 | 0 |
+
+- **LCP has two states here, 2.41 and 2.56 s**, as in earlier batches: one request more or less ahead of the first paint. Home now sits in the upper one in every run; Over mij showed both. The LCP element is still the poster.
+- The hero's entrance does not delay the first paint when measured directly: first and largest contentful paint with motion on and off, 12 loads each, twice, unthrottled headless shell: 52 ms in all four sets on Home and on Over mij. So why Lighthouse puts Home in the upper state is not explained.
+- A first version had one script file more (11 on Home): 2.56 s on Over mij too. Fixed (`DECISIONS.md`).
+- Not measured: Cloudflare (where the budget was met with 0.35 s to spare), drive frames (the stage is untouched, but GSAP's ticker runs beside the drive on Over mij once loaded), a real phone.
+
 ## 2026-11-25: on Cloudflare (the test address, HTTP/2 and brotli)
 
 Lighthouse 13.6.0 mobile, simulated throttling, two runs per page, on mains, against `andreas-schellekens-be.schellekens-digital.workers.dev`.

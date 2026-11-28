@@ -76,7 +76,8 @@ Mistakes of the old site that must not return:
 
 ### Motion rules
 - Animate only `transform` and `opacity`. No layout or paint properties in any loop.
-- UI motion 150 to 300 ms, standard ease-out. The drive is the only long animation on the site.
+- UI feedback (hover, focus, toggles) 150 to 300 ms, standard ease-out. Entrances and scroll-linked motion in the content may run longer and may use GSAP (Andreas, 2026-11-28: the site was neat but bland; see `DECISIONS.md`). Nothing new moves in or above the stage during a drive.
+- Text does not fade while it can be read half way (contrast); use a mask. An aim, not a hard rule, where it is solved neatly.
 - Every animation has a job (orientation, feedback, or delight at a stop). If you cannot name the job, remove it.
 
 ## 5. Rendering tiers
@@ -112,7 +113,7 @@ Rules:
 
 - SvelteKit (Svelte 5, runes) + TypeScript, static adapter, every route prerendered. Hosting is an open decision; redirects must be expressed in the host's config.
 - Styling: Tailwind v4 with the OKLCH tokens defined once in CSS (`@theme`). No second styling system.
-- Motion: CSS and Svelte transitions first. The drive is a small hand-written spring/tween in the rAF loop. Add GSAP only if that proves insufficient, and write down why.
+- Motion: the drive is a small hand-written spring/tween in the rAF loop. Motion in the content uses GSAP (core, ScrollTrigger, SplitText; Andreas, 2026-11-28), loaded after the first view through `src/lib/motion/gsap.ts`, never in a page's first load. What must move at the first paint is CSS.
 - 3D (Tier 2 only, dynamic import, never in the initial bundle): Threlte + Three.js + `@sparkjsdev/spark`. Spark is MIT licensed and moves fast (2.x in 2026) with strict Three.js version requirements. Check the current docs and the required Three.js release at install time; do not rely on memory.
 - i18n: both locales URL-prefixed, locale from a route param, UI strings in one typed dictionary per language, content in per-language Markdown files. No i18n library unless the string count outgrows this; if so, propose Paraglide and justify it. Emit `hreflang` and `<html lang>` correctly.
 - Content: Markdown with frontmatter, validated at build time by a schema so a missing field fails the build. MDX is React-only; the Svelte equivalent is mdsvex. Use mdsvex only if components inside Markdown are really needed, and verify its Svelte 5 status first. Otherwise plain Markdown.
@@ -234,6 +235,8 @@ Do them in order. Do not start the next one before the exit criteria are met and
 - All code is on branch `m1-motion-spike`. `main` holds only the first commit, and there is no remote. Merging and adding a remote are Andreas's call; ask first.
 - **Live since 2026-11-25** on `andreas-schellekens.be` and `www` (Cloudflare Workers static assets, `wrangler.jsonc`, `npm run deploy`). LCP 1.88 to 2.15 s there, the other Lighthouse categories 100 (`PERF.md`). The old addresses redirect. http goes to https and `www` to the bare name (zone settings, not in this repo). Andreas's to do: remove what is left of Vercel (the wildcard A records, `_domainconnect`, the old project) (`DECISIONS.md`, 2026-11-25). Every later change goes live only with `npm run deploy`.
 - The Blender scenes (`art/home/*.blend` and `art/projects/projects.blend`, about 380 MB each) and the source assets in `art/assets/` are gitignored. They exist only on this laptop, with no backup. `ASSETS.md` records where every source came from.
+
+- **More motion, with GSAP (2026-11-28)**: Andreas found the site bland and chose GSAP and looser motion rules (sections 4 and 7, `DECISIONS.md`). First slice built, committed, **not deployed, waiting for his judgement**: Home's hero (letters rise, CSS) and the journey on Over mij (`src/lib/motion/`). Then the rest: section titles, Hoe ik werk, Projecten, Contact, hovers, the page change. Home's LCP reads 2.56 s locally since (`PERF.md`); measure on Cloudflare after a deploy. A page component must not import `stage/state.svelte.ts` (it becomes a script file of its own); read the motion preference from the context `'motion'`.
 
 ### Map for a cold start
 - **Stage** (`src/lib/stage/`):

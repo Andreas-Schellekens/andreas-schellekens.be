@@ -33,6 +33,7 @@
 		"@sveltejs/kit": "^3.0.0",
 		"@sveltejs/vite-plugin-svelte": "^7.2.0",
 		"@tailwindcss/vite": "^4.3.0",
+		"gsap": "^3.15.1",
 		"lighthouse": "13.6.0",
 		"marked": "^18.2.1",
 		"sharp": "^0.35.5",
