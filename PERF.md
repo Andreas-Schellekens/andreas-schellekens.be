@@ -2,6 +2,23 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-28 (later): motion on every page
+
+Local preview, Lighthouse 13.6.0 mobile, on mains, two runs per page. Not a quiet-machine batch.
+
+| page | LCP | Performance / Accessibility / Best Practices / SEO | CLS |
+| --- | --- | --- | --- |
+| Home | 2.56, 2.56 s | 97 / 100 / 100 / 100 | 0 |
+| Over mij | 2.41, 2.41 s | 98 / 100 / 100 / 100 | 0 |
+| Projecten | 2.56, 2.56 s | 97 / 100 / 100 / 100 | 0 |
+| Contact | 2.41, 2.41 s | 98 / 100 / 100 / 100 | 0 |
+| Topobinder (case) | 2.71, 2.56 s | 96 to 97 / 100 / 100 / 100 | 0 |
+
+- Initial JS: Home 68.7 KB gzip in 10 files, Projecten 69.9 KB in 11. GSAP stays 48 KB after the first view.
+- Projecten and the case page read 2.57 s locally before today as well (the local server; under budget on Cloudflare). Home is the one page that moved, from 2.41 to 2.56 s, since the first slice; still unexplained, still to be measured on Cloudflare.
+- Checked with Playwright at 360, 390, 1440 and 1920 on five page types: no page errors, no horizontal overflow, nothing left hidden or displaced once a page has been scrolled through; with motion off everything is undone.
+- Not measured: drive frames, a real phone.
+
 ## 2026-11-28: GSAP and the first motion slice (Home's hero, the journey on Over mij)
 
 Local preview, Lighthouse 13.6.0 mobile as before, on mains. Not a quiet-machine batch: read the LCP figures as two states, not as milliseconds.

@@ -16,7 +16,7 @@
 	};
 </script>
 
-<p class="mt-8 max-w-[38rem] leading-relaxed text-ink md:mt-10">{content.note}</p>
+<p data-rise class="mt-8 max-w-[38rem] leading-relaxed text-ink md:mt-10">{content.note}</p>
 <ul class="mt-6 border-b border-line">
 	{#each content.links as link (link.href)}
 		<li class="reveal">
@@ -25,7 +25,7 @@
 				class="group flex items-center gap-4 border-t border-line py-5 no-underline hover:border-muted md:gap-6 md:py-7"
 			>
 				<span
-					class="flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-heading transition-colors duration-200 group-hover:border-ember group-hover:text-ember md:size-14"
+					class="flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-heading transition-[color,border-color,scale] duration-300 ease-out group-hover:scale-110 group-hover:border-ember group-hover:text-ember motion-off:group-hover:scale-100 md:size-14"
 					aria-hidden="true"
 				>
 					{#if link.icon === 'mail'}
@@ -37,7 +37,7 @@
 						<svg class="size-5 md:size-6" viewBox="0 0 24 24" fill="currentColor"><path d={BRANDS[link.icon]} /></svg>
 					{/if}
 				</span>
-				<span class="min-w-0 flex-1">
+				<span class="min-w-0 flex-1 transition-transform duration-300 ease-out group-hover:translate-x-1.5 motion-off:group-hover:translate-x-0">
 					<span class="block text-sm text-muted">{link.label}</span>
 					<span class="mt-1 block font-display text-[clamp(1.0625rem,4.3vw,1.75rem)] leading-tight font-bold break-words text-heading">
 						<!-- An address breaks before its @, not in the middle of a word. -->

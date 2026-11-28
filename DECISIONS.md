@@ -2,6 +2,19 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-11-28 (later): Motion on every page (Andreas: "Dit voelt al erg goed kan je de rest ook doen?")
+
+He approved the first slice (the hero, the journey). The same language now runs through the whole site.
+
+- **One module sets up a page's motion, from the layout** (`src/lib/motion/page.ts`, run by `+layout.svelte` after every page change and undone with motion off). No page or component imports GSAP: a module that the layout and a page share is split off as a script file of its own (the entry below). `motion/journey.ts` is merged into it.
+- **It finds its targets by the markup**, so a new page gets motion without code: a section title (`.title-2`, an h2 in a Markdown body) draws its road marking and its lines rise; `[data-rise]` text rises line by line from a mask; `.reveal` blocks come up 48 px, neighbours 90 ms apart (the CSS reveal of `app.css` steps aside for them and stays the fallback before GSAP is there); `[data-pop]` pops; `[data-draw]` draws a line (the element's CSS reads `--drawn`): with the scroll when it runs down the page, once when it runs across; `[data-magnet]` leans toward the pointer (fine pointers only); `.road` is the journey.
+- **The main heading of every page rises letter by letter** (`RisingTitle.svelte`, used by Home's hero, every stop and a case page), and what stands under it follows (`.follow` in `app.css`, `--step` apart). CSS, so it runs at the first paint and at every page change alike. The h1 has the text as `aria-label`.
+- **Lines are split when the page is set up and the split is undone when they have risen**, so the DOM is plain text again afterwards (a mask left in place clips descenders at a line-height of 1.05). The loader waits for the fonts first. Known gap: a text split but not yet risen keeps its line breaks if the window is resized before it comes into view.
+- **Hovers**: the arrow of the drive button steps forward, a Contact row's icon grows and its text shifts, a Projecten row with a link shifts its title. The case card's own hover (lift, picture, arrow) is unchanged.
+- **Where**: Home (intro rises, the road of the steps draws, the numbers pop, the steps come up), Over mij (the journey, the why text and the skills intro rise, ambitions and skills come up), Projecten (cards and rows come up, staggered), Contact (the note rises, the rows come up), a case page (picture, metrics, sections).
+- **Considered and left out**: a parallax scale on the covers (GSAP writes `transform` and sets `scale: none`, which would end the card's hover on the picture), pinned sections (scroll hijacking), a pop on the ambitions' rings (they are pseudo-elements).
+- **Not done**: frame times of a drive with GSAP's ticker running, a real phone, the deploy. Projecten's first JS is 69.9 of 70 KB; Andreas allowed the budget to grow, the next thing there needs it.
+
 ## 2026-11-28: More motion, with GSAP (Andreas: "het mag langer duren, van mij mag gsap er gerust bij")
 
 Andreas found the site neat but bland and pointed at gsap.com. He chose, from three options, GSAP in the project and looser motion rules. CLAUDE.md sections 4 and 7 are changed to match.

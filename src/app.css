@@ -69,6 +69,9 @@
 		height: 4px;
 		margin-bottom: 1.25rem;
 		background: repeating-linear-gradient(to right, var(--color-den-400) 0 1rem, transparent 1rem 1.625rem);
+		/* Drawn from the left as the title comes into view (motion/page.ts sets --mark). */
+		transform: scaleX(var(--mark, 1));
+		transform-origin: left;
 	}
 }
 
@@ -230,6 +233,26 @@
 	@keyframes reveal {
 		from {
 			transform: translateY(28px);
+		}
+	}
+
+	/*
+	 * What follows a page's main heading in its entrance (the lead, the buttons): it comes up after
+	 * the letters (RisingTitle.svelte), `--step` apart. CSS for the same reason as the letters. It
+	 * fades, which text otherwise does not: it is over within a second and a half of the page
+	 * appearing.
+	 */
+	@media (prefers-reduced-motion: no-preference) {
+		:root:not([data-motion='off']) .follow {
+			animation: follow 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+			animation-delay: calc(480ms + var(--step, 0) * 120ms);
+		}
+	}
+
+	@keyframes follow {
+		from {
+			opacity: 0;
+			transform: translateY(14px);
 		}
 	}
 

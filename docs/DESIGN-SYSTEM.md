@@ -54,3 +54,20 @@ On the dark page the role tokens change (`ink`, `heading`, `muted`, `line`, `sur
 - Lighthouse accessibility 100 on the page that uses it (contrast is computed, not judged by eye).
 - No sideways scrolling: the band is as wide as the window, and `main` clips it.
 - An image below the first view must not load before the first paint: give an `<img>` the class `late` and its parent an aspect-ratio (the card covers), or show a background through `:root.loaded` (the band).
+
+## Motion in the content (2026-11-28)
+
+Set up by `src/lib/motion/page.ts` from the layout, with GSAP, after the first view. A page asks for it in its markup:
+
+| markup | what it does |
+| --- | --- |
+| `<RisingTitle text>` inside the h1 (with `aria-label`) | the main heading rises letter by letter (CSS) |
+| `.follow`, `--step` | what stands under the main heading comes up after it (CSS) |
+| `.title-2`, an h2 in a Markdown body | the road marking draws, the lines rise from a mask |
+| `data-rise` | a text rises line by line from a mask |
+| `.reveal` | a block comes up; neighbours one after the other |
+| `data-pop` | a small thing pops up |
+| `data-draw` | a line draws; its CSS reads `--drawn` (0 to 1) |
+| `data-magnet` | a button leans toward the pointer |
+
+Rules: text is masked or moved, it does not fade while it can be read half way. Nothing new moves in or above the stage. With motion off, reduced motion or no JS everything stands in place. Eases: `expo.out` for what comes in, `back.out` and `elastic.out` only for small things (a ring, a number, a plate).

@@ -1,8 +1,5 @@
 <script lang="ts">
-	import { getContext } from 'svelte';
 	import type { AboutContent } from '#lib/content/schema.ts';
-	import { motion } from '#lib/motion/gsap.ts';
-	import { journey } from '#lib/motion/journey.ts';
 	import { LANDMARK } from '#lib/stage/scene.ts';
 
 	/**
@@ -11,27 +8,16 @@
 	 * panel. All from the content file's frontmatter. The lit marker on the road is CSS only: it
 	 * sticks to the middle of the screen while the road scrolls past, so it travels the road as the
 	 * visitor reads. With motion on, GSAP fills the road behind it and brings each stop in
-	 * (motion/journey.ts); without it the road and its stops simply stand there.
+	 * (motion/page.ts); without it the road and its stops simply stand there.
 	 */
 	let { content }: { content: AboutContent } = $props();
-
-	// The motion preference, from the layout. Through context, not an import of the stage's state:
-	// a module that two pages' code share becomes a script file of its own, one more request ahead
-	// of the first paint (0.15 s of LCP, PERF.md 2026-11-28).
-	const motionOn = getContext<() => boolean>('motion');
-	let road = $state<HTMLElement>();
-
-	$effect(() => {
-		if (!motionOn() || !road) return;
-		return motion(road, journey);
-	});
 
 	const building = LANDMARK.about?.image.x1.avif;
 </script>
 
 <section aria-labelledby="journey" class="mt-14 md:mt-20">
 	<h2 id="journey" class="title-2 marking">{content.journey.title}</h2>
-	<ol bind:this={road} class="road mt-8 max-w-3xl md:mt-10">
+	<ol class="road mt-8 max-w-3xl md:mt-10">
 		<li class="driven" aria-hidden="true"></li>
 		<li class="marker" aria-hidden="true"><span></span></li>
 		{#each content.journey.stops as stop (stop.title)}
@@ -47,7 +33,7 @@
 
 <section aria-labelledby="why" class="band mt-16 md:mt-24" style:--band-image={building ? `url(${building})` : undefined}>
 	<h2 id="why" class="title-2 marking md:text-[clamp(2.25rem,4.2vw,3.5rem)]">{content.why.title}</h2>
-	<p class="mt-5 max-w-[44rem] text-[clamp(1.25rem,2vw,1.75rem)] leading-[1.45] md:max-w-[min(44rem,52%)]">{content.why.text}</p>
+	<p data-rise class="mt-5 max-w-[44rem] text-[clamp(1.25rem,2vw,1.75rem)] leading-[1.45] md:max-w-[min(44rem,52%)]">{content.why.text}</p>
 </section>
 
 <!-- The ambitions are the road ahead: a dashed line, not yet driven, with a ring at each. -->
@@ -62,7 +48,7 @@
 
 <section aria-labelledby="skills" class="panel mt-16 md:mt-24">
 	<h2 id="skills" class="title-2 marking">{content.skills.title}</h2>
-	<p class="mt-3 max-w-[38rem] leading-relaxed text-muted">{content.skills.intro}</p>
+	<p data-rise class="mt-3 max-w-[38rem] leading-relaxed text-muted">{content.skills.intro}</p>
 	<dl class="mt-6 grid max-w-5xl gap-x-16 border-b border-den-300 md:mt-8 md:grid-cols-2">
 		{#each content.skills.groups as group (group.title)}
 			<div class="reveal border-t border-den-300 py-4">
@@ -101,7 +87,7 @@
 		background: repeating-linear-gradient(to bottom, var(--color-paper) 0 3px, transparent 3px 7px);
 	}
 
-	/* The road already driven: grows from the top to the car's light (motion/journey.ts). */
+	/* The road already driven: grows from the top to the car's light (motion/page.ts). */
 	.driven {
 		position: absolute;
 		top: 0.25rem;

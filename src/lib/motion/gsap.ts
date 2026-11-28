@@ -26,6 +26,8 @@ function firstView(): Promise<void> {
  */
 export function loadMotion(): Promise<Motion> {
 	loading ??= firstView()
+		// Text is split into lines as it is laid out: wait for the fonts it is set in.
+		.then(() => document.fonts.ready)
 		.then(() => Promise.all([import('gsap'), import('gsap/ScrollTrigger'), import('gsap/SplitText')]))
 		.then(([{ gsap }, { ScrollTrigger }, { SplitText }]) => {
 			gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -44,11 +46,12 @@ export function loadMotion(): Promise<Motion> {
 
 /**
  * Runs `build` inside a GSAP context scoped to `scope` once GSAP is there, and returns the
- * teardown that reverts everything it made (for an `$effect`). `late` tells the builder that the
+ * teardown that reverts everything it made (for an `$effect`), and runs the cleanup the builder
+ * returned for what GSAP does not track (classes, listeners). `late` tells the builder that the
  * page was already on screen for a while when GSAP arrived: what is in view then stays as it is,
  * rather than vanish and come back.
  */
-export function motion(scope: HTMLElement, build: (kit: Motion, scope: HTMLElement, late: boolean) => void): () => void {
+export function motion(scope: HTMLElement, build: (kit: Motion, scope: HTMLElement, late: boolean) => void | (() => void)): () => void {
 	const mounted = performance.now();
 	let context: gsap.Context | undefined;
 	let dead = false;

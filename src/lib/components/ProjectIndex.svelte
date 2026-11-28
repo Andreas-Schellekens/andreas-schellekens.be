@@ -27,7 +27,7 @@
 		class="group reveal relative grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1.5 border-t border-line py-4 md:grid-cols-[4rem_minmax(0,1.4fr)_minmax(0,1fr)_1.25rem] md:py-5 {project.href ? 'hover:border-muted' : ''}"
 	>
 		<p class="order-2 text-[15px] text-muted tabular-nums md:order-none">{project.year}</p>
-		<div class="order-1 md:order-none">
+		<div class="order-1 md:order-none {project.href ? 'transition-transform duration-300 ease-out group-hover:translate-x-1.5 motion-off:group-hover:translate-x-0' : ''}">
 			<h3 class="text-[1.0625rem] leading-snug font-semibold text-heading md:text-lg">
 				{#if project.href}
 					<a

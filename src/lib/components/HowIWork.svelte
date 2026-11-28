@@ -4,17 +4,18 @@
 	/**
 	 * Home under the landscape: how Andreas works, as three numbered steps along a stretch of road
 	 * (side by side on wide screens, one under the other on a phone). From the content file's frontmatter.
+	 * With motion on the road draws with the scroll and the numbers pop up (motion/page.ts).
 	 */
 	let { steps }: { steps: HomeContent['steps'] } = $props();
 </script>
 
 <section aria-labelledby="how" class="mt-6 md:mt-10">
 	<h2 id="how" class="title-2 marking">{steps.title}</h2>
-	<p class="mt-3 max-w-[40rem] text-[17px] leading-[1.55] text-muted md:text-[1.1875rem]">{steps.intro}</p>
-	<ol class="steps mt-8 grid gap-8 md:mt-12 md:grid-cols-3 md:gap-10">
+	<p data-rise class="mt-3 max-w-[40rem] text-[17px] leading-[1.55] text-muted md:text-[1.1875rem]">{steps.intro}</p>
+	<ol data-draw class="steps mt-8 grid gap-8 md:mt-12 md:grid-cols-3 md:gap-10">
 		{#each steps.items as step, i (step.title)}
 			<li class="step reveal">
-				<p class="number" aria-hidden="true">{i + 1}</p>
+				<p data-pop class="number" aria-hidden="true">{i + 1}</p>
 				<h3 class="mt-4 font-display text-xl leading-snug font-bold text-heading md:text-2xl">{step.title}</h3>
 				<p class="mt-2 max-w-[26rem] leading-relaxed text-ink">{step.text}</p>
 			</li>
@@ -56,6 +57,8 @@
 		width: 7px;
 		border-radius: 9999px;
 		background: var(--color-line);
+		transform: scaleY(var(--drawn, 1));
+		transform-origin: top left;
 	}
 
 	.step {
@@ -81,6 +84,7 @@
 			right: 1.5rem;
 			width: auto;
 			height: 7px;
+			transform: scaleX(var(--drawn, 1));
 		}
 
 		.step {

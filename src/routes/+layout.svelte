@@ -2,7 +2,6 @@
 	import '../app.css';
 	import textFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 	import displayFont from '@fontsource-variable/syne/files/syne-latin-wght-normal.woff2?url';
-	import { setContext } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { afterNavigate, beforeNavigate, preloadCode, preloadData } from '$app/navigation';
 	import { page } from '$app/state';
@@ -11,6 +10,8 @@
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import { preloadBodies, stopMeta } from '#lib/content/pages.ts';
 	import { DICTIONARY, otherLocale } from '#lib/i18n.ts';
+	import { motion } from '#lib/motion/gsap.ts';
+	import { pageMotion } from '#lib/motion/page.ts';
 	import PerfHud from '#lib/stage/PerfHud.svelte';
 	import Stage from '#lib/stage/Stage.svelte';
 	import { stageState } from '#lib/stage/state.svelte.ts';
@@ -18,9 +19,6 @@
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
-
-	// For motion in the pages (AboutSections.svelte reads it, and says why it is context).
-	setContext('motion', () => stageState.motion);
 
 	const stop = $derived(stopFromPath(page.url.pathname));
 	const locale = $derived(localeFromPath(page.url.pathname) ?? 'nl');
@@ -58,6 +56,19 @@
 		if (document.documentElement.classList.contains('loaded')) preload();
 		else addEventListener('firstview', preload, { once: true });
 		return () => removeEventListener('firstview', preload);
+	});
+
+	/**
+	 * Motion in the content (motion/page.ts), set up again for every page and undone with motion
+	 * off. Only here: a page's own code importing it would split it off as one more script file
+	 * ahead of the first paint (PERF.md, 2026-11-28).
+	 */
+	let main = $state<HTMLElement>();
+
+	$effect(() => {
+		void page.url.pathname;
+		if (!stageState.motion || !main) return;
+		return motion(main, pageMotion);
 	});
 
 	/**
@@ -100,7 +111,7 @@
 	<RouteStrip {locale} current={stop} />
 {/if}
 
-<main id="inhoud">
+<main bind:this={main} id="inhoud">
 	{#if stop === 'home'}
 		<HomeHero {locale} copy={stopMeta(locale, 'home')} />
 	{/if}

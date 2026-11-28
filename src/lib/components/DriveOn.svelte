@@ -17,10 +17,16 @@
 {#if next}
 	<a
 		href={stopHref(locale, next)}
-		class="inline-flex h-12.5 shrink-0 items-center gap-2.5 rounded-full bg-ember px-5.5 text-base font-semibold whitespace-nowrap text-white no-underline"
+		data-magnet
+		class="group inline-flex h-12.5 shrink-0 items-center gap-2.5 rounded-full bg-ember px-5.5 text-base font-semibold whitespace-nowrap text-white no-underline"
 	>
 		{label ?? words.drive.to(words.stops[next])}
-		<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+		<svg
+			class="transition-transform duration-200 ease-out group-hover:translate-x-1 motion-off:group-hover:translate-x-0"
+			width="16"
+			height="16"
+			viewBox="0 0 16 16"
+			aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
 			<path d="M3 8h10M9 4l4 4-4 4" />
 		</svg>
 	</a>

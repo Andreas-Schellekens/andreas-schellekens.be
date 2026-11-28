@@ -1,6 +1,7 @@
 <script lang="ts">
 	import CaseFacts from '#lib/components/CaseFacts.svelte';
 	import PageMeta from '#lib/components/PageMeta.svelte';
+	import RisingTitle from '#lib/components/RisingTitle.svelte';
 	import { DICTIONARY } from '#lib/i18n.ts';
 	import { stopHref } from '#lib/stops.ts';
 	import type { PageProps } from './$types';
@@ -23,13 +24,17 @@
 <article>
 	<header class="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-20">
 		<div>
-			<h1 tabindex="-1" class="font-display text-[clamp(2.75rem,7vw,6.5rem)] leading-none font-bold tracking-[-0.02em] text-heading">
-				{work.title}
+			<h1
+				tabindex="-1"
+				aria-label={work.title}
+				class="font-display text-[clamp(2.75rem,7vw,6.5rem)] leading-none font-bold tracking-[-0.02em] text-heading"
+			>
+				<RisingTitle text={work.title} />
 			</h1>
-			<p class="mt-4 flex items-center gap-2.5"><span class="plate tabular-nums">{work.year}</span><span class={label}>{status}</span></p>
-			<p class="mt-4 max-w-[38rem] text-[17px] leading-[1.55] text-muted md:text-[1.3125rem]">{work.summary}</p>
+			<p class="follow mt-4 flex items-center gap-2.5"><span class="plate tabular-nums">{work.year}</span><span class={label}>{status}</span></p>
+			<p class="follow mt-4 max-w-[38rem] text-[17px] leading-[1.55] text-muted md:text-[1.3125rem]" style:--step="1">{work.summary}</p>
 		</div>
-		<div class="lg:pt-7">
+		<div class="follow lg:pt-7" style:--step="2">
 			<CaseFacts {work} {words} />
 		</div>
 	</header>
