@@ -2,6 +2,22 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-11-28 (evening): the motion build on Cloudflare
+
+Deployed (`dddf781`, version `fe2f1363`). Lighthouse 13.6.0 mobile against `https://andreas-schellekens.be`, Playwright's `chrome-headless-shell`, two runs per page, on mains. Not a quiet-machine batch.
+
+| page | LCP | Performance / Accessibility / Best Practices / SEO | CLS | TBT |
+| --- | --- | --- | --- | --- |
+| Home | 2.17, 2.40 s | 97 / 100 / 100 / 100 | 0 | 134, 20 ms |
+| Over mij | 2.39, 2.06 s | 95 to 99 / 100 / 100 / 100 | 0 | 187, 41 ms |
+| Projecten | 2.08, 2.02 s | 98 to 99 / 100 / 100 / 100 | 0 | 105, 54 ms |
+| Contact | 1.89, 1.88 s | 99 to 100 / 100 / 100 / 100 | 0 | 42, 27 ms |
+| Topobinder (case) | 2.16, 2.21 s | 98 to 99 / 100 / 100 / 100 | 0 | 14, 46 ms |
+
+- **Every page is under the 2.5 s budget**, but the margin shrank: on 2026-11-25 these pages read 1.84 to 2.15 s; the worst runs now are 2.40 s (Home) and 2.39 s (Over mij), 0.1 s from the budget. Two runs per page and a spread of 0.3 s between them: a batch of five on a quiet machine would say how much of that is the build.
+- Total blocking time is no longer near zero in every run (up to 187 ms). GSAP's setup after the first view is the likely cause; not traced.
+- Walked with Playwright at 390 and 1440 on five page types: no page errors, nothing left hidden or displaced.
+
 ## 2026-11-28 (later): motion on every page
 
 Local preview, Lighthouse 13.6.0 mobile, on mains, two runs per page. Not a quiet-machine batch.
