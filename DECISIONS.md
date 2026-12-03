@@ -2,6 +2,64 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-12-03: The polaroid of his PC (Andreas)
+
+- Andreas sent a photo of his desk and PC: "voorlopige foto van de pc mag erin". Hardware is a polaroid now (`static/about/pc.{avif,webp}`, `ASSETS.md`); the print takes the shape of its photo (16:9 here) instead of a fixed 4:3, so nothing of the desk is cut off. The drawn things (`object`) are no longer used by the content but stay as the fallback for an item without a picture.
+
+## 2026-12-03: The hover effects leave the glovebox; the retro pad stays (Andreas)
+
+- Andreas, on the turning controller and the cards: "ja dit is wel tof ook haal die hover effects hier dan maar weg want nu word het echt onnodig veel op de pagina de fan van de kaarten mag blijven."
+- **Removed**: the tilt toward the pointer, the lift, the light sliding over a thing, the contents standing above it, and the straightening of a thing under the pointer. Rejected for good in this box: do not re-propose a hover tilt here.
+- **Kept**: the card fan spreading under the pointer (Claude's reading of "de fan mag blijven": the fan with its spread), the things turning up out of the box when it opens, the controller that turns by dragging, the pull on the drawer's front.
+- The retro pad stays ("dit is wel tof"); no search for a modern model unless he asks.
+- Checked at 390 and 1440 px: hovering an item changes nothing but the fan, the controller still turns; types and unit tests. The full smoke suite ran green on the build before this removal, not after.
+
+## 2026-12-03: A controller that really turns, his three cards, a polaroid to come (Andreas)
+
+- Andreas: "ik bedoel niet per se 3d effect maar echt 3d items voornamelijk die controller op de andere twee is een parallex al goed voor mijn part en bedek dan het logo dus optie 2 dit voelt nu een beetje scuffed aan", with three card pictures by URL.
+- **The controller is a real 3D model, rendered from every side** (`art/scripts/controller.py`, `export_controller.mjs`, `turn` in `schema.ts`): 24 turntable frames in one sheet; `motion/dash.ts` shows another cell while the visitor drags it round (across its width is half a turn), it keeps some speed when let go and spins round once when the box opens. Sideways on a phone turns it, up and down still scrolls. No 3D library: Three.js stays out of Tier 1 (CLAUDE.md section 5), and rendered frames match how the car is done. The one thing this cannot do is tilt it freely on two axes.
+- **The model is not the one in his picture.** The only free controller found is Poly Haven's "Gamepad" (CC0): a retro pad, no brand on it, its cable cut off in the render. A modern controller like his needs another model (Sketchfab, CC BY, through the Blender add-on, which is out of date on this laptop: `uvx mcp-for-blender install-addon`) or a model made for it; swapping is a re-render, the page does not change. His call whether the retro pad stays.
+- **The cards are the three he named**, from Scrydex and TCGdex, as a fan. Claude flagged that the artwork is The Pokémon Company's and that there is no licence; he chose them anyway, which is his to decide. `ASSETS.md` says so plainly. The page shows them 92 px wide in a fan, fetched only when the glovebox opens.
+- **The PC**: a polaroid as soon as his photo is there; until then the drawn memory module.
+- The whole thing does not tilt while a button is held on it (he is turning the controller then).
+- Checked: types, unit tests; at 390 and 1440 px the pictures are fetched only on opening, the spin on opening, the drag and the run-out, no overflow, no page errors. Not checked: the full smoke suite, Lighthouse, frames (before a deploy, his word), a real phone.
+
+## 2026-12-03: Real things in the glovebox: the form is built, the pictures wait for a licence answer (Andreas)
+
+- Andreas, with a product photo of an Xbox controller: "ik ben niet tevreden van de kaartjes het zou erg leuk zijn als er echt een controller in lag en echt pokemon kaarten fotos van kaarten zijn terug te vinden op https://topobinder.com/cards en dan voor de pc een polaroid." Dexys Midnight Runners is confirmed. No fourth item for now ("ik weet zelf niet goed wat").
+- **Built** (`Offroad.svelte`, `schema.ts`): an item can lie in the box as the thing itself, `cutout` (a picture with a transparent background, no paper under it, a shadow in its own shape), or as a hand of up to three cards, `fan` (fanned, each higher than the one under it, spreading under the pointer); `photo` stays the polaroid, `object` the drawn thing. The tilt and the turning out apply to all.
+- **Stop: no clear licence for the pictures he named** (section 10.1). The controller picture is a manufacturer's product photo with its logo. The card pictures on topobinder.com/cards are served by TCGdex (`assets.tcgdex.net`) and show artwork owned by The Pokémon Company; Topobinder itself says "Fan-project, niet gelieerd aan Nintendo, Creatures, GAME FREAK of The Pokémon Company", and this project already cropped the card pictures out of the Topobinder cover (`ASSETS.md`). Neither is in the site or the repo: the look was checked with local placeholders (his controller picture cut out, three blank cards, his portrait in the polaroid) that are not committed; the committed content still shows the drawn things.
+- **Options put to him**: his own photos (his controller, his cards or binder, his PC), which Claude cuts out; a Blender render of a debadged controller from a CC0 or CC BY model, like the Volvo; drawn card backs instead of real cards. His call.
+- Checked: types, unit tests; the open glovebox with placeholders at 390 and 1440 px, no overflow, no page errors. Not checked: the full smoke suite, anything measured.
+
+## 2026-12-03: The glovebox in depth; one item for games, Pokémon cards added (Andreas)
+
+- Andreas: "Ik vind het nog niet helemaal nice zoals games beter een vakje, pcs bouwen mag zo blijven, ik verzamel ook pokemon kaarten waarvan topobinder komt en ik zou het graag met nog iets aanvullen, je moet ook niet per se al die measures opnieuw runnen beter voor een deploy dat doen [...] het zou echt leuk zijn als er een 3d effect zou komen."
+- **Items** (`about.md`): Games (one item, his two sentences joined), Pokémonkaarten ("Ik verzamel ze. Daar komt Topobinder vandaan.": his facts, Claude's wording), Hardware as it was. The drawn thing `cog` made way for `cards` (two plain cards; the name only, no logo or card art). He wants one more item: not filled in, his to name.
+- **Depth** (`Offroad.svelte`, `motion/dash.ts`): the list has a perspective; what is on a thing stands 2rem above it. On opening the things turn up out of the box round their top edge, one after the other (from -95 degrees, a small overshoot). Under a mouse a thing tilts toward the pointer (up to 18 degrees), lifts, and the light on it follows: bright at the pointer, shade toward the far edge. Not under a finger, where a touch is a scroll: on a phone the depth is the turning out. Transforms and one opacity only. With motion off the things lie flat.
+- **Measuring** (his word, saved as a working rule): Lighthouse, first view and drive frames wait for the moment before a deploy; while iterating, types, the quick tests and screenshots.
+- Checked: types, unit tests, the smoke tests of Over mij and the radio; the turn-out sampled per item at 390 and 1440 px, the tilt and its return at both, no overflow, no page errors. Not checked: the full smoke suite, Lighthouse, frames, a real phone; how it feels is his to judge.
+
+## 2026-12-03: Onderweg moves to the top of Over mij; the glovebox holds things and polaroids (Andreas)
+
+- Andreas: "3 de mix lijkt me erg leuk zoals een foto van men echte pc, de radio wil ik wel vanboven op die bepaalde pagina want nu zit ie lekker verstopt."
+- **Onderweg is the first section of Over mij** (`AboutSections.svelte`), above the journey. Claude's reading of "de radio vanboven": the whole dashboard moves (photo, radio, glovebox), because the radio is part of it; it starts just under the first screen on a phone and on desktop. If he meant the radio alone, apart from the photo and the glovebox, that is a different layout and his call.
+- **The glovebox is a mix** (`Offroad.svelte`, `GLOVEBOX_OBJECTS` in `schema.ts`): an item with `object` (`controller`, `cog`, `memory`) lies there as that thing, drawn in line in Den with one lit lamp in Gloed; an item with `photo` is a polaroid (white frame, 4:3, tilted, straightens under the pointer); one with neither stays a note. Items keep their own height. A new thing needs one drawing in `Offroad.svelte`; a photo needs a file, the content field and a row in `ASSETS.md`.
+- **No photo yet**: the three items are things for now (Hardware is the memory module). The polaroid was checked with his portrait as a placeholder, not committed in the content; the sample is in `docs/variants/onderweg-glovebox/`. Waiting for his photo of his PC, and for his wording of the items.
+- Rejected for now: dragging the things about (more script for little; say so if wanted).
+- Checked: types, 82 unit tests, 70 smoke tests; 360, 390, 1440 and 1920 px, top of the page and the open glovebox, no overflow, no page errors. First JS on Over mij 71.8 KB (was 71.3; budget 70, Andreas allowed it to grow).
+- **Lighthouse on battery, so not a measurement**: Over mij 2.4 to 2.7 s LCP (performance 88 to 97, the other categories 100, CLS 0); Home, unchanged, read 2.7 s in the same batch, so the machine and not the move. Redo on mains before deploying.
+
+## 2026-12-03: The knob really turns; five presets with two GTA V stations; the lines are approved (Andreas)
+
+- Andreas: "ja voor de voorgestelde zinnen, extra liedjes: [...] come on eileen, banger hart van rob de nijs, dit kunnen bv presets zijn en dan wil ik ook een verwijzing daar naar gta 5 met echte radiozenders west coast classics, en non stop pop fm ook zou het leuk zijn als je echt met de knop kan draaien en op klikken. Dat joggen kan wel weg opzich."
+- **The lines are approved**: the four `asides` at Over mij, "Tuut" / "Toot" and the console line may go live as they are.
+- **Presets** (`about.md`): Southern Nights, Come On Eileen (Dexys Midnight Runners: the band's name is Claude's addition, he named only the song), Banger hart (Rob de Nijs), and as stations 4 and 5 West Coast Classics and Non-Stop-Pop FM, each with the line "Radiozender uit GTA V". Names only, no logo. Jogging left the glovebox.
+- **The knob turns** (`motion/dash.ts`): the angle of the pointer round the knob's centre is the knob's angle, 48 degrees a station; the needle follows, the station under it shows while turning, and on release the knob settles on it. It stops a quarter station past the first and the last. A turn under 6 degrees is a click, which still tunes to the next station. `touch-action: none` on the knob (only once the script runs) so a finger on it does not scroll the page. Without the script or with motion off the knob is the label it was; the numbers and the arrow keys work everywhere.
+- The display keeps room for a title on two lines on phones, so tuning never moves the dial; the letters are split per word so a title cannot break inside a word while it writes.
+- **The glovebox**: he finds its wording and contents not right yet and the box dull ("misschien met wat fotos of iets anders stel maar iets voor"). Proposed in chat, nothing built; the text is his to adjust.
+- Checked: types, 82 unit tests, 70 smoke tests (two new ones for the radio); turning at 390 px (touch) and 1440 px, past both ends, click, number keys, arrow keys, no overflow, no page errors. First JS 71.3 KB, unchanged (the radio's code is a chunk of its own). Not checked: a real finger on a real phone.
+
 ## 2026-12-03: The glovebox slides open; the looks not used leave the code (Andreas)
 
 - Andreas, on the chosen radio: "Als ik het handschoenen kastje openklik is het nog niet zo nice, het is isntant ineens groeit heel dat vakje, dus kan je dit ook nog wat verbeteren de niet gebruikte designs mogen uit de code."

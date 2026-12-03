@@ -58,6 +58,7 @@ Each row: what was compared, what Andreas answered, and where the image is. The 
 | 2026-11-28 | More motion | Three options, from CSS only to GSAP with looser rules | "zet gsap er maar in C dus" | `DECISIONS.md` 2026-11-28 |
 | 2026-12-03 | Look of "Onderweg" | a a dark dashboard, b light cards | "variant a is goed maar houd ook variant b bij" | `variants/onderweg/` |
 | 2026-12-03 | The radio of "Onderweg" as a real car radio | c a head unit, d a tuner, e a screen | "Combinatie van c en d dus het knopje van de eerste en de lijntjes van de tweede" | `variants/onderweg-radio/` |
+| 2026-12-03 | What lies in the glovebox | things drawn in line, polaroids of his photos, a mix | "de mix lijkt me erg leuk zoals een foto van men echte pc" | `variants/onderweg-glovebox/` |
 
 Once, my recommendation and his choice differed: for the design system I read look b as the system and c's band as "the next template" if used everywhere (`DECISIONS.md`, 2026-11-22). He chose c, and c was built.
 

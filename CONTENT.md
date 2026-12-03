@@ -11,7 +11,6 @@ Last updated: 2026-12-03.
 | Read-through of the glovebox items (his facts of 2026-12-03, wording by Claude) | "Onderweg" on Over mij | on the page, not deployed |
 | Up to 5 more songs or artists | the car radio in "Onderweg" on Over mij | one song supplied 2026-12-03 |
 | A photo of himself, portrait format | "Onderweg" on Over mij | supplied 2026-12-03, on the page (not deployed) |
-| Yes or no on the proposed lines | the four `asides` in `about.md` (speech bubble at Over mij), "Tuut" / "Toot" at the car, the console line in `src/lib/play/eggs.ts` | proposed 2026-12-03, built, not deployed |
 | The wording for the 404 with the stuck car (his idea: "Takel me terug naar huis") | 404 | idea 2026-12-03, not built |
 | A number with a source | Topobinder case (`metrics` is empty) | open since 2026-11-23 |
 | More screenshots or recordings | Topobinder and Schellekens Digital (`media` is empty) | open since 2026-11-23 |
@@ -45,8 +44,8 @@ Last updated: 2026-12-03.
 | Waarom | Problems that are technically challenging and practically relevant; learns by designing, building and improving | - |
 | Ambities | Strong full-stack developer; products many people use daily; later a technical lead | - |
 | Skills | Front-end, back-end, API, data and AI, tools, soft skills, driving licence B | Confirmed by Andreas 2026-11-23 |
-| Onderweg | His photo; a glovebox with four items (games with a story like Elden Ring, games that make you think like Satisfactory, building and repairing PCs, jogging "a while ago"); a car radio with one preset, "Southern Nights" by Glen Campbell (all from Andreas, 2026-12-03) | More music. The radio is look f: a tuner with a knob, and a drawer for the glovebox (Andreas, 2026-12-03; the other looks are in `docs/VARIANTS.md`). |
-| Scene | Late morning; house, workshop and office with a silhouette. A click on the building: a speech bubble with one of four short lines (`asides`) | The lines are proposals by Claude, waiting for Andreas's yes |
+| Onderweg | His photo; a glovebox with three items (games: with a story like Elden Ring or that make you think like Satisfactory; Pokémon cards, which he collects and where Topobinder comes from; building and repairing PCs); a car radio with five presets: "Southern Nights" by Glen Campbell, "Come On Eileen" by Dexys Midnight Runners, "Banger hart" by Rob de Nijs, and two radio stations from GTA V, West Coast Classics and Non-Stop-Pop FM (all from Andreas, 2026-12-03; the band behind "Come On Eileen" was filled in by Claude and confirmed by him) | First section of the page (Andreas, 2026-12-03). The glovebox is a mix of drawn things and polaroids: the three items are things for now. In the glovebox the games item is a controller rendered in 3D that turns under the pointer (a retro pad for now), the cards item a fan of the three cards he named. Hardware is a polaroid of his desk and PC (a provisional photo, his word). Still to supply: the final photo of his PC, if he wants another; a photo of his PC (and any other photo he wants in there), and his own wording of the items, which he finds not right yet. The sixth preset is free. |
+| Scene | Late morning; house, workshop and office with a silhouette. A click on the building: a speech bubble with one of four short lines (`asides`) | Lines proposed by Claude, approved by Andreas on 2026-12-03 |
 
 Personal, outside study and work: his photo, hobbies and one song in "Onderweg". No hometown or anecdotes.
 
