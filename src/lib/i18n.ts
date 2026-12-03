@@ -49,6 +49,8 @@ export interface Dictionary {
 	error: { title: string; text: string };
 	/** The foot of every page (SiteFooter.svelte): who Andreas is in one line, the label of its navigation, the mail link and the link to the privacy page. */
 	footer: { role: string; nav: string; mail: string; privacy: string };
+	/** "Onderweg" on Over mij (Offroad.svelte): how a preset key of the radio is named for a screen reader. */
+	offroad: { preset: string };
 }
 
 export const DICTIONARY: Record<Locale, Dictionary> = {
@@ -87,7 +89,8 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
 			route: 'De route'
 		},
 		error: { title: 'Er ging iets mis', text: 'Probeer het opnieuw, of rij verder vanaf een van de stops.' },
-		footer: { role: 'Student Toegepaste Informatica en oprichter van Schellekens Digital.', nav: 'Voettekst', mail: 'E-mail', privacy: 'Privacy en cookies' }
+		footer: { role: 'Student Toegepaste Informatica en oprichter van Schellekens Digital.', nav: 'Voettekst', mail: 'E-mail', privacy: 'Privacy en cookies' },
+		offroad: { preset: 'Voorkeuzetoets' }
 	},
 	en: {
 		lang: 'en',
@@ -124,7 +127,8 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
 			route: 'The route'
 		},
 		error: { title: 'Something went wrong', text: 'Try again, or drive on from one of the stops.' },
-		footer: { role: 'Student of Applied Computer Science and founder of Schellekens Digital.', nav: 'Footer', mail: 'Email', privacy: 'Privacy and cookies' }
+		footer: { role: 'Student of Applied Computer Science and founder of Schellekens Digital.', nav: 'Footer', mail: 'Email', privacy: 'Privacy and cookies' },
+		offroad: { preset: 'Preset' }
 	}
 };
 

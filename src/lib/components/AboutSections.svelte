@@ -1,6 +1,8 @@
 <script lang="ts">
 	import type { AboutContent } from '#lib/content/schema.ts';
 	import { LANDMARK } from '#lib/stage/scene.ts';
+	import type { Locale } from '#lib/stops.ts';
+	import Offroad from './Offroad.svelte';
 
 	/**
 	 * Over mij under the stage: the journey as a road with its stops, why as the stop's band (with
@@ -10,7 +12,7 @@
 	 * visitor reads. With motion on, GSAP fills the road behind it and brings each stop in
 	 * (motion/page.ts); without it the road and its stops simply stand there.
 	 */
-	let { content }: { content: AboutContent } = $props();
+	let { content, locale }: { content: AboutContent; locale: Locale } = $props();
 
 	const building = LANDMARK.about?.image.x1.avif;
 </script>
@@ -35,6 +37,10 @@
 	<h2 id="why" class="title-2 marking md:text-[clamp(2.25rem,4.2vw,3.5rem)]">{content.why.title}</h2>
 	<p data-rise class="mt-5 max-w-[44rem] text-[clamp(1.25rem,2vw,1.75rem)] leading-[1.45] md:max-w-[min(44rem,52%)]">{content.why.text}</p>
 </section>
+
+{#if content.offroad}
+	<Offroad content={content.offroad} {locale} />
+{/if}
 
 <!-- The ambitions are the road ahead: a dashed line, not yet driven, with a ring at each. -->
 <section aria-labelledby="ambitions" class="mt-16 md:mt-24">

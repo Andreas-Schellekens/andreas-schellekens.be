@@ -34,6 +34,14 @@ export const HomePage = v.strictObject({
 	})
 });
 
+/** A picture under `static/`: an AVIF, with a WebP of the same name beside it as the fallback. */
+export const CaseCover = v.strictObject({
+	src: v.pipe(text, v.endsWith('.avif')),
+	alt: text,
+	width: v.pipe(v.number(), v.integer(), v.minValue(1)),
+	height: v.pipe(v.number(), v.integer(), v.minValue(1))
+});
+
 /** Over mij: the journey as stops on a road, why, the ambitions and the skills (AboutSections.svelte). */
 export const AboutPage = v.strictObject({
 	...StopPage.entries,
@@ -45,6 +53,27 @@ export const AboutPage = v.strictObject({
 	why: v.strictObject({ title: text, text }),
 	/** Short lines for the speech bubble at the office in the scene (play/scene.ts): a wink, nothing a visitor needs. */
 	asides: v.optional(v.array(text)),
+	/**
+	 * "Onderweg": Andreas outside his work (Offroad.svelte). Optional as a whole and per part: what
+	 * he has not supplied does not show. `look` picks one of two looks until he has chosen.
+	 */
+	offroad: v.optional(
+		v.strictObject({
+			title: text,
+			intro: v.optional(text),
+			look: v.optional(v.picklist(['a', 'b'])),
+			photo: v.optional(CaseCover),
+			/** Hobbies and games: a title and one sentence each. */
+			glovebox: v.optional(v.strictObject({ title: text, items: v.pipe(v.array(v.strictObject({ title: text, text })), v.minLength(1)) })),
+			/** What he listens to: at most six presets, like the keys of a car radio. */
+			radio: v.optional(
+				v.strictObject({
+					title: text,
+					presets: v.pipe(v.array(v.strictObject({ title: text, artist: v.optional(text) })), v.minLength(1), v.maxLength(6))
+				})
+			)
+		})
+	),
 	ambitions: v.strictObject({ title: text, items: v.pipe(v.array(text), v.minLength(1)) }),
 	skills: v.strictObject({
 		title: text,
@@ -129,13 +158,6 @@ export const CaseMedia = v.strictObject({
 	width: v.pipe(v.number(), v.integer(), v.minValue(1)),
 	height: v.pipe(v.number(), v.integer(), v.minValue(1)),
 	caption: v.optional(text)
-});
-
-export const CaseCover = v.strictObject({
-	src: v.pipe(text, v.endsWith('.avif')),
-	alt: text,
-	width: v.pipe(v.number(), v.integer(), v.minValue(1)),
-	height: v.pipe(v.number(), v.integer(), v.minValue(1))
 });
 
 export const CasePage = v.strictObject({

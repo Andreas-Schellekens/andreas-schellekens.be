@@ -14,7 +14,7 @@
 	{#if data.stop === 'home'}
 		<HowIWork steps={(data.content as HomeContent).steps} />
 	{:else if data.stop === 'about'}
-		<AboutSections content={data.content as AboutContent} />
+		<AboutSections content={data.content as AboutContent} locale={data.locale} />
 	{:else if data.stop === 'contact'}
 		<ContactLinks content={data.content as ContactContent} />
 	{/if}
