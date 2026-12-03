@@ -21,8 +21,12 @@
 	<div class="mx-auto max-w-[1440px] px-5 pt-10 pb-28 md:px-12 md:pt-14 md:pb-10">
 		<div class="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-[minmax(0,1fr)_auto_auto] md:gap-x-24">
 			<div class="col-span-2 md:col-span-1">
-				<p class="font-display text-lg font-bold text-den-50">{SITE_NAME}</p>
-				<p class="mt-2 max-w-[22rem]">{words.footer.role}</p>
+				<!-- The mark beside the name, as in the header; together they lead Home. -->
+				<a href={stopHref(locale, 'home')} class="inline-flex items-center gap-3 font-display text-lg font-bold text-den-50 no-underline">
+					<span class="mark size-9 shrink-0" aria-hidden="true"></span>
+					{SITE_NAME}
+				</a>
+				<p class="mt-3 max-w-[22rem]">{words.footer.role}</p>
 			</div>
 			<nav aria-label={words.footer.nav}>
 				<h2 class="font-semibold text-den-50">{words.notFound.route}</h2>
