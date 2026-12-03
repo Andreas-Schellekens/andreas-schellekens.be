@@ -71,3 +71,10 @@ Set up by `src/lib/motion/page.ts` from the layout, with GSAP, after the first v
 | `data-magnet` | a button leans toward the pointer |
 
 Rules: text is masked or moved, it does not fade while it can be read half way. Nothing new moves in or above the stage. With motion off, reduced motion or no JS everything stands in place. Eases: `expo.out` for what comes in, `back.out` and `elastic.out` only for small things (a ring, a number, a plate).
+
+## Play (2026-12-03)
+
+- **The scene answers a click** (`src/lib/play/scene.ts`). A reaction is small and short (under a second), happens where the click was, and never during a drive. A speech bubble is Mist with a den-900 edge, the text face at 600, and pops in (it does not fade while it is read). A new landmark gets a rectangle in `HOTSPOT` and a reaction that says something about the stop.
+- **Onderweg** (`Offroad.svelte`): the glovebox is a `<details>` whose summary is the lid with a handle; the radio is a display (den-950) over six preset keys, the checked one in Gloed (a light source). Both are plain controls styled as car parts: keyboard and no-JS first, the costume second.
+- **Humour**: at most one wink per screen, in the playful spots only (`CONTENT.md`, "Tone").
+

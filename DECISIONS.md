@@ -2,6 +2,22 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-12-03: Play and personality (Andreas: "Ik wil de site nog wat interactiever, dynamischer en wat meer eigen maken")
+
+His choices: a clickable scene, personal corners, hidden jokes; not driving the car himself. Of himself: hobbies and games, music, a photo. No sound. "Er mag wel een beetje humor aan de pas maar niet overdrijven." The plan is `CONTENT.md` plus the three parts below.
+
+- **The scene answers a click** (`src/lib/play/scene.ts`): the parked car dips on its springs, flashes its headlamp and says "Tuut" in a bubble; the sign on Home swings; the office at Over mij speaks a short line (`asides` in `about.md`); the station leads to the Topobinder case by the page's own link; the phone box rattles and the page moves to the contact links. Once per visit the car dips by itself, as the hint that it can be clicked.
+  - An extra (hard UX rule 9): the stage stays `aria-hidden`, nothing in it takes focus, whatever a click leads to is also a normal link on the page.
+  - Only while parked (`window.__stage.running` is false): a drive that starts cancels everything, so nothing new moves in the stage during a drive. Web Animations on the element itself, transform and opacity only; the body is animated on top of its resting transform (`composite: 'add'`). One `click` listener on the document; the hit test is by rectangles (`BODY`, `HOTSPOT`, read from the exported sprites), because the stage's bottom fade lies over everything.
+  - Nothing stored, nothing fetched: the privacy page stays true.
+- **Hidden things** (`src/lib/play/eggs.ts`): the key H sounds the horn, the turn sign on the 404 makes its turn, a line in the console.
+- **Loading**: `src/lib/play/` is one chunk, fetched by the layout after the first view (`firstView()` of `motion/gsap.ts`), only with motion on. No page or component imports it. It must not import `$app/navigation`: `goto` alone pulled 1.2 KB into the first load, which is why the station clicks the page's own link.
+- **"Onderweg" on Over mij** (`Offroad.svelte`, `offroad` in `about.md`): a photo, a glovebox (`<details>`) with hobbies and games, a car radio whose preset keys (radio inputs, CSS only) show a song each. No script, no sound, no embed. Optional as a whole and per part: it shows only once Andreas supplies the content. Two looks, `a` a dark dashboard (my recommendation: it reads as part of the car) and `b` light cards; `look` in the content picks one until Andreas has chosen, then the other goes.
+- **Humour**: in the playful spots only, short and dry, at most one per screen; the factual copy stays. The lines so far (the four asides, "Tuut", the console line) are proposals that wait for his yes.
+- **Sizes**: first JS Home 69.9 KB after the play part. With `Offroad.svelte` 71.1 KB on Home, Over mij and Contact (they share one route node, so Over mij's sections ride along) and 71.3 KB on Projecten: over the 70 KB budget, which Andreas allowed to grow (2026-11-28). The way back under it is a route node per stop.
+- **Not measured**: drive frames (the machine was not quiet: Firefox, Discord and another Claude session ran), Lighthouse, a real phone.
+- **Left out**: a turn on the spot after five quick clicks. It needs a public turn on the controller and touches the drive logic; not worth the risk for a joke.
+
 ## 2026-12-03: Blocks at the end of a stop stayed 48 px low after a click from Home (Andreas, a screenshot of the skills on the live site)
 
 - Cause: a page change from or to Home slides the page into place with a transform (the FLIP in `+layout.svelte`), and the scroll triggers of the new page were measured during that slide, up to the hero's height too low. The last blocks' start then lay past the end of the page and they never came in. Only after a click, never on a direct load, which is why the checks of 2026-11-28 (direct loads) missed it. Reproduced on the live site: Over mij (skills), Contact (the links), Projecten (the band).
@@ -886,4 +902,13 @@ Status: proposals marked "proposed" wait for Andreas. The rest is confirmed by t
 
 ## Details considered and rejected
 
-(none yet)
+The dated entries above hold the reasons. So they are not proposed again:
+
+- Drifting haze as CSS layers over the stage (2026-11-22): cost frames in every form tried.
+- Engine idle vibration, a pulsing light at the phone box, moving grass (2026-11-22): need the controller to hand over to CSS, or layers of their own.
+- Pinned sections and loose playful shapes from gsap.com (2026-11-28): scroll hijacking, and not this site.
+- A tab title that reacts to the drive (2026-11-17): clashes with SvelteKit's route announcer.
+- Driving the car yourself (2026-12-03): Andreas chose a clickable scene instead.
+- Sound (2026-12-03): Andreas chose a silent site.
+- A turn on the spot after five quick clicks (2026-12-03): touches the drive logic for a joke.
+- An embed of Spotify or YouTube in the radio (2026-12-03): adds another party, against the privacy page.
