@@ -13,8 +13,9 @@
 	 * decides, in CSS, which track the display shows. So both work with the keyboard and without
 	 * JavaScript. No sound and no embed: the radio only names the music (the privacy page stays true).
 	 *
-	 * Two looks until Andreas picks one (`look` in the content): `a` a dark dashboard, `b` light
-	 * cards on the page. Remove the other when he has.
+	 * Two looks (`look` in the content): `a` a dark dashboard, which Andreas chose on 2026-12-03 and
+	 * is the default, and `b` light cards on the page. Both stay: he keeps the variants he tried
+	 * (docs/VARIANTS.md).
 	 */
 	let { content, locale }: { content: NonNullable<AboutContent['offroad']>; locale: Locale } = $props();
 

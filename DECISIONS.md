@@ -2,6 +2,12 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-12-03: Onderweg is look a, variants are kept, and an idea for the 404 (Andreas)
+
+- **Onderweg**: look a, the dark dashboard ("variant a is goed maar houd ook variant b bij"). Look b stays in `Offroad.svelte` behind `look: b`.
+- **Variants are kept**: Andreas hands the project in as an assignment and needs a `CONTENT.md`, a `CLAUDE.md` or `AGENTS.md`, and a record of the variants he tried. From now on every variant shown to him gets a row in `docs/VARIANTS.md`, with its screenshots in `docs/variants/`, and the ones not chosen are not deleted. `AGENTS.md` points to `CLAUDE.md`, so there is one set of instructions.
+- **404, an idea, not built** ("begin nog niet meteen met de rest te maken"): a Blender render of the V60 gone off the road and stuck in the mud, with a line like "Takel me terug naar huis" on the button to Home. Open before building: the wording, the light, and how it sits on phone and desktop (variants first).
+
 ## 2026-12-03: Play and personality (Andreas: "Ik wil de site nog wat interactiever, dynamischer en wat meer eigen maken")
 
 His choices: a clickable scene, personal corners, hidden jokes; not driving the car himself. Of himself: hobbies and games, music, a photo. No sound. "Er mag wel een beetje humor aan de pas maar niet overdrijven." The plan is `CONTENT.md` plus the three parts below.

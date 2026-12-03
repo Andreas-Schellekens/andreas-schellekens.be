@@ -12,7 +12,7 @@ Last updated: 2026-12-03.
 | Up to 6 songs or artists | the car radio in "Onderweg" on Over mij | asked 2026-12-03 |
 | A photo of himself, portrait format | "Onderweg" on Over mij | asked 2026-12-03 |
 | Yes or no on the proposed lines | the four `asides` in `about.md` (speech bubble at Over mij), "Tuut" / "Toot" at the car, the console line in `src/lib/play/eggs.ts` | proposed 2026-12-03, built, not deployed |
-| The look of "Onderweg": a (dark dashboard) or b (light cards) | Over mij | screenshots in `captures/offroad/`, 2026-12-03 |
+| The wording for the 404 with the stuck car (his idea: "Takel me terug naar huis") | 404 | idea 2026-12-03, not built |
 | A number with a source | Topobinder case (`metrics` is empty) | open since 2026-11-23 |
 | More screenshots or recordings | Topobinder and Schellekens Digital (`media` is empty) | open since 2026-11-23 |
 | Read-through of the Schellekens Digital story | taken from schellekensdigital.be on 2026-11-23 | open |
@@ -45,7 +45,7 @@ Last updated: 2026-12-03.
 | Waarom | Problems that are technically challenging and practically relevant; learns by designing, building and improving | - |
 | Ambities | Strong full-stack developer; products many people use daily; later a technical lead | - |
 | Skills | Front-end, back-end, API, data and AI, tools, soft skills, driving licence B | Confirmed by Andreas 2026-11-23 |
-| Onderweg | Not shown yet | **Built 2026-12-03, empty**: a photo, a glovebox with hobbies and games, a car radio with music (`offroad` in `about.md`). Shows once Andreas supplies the content |
+| Onderweg | Not shown yet | **Built 2026-12-03, empty**: a photo, a glovebox with hobbies and games, a car radio with music (`offroad` in `about.md`). Look a, the dark dashboard (Andreas, 2026-12-03); look b is kept (`docs/VARIANTS.md`). Shows once Andreas supplies the content |
 | Scene | Late morning; house, workshop and office with a silhouette. A click on the building: a speech bubble with one of four short lines (`asides`) | The lines are proposals by Claude, waiting for Andreas's yes |
 
 Nothing personal outside study and work is on the site today: no hobbies, music, hometown, photo or anecdotes.
@@ -82,6 +82,8 @@ Seven short sections: cookies (none), analytics and trackers (none), what the br
 ## 404 (`src/lib/components/NotFound.svelte`, strings in `src/lib/i18n.ts`)
 
 "Verkeerde afslag": the page does not exist or has moved, a button to Home, the four stops. The turn-round sign makes its turn when clicked.
+
+**Planned, not built** (Andreas's idea, 2026-12-03): a Blender render of the V60 that left the road and sits stuck in the mud, with a line like "Takel me terug naar huis" on the button to Home. The wording is his to settle.
 
 ## Footer (`src/lib/components/SiteFooter.svelte`, strings in `src/lib/i18n.ts`, addresses in `src/lib/site.ts`)
 
