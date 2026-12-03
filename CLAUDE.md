@@ -267,7 +267,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
   - `src/lib/i18n.ts`: the dictionary.
   - `src/lib/stops.ts`: the stops and their slugs per language.
   - `src/hooks.server.ts`: sets `<html lang>`.
-- **Footer and privacy page** (2026-12-03): `SiteFooter.svelte` on every page; the privacy and cookie statement is `content/{nl,en}/privacy.md`, route `[locale=locale]/privacy`. It says what the site does today: analytics, a contact form or anything from another host changes that text (`DECISIONS.md`). Not committed or deployed yet.
+- **Footer and privacy page** (2026-12-03): `SiteFooter.svelte` on every page; the privacy and cookie statement is `content/{nl,en}/privacy.md`, route `[locale=locale]/privacy`. It says what the site does today: analytics, a contact form or anything from another host changes that text (`DECISIONS.md`). Deployed 2026-12-03 with the fix for blocks that stayed low after a click from Home (checked on the live site by clicking through; Lighthouse not re-run). When checking motion, walk the pages by clicking, not only by loading each address.
 - **404**: `src/lib/components/NotFound.svelte`, shown by the prerendered route `/404` (`build/404.html`, which Cloudflare Pages serves for unknown addresses) and by `+error.svelte`. Dutch as built, English after hydration under `/en`.
 - **SEO**:
   - `src/lib/components/PageMeta.svelte`: title, description, canonical, hreflang, OG, and the Person JSON-LD.
