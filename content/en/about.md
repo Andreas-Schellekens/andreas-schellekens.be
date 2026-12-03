@@ -23,6 +23,12 @@ journey:
 why:
   title: Why Applied Computer Science
   text: "I chose this field because I enjoy solving problems that are both technically challenging and practically useful. The combination of engineering, software and applied projects fits how I learn, which is by designing, building and improving."
+# Proposed by Claude on 2026-12-03, waiting for Andreas's yes (CONTENT.md).
+asides:
+  - "One moment, it is still compiling."
+  - "Do not disturb, I am in a flow."
+  - "Does it work on my machine? Yes."
+  - "Do knock, the door is open."
 ambitions:
   title: Future dreams and professional ambitions
   items:

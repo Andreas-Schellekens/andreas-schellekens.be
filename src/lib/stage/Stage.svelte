@@ -624,8 +624,10 @@
 			{#if landmark && layered}
 				<!-- The stop's landmark carries its name: no sign beside it. Until the layers mount it is
 				     part of the poster (export_stage.mjs), so the first view stays two images. -->
+				<!-- `data-landmark`: play/scene.ts finds it there to answer a click. -->
 				<div
 					class="landmark"
+					data-landmark
 					style:--x={landmark.left}
 					style:--y={landmark.top}
 					style:--w={landmark.width}

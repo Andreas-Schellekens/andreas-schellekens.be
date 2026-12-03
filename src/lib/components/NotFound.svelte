@@ -57,8 +57,9 @@
 		</p>
 	</div>
 
-	<!-- The road sign for what the car does next: turn round. Decoration; the words above say it. -->
-	<svg class="mt-14 h-auto w-[clamp(6rem,14vw,11rem)] text-den-400 lg:mt-0" viewBox="0 0 120 120" aria-hidden="true" fill="none">
+	<!-- The road sign for what the car does next: turn round. Decoration; the words above say it.
+	     Clicked, it makes its turn (play/eggs.ts). -->
+	<svg data-turn-sign class="mt-14 h-auto w-[clamp(6rem,14vw,11rem)] text-den-400 lg:mt-0" viewBox="0 0 120 120" aria-hidden="true" fill="none">
 		<rect x="3" y="3" width="114" height="114" rx="16" stroke="currentColor" stroke-width="6" />
 		<path d="M44 92V52a18 18 0 0 1 36 0v22" stroke="currentColor" stroke-width="9" stroke-linecap="round" />
 		<path d="M66 64l14 16 14-16" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />

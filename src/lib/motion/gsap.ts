@@ -11,7 +11,7 @@ export interface Motion {
 let loading: Promise<Motion> | undefined;
 
 /** Resolves once the first picture is on screen (the class `loaded`, app.html). */
-function firstView(): Promise<void> {
+export function firstView(): Promise<void> {
 	return new Promise((resolve) => {
 		if (document.documentElement.classList.contains('loaded')) resolve();
 		else addEventListener('firstview', () => resolve(), { once: true });

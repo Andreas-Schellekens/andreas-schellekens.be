@@ -1124,3 +1124,78 @@ test('after a click from Home, the last blocks of a stop still come in (measured
 	await expect.poll(() => last.evaluate((el) => getComputedStyle(el).transform), { timeout: 4000 }).toBe('none');
 });
 
+test.describe('the scene answers a click', () => {
+	/** The parked car stands there, and the play chunk (fetched after the first view) has had its time. */
+	async function ready(page: Page) {
+		await hydrated(page);
+		await page.waitForFunction(() => document.documentElement.classList.contains('loaded'));
+		await page.waitForFunction(() => !window.__stage!.running && document.querySelector('[data-car] [data-pose]') !== null);
+		await page.waitForTimeout(1200);
+	}
+	/** The middle of the car's body on screen (scene.ts, BODY: the sprite is wider than the car). */
+	const carPoint = (page: Page) =>
+		page.evaluate(() => {
+			const box = document.querySelector('[data-car] [data-pose="R"]')!.getBoundingClientRect();
+			return { x: box.left + box.width * 0.5, y: box.top + box.height * 0.45 };
+		});
+	const toots = (page: Page) => page.locator('[data-stage] div', { hasText: /^Tuut$/ });
+
+	test('the parked car toots without a sound and the page stays; the key H does the same', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto('/nl');
+		await ready(page);
+		const point = await carPoint(page);
+		await page.mouse.click(point.x, point.y);
+		await expect(toots(page)).toHaveCount(1);
+		await expect(page).toHaveURL(/\/nl$/);
+		await expect(toots(page)).toHaveCount(0, { timeout: 4000 });
+		await page.keyboard.press('h');
+		await expect(toots(page)).toHaveCount(1);
+		// The stage is decoration for assistive technology, also now.
+		await expect(page.locator('[data-stage]')).toHaveAttribute('aria-hidden', 'true');
+	});
+
+	test('nothing answers during a drive, and a drive ends what was playing', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto('/nl');
+		await ready(page);
+		const point = await carPoint(page);
+		await page.mouse.click(point.x, point.y);
+		await expect(toots(page)).toHaveCount(1);
+		await nav(page).getByRole('link', { name: 'Contact' }).click();
+		await page.waitForFunction(() => window.__stage!.running);
+		await expect(toots(page)).toHaveCount(0);
+		await page.mouse.click(point.x, point.y);
+		await page.waitForTimeout(150);
+		await expect(toots(page)).toHaveCount(0);
+	});
+
+	test('the station on Projecten leads to the Topobinder case', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto('/nl/projecten');
+		await ready(page);
+		const point = await page.evaluate(() => {
+			const box = document.querySelector('[data-landmark]')!.getBoundingClientRect();
+			return { x: box.left + box.width * 0.64, y: box.top + box.height * 0.3 };
+		});
+		await page.mouse.click(point.x, point.y);
+		await expect(page).toHaveURL(/\/nl\/projecten\/topobinder$/);
+	});
+
+	test.describe('reduced motion', () => {
+		test.use({ reducedMotion: 'reduce' });
+		test('nothing in the scene answers', async ({ page }) => {
+			await page.setViewportSize({ width: 1440, height: 900 });
+			await page.goto('/nl');
+			await hydrated(page);
+			await page.waitForFunction(() => document.documentElement.classList.contains('loaded'));
+			await page.waitForTimeout(1200);
+			const stage = (await page.locator('[data-stage]').boundingBox())!;
+			await page.mouse.click(stage.x + stage.width * 0.55, stage.y + stage.height * 0.8);
+			await page.keyboard.press('h');
+			await page.waitForTimeout(200);
+			await expect(toots(page)).toHaveCount(0);
+		});
+	});
+});
+

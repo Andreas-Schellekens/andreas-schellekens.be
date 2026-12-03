@@ -43,6 +43,8 @@ export const AboutPage = v.strictObject({
 		stops: v.pipe(v.array(v.strictObject({ period: text, title: text, text })), v.minLength(1))
 	}),
 	why: v.strictObject({ title: text, text }),
+	/** Short lines for the speech bubble at the office in the scene (play/scene.ts): a wink, nothing a visitor needs. */
+	asides: v.optional(v.array(text)),
 	ambitions: v.strictObject({ title: text, items: v.pipe(v.array(text), v.minLength(1)) }),
 	skills: v.strictObject({
 		title: text,

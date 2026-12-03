@@ -11,7 +11,7 @@
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import { preloadBodies, stopMeta } from '#lib/content/pages.ts';
 	import { DICTIONARY, otherLocale } from '#lib/i18n.ts';
-	import { motion, remeasure } from '#lib/motion/gsap.ts';
+	import { firstView, motion, remeasure } from '#lib/motion/gsap.ts';
 	import { pageMotion } from '#lib/motion/page.ts';
 	import PerfHud from '#lib/stage/PerfHud.svelte';
 	import Stage from '#lib/stage/Stage.svelte';
@@ -70,6 +70,26 @@
 		void page.url.pathname;
 		if (!stageState.motion || !main) return;
 		return motion(main, pageMotion);
+	});
+
+	/**
+	 * The scene that answers a click, and a few hidden things (play/index.ts): fetched after the
+	 * first view like GSAP, only with motion on, and never part of a page's first load.
+	 */
+	$effect(() => {
+		if (!stageState.motion) return;
+		let stop: (() => void) | undefined;
+		let dead = false;
+		void firstView()
+			.then(() => import('#lib/play/index.ts'))
+			.then(({ play }) => {
+				// Read at every click: the language and the page change under it.
+				if (!dead) stop = play(() => ({ locale, asides: (page.data.content as { asides?: string[] } | undefined)?.asides ?? [] }));
+			});
+		return () => {
+			dead = true;
+			stop?.();
+		};
 	});
 
 	/**

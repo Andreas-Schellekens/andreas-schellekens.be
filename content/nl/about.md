@@ -23,6 +23,12 @@ journey:
 why:
   title: Waarom Toegepaste Informatica
   text: "Ik koos voor deze richting omdat ik graag problemen oplos die zowel technisch uitdagend als praktisch relevant zijn. De mix van engineering, software en toepasbare projecten past bij hoe ik leer, namelijk door te ontwerpen, te bouwen en te verbeteren."
+# Proposed by Claude on 2026-12-03, waiting for Andreas's yes (CONTENT.md).
+asides:
+  - "Even geduld, het compileert nog."
+  - "Niet storen, ik zit net in een flow."
+  - "Werkt het op mijn machine? Ja."
+  - "Klop gerust, de deur staat open."
 ambitions:
   title: Toekomst en professionele ambities
   items:
