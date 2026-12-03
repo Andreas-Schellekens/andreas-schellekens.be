@@ -40,19 +40,50 @@ offroad:
   glovebox:
     title: In het handschoenkastje
     items:
-      - title: Games met een verhaal
-        text: "Het liefst games met een uitgebreid verhaal, zoals Elden Ring."
-      - title: Games om over na te denken
-        text: "Geen standaard shooters. Wel games waar je bij moet nadenken, zoals Satisfactory."
+      - title: Games
+        turn:
+          src: /about/controller.avif
+          alt: "Een gamecontroller, van alle kanten te bekijken."
+          width: 320
+          height: 240
+          frames: 24
+          columns: 6
+        text: "Het liefst games met een uitgebreid verhaal, zoals Elden Ring, of games waar je bij moet nadenken, zoals Satisfactory. Geen standaard shooters."
+      - title: Pokémonkaarten
+        fan:
+          - src: /about/cards/card-1.avif
+            alt: "Pokémonkaart 1"
+            width: 368
+            height: 514
+          - src: /about/cards/card-2.avif
+            alt: "Pokémonkaart 2"
+            width: 368
+            height: 506
+          - src: /about/cards/card-3.avif
+            alt: "Pokémonkaart 3"
+            width: 368
+            height: 506
+        text: "Ik verzamel ze. Daar komt Topobinder vandaan."
       - title: Hardware
+        photo:
+          src: /about/pc.avif
+          alt: "Mijn bureau in paars licht: een gebogen scherm, toetsenbord en muis, en rechts de pc met blauw verlichte ventilatoren."
+          width: 960
+          height: 540
         text: "Pc's bouwen en repareren."
-      - title: Joggen
-        text: "Al even geleden."
   radio:
     title: Op de radio
     presets:
       - title: Southern Nights
         artist: Glen Campbell
+      - title: Come On Eileen
+        artist: Dexys Midnight Runners
+      - title: Banger hart
+        artist: Rob de Nijs
+      - title: West Coast Classics
+        artist: Radiozender uit GTA V
+      - title: Non-Stop-Pop FM
+        artist: Radiozender uit GTA V
 ambitions:
   title: Toekomst en professionele ambities
   items:

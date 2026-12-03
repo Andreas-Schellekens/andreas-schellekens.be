@@ -42,6 +42,22 @@ export const CaseCover = v.strictObject({
 	height: v.pipe(v.number(), v.integer(), v.minValue(1))
 });
 
+/**
+ * A thing rendered from every side, to turn under the pointer: one picture holding `frames` cells
+ * of `width` by `height`, `columns` to a row (art/scripts/export_controller.mjs).
+ */
+export const TurnSheet = v.strictObject({
+	src: v.pipe(text, v.endsWith('.avif')),
+	alt: text,
+	width: v.pipe(v.number(), v.integer(), v.minValue(1)),
+	height: v.pipe(v.number(), v.integer(), v.minValue(1)),
+	frames: v.pipe(v.number(), v.integer(), v.minValue(2)),
+	columns: v.pipe(v.number(), v.integer(), v.minValue(1))
+});
+
+/** The things that can lie in the glovebox of "Onderweg" (Offroad.svelte draws them). */
+export const GLOVEBOX_OBJECTS = ['controller', 'cards', 'memory'] as const;
+
 /** Over mij: the journey as stops on a road, why, the ambitions and the skills (AboutSections.svelte). */
 export const AboutPage = v.strictObject({
 	...StopPage.entries,
@@ -62,8 +78,32 @@ export const AboutPage = v.strictObject({
 			title: text,
 			intro: v.optional(text),
 			photo: v.optional(CaseCover),
-			/** Hobbies and games: a title and one sentence each. */
-			glovebox: v.optional(v.strictObject({ title: text, items: v.pipe(v.array(v.strictObject({ title: text, text })), v.minLength(1)) })),
+			/**
+			 * Hobbies and games: a title and one sentence each. How an item lies in the glovebox:
+			 * with a `fan`, as a hand of up to three cards; with a `turn`, as a thing the
+			 * visitor can turn round; with a `cutout` (a picture with a transparent
+			 * background), as that thing itself; with a `photo`, as a polaroid; with an `object`, as that
+			 * thing drawn; with none of these, as a note.
+			 */
+			glovebox: v.optional(
+				v.strictObject({
+					title: text,
+					items: v.pipe(
+						v.array(
+							v.strictObject({
+								title: text,
+								text,
+								object: v.optional(v.picklist(GLOVEBOX_OBJECTS)),
+								photo: v.optional(CaseCover),
+								cutout: v.optional(CaseCover),
+								turn: v.optional(TurnSheet),
+								fan: v.optional(v.pipe(v.array(CaseCover), v.minLength(1), v.maxLength(3)))
+							})
+						),
+						v.minLength(1)
+					)
+				})
+			),
 			/** What he listens to: at most six presets, like the keys of a car radio. */
 			radio: v.optional(
 				v.strictObject({

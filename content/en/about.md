@@ -40,19 +40,50 @@ offroad:
   glovebox:
     title: In the glovebox
     items:
-      - title: Games with a story
-        text: "Preferably games with an extensive story, like Elden Ring."
-      - title: Games that make you think
-        text: "No standard shooters. Games you have to think about, like Satisfactory."
+      - title: Games
+        turn:
+          src: /about/controller.avif
+          alt: "A game controller, to look at from every side."
+          width: 320
+          height: 240
+          frames: 24
+          columns: 6
+        text: "Preferably games with an extensive story, like Elden Ring, or games that make you think, like Satisfactory. No standard shooters."
+      - title: Pokémon cards
+        fan:
+          - src: /about/cards/card-1.avif
+            alt: "Pokémon card 1"
+            width: 368
+            height: 514
+          - src: /about/cards/card-2.avif
+            alt: "Pokémon card 2"
+            width: 368
+            height: 506
+          - src: /about/cards/card-3.avif
+            alt: "Pokémon card 3"
+            width: 368
+            height: 506
+        text: "I collect them. That is where Topobinder comes from."
       - title: Hardware
+        photo:
+          src: /about/pc.avif
+          alt: "My desk in purple light: a curved screen, keyboard and mouse, and at the right the PC with fans lit blue."
+          width: 960
+          height: 540
         text: "Building and repairing PCs."
-      - title: Jogging
-        text: "A while ago now."
   radio:
     title: On the radio
     presets:
       - title: Southern Nights
         artist: Glen Campbell
+      - title: Come On Eileen
+        artist: Dexys Midnight Runners
+      - title: Banger hart
+        artist: Rob de Nijs
+      - title: West Coast Classics
+        artist: Radio station from GTA V
+      - title: Non-Stop-Pop FM
+        artist: Radio station from GTA V
 ambitions:
   title: Future dreams and professional ambitions
   items:

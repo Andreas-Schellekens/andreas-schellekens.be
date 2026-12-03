@@ -1199,3 +1199,41 @@ test.describe('the scene answers a click', () => {
 	});
 });
 
+
+test.describe('the car radio of Onderweg', () => {
+	const tuned = (page: Page) => page.evaluate(() => [...document.querySelectorAll<HTMLInputElement>('input[name="preset"]')].findIndex((input) => input.checked));
+
+	test('the knob turns under the pointer and settles on a station; a click tunes to the next', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto('/nl/over-mij');
+		await hydrated(page);
+		const knob = page.locator('[data-dash] .knob');
+		await knob.scrollIntoViewIfNeeded();
+		await page.waitForFunction(() => document.querySelector('[data-dash] .face')?.hasAttribute('data-live'));
+		await page.waitForTimeout(2000);
+		expect(await tuned(page)).toBe(0);
+		// A quarter turn clockwise, held on the rim: two stations further (48 degrees each).
+		const box = (await knob.boundingBox())!;
+		const centre = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+		const rim = (degrees: number) => [centre.x + 26 * Math.cos((degrees * Math.PI) / 180), centre.y + 26 * Math.sin((degrees * Math.PI) / 180)] as const;
+		await page.mouse.move(...rim(-90));
+		await page.mouse.down();
+		for (let degrees = -80; degrees <= 10; degrees += 10) await page.mouse.move(...rim(degrees));
+		await page.mouse.up();
+		expect(await tuned(page)).toBe(2);
+		await expect.poll(() => page.evaluate(() => Number(document.querySelector<HTMLElement>('[data-dash] .face')!.style.getPropertyValue('--at')))).toBeCloseTo(2, 1);
+		// The turn did not count as a click; a click does.
+		await page.mouse.click(...rim(-90));
+		expect(await tuned(page)).toBe(3);
+	});
+
+	test('without motion the stations still answer the keyboard', async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		await page.goto('/nl/over-mij');
+		await hydrated(page);
+		await page.locator('#preset-0').focus();
+		await page.keyboard.press('ArrowRight');
+		expect(await tuned(page)).toBe(1);
+		await expect(page.locator('[data-dash] .track').nth(1)).toBeVisible();
+	});
+});

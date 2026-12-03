@@ -6,7 +6,7 @@
 	/**
 	 * "Onderweg" on Over mij: Andreas outside his work (DECISIONS.md, 2026-12-03). His photo on a
 	 * dark dashboard, with a car radio that shows what he listens to and a glovebox that opens on
-	 * his hobbies and games. All from the content file (`offroad` in about.md); each part shows only
+	 * his hobbies and games, as things and polaroids lying loose. All from the content file (`offroad` in about.md); each part shows only
 	 * when its content is there.
 	 *
 	 * The radio is the one he chose from the variants (docs/VARIANTS.md): a tuner with a knob. A
@@ -22,13 +22,22 @@
 	 */
 	let { content, locale }: { content: NonNullable<AboutContent['offroad']>; locale: Locale } = $props();
 
+	type Picture = NonNullable<NonNullable<AboutContent['offroad']>['photo']>;
+
 	const words = $derived(DICTIONARY[locale].offroad);
 	const presets = $derived(content.radio?.presets ?? []);
 	/** A car radio has six presets; the ones without a song are there, unlit. */
 	const SLOTS = [0, 1, 2, 3, 4, 5];
 </script>
 
-<section aria-labelledby="offroad" class="mt-16 md:mt-24">
+{#snippet picture(image: Picture)}
+	<picture>
+		<source type="image/avif" srcset={image.src} />
+		<img src={image.src.replace(/\.avif$/, '.webp')} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+	</picture>
+{/snippet}
+
+<section aria-labelledby="offroad" class="mt-14 md:mt-20">
 	<h2 id="offroad" class="title-2 marking">{content.title}</h2>
 	{#if content.intro}
 		<p data-rise class="mt-3 max-w-[38rem] leading-relaxed text-muted">{content.intro}</p>
@@ -108,9 +117,51 @@
 				<div class="inside">
 					<ul>
 						{#each content.glovebox.items as item (item.title)}
-							<li>
-								<h3>{item.title}</h3>
-								<p>{item.text}</p>
+							<li class:polaroid={item.photo} class:real={item.cutout || item.fan || item.turn} class:thing={item.object && !item.photo && !item.cutout && !item.fan && !item.turn}>
+								{#if item.fan}
+									<div class="fan">
+										{#each item.fan as card, n (card.src)}
+											<span class="card" style:--n={n - (item.fan.length - 1) / 2}>{@render picture(card)}</span>
+										{/each}
+									</div>
+								{:else if item.turn}
+									<!-- One cell of the sheet; motion/dash.ts shows another while the thing is turned. -->
+									<div
+										class="turn"
+										role="img"
+										aria-label={item.turn.alt}
+										data-turn
+										data-frames={item.turn.frames}
+										data-columns={item.turn.columns}
+										style:aspect-ratio="{item.turn.width} / {item.turn.height}"
+										style:background-image="image-set(url({item.turn.src}) type('image/avif'), url({item.turn.src.replace(/\.avif$/, '.webp')}) type('image/webp'))"
+										style:background-size="{item.turn.columns * 100}% {Math.ceil(item.turn.frames / item.turn.columns) * 100}%"
+									></div>
+								{:else if item.cutout}
+									<div class="cutout">{@render picture(item.cutout)}</div>
+								{:else if item.photo}
+									<div class="print" style:aspect-ratio="{item.photo.width} / {item.photo.height}">{@render picture(item.photo)}</div>
+								{:else if item.object}
+									<svg viewBox="0 0 48 48" aria-hidden="true">
+										{#if item.object === 'controller'}
+											<path d="M15 15h18c6 0 9 5 10 12 1 6-1 9-4 9-3 0-5-4-8-4H17c-3 0-5 4-8 4-3 0-5-3-4-9 1-7 4-12 10-12Z" />
+											<path d="M16 20v8M12 24h8" />
+											<circle cx="31" cy="27" r="1.5" />
+											<circle class="lit" cx="35" cy="22" r="1.75" />
+										{:else if item.object === 'cards'}
+											<rect x="8" y="12" width="20" height="28" rx="3" transform="rotate(-10 18 26)" />
+											<rect x="20" y="9" width="20" height="28" rx="3" transform="rotate(8 30 23)" />
+											<circle class="lit" cx="30" cy="23" r="3" />
+										{:else}
+											<path d="M5 15h38v15h-3v4h-9v-4h-3v4H8v-4H5Z" />
+											<path d="M10 20h6v5h-6ZM21 20h6v5h-6ZM32 20h6v5h-6Z" />
+										{/if}
+									</svg>
+								{/if}
+								<div>
+									<h3>{item.title}</h3>
+									<p>{item.text}</p>
+								</div>
 							</li>
 						{/each}
 					</ul>
@@ -297,13 +348,19 @@
 		display: block;
 	}
 
-	/* The line that is playing. */
+	/* The line that is playing. On phones room for a title on two lines, so tuning never moves the dial. */
 	.display {
 		display: grid;
 		min-width: 0;
 		min-height: 4rem;
 		align-items: center;
 		padding-bottom: 0.75rem;
+	}
+
+	@media (max-width: 47.99rem) {
+		.display {
+			min-height: 5.75rem;
+		}
 	}
 
 	.track {
@@ -467,8 +524,12 @@
 		translate: 0 2px;
 	}
 
+	/* The things lie in a space with depth: they turn up out of the box when it opens (motion/dash.ts). */
 	.glovebox ul {
+		perspective: 40rem;
 		display: grid;
+		/* Each thing keeps its own height: a note is not as tall as the polaroid beside it. */
+		align-items: start;
 		gap: 0.75rem;
 		padding: 0.25rem 1rem 1rem;
 	}
@@ -479,7 +540,7 @@
 		}
 	}
 
-	/* What is inside lies loose, like papers; one straightens under the pointer. */
+	/* What is inside lies loose, like papers. */
 	.glovebox li {
 		padding: 0.875rem 1rem;
 		border-radius: 0.5rem;
@@ -487,7 +548,6 @@
 		box-shadow:
 			0 1px 0 var(--color-den-300),
 			0 6px 14px oklch(23% 0.033 175 / 0.12);
-		transition: rotate 200ms ease-out;
 	}
 
 	.glovebox li:nth-child(odd) {
@@ -498,8 +558,118 @@
 		rotate: 1deg;
 	}
 
-	.glovebox li:hover {
-		rotate: 0deg;
+	/* A thing: drawn in line, in the colour of the page; its one lamp is lit (Gloed). */
+	.glovebox li.thing {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 0.875rem;
+		align-items: start;
+	}
+
+	.glovebox svg {
+		width: 3rem;
+		height: 3rem;
+		fill: none;
+		stroke: var(--color-den-700);
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.glovebox svg .lit {
+		fill: var(--color-ember);
+		stroke: none;
+	}
+
+	.glovebox picture,
+	.glovebox picture img {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	/* A polaroid: the photo in a white frame, wider at the bottom, where the line is written. */
+	.glovebox li.polaroid {
+		padding: 0.5rem 0.5rem 0.875rem;
+		border-radius: 0.1875rem;
+		background: var(--color-white);
+	}
+
+	/* The print takes the shape of its photo. */
+	.print {
+		overflow: hidden;
+		margin-bottom: 0.625rem;
+		background: var(--color-den-200);
+	}
+
+	.print :global(img) {
+		object-fit: cover;
+	}
+
+	/*
+	 * A real thing: a cut-out picture lying in the box itself, no paper under it, its name beside
+	 * or under it. Its shadow is in the picture's own shape.
+	 */
+	.glovebox li.real {
+		padding: 0.5rem 0.5rem 0.75rem;
+		background: none;
+		box-shadow: none;
+		text-align: center;
+	}
+
+	/* A thing to turn round: one cell of its sheet shows; the rest lies outside the box. */
+	.turn {
+		width: min(100%, 14rem);
+		margin: 0 auto 0.25rem;
+		background-repeat: no-repeat;
+		background-position: 0 0;
+		filter: drop-shadow(0 0.75rem 0.5rem oklch(23% 0.033 175 / 0.35));
+	}
+
+	.cutout {
+		width: min(100%, 11rem);
+		margin: 0 auto 0.75rem;
+		filter: drop-shadow(0 0.75rem 0.5rem oklch(23% 0.033 175 / 0.35));
+	}
+
+	.cutout :global(img) {
+		height: auto;
+	}
+
+	/* A hand of cards: fanned, the middle one highest; they spread under the pointer, the one hover effect in the box (Andreas). */
+	.fan {
+		display: flex;
+		height: 9.5rem;
+		align-items: center;
+		justify-content: center;
+		margin-bottom: 0.75rem;
+	}
+
+	.card {
+		flex: none;
+		width: 5.75rem;
+		margin-inline: -1.5rem;
+		overflow: hidden;
+		border-radius: 0.3125rem;
+		box-shadow: 0 0.5rem 0.75rem oklch(23% 0.033 175 / 0.3);
+		rotate: calc(var(--n) * 9deg);
+		translate: 0 calc(var(--n) * var(--n) * 0.35rem);
+		transition:
+			rotate 300ms cubic-bezier(0.2, 0.7, 0.2, 1),
+			translate 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	.glovebox li:hover .card {
+		rotate: calc(var(--n) * 16deg);
+		translate: calc(var(--n) * 1.5rem) calc(var(--n) * var(--n) * 0.6rem);
+	}
+
+	.glovebox li.polaroid div {
+		padding-inline: 0.375rem;
+	}
+
+	.glovebox li.polaroid:nth-child(n) {
+		rotate: 2.2deg;
 	}
 
 	.glovebox h3 {
@@ -520,11 +690,20 @@
 		transition: none;
 	}
 
+	/* There the knob also turns under the finger, so a touch on it must not scroll the page. */
+	.face:global([data-live]) .knob {
+		touch-action: none;
+	}
+
+	.face:global([data-live]) .knob label {
+		cursor: grab;
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.knob,
 		.needle,
 		.pull,
-		.glovebox li {
+		.card {
 			transition: none;
 		}
 	}

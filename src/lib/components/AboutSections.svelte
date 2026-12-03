@@ -5,7 +5,7 @@
 	import Offroad from './Offroad.svelte';
 
 	/**
-	 * Over mij under the stage: the journey as a road with its stops, why as the stop's band (with
+	 * Over mij under the stage: first "Onderweg" (his photo, the radio, the glovebox), then the journey as a road with its stops, why as the stop's band (with
 	 * the house and workshop of the scene), the ambitions as the road ahead and the skills on a
 	 * panel. All from the content file's frontmatter. The lit marker on the road is CSS only: it
 	 * sticks to the middle of the screen while the road scrolls past, so it travels the road as the
@@ -17,7 +17,12 @@
 	const building = LANDMARK.about?.image.x1.avif;
 </script>
 
-<section aria-labelledby="journey" class="mt-14 md:mt-20">
+<!-- Onderweg comes first: Andreas wanted the radio at the top of the page, not hidden below it. -->
+{#if content.offroad}
+	<Offroad content={content.offroad} {locale} />
+{/if}
+
+<section aria-labelledby="journey" class={content.offroad ? 'mt-16 md:mt-24' : 'mt-14 md:mt-20'}>
 	<h2 id="journey" class="title-2 marking">{content.journey.title}</h2>
 	<ol class="road mt-8 max-w-3xl md:mt-10">
 		<li class="driven" aria-hidden="true"></li>
@@ -37,10 +42,6 @@
 	<h2 id="why" class="title-2 marking md:text-[clamp(2.25rem,4.2vw,3.5rem)]">{content.why.title}</h2>
 	<p data-rise class="mt-5 max-w-[44rem] text-[clamp(1.25rem,2vw,1.75rem)] leading-[1.45] md:max-w-[min(44rem,52%)]">{content.why.text}</p>
 </section>
-
-{#if content.offroad}
-	<Offroad content={content.offroad} {locale} />
-{/if}
 
 <!-- The ambitions are the road ahead: a dashed line, not yet driven, with a ring at each. -->
 <section aria-labelledby="ambitions" class="mt-16 md:mt-24">
