@@ -34,5 +34,6 @@ Source files used to render the stop layers and car sprites. They stay out of gi
 | Syne (variable, `Syne[wght].ttf`), and a static Bold instance made from it with fontTools | `art/scripts/station.py`, the lettering on the Topobinder station | https://github.com/google/fonts/tree/main/ofl/syne | OFL-1.1 | Copyright 2017 The Syne Project Authors (https://gitlab.com/bonjour-monde/fonderie/syne-typeface) | Instanced at weight 700; the rendered lettering ships inside the station sprite and the Projecten poster | 2026-11-21 |
 | Church (tower, spire, nave) | `home.blend`, collection `kempen_church` in the hill layer | Own model, built by `art/scripts/enrich_landscape.py` | Own | None | None | 2026-11-19 |
 | Forest Ground 04 texture (1k) | `home.blend`, hills and ridge ground | https://polyhaven.com/a/forest_ground_04 | CC0 | Rico Cilliers, Rob Tuytel, Poly Haven (not required) | Darkened and shifted to green, displacement unplugged | 2026-11-17 |
+| `static/about/andreas.{avif,webp}` (720x900) | A portrait of Andreas, supplied by him in the chat on 2026-12-03 (721x902 JPEG, cropped one pixel and re-encoded). Who took it is not recorded | His own picture of himself; the photographer's permission is his to confirm | None | 2026-12-03 |
 
 Not shipped, not in git: the mood photos in `/references` (third-party, mood only; see `docs/REFERENCES.md`).

@@ -29,6 +29,30 @@ asides:
   - "Niet storen, ik zit net in een flow."
   - "Werkt het op mijn machine? Ja."
   - "Klop gerust, de deur staat open."
+# The photo and the facts are from Andreas (2026-12-03); the wording of the items is Claude's, for him to read through.
+offroad:
+  title: Onderweg
+  photo:
+    src: /about/andreas.avif
+    alt: "Andreas Schellekens, lachend, in pak met das."
+    width: 720
+    height: 900
+  glovebox:
+    title: In het handschoenkastje
+    items:
+      - title: Games met een verhaal
+        text: "Het liefst games met een uitgebreid verhaal, zoals Elden Ring."
+      - title: Games om over na te denken
+        text: "Geen standaard shooters. Wel games waar je bij moet nadenken, zoals Satisfactory."
+      - title: Hardware
+        text: "Pc's bouwen en repareren."
+      - title: Joggen
+        text: "Al even geleden."
+  radio:
+    title: Op de radio
+    presets:
+      - title: Southern Nights
+        artist: Glen Campbell
 ambitions:
   title: Toekomst en professionele ambities
   items:

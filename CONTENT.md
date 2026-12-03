@@ -8,9 +8,9 @@ Last updated: 2026-12-03.
 
 | What | For | Status |
 | --- | --- | --- |
-| 3 to 6 hobbies or games, one sentence each | the glovebox in "Onderweg" on Over mij | asked 2026-12-03 |
-| Up to 6 songs or artists | the car radio in "Onderweg" on Over mij | asked 2026-12-03 |
-| A photo of himself, portrait format | "Onderweg" on Over mij | asked 2026-12-03 |
+| Read-through of the glovebox items (his facts of 2026-12-03, wording by Claude) | "Onderweg" on Over mij | on the page, not deployed |
+| Up to 5 more songs or artists | the car radio in "Onderweg" on Over mij | one song supplied 2026-12-03 |
+| A photo of himself, portrait format | "Onderweg" on Over mij | supplied 2026-12-03, on the page (not deployed) |
 | Yes or no on the proposed lines | the four `asides` in `about.md` (speech bubble at Over mij), "Tuut" / "Toot" at the car, the console line in `src/lib/play/eggs.ts` | proposed 2026-12-03, built, not deployed |
 | The wording for the 404 with the stuck car (his idea: "Takel me terug naar huis") | 404 | idea 2026-12-03, not built |
 | A number with a source | Topobinder case (`metrics` is empty) | open since 2026-11-23 |
@@ -45,10 +45,10 @@ Last updated: 2026-12-03.
 | Waarom | Problems that are technically challenging and practically relevant; learns by designing, building and improving | - |
 | Ambities | Strong full-stack developer; products many people use daily; later a technical lead | - |
 | Skills | Front-end, back-end, API, data and AI, tools, soft skills, driving licence B | Confirmed by Andreas 2026-11-23 |
-| Onderweg | Not shown yet | **Built 2026-12-03, empty**: a photo, a glovebox with hobbies and games, a car radio with music (`offroad` in `about.md`). Look a, the dark dashboard (Andreas, 2026-12-03); look b is kept (`docs/VARIANTS.md`). Shows once Andreas supplies the content |
+| Onderweg | His photo; a glovebox with four items (games with a story like Elden Ring, games that make you think like Satisfactory, building and repairing PCs, jogging "a while ago"); a car radio with one preset, "Southern Nights" by Glen Campbell (all from Andreas, 2026-12-03) | More music. Look a, the dark dashboard (Andreas, 2026-12-03); look b is kept (`docs/VARIANTS.md`). |
 | Scene | Late morning; house, workshop and office with a silhouette. A click on the building: a speech bubble with one of four short lines (`asides`) | The lines are proposals by Claude, waiting for Andreas's yes |
 
-Nothing personal outside study and work is on the site today: no hobbies, music, hometown, photo or anecdotes.
+Personal, outside study and work: his photo, hobbies and one song in "Onderweg". No hometown or anecdotes.
 
 ## Projecten (`content/<locale>/projects.md`, `cases/`, `projects/`)
 

@@ -29,6 +29,30 @@ asides:
   - "Do not disturb, I am in a flow."
   - "Does it work on my machine? Yes."
   - "Do knock, the door is open."
+# The photo and the facts are from Andreas (2026-12-03); the wording of the items is Claude's, for him to read through.
+offroad:
+  title: On the road
+  photo:
+    src: /about/andreas.avif
+    alt: "Andreas Schellekens, smiling, in a suit and tie."
+    width: 720
+    height: 900
+  glovebox:
+    title: In the glovebox
+    items:
+      - title: Games with a story
+        text: "Preferably games with an extensive story, like Elden Ring."
+      - title: Games that make you think
+        text: "No standard shooters. Games you have to think about, like Satisfactory."
+      - title: Hardware
+        text: "Building and repairing PCs."
+      - title: Jogging
+        text: "A while ago now."
+  radio:
+    title: On the radio
+    presets:
+      - title: Southern Nights
+        artist: Glen Campbell
 ambitions:
   title: Future dreams and professional ambitions
   items:
