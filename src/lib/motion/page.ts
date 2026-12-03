@@ -11,12 +11,14 @@ import type { Motion } from './gsap.ts';
  * - `[data-pop]`: a small thing pops up;
  * - `[data-draw]`: a line draws with the scroll (the element's CSS reads `--drawn`, 0 to 1);
  * - `[data-magnet]`: a button leans toward the pointer;
- * - `.road`: the journey on Over mij.
+ * - `.road`: the journey on Over mij;
+ * - `[data-dash]`: the car radio and the glovebox of "Onderweg" (dash.ts).
  *
  * Text never fades (contrast, DECISIONS.md 2026-11-22): it is masked or moved. When GSAP arrives
  * `late` (the page was already on screen), what is in view is left as it stands.
  */
-export function pageMotion({ gsap, ScrollTrigger, SplitText }: Motion, root: HTMLElement, late: boolean): () => void {
+export function pageMotion(kit: Motion, root: HTMLElement, late: boolean): () => void {
+	const { gsap, ScrollTrigger, SplitText } = kit;
 	const cleanups: (() => void)[] = [];
 	const all = (selector: string, scope: ParentNode = root) => [...scope.querySelectorAll<HTMLElement>(selector)];
 	/** Not yet on screen, or the page has only just appeared: free to start hidden. */
@@ -118,6 +120,16 @@ export function pageMotion({ gsap, ScrollTrigger, SplitText }: Motion, root: HTM
 			gsap.from(stop.querySelector('.plate'), { scale: 0, transformOrigin: '0 50%', duration: 0.6, ease: 'back.out(1.6)', scrollTrigger: enter(stop) });
 			rise(all('.rise', stop), stop, 0.1);
 		}
+	}
+
+	// The car radio of "Onderweg": its motion is a file of its own, fetched only where there is one.
+	if (root.querySelector('[data-dash]')) {
+		let stop: (() => void) | undefined;
+		let dead = false;
+		void import('./dash.ts').then(({ dashMotion }) => {
+			if (!dead) stop = dashMotion(kit, root, late);
+		});
+		cleanups.push(() => ((dead = true), stop?.()));
 	}
 
 	return () => cleanups.forEach((cleanup) => cleanup());

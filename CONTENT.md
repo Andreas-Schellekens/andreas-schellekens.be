@@ -45,7 +45,7 @@ Last updated: 2026-12-03.
 | Waarom | Problems that are technically challenging and practically relevant; learns by designing, building and improving | - |
 | Ambities | Strong full-stack developer; products many people use daily; later a technical lead | - |
 | Skills | Front-end, back-end, API, data and AI, tools, soft skills, driving licence B | Confirmed by Andreas 2026-11-23 |
-| Onderweg | His photo; a glovebox with four items (games with a story like Elden Ring, games that make you think like Satisfactory, building and repairing PCs, jogging "a while ago"); a car radio with one preset, "Southern Nights" by Glen Campbell (all from Andreas, 2026-12-03) | More music. Look a, the dark dashboard (Andreas, 2026-12-03); look b is kept (`docs/VARIANTS.md`). |
+| Onderweg | His photo; a glovebox with four items (games with a story like Elden Ring, games that make you think like Satisfactory, building and repairing PCs, jogging "a while ago"); a car radio with one preset, "Southern Nights" by Glen Campbell (all from Andreas, 2026-12-03) | More music. The radio is look f: a tuner with a knob, and a drawer for the glovebox (Andreas, 2026-12-03; the other looks are in `docs/VARIANTS.md`). |
 | Scene | Late morning; house, workshop and office with a silhouette. A click on the building: a speech bubble with one of four short lines (`asides`) | The lines are proposals by Claude, waiting for Andreas's yes |
 
 Personal, outside study and work: his photo, hobbies and one song in "Onderweg". No hometown or anecdotes.

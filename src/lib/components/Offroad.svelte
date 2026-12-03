@@ -2,6 +2,7 @@
 	import type { AboutContent } from '#lib/content/schema.ts';
 	import { DICTIONARY } from '#lib/i18n.ts';
 	import type { Locale } from '#lib/stops.ts';
+	import Dashboard from './Dashboard.svelte';
 
 	/**
 	 * "Onderweg" on Over mij: Andreas outside his work (DECISIONS.md, 2026-12-03). A photo, a
@@ -15,12 +16,21 @@
 	 *
 	 * Two looks (`look` in the content): `a` a dark dashboard, which Andreas chose on 2026-12-03 and
 	 * is the default, and `b` light cards on the page. Both stay: he keeps the variants he tried
-	 * (docs/VARIANTS.md).
+	 * (docs/VARIANTS.md). Looks `c`, `d` and `e` are the radio as a real car radio (Dashboard.svelte),
+	 * three to choose from. While he chooses, `?onderweg=a` to `f` in the address shows a look.
 	 */
 	let { content, locale }: { content: NonNullable<AboutContent['offroad']>; locale: Locale } = $props();
 
+	const LOOKS = ['a', 'b', 'c', 'd', 'e', 'f'] as const;
+	type Look = (typeof LOOKS)[number];
+
 	const words = $derived(DICTIONARY[locale].offroad);
-	const look = $derived(content.look ?? 'a');
+	let fromAddress = $state<Look>();
+	$effect(() => {
+		const asked = new URLSearchParams(location.search).get('onderweg');
+		if (asked && LOOKS.includes(asked as Look)) fromAddress = asked as Look;
+	});
+	const look = $derived(fromAddress ?? content.look ?? 'a');
 </script>
 
 <section aria-labelledby="offroad" class="mt-16 md:mt-24">
@@ -29,6 +39,9 @@
 		<p data-rise class="mt-3 max-w-[38rem] leading-relaxed text-muted">{content.intro}</p>
 	{/if}
 
+	{#if look !== 'a' && look !== 'b'}
+		<div class="mt-8"><Dashboard {content} {look} preset={words.preset} /></div>
+	{:else}
 	<div class="dash reveal mt-8 look-{look}" class:with-photo={content.photo}>
 		{#if content.photo}
 			<picture class="photo" style:aspect-ratio="{content.photo.width} / {content.photo.height}">
@@ -91,6 +104,7 @@
 			</details>
 		{/if}
 	</div>
+	{/if}
 </section>
 
 <style>

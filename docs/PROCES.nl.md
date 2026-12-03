@@ -57,6 +57,7 @@ Per rij: wat vergeleken werd, wat Andreas antwoordde en waar het beeld staat. De
 | 2026-11-22 | Designsysteem bovenop de render | Looks a, b, c achter `?look=a\|b\|c` | "Ik vind C wel erg leuk" | `variants/design-looks/` |
 | 2026-11-28 | Meer beweging | Drie opties, van alleen CSS tot GSAP met lossere regels | "zet gsap er maar in C dus" | `DECISIONS.md` 2026-11-28 |
 | 2026-12-03 | Uiterlijk van "Onderweg" | a een donker dashboard, b lichte kaarten | "variant a is goed maar houd ook variant b bij" | `variants/onderweg/` |
+| 2026-12-03 | De radio van "Onderweg" als echte autoradio | c een hoofdunit, d een tuner, e een scherm | "Combinatie van c en d dus het knopje van de eerste en de lijntjes van de tweede" | `variants/onderweg-radio/` |
 
 Eén keer verschilden de aanbeveling van Claude en zijn keuze: voor het designsysteem las Claude look b als het systeem, en de band van c als "het volgende sjabloon" als hij overal zou staan (`DECISIONS.md`, 2026-11-22). Andreas koos c, en c is gebouwd.
 

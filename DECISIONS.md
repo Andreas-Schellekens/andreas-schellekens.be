@@ -2,6 +2,26 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-12-03: The radio is the tuner with the knob of the head unit (Andreas: "het knopje van de eerste en de lijntjes van de tweede")
+
+- His pick from the three looks below: "Combinatie van c en d dus het knopje van de eerste en de lijntjes van de tweede dat is wat ik wil, het handschoenen kastje van d wil ik wel gewoon." Built as look **f** in `Dashboard.svelte` and set in `about.md` (`look: f`): d's light faceplate, dial, needle, speaker grille and drawer, with c's knob beside the line; the knob tunes to the next preset.
+- **My reading, for him to correct**: he named the knob and the lines; the rest of the radio (the light faceplate, the numbers under the dial instead of six keys) I took from d, because the drawer he chose is light too.
+- Found on the way: with the face's items centred, the speaker grille had no height at 1440 px; it stretches again.
+- Checked at 360, 390, 1440 and 1920 px with his content: no overflow, no errors. Looks c, d and e are still in the code until this is committed; then c and e go (they stay in that commit).
+
+## 2026-12-03: The radio of Onderweg as a real car radio, three looks to choose from (Andreas picked a combination, entry above)
+
+Andreas filled Onderweg (photo, hobbies, "Southern Nights" by Glen Campbell) and then found the radio and the glovebox dull: "ik zou graag een soort van echte auto radio maar dan wel netjes in de stijl van de site met de nodige animaties uit gsap, geef me hier drie handschoenkast en radio designs", with a photo of a single-DIN head unit.
+
+- **Borrowed from his photo** (ideas, no brand): the knob at the left, the dark display with a lit number, six preset keys in pairs, the glovebox lid with a ridged grip under the radio.
+- **Three looks** in `Dashboard.svelte`, beside a and b which stay: **c** the head unit (closest to the photo; the knob tunes to the next preset), **d** the tuner (a light faceplate, a dial whose needle slides to the station, a speaker grille on wide screens, a drawer whose contents lie loose), **e** the screen (a turning record, level bars, presets as keys with their names, a shelf). `?onderweg=a` to `e` in the address shows a look while he chooses (read after hydration, so on a direct load).
+- **Still no script in the component**: radio inputs and a `<details>`. The checked input sets `--at` (the preset's index) on the face in CSS; the knob's angle and the needle's place are computed from it, with a CSS transition. Works with the keyboard, without JavaScript and with motion off.
+- **GSAP** (`src/lib/motion/dash.ts`, imported by `page.ts` only on a page that has `[data-dash]`, so it is in no first load): the radio switches on when it comes into view (the dial sweeps in from the far end, the keys light up one by one, the display writes its line), a preset makes the knob and needle swing and settle (elastic, on `--at`; `data-live` on the face turns the CSS transition off meanwhile), the letters of the display flip in from behind a mask, the record and the level bars move only while the radio is on screen, and what is in the glovebox drops out one after the other.
+- **Contrast, computed**: Mist on den-950 16.9:1, den-300 on den-950 9.5:1, the preset number in Gloed on den-950 3.4:1 (large and bold, and repeated on its key), den-700 on den-100 8.3:1, den-600 on den-100 6.0:1, white on Gloed 5.6:1. Keys without a preset are unlit (den-400): not text to read.
+- **Checked**: types, 82 unit tests, 68 smoke tests; each look at 360, 390, 1440 and 1920 px with his content, no overflow, no console errors; tuning to preset 4 with placeholder presets (not committed) in all three. Not checked: a real phone, reduced motion by eye, the `?onderweg` switch after a click from another page (the motion may be set up before the look changes).
+- **Cost while three looks exist**: the first JS is 72.0 KB on Home, Over mij and Contact (71.1 before, budget 70) and 71.3 KB on Projecten. It drops when two looks go; the ones not chosen stay in this commit (`docs/VARIANTS.md`).
+- **Found on the way**: the grip in the middle of the lid ran over the title at 390 px; on phones it stands beside the title.
+
 ## 2026-12-03: Onderweg is look a, variants are kept, and an idea for the 404 (Andreas)
 
 - **Onderweg**: look a, the dark dashboard ("variant a is goed maar houd ook variant b bij"). Look b stays in `Offroad.svelte` behind `look: b`.

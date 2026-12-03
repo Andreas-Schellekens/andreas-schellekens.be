@@ -57,6 +57,7 @@ Each row: what was compared, what Andreas answered, and where the image is. The 
 | 2026-11-22 | Design system on top of the render | Looks a, b, c behind `?look=a\|b\|c` | "Ik vind C wel erg leuk" | `variants/design-looks/` |
 | 2026-11-28 | More motion | Three options, from CSS only to GSAP with looser rules | "zet gsap er maar in C dus" | `DECISIONS.md` 2026-11-28 |
 | 2026-12-03 | Look of "Onderweg" | a a dark dashboard, b light cards | "variant a is goed maar houd ook variant b bij" | `variants/onderweg/` |
+| 2026-12-03 | The radio of "Onderweg" as a real car radio | c a head unit, d a tuner, e a screen | "Combinatie van c en d dus het knopje van de eerste en de lijntjes van de tweede" | `variants/onderweg-radio/` |
 
 Once, my recommendation and his choice differed: for the design system I read look b as the system and c's band as "the next template" if used everywhere (`DECISIONS.md`, 2026-11-22). He chose c, and c was built.
 
