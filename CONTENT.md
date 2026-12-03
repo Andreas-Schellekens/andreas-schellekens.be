@@ -1,0 +1,93 @@
+# CONTENT.md: what is on the site, and what is still to come
+
+One place to see, per page, what the site says today, where that text lives, and what is missing or planned. Update it in the same commit that adds, removes or plans content. Rules for content are in `CLAUDE.md` section 8: never invent facts about Andreas, his work or his clients.
+
+Last updated: 2026-12-03.
+
+## Still to supply by Andreas
+
+| What | For | Status |
+| --- | --- | --- |
+| 3 to 6 hobbies or games, one sentence each | the glovebox in "Onderweg" on Over mij | asked 2026-12-03 |
+| Up to 6 songs or artists | the car radio in "Onderweg" on Over mij | asked 2026-12-03 |
+| A photo of himself, portrait format | "Onderweg" on Over mij | asked 2026-12-03 |
+| Yes or no on the proposed short, lightly funny lines | speech bubble at Over mij, labels, the console line, the 404 | proposals follow with the build |
+| A number with a source | Topobinder case (`metrics` is empty) | open since 2026-11-23 |
+| More screenshots or recordings | Topobinder and Schellekens Digital (`media` is empty) | open since 2026-11-23 |
+| Read-through of the Schellekens Digital story | taken from schellekensdigital.be on 2026-11-23 | open |
+| Whether Fieldcast's year (2026) is right | short project | open |
+| The role of every project, and the kinds assumed for three projects | Projecten | open |
+| Unslop pass and Dutch read-through of all copy | every page (section 8) | open |
+| Read-through of the privacy text (written by Claude, not legal advice) | Privacy | open since 2026-12-03 |
+| The 3 to 4 cases besides Topobinder, with permission for client work | Projecten (section 12) | open |
+| Whether Schellekens Digital and Broodkast stay featured cases or become rows | Projecten | open |
+
+## Tone
+
+- First person singular, one language per page, plain and factual, short sentences.
+- A little dry humour is welcome, never overdone (Andreas, 2026-12-03). It belongs in the playful spots (scene reactions, hidden jokes, the labels of "Onderweg", the 404), at most one per screen. The factual copy below stays as it is.
+- No em dashes, no emojis.
+
+## Home (`content/<locale>/home.md`)
+
+| Part | What it says today | Missing or planned |
+| --- | --- | --- |
+| Hero | Name; "student Toegepaste Informatica en oprichter van Schellekens Digital", designs and builds websites and web apps; buttons "Start met rijden" and "Contact" | - |
+| Hoe ik werk | Three steps: strategy and structure, build and test, finish and improve | - |
+| Scene | Early morning, a road sign in place of a landmark | Planned: the sign and the car react to a click |
+
+## Over mij (`content/<locale>/about.md`)
+
+| Part | What it says today | Missing or planned |
+| --- | --- | --- |
+| Mijn voorlopig traject in IT | Five stops: before 2024 (curiosity), 2018 to 2024 (Sintclara College, Economie moderne talen), 2024 (start at Thomas More), 2025 (learning by building), 2026 (Topobinder, Skolio, the Schellekens Digital site) | - |
+| Waarom | Problems that are technically challenging and practically relevant; learns by designing, building and improving | - |
+| Ambities | Strong full-stack developer; products many people use daily; later a technical lead | - |
+| Skills | Front-end, back-end, API, data and AI, tools, soft skills, driving licence B | Confirmed by Andreas 2026-11-23 |
+| Onderweg | Not there yet | **Planned**: a photo, a glovebox with hobbies and games, a car radio with music. Shown only once Andreas supplies the content |
+| Scene | Late morning; house, workshop and office with a silhouette | Planned: a speech bubble with short lines (`asides`), written or approved by Andreas |
+
+Nothing personal outside study and work is on the site today: no hobbies, music, hometown, photo or anecdotes.
+
+## Projecten (`content/<locale>/projects.md`, `cases/`, `projects/`)
+
+| Part | What it says today | Missing or planned |
+| --- | --- | --- |
+| Lead | "Een greep uit wat ik gebouwd heb, van live producten tot lopend teamwerk." | - |
+| Case: Topobinder (own, 2026, live) | Pokémon card prices from Cardmarket and binders; rebuilt in Rust and SvelteKit; a cover | No metrics, no media beyond the cover |
+| Case: Schellekens Digital (own, 2026, live) | The one-person web agency, sites built by hand in Astro, the kintsugi story; a cover | No metrics, no media beyond the cover; story to be read through |
+| Short: Skolio (own, 2026) | School platform, Flutter and .NET, co-founder | Role and kind to confirm |
+| Short: Broodkast (own, 2026) | Dutch Discord bot in Rust | Featured or a row: open |
+| Short: Fieldcast (school, 2026) | ML web app, own models | Year to confirm |
+| Short: Poutrel (school, 2026) | Group web app in the TALL stack | - |
+| Short: Hyperdrive Festival (school, 2025) | Site for a fictional festival | - |
+| Short: spuddy.be (school, 2025) | Sports buddy platform, an analytical role | - |
+| Closing band | "Jouw project binnenkort?" with a link to Contact | - |
+| Scene | Afternoon; the Topobinder filling station | Planned: a click leads to the Topobinder case |
+| Client work | None | Waits for clients' written permission |
+
+## Contact (`content/<locale>/contact.md`)
+
+| Part | What it says today | Missing or planned |
+| --- | --- | --- |
+| Lead and note | "Vertel kort over je project, timing en doelen."; replies within 1 to 2 working days | - |
+| Links | E-mail, LinkedIn, GitHub | Contact approach (form or mailto) is an open decision; today mailto only |
+| Scene | Dusk; a lit phone box | Planned: the box rattles on a click and the page moves to the links |
+
+## Privacy (`content/<locale>/privacy.md`)
+
+Seven short sections: cookies (none), analytics and trackers (none), what the browser remembers (the motion choice), hosting (Cloudflare), email, links to other sites, questions; the date it was last updated. It describes the site as built: analytics, a contact form, anything stored in the browser or loaded from another host changes this text. Nothing planned here stores data or adds another party.
+
+## 404 (`src/lib/components/NotFound.svelte`, strings in `src/lib/i18n.ts`)
+
+"Verkeerde afslag": the page does not exist or has moved, a button to Home, the four stops. Planned: the turn-round sign reacts to a click.
+
+## Footer (`src/lib/components/SiteFooter.svelte`, strings in `src/lib/i18n.ts`, addresses in `src/lib/site.ts`)
+
+The mark and the name, one line on who Andreas is, the four stops, mail, LinkedIn, GitHub, Schellekens Digital, the year and the link to the privacy page.
+
+## Planned across the site (2026-12-03, `DECISIONS.md`)
+
+- A clickable scene: the car and each landmark react to a click, as an extra beside the normal navigation. No sound.
+- Hidden jokes: a key that makes the car "toot" silently, a turn on the spot after five quick clicks, a line in the console.
+- "Onderweg" on Over mij: see above.

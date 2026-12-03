@@ -7,7 +7,7 @@ How to use this file:
 - Section 12 lists OPEN decisions. Never decide those yourself. Prepare options and ask.
 - Section 10 is the working method. It is not optional and applies to every session.
 - Section 13 is the current status and WHERE TO PICK UP. Read it before starting work, and update it at the end of every session that changes the state of the project.
-- Companion files: `docs/REFERENCES.md` (reference sites, read before visual work), `docs/DESIGN-SYSTEM.md` (the design system: read before adding a page or a component), `DECISIONS.md` (log of choices and why), `ASSETS.md` (every asset with source and license), `PERF.md` (measurements per milestone). Create them if missing.
+- Companion files: `docs/REFERENCES.md` (reference sites, read before visual work), `docs/DESIGN-SYSTEM.md` (the design system: read before adding a page or a component), `DECISIONS.md` (log of choices and why), `ASSETS.md` (every asset with source and license), `PERF.md` (measurements per milestone), `CONTENT.md` (what every page says today, what is missing and what is planned: read before writing or planning content, update it with every content change). Create them if missing.
 - Talk to Andreas in informal Belgian Dutch. Code, comments, commits and docs in English. Never use em dashes in copy.
 
 ## 1. What this is
@@ -259,6 +259,7 @@ Do them in order. Do not start the next one before the exit criteria are met and
   - `landmark.py`: builds the landmark of Over mij (house, workshop, office) or Contact (phone box) after `stop_scene.py` and renders `layer_landmark.png`.
   - `stop_scene.py`: derives a stop's scene from `home.blend`, headless (`STOP=about|projects|contact`, `SAVE=1` writes `art/<stop>/<stop>.blend`): the sun, the fog, which landmarks are gone, the car's lights. For Projecten, then `render_layers.py` with `LAYER_ONLY=ridge,hills,trees,road,grass,front` (about 15 minutes), `composite.mjs projects --car=home`, `export_stage.mjs projects --car=home`.
 - **Content**:
+  - `CONTENT.md` lists, per page, what is on the site, what Andreas still has to supply and what is planned.
   - Pages live in `content/{nl,en}/{home,about,projects,contact}.md`. Home, Over mij and Contact are structured frontmatter (steps; journey, why, ambitions, skills; note and links: `schema.ts`), shown by `HowIWork.svelte`, `AboutSections.svelte` and `ContactLinks.svelte`. Only the heading, lead and hero lines are in every page's bundle; the rest is a chunk per page (`pages.ts`). Blocks marked `.reveal` rise in on scroll (`app.css`), cases in `content/{nl,en}/cases/<slug>.md` (each with a page, route `[projects=projects]/[slug]`) and short projects in `content/{nl,en}/projects/<slug>.md` (a row on Projecten only). `src/lib/content/cases.ts` loads them, the list as a chunk per language (`lists/<locale>.ts`); `ProjectIndex.svelte` lists them per kind (client, own, school). Only the card fields of a case are in the page bundle; the rest loads with the case page.
   - Every stop has one button that drives on to the next stop (`DriveOn.svelte`).
   - A Vite plugin (`src/lib/content/markdown.ts`) checks them against `src/lib/content/schema.ts`. A missing field fails the build.
