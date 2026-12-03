@@ -2,6 +2,15 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-12-03: The glovebox slides open; the looks not used leave the code (Andreas)
+
+- Andreas, on the chosen radio: "Als ik het handschoenen kastje openklik is het nog niet zo nice, het is isntant ineens groeit heel dat vakje, dus kan je dit ook nog wat verbeteren de niet gebruikte designs mogen uit de code."
+- **The drawer slides** (`motion/dash.ts`): a click on its front no longer flips `open`; the wrapper `.inside` goes from height 0 to its own height in 0.6 s while the papers drop out one after the other, and back to 0 in 0.4 s before `open` is taken away. Measured at 390 and 1440 px: the height and the dashboard's height grow in steps (0, 229, 355, 424, 442 px on a phone), by click and by Enter. With motion off or without JavaScript it is the plain `<details>`.
+- **An exception to "animate only transform and opacity"** (CLAUDE.md section 4), on purpose: the dashboard has to grow with the drawer, and a transform cannot do that without the jump he objected to. It is one tween per click, in the content, never in a loop and not in or above the stage.
+- **Looks a to e are out of the code.** `Offroad.svelte` is the chosen design only, `Dashboard.svelte` and the `look` field are gone, as is the `?onderweg` switch. All of them are in commit `e1741c6` (`docs/VARIANTS.md`). The first JS is 71.3 KB on every stop (72.1 with all looks; budget 70).
+- The radio and the glovebox no longer stretch to the photo's height on desktop: the radio keeps its own height when the drawer opens.
+- Checked: types, 82 unit tests, 68 smoke tests. Not checked: a real phone; the feel of the motion is his to judge.
+
 ## 2026-12-03: The radio is the tuner with the knob of the head unit (Andreas: "het knopje van de eerste en de lijntjes van de tweede")
 
 - His pick from the three looks below: "Combinatie van c en d dus het knopje van de eerste en de lijntjes van de tweede dat is wat ik wil, het handschoenen kastje van d wil ik wel gewoon." Built as look **f** in `Dashboard.svelte` and set in `about.md` (`look: f`): d's light faceplate, dial, needle, speaker grille and drawer, with c's knob beside the line; the knob tunes to the next preset.

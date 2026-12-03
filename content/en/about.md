@@ -32,7 +32,6 @@ asides:
 # The photo and the facts are from Andreas (2026-12-03); the wording of the items is Claude's, for him to read through.
 offroad:
   title: On the road
-  look: f
   photo:
     src: /about/andreas.avif
     alt: "Andreas Schellekens, smiling, in a suit and tie."

@@ -1,17 +1,17 @@
 import type { Motion } from './gsap.ts';
 
 /**
- * The car radio and the glovebox of "Onderweg" (Dashboard.svelte), found by `data-dash`. The
- * radio already works by CSS alone; this adds what makes it feel like a thing:
+ * The car radio and the glovebox of "Onderweg" (Offroad.svelte), found by `data-dash`. Both
+ * already work by CSS alone; this adds what makes them feel like things:
  *
- * - it switches on when it comes into view: the dial sweeps to its station, the keys light up
- *   one after the other, the display writes its line;
- * - a preset: the knob and the needle swing to it and settle, the display's letters flip in, the
- *   key gives;
- * - the record turns and the level bars move while the radio is on screen (look e);
- * - the glovebox opens: what is inside drops out, one after the other.
+ * - the radio switches on when it comes into view: the needle sweeps to its station, the numbers
+ *   come up one after the other, the display writes its line;
+ * - a preset: the knob and the needle swing to it and settle, the display's letters flip in;
+ * - the glovebox slides open and shut, and what is inside drops out, one after the other.
  *
- * Only transforms and custom properties; text is masked, never faded.
+ * Transforms and custom properties, with one exception: the drawer animates its height, once per
+ * click, because the dashboard has to grow with it (DECISIONS.md, 2026-12-03). Text is masked,
+ * never faded.
  */
 export function dashMotion({ gsap, ScrollTrigger, SplitText }: Motion, root: HTMLElement, late: boolean): () => void {
 	const cleanups: (() => void)[] = [];
@@ -26,7 +26,7 @@ export function dashMotion({ gsap, ScrollTrigger, SplitText }: Motion, root: HTM
 		const inputs = all('input[name="preset"]') as HTMLInputElement[];
 		const tracks = all('.track');
 		const keys = all('.key');
-		const moving = [...(face ? [face] : []), ...keys, ...all('.knob, .disc, .eq span, .glovebox li, .grip')];
+		const moving = [...(face ? [face] : []), ...keys, ...all('.knob, .inside, .glovebox li, .pull')];
 		const triggers: ScrollTrigger[] = [];
 
 		/** The letters of the line now on the display flip in from below. */
@@ -44,7 +44,7 @@ export function dashMotion({ gsap, ScrollTrigger, SplitText }: Motion, root: HTM
 				listen(input, 'change', () => {
 					gsap.to(face, { '--at': index, duration: 0.9, ease: 'elastic.out(1, 0.55)', overwrite: true });
 					write(tracks[index]);
-					gsap.fromTo(keys[index], { scale: 0.88 }, { scale: 1, duration: 0.6, ease: 'elastic.out(1, 0.4)', clearProps: 'transform' });
+					gsap.fromTo(keys[index], { scale: 0.8 }, { scale: 1, duration: 0.6, ease: 'elastic.out(1, 0.4)', clearProps: 'transform' });
 				});
 			}
 			// The knob with one preset has nowhere to go: it still gives when turned.
@@ -74,26 +74,53 @@ export function dashMotion({ gsap, ScrollTrigger, SplitText }: Motion, root: HTM
 			}
 		}
 
-		// The record and the level bars: only while the radio is on screen.
-		const playing = gsap.timeline({ paused: true });
-		for (const disc of all('.disc')) playing.to(disc, { rotation: 360, duration: 6, ease: 'none', repeat: -1 }, 0);
-		for (const [index, bar] of all('.eq span').entries()) {
-			playing.fromTo(bar, { scaleY: 0.25 }, { scaleY: 1, duration: 0.32 + index * 0.07, ease: 'sine.inOut', repeat: -1, yoyo: true }, index * 0.05);
-		}
-		if (playing.getChildren().length) {
-			triggers.push(ScrollTrigger.create({ trigger: dash, start: 'top bottom', end: 'bottom top', onToggle: (self) => playing.paused(!self.isActive) }));
-		}
-
+		// The drawer: its height follows what is inside, so the dashboard grows with it instead of
+		// jumping; the papers drop out while it opens. Shut is the same, the other way and quicker.
 		for (const box of all('.glovebox') as HTMLDetailsElement[]) {
-			listen(box, 'toggle', () => {
-				if (!box.open) return;
-				gsap.from(box.querySelectorAll('li'), { y: -20, scale: 0.9, duration: 0.55, ease: 'back.out(1.7)', stagger: 0.07, clearProps: 'transform' });
-				gsap.fromTo(box.querySelector('.grip'), { y: 0 }, { y: 5, duration: 0.12, repeat: 1, yoyo: true, clearProps: 'transform' });
+			const summary = box.querySelector<HTMLElement>('summary');
+			const inside = box.querySelector<HTMLElement>('.inside');
+			if (!summary || !inside) continue;
+			const papers = box.querySelectorAll('li');
+			const pull = box.querySelector('.pull');
+			listen(summary, 'click', (event) => {
+				event.preventDefault();
+				gsap.killTweensOf([inside, ...papers]);
+				gsap.fromTo(pull, { y: 0 }, { y: 5, duration: 0.12, repeat: 1, yoyo: true, clearProps: 'transform' });
+				if (box.open && !box.hasAttribute('data-closing')) {
+					box.setAttribute('data-closing', '');
+					gsap.set(inside, { overflow: 'hidden' });
+					gsap.to(inside, {
+						height: 0,
+						duration: 0.4,
+						ease: 'power3.inOut',
+						onComplete: () => {
+							box.open = false;
+							box.removeAttribute('data-closing');
+							gsap.set(inside, { clearProps: 'height,overflow' });
+							ScrollTrigger.refresh();
+						}
+					});
+					return;
+				}
+				const from = box.open ? inside.offsetHeight : 0;
+				box.removeAttribute('data-closing');
+				box.open = true;
+				gsap.set(inside, { overflow: 'hidden' });
+				gsap.fromTo(
+					inside,
+					{ height: from },
+					{ height: 'auto', duration: 0.6, ease: 'power3.out', onComplete: () => (gsap.set(inside, { clearProps: 'height,overflow' }), ScrollTrigger.refresh()) }
+				);
+				if (!from) gsap.fromTo(papers, { y: -28, scale: 0.92 }, { y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.6)', stagger: 0.07, delay: 0.08, clearProps: 'transform' });
+			});
+			cleanups.push(() => {
+				box.removeAttribute('data-closing');
+				inside.style.removeProperty('height');
+				inside.style.removeProperty('overflow');
 			});
 		}
 
 		cleanups.push(() => {
-			playing.kill();
 			triggers.forEach((trigger) => trigger.kill());
 			gsap.killTweensOf(moving);
 			gsap.set(moving, { clearProps: 'transform' });

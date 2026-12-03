@@ -55,13 +55,12 @@ export const AboutPage = v.strictObject({
 	asides: v.optional(v.array(text)),
 	/**
 	 * "Onderweg": Andreas outside his work (Offroad.svelte). Optional as a whole and per part: what
-	 * he has not supplied does not show. `look` picks one of the looks while he chooses (docs/VARIANTS.md).
+	 * he has not supplied does not show.
 	 */
 	offroad: v.optional(
 		v.strictObject({
 			title: text,
 			intro: v.optional(text),
-			look: v.optional(v.picklist(['a', 'b', 'c', 'd', 'e', 'f'])),
 			photo: v.optional(CaseCover),
 			/** Hobbies and games: a title and one sentence each. */
 			glovebox: v.optional(v.strictObject({ title: text, items: v.pipe(v.array(v.strictObject({ title: text, text })), v.minLength(1)) })),
