@@ -2,6 +2,12 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-12-03: Blocks at the end of a stop stayed 48 px low after a click from Home (Andreas, a screenshot of the skills on the live site)
+
+- Cause: a page change from or to Home slides the page into place with a transform (the FLIP in `+layout.svelte`), and the scroll triggers of the new page were measured during that slide, up to the hero's height too low. The last blocks' start then lay past the end of the page and they never came in. Only after a click, never on a direct load, which is why the checks of 2026-11-28 (direct loads) missed it. Reproduced on the live site: Over mij (skills), Contact (the links), Projecten (the band).
+- Fix: `remeasure()` in `motion/gsap.ts`, called when the slide has finished; and every enter start is clamped, so what stands at the very end of a page comes in when the page ends.
+- Lesson for checks of motion: walk the pages by clicking, not only by loading each address. A smoke test does that now.
+
 ## 2026-12-03: A footer with a privacy and cookie statement (Andreas: "Ik heb ook nog een privacy en cookie disclaimer nodig in de footer")
 
 - First built as a paragraph in the footer; Andreas the same day: "kan dit op een andere pagina met gewoon een linkje in de footer en zet maar wat meer info in de footer maar niet hele teksten". So:

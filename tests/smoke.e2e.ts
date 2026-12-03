@@ -1102,3 +1102,25 @@ test.describe('footer and privacy page', () => {
 		expect(errors).toEqual([]);
 	});
 });
+
+test('after a click from Home, the last blocks of a stop still come in (measured again after the page slid into place)', async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto('/nl');
+	await hydrated(page);
+	await page.waitForFunction(() => document.documentElement.classList.contains('loaded'));
+	// GSAP arrives after the first view; the bug needs it there at the click.
+	await page.waitForTimeout(1500);
+	await nav(page).getByRole('link', { name: 'Over mij' }).click();
+	await expect(heading(page)).toHaveAttribute('aria-label', 'Over mij');
+	await page.waitForTimeout(800);
+	const height = await page.evaluate(() => document.documentElement.scrollHeight);
+	for (let y = 0; y < height; y += 450) {
+		await page.evaluate((to) => scrollTo(0, to), y);
+		await page.waitForTimeout(100);
+	}
+	await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+	const last = page.locator('#skills ~ dl > div').last();
+	await expect(last).toContainText('Rijbewijs B');
+	await expect.poll(() => last.evaluate((el) => getComputedStyle(el).transform), { timeout: 4000 }).toBe('none');
+});
+

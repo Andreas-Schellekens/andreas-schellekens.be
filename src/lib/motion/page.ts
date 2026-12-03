@@ -21,7 +21,8 @@ export function pageMotion({ gsap, ScrollTrigger, SplitText }: Motion, root: HTM
 	const all = (selector: string, scope: ParentNode = root) => [...scope.querySelectorAll<HTMLElement>(selector)];
 	/** Not yet on screen, or the page has only just appeared: free to start hidden. */
 	const fresh = (element: Element) => !late || element.getBoundingClientRect().top > innerHeight * 0.9;
-	const enter = (trigger: Element) => ({ trigger, start: 'top 90%', once: true });
+	/** Clamped, like every start below: what stands at the very end of a page still comes in when the page ends. */
+	const enter = (trigger: Element) => ({ trigger, start: 'clamp(top 90%)', once: true });
 
 	/** The lines of `targets` rise from behind a mask when `trigger` comes into view. The split is undone afterwards. */
 	const rise = (targets: HTMLElement | HTMLElement[], trigger: Element, delay = 0) => {
@@ -50,7 +51,7 @@ export function pageMotion({ gsap, ScrollTrigger, SplitText }: Motion, root: HTM
 	cleanups.push(() => blocks.forEach((block) => block.classList.add('reveal')));
 	gsap.set(blocks, { y: 48 });
 	ScrollTrigger.batch(blocks, {
-		start: 'top 94%',
+		start: 'clamp(top 94%)',
 		once: true,
 		onEnter: (batch) => gsap.to(batch, { y: 0, duration: 1, ease: 'expo.out', stagger: 0.09, overwrite: true, clearProps: 'transform' })
 	});
@@ -58,7 +59,7 @@ export function pageMotion({ gsap, ScrollTrigger, SplitText }: Motion, root: HTM
 	const pops = all('[data-pop]').filter(fresh);
 	gsap.set(pops, { scale: 0 });
 	ScrollTrigger.batch(pops, {
-		start: 'top 90%',
+		start: 'clamp(top 90%)',
 		once: true,
 		onEnter: (batch) => gsap.to(batch, { scale: 1, duration: 0.7, ease: 'back.out(2)', stagger: 0.14, overwrite: true, clearProps: 'transform' })
 	});

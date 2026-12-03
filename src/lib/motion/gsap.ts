@@ -45,6 +45,16 @@ export function loadMotion(): Promise<Motion> {
 }
 
 /**
+ * Measures again where every scroll trigger is. For when the page was moved by something
+ * ScrollTrigger cannot see: the layout slides the page into place after a page change, and a
+ * trigger measured during that slide sits lower than it is (a block at the end of the page then
+ * never came in). Does nothing while GSAP is not loaded.
+ */
+export function remeasure(): void {
+	void loading?.then(({ ScrollTrigger }) => ScrollTrigger.refresh());
+}
+
+/**
  * Runs `build` inside a GSAP context scoped to `scope` once GSAP is there, and returns the
  * teardown that reverts everything it made (for an `$effect`), and runs the cleanup the builder
  * returned for what GSAP does not track (classes, listeners). `late` tells the builder that the

@@ -11,7 +11,7 @@
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import { preloadBodies, stopMeta } from '#lib/content/pages.ts';
 	import { DICTIONARY, otherLocale } from '#lib/i18n.ts';
-	import { motion } from '#lib/motion/gsap.ts';
+	import { motion, remeasure } from '#lib/motion/gsap.ts';
 	import { pageMotion } from '#lib/motion/page.ts';
 	import PerfHud from '#lib/stage/PerfHud.svelte';
 	import Stage from '#lib/stage/Stage.svelte';
@@ -92,7 +92,10 @@
 		const delta = topBefore - below.getBoundingClientRect().top;
 		topBefore = null;
 		if (!stageState.motion || Math.abs(delta) < 1 || Math.abs(delta) > innerHeight) return;
-		below.animate([{ transform: `translateY(${delta}px)` }, { transform: 'none' }], MOVE);
+		// The scroll triggers of the new page were measured mid-slide: measure again once it stands still.
+		void below
+			.animate([{ transform: `translateY(${delta}px)` }, { transform: 'none' }], MOVE)
+			.finished.then(remeasure, () => {});
 	});
 </script>
 
