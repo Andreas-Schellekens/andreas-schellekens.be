@@ -1,0 +1,49 @@
+<script lang="ts">
+	import { DICTIONARY } from '#lib/i18n.ts';
+	import { PROFILES, SITE_NAME } from '#lib/site.ts';
+	import { STOPS, privacyHref, stopHref, type Locale } from '#lib/stops.ts';
+
+	/**
+	 * The foot of every page: whose site it is, the route once more, where else to find Andreas,
+	 * and the link to the privacy and cookie statement (a page of its own; DECISIONS.md, 2026-12-03).
+	 * Short lines only, no running text.
+	 * Contrast on den-900: Mist 15.1:1, den-200 11.4:1.
+	 */
+	let { locale }: { locale: Locale } = $props();
+
+	const words = $derived(DICTIONARY[locale]);
+	const year = new Date().getFullYear();
+	const link = 'text-den-200 no-underline hover:text-den-50 hover:underline underline-offset-4';
+</script>
+
+<!-- The bottom padding on a phone keeps the last line clear of the route strip, which floats there. -->
+<footer class="bg-den-900 text-[15px] text-den-200">
+	<div class="mx-auto max-w-[1440px] px-5 pt-10 pb-28 md:px-12 md:pt-14 md:pb-10">
+		<div class="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-[minmax(0,1fr)_auto_auto] md:gap-x-24">
+			<div class="col-span-2 md:col-span-1">
+				<p class="font-display text-lg font-bold text-den-50">{SITE_NAME}</p>
+				<p class="mt-2 max-w-[22rem]">{words.footer.role}</p>
+			</div>
+			<nav aria-label={words.footer.nav}>
+				<h2 class="font-semibold text-den-50">{words.notFound.route}</h2>
+				<ul class="mt-3 grid gap-2">
+					{#each STOPS as stop (stop)}
+						<li><a href={stopHref(locale, stop)} class={link}>{words.stops[stop]}</a></li>
+					{/each}
+				</ul>
+			</nav>
+			<div>
+				<h2 class="font-semibold text-den-50">{words.stops.contact}</h2>
+				<ul class="mt-3 grid gap-2">
+					{#each PROFILES as profile (profile.href)}
+						<li><a href={profile.href} class={link}>{profile.label === 'mail' ? words.footer.mail : profile.label}</a></li>
+					{/each}
+				</ul>
+			</div>
+		</div>
+		<div class="mt-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-den-50/15 pt-6 text-sm">
+			<p class="tabular-nums">© {year} {SITE_NAME}</p>
+			<a href={privacyHref(locale)} class="text-den-200 underline underline-offset-4 hover:text-den-50">{words.footer.privacy}</a>
+		</div>
+	</div>
+</footer>

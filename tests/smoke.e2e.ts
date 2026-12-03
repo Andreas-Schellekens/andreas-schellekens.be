@@ -119,7 +119,7 @@ test.describe('English', () => {
 test.describe('search and sharing', () => {
 	const SITE = 'https://andreas-schellekens.be';
 	const CASES = ['topobinder', 'schellekens-digital'].flatMap((slug) => [`/nl/projecten/${slug}`, `/en/projects/${slug}`]);
-	const PAGES = ['/nl', '/nl/over-mij', '/nl/projecten', '/nl/contact', '/en', '/en/about', '/en/projects', '/en/contact', ...CASES];
+	const PAGES = ['/nl', '/nl/over-mij', '/nl/projecten', '/nl/contact', '/en', '/en/about', '/en/projects', '/en/contact', '/nl/privacy', '/en/privacy', ...CASES];
 
 	test.describe('without JavaScript', () => {
 		test.use({ javaScriptEnabled: false });
@@ -962,8 +962,9 @@ test.describe('the sections of a stop come from its content file', () => {
 			await expect(page.getByRole('heading', { name: 'Skills', exact: true })).toBeVisible();
 
 			await page.goto('/nl/contact');
-			await expect(page.getByRole('link', { name: /E-mail/ })).toHaveAttribute('href', /^mailto:/);
-			await expect(page.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute('href', /^https:\/\/www\.linkedin\.com\//);
+			const main = page.getByRole('main');
+			await expect(main.getByRole('link', { name: /E-mail/ })).toHaveAttribute('href', /^mailto:/);
+			await expect(main.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute('href', /^https:\/\/www\.linkedin\.com\//);
 		});
 	});
 
@@ -1065,5 +1066,39 @@ test.describe('404', () => {
 		await page.setViewportSize({ width: 360, height: 800 });
 		await unknown(page, '/nl/bestaat-niet');
 		expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+	});
+});
+
+test.describe('footer and privacy page', () => {
+	test.describe('without JavaScript', () => {
+		test.use({ javaScriptEnabled: false });
+
+		test('every page ends on the footer, which links to the privacy page in the page language', async ({ page }) => {
+			for (const [path, href, name] of [
+				['/nl', '/nl/privacy', 'Privacy en cookies'],
+				['/en/projects', '/en/privacy', 'Privacy and cookies'],
+				['/nl/privacy', '/nl/privacy', 'Privacy en cookies']
+			]) {
+				await page.goto(path);
+				await expect(page.getByRole('contentinfo').last().getByRole('link', { name })).toHaveAttribute('href', href);
+			}
+			await page.goto('/nl/privacy');
+			await expect(heading(page)).toHaveAttribute('aria-label', 'Privacy en cookies');
+			await expect(page.getByRole('heading', { name: 'Cookies', exact: true })).toBeVisible();
+		});
+	});
+
+	test('from the footer to the privacy page and back to Home, without errors', async ({ page }) => {
+		const errors: string[] = [];
+		page.on('pageerror', (error) => errors.push(String(error)));
+		await page.goto('/nl');
+		await hydrated(page);
+		await page.locator('footer a[href="/nl/privacy"]').click();
+		await expect(page).toHaveURL(/\/nl\/privacy$/);
+		await expect(heading(page)).toBeFocused();
+		await page.locator('main a[href="/nl"]').first().click();
+		await expect(page).toHaveURL(/\/nl$/);
+		await expect(nav(page)).toBeVisible();
+		expect(errors).toEqual([]);
 	});
 });

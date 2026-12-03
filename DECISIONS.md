@@ -2,6 +2,23 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-12-03: A footer with a privacy and cookie statement (Andreas: "Ik heb ook nog een privacy en cookie disclaimer nodig in de footer")
+
+- First built as a paragraph in the footer; Andreas the same day: "kan dit op een andere pagina met gewoon een linkje in de footer en zet maar wat meer info in de footer maar niet hele teksten". So:
+  - **The statement is a page**: `/nl/privacy` and `/en/privacy` (route `[locale=locale]/privacy`), its text in `content/<locale>/privacy.md` (the plain stop-page schema: title, description, lead, body). Not a stop: no landscape and no route, its own small head like the 404 (wordmark, language link). In the sitemap, with hreflang. `pages.ts` now globs only the four stops, so the privacy text is in no other page's bundle.
+  - **The footer** (`SiteFooter.svelte`, rendered by the layout after `<main>` on every page, also the 404) holds short lines only: the name and one line on who Andreas is (from Home's lead), the four stops, mail, LinkedIn, GitHub and Schellekens Digital (`PROFILES` in `site.ts`; `site.spec.ts` keeps them equal to `contact.md`), the year and the link to the privacy page.
+- What it claims, and what each claim was checked against on 2026-12-03:
+  - No cookies: the responses of the live site set none, and no code writes `document.cookie`.
+  - No analytics or trackers: the build makes no third-party requests (the only outside addresses are links to LinkedIn, GitHub and schema.org).
+  - The browser remembers the motion choice: `localStorage` key `motion`. (`sessionStorage` holds only the spike switches from the URL, `variants.ts`, which a visitor never sets.)
+  - Cloudflare hosts the site and processes technical data such as the IP address: it serves the site and sends its own `NEL` and `Report-To` headers.
+  - Mail is used only to reply: contact is `mailto` only, there is no form.
+- **The text must change with the site**: analytics, a contact form, a font or script from another host, or a new stored value each make it untrue.
+- It is copy written by Claude, not legal advice. Andreas reads it through. The page ends with the date it was last updated: change it with the text.
+- First JS after this: Home 69.6 KB, Projecten 70.8 KB (budget 70; Andreas allowed it to grow, 2026-11-28), the privacy page 66.8 KB. Lighthouse not re-run.
+- `body` is a flex column of at least the screen's height, so a page shorter than the screen (the 404 at 1920) ends on the footer.
+- Contrast on den-900: Mist 15.1:1, den-200 11.4:1 (computed).
+
 ## 2026-11-28 (later): Motion on every page (Andreas: "Dit voelt al erg goed kan je de rest ook doen?")
 
 He approved the first slice (the hero, the journey). The same language now runs through the whole site.

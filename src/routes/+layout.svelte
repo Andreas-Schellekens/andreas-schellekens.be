@@ -7,6 +7,7 @@
 	import { page } from '$app/state';
 	import HomeHero from '#lib/components/HomeHero.svelte';
 	import RouteStrip from '#lib/components/RouteStrip.svelte';
+	import SiteFooter from '#lib/components/SiteFooter.svelte';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import { preloadBodies, stopMeta } from '#lib/content/pages.ts';
 	import { DICTIONARY, otherLocale } from '#lib/i18n.ts';
@@ -132,6 +133,8 @@
 		{/key}
 	</div>
 </main>
+
+<SiteFooter {locale} />
 
 {#if stageState.variants?.perf}
 	<PerfHud preset={stageState.variants.preset} mode={stageState.variants.mode} />

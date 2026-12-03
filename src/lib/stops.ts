@@ -41,6 +41,11 @@ export function stopHref(locale: Locale, stop: StopId): string {
 	return slug ? `/${locale}/${slug}` : `/${locale}`;
 }
 
+/** The privacy and cookie statement: a page of its own, with the same slug in every language. */
+export function privacyHref(locale: Locale): string {
+	return `/${locale}/privacy`;
+}
+
 /** The locale a pathname like `/en/about` starts with, or undefined. */
 export function localeFromPath(pathname: string): Locale | undefined {
 	const [, locale] = pathname.split('/');

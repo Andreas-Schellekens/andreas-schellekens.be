@@ -10,9 +10,11 @@ import type { HomeMeta, StopContent, StopContents, StopMeta } from './schema.ts'
  * (PERF.md, 2026-11-22). A page's chunk loads with the page; SvelteKit fetches it when a link is
  * hovered or touched, and the layout fetches those of the current language a few seconds after the
  * first view (preloadBodies), so a click on a stop still waits for nothing (CLAUDE.md, hard UX rule 1).
+ *
+ * Only the four stops: any other page (privacy.md) is loaded by its own route.
  */
-const META = import.meta.glob<StopMeta>('/content/*/*.md', { eager: true, import: 'default', query: '?meta' });
-const FULL = import.meta.glob<StopContent>('/content/*/*.md', { import: 'default' });
+const META = import.meta.glob<StopMeta>('/content/*/{home,about,projects,contact}.md', { eager: true, import: 'default', query: '?meta' });
+const FULL = import.meta.glob<StopContent>('/content/*/{home,about,projects,contact}.md', { import: 'default' });
 
 /** What every page carries of a stop page, at once. */
 export function stopMeta(locale: Locale, stop: 'home'): HomeMeta;

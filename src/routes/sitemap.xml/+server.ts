@@ -1,6 +1,6 @@
 import { caseSlugs } from '#lib/content/cases.ts';
 import { SITE_URL } from '#lib/site.ts';
-import { caseHref, LOCALES, STOPS, stopHref, type Locale } from '#lib/stops.ts';
+import { caseHref, LOCALES, privacyHref, STOPS, stopHref, type Locale } from '#lib/stops.ts';
 import type { RequestHandler } from './$types';
 
 export const prerender = true;
@@ -13,11 +13,12 @@ function entry(hrefIn: (locale: Locale) => string, locale: Locale): string {
 	return `\n\t<url>\n\t\t<loc>${SITE_URL}${hrefIn(locale)}</loc>${alternates.join('')}\n\t</url>`;
 }
 
-/** Every stop and every case (from its content files) in every locale, each with its language alternates. */
+/** Every stop, every case (from its content files) and the privacy page in every locale, each with its language alternates. */
 export const GET: RequestHandler = () => {
 	const urls = [
 		...STOPS.flatMap((stop) => LOCALES.map((locale) => entry((l) => stopHref(l, stop), locale))),
-		...caseSlugs().flatMap((slug) => LOCALES.map((locale) => entry((l) => caseHref(l, slug), locale)))
+		...caseSlugs().flatMap((slug) => LOCALES.map((locale) => entry((l) => caseHref(l, slug), locale))),
+		...LOCALES.map((locale) => entry(privacyHref, locale))
 	];
 	const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls.join('')}
