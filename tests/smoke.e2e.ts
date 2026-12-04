@@ -1057,7 +1057,7 @@ test.describe('404', () => {
 	test('the way back works: Home is one click away', async ({ page }) => {
 		await unknown(page, '/nl/bestaat-niet');
 		await page.waitForFunction(() => document.documentElement.classList.contains('loaded'));
-		await page.locator('main a[href="/nl"]').filter({ hasText: 'Terug naar Home' }).click();
+		await page.locator('main a[href="/nl"]').filter({ hasText: 'Takel me terug naar huis' }).click();
 		await expect(page).toHaveURL(/\/nl$/);
 		await expect(page.locator('h1')).toHaveText('Andreas Schellekens');
 	});

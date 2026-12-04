@@ -84,8 +84,8 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
 		},
 		notFound: {
 			title: 'Verkeerde afslag',
-			text: 'Deze pagina bestaat niet of is verhuisd. Keer om en rij verder vanaf een van de stops.',
-			home: 'Terug naar Home',
+			text: 'Deze pagina bestaat niet of is verhuisd, en de auto zit vast in de modder.',
+			home: 'Takel me terug naar huis',
 			route: 'De route'
 		},
 		error: { title: 'Er ging iets mis', text: 'Probeer het opnieuw, of rij verder vanaf een van de stops.' },
@@ -122,8 +122,8 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
 		},
 		notFound: {
 			title: 'Wrong turn',
-			text: 'This page does not exist or has moved. Turn round and drive on from one of the stops.',
-			home: 'Back to Home',
+			text: 'This page does not exist or has moved, and the car is stuck in the mud.',
+			home: 'Tow me back home',
 			route: 'The route'
 		},
 		error: { title: 'Something went wrong', text: 'Try again, or drive on from one of the stops.' },

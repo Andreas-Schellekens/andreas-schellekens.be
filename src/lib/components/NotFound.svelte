@@ -6,7 +6,8 @@
 
 	/**
 	 * The car took a wrong turn (CLAUDE.md section 9): the page for an address that does not exist,
-	 * and for any other error. Short: what happened, the way back, and the four stops.
+	 * and for any other error. Short and loud: the car stuck in the mud fills the screen, with what
+ * happened, the way back and the four stops on it (Andreas, 2026-12-04: a 404 may dare more).
 	 *
 	 * It is prerendered once, as /404.html, which the host serves for every unknown address. The
 	 * server cannot know the language of such an address, so the page is Dutch as built and turns
@@ -29,48 +30,114 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<a
-	href={stopHref(locale, 'home')}
-	class="inline-flex items-center gap-3 font-display text-[13px] font-bold tracking-[0.08em] text-heading no-underline md:text-[15px] md:tracking-[0.12em]"
->
-	<span class="mark size-8 shrink-0" aria-hidden="true"></span>
-	ANDREAS SCHELLEKENS
-</a>
+<!-- The whole screen is the picture of where the wrong turn ended: the car in the mud beside the
+     road, its lights on, rendered in Home's scene (art/scripts/stuck.py). The words stand on the
+     dark grass at its foot, over a scrim; the wordmark on the pale sky at its top. -->
+<div class="notfound">
+	<picture aria-hidden="true">
+		<source media="(orientation: portrait)" srcset="/notfound/stuck-tall.avif" type="image/avif" />
+		<source media="(orientation: portrait)" srcset="/notfound/stuck-tall.webp" type="image/webp" />
+		<source srcset="/notfound/stuck-wide.avif" type="image/avif" />
+		<img src="/notfound/stuck-wide.webp" alt="" width="1920" height="1080" decoding="async" fetchpriority="high" />
+	</picture>
 
-<div class="mt-16 md:mt-24 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-x-20">
-	<div>
-		<p><span class="plate tabular-nums">{status}</span></p>
-		<h1 tabindex="-1" class="mt-5 font-display text-[clamp(2.75rem,7vw,6.5rem)] leading-none font-bold tracking-[-0.02em] text-heading">
-			{copy.title}
-		</h1>
-		<p class="mt-4 max-w-[36rem] text-[clamp(1.125rem,1.7vw,1.5rem)] leading-[1.5] text-muted">{copy.text}</p>
-		<p class="mt-8">
-			<a
-				href={stopHref(locale, 'home')}
-				class="inline-flex h-12.5 items-center gap-2.5 rounded-full bg-ember px-5.5 text-base font-semibold whitespace-nowrap text-white no-underline"
-			>
-				{words.notFound.home}
-				<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-					<path d="M3 8h10M9 4l4 4-4 4" />
-				</svg>
-			</a>
-		</p>
+	<div class="mx-auto flex min-h-svh w-full max-w-[1440px] flex-col px-5 pt-6 pb-10 md:px-12 md:pt-10 md:pb-14">
+		<a
+			href={stopHref(locale, 'home')}
+			class="wordmark inline-flex items-center gap-3 self-start font-display text-[13px] font-bold tracking-[0.08em] text-den-800 no-underline md:text-[15px] md:tracking-[0.12em]"
+		>
+			<span class="mark size-8 shrink-0" aria-hidden="true"></span>
+			ANDREAS SCHELLEKENS
+		</a>
+
+		<div class="mt-auto pt-10">
+			<p><span class="plate tabular-nums">{status}</span></p>
+			<h1 tabindex="-1" class="mt-4 max-w-[9ch] font-display text-[clamp(3rem,8vw,6.5rem)] leading-[0.92] font-bold tracking-[-0.03em] text-white">
+				{copy.title}
+			</h1>
+			<p class="mt-5 max-w-[30rem] text-[clamp(1.125rem,1.6vw,1.375rem)] leading-[1.5] text-den-100">{copy.text}</p>
+			<p class="mt-7">
+				<a
+					href={stopHref(locale, 'home')}
+					class="inline-flex h-12.5 items-center gap-2.5 rounded-full bg-ember px-5.5 text-base font-semibold whitespace-nowrap text-white no-underline"
+				>
+					{words.notFound.home}
+					<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+						<path d="M3 8h10M9 4l4 4-4 4" />
+					</svg>
+				</a>
+			</p>
+
+			<nav aria-label={words.nav} class="mt-10 border-t border-white/25 pt-5 md:mt-12">
+				<h2 class="text-sm font-semibold text-den-200">{words.notFound.route}</h2>
+				<ul class="mt-2 flex flex-wrap gap-x-8 gap-y-2 text-lg">
+					{#each STOPS as stop (stop)}
+						<li><a href={stopHref(locale, stop)} class="font-medium text-white underline underline-offset-4">{words.stops[stop]}</a></li>
+					{/each}
+				</ul>
+			</nav>
+		</div>
 	</div>
-
-	<!-- The road sign for what the car does next: turn round. Decoration; the words above say it.
-	     Clicked, it makes its turn (play/eggs.ts). -->
-	<svg data-turn-sign class="mt-14 h-auto w-[clamp(6rem,14vw,11rem)] text-den-400 lg:mt-0" viewBox="0 0 120 120" aria-hidden="true" fill="none">
-		<rect x="3" y="3" width="114" height="114" rx="16" stroke="currentColor" stroke-width="6" />
-		<path d="M44 92V52a18 18 0 0 1 36 0v22" stroke="currentColor" stroke-width="9" stroke-linecap="round" />
-		<path d="M66 64l14 16 14-16" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-	</svg>
 </div>
 
-<nav aria-label={words.nav} class="mt-16 md:mt-24">
-	<h2 class="title-2 marking">{words.notFound.route}</h2>
-	<ul class="mt-5 flex flex-col gap-x-10 gap-y-3 text-lg sm:flex-row">
-		{#each STOPS as stop (stop)}
-			<li><a href={stopHref(locale, stop)} class="font-medium text-ink underline underline-offset-4">{words.stops[stop]}</a></li>
-		{/each}
-	</ul>
-</nav>
+<style>
+	/* As wide as the window and a screen tall, out of the page's own padding (+layout.svelte:
+	   1.5rem above, 2.5rem from 48rem, 6rem below); main clips the width of a scrollbar. */
+	.notfound {
+		position: relative;
+		isolation: isolate;
+		width: 100vw;
+		margin: -1.5rem calc(50% - 50vw) -6rem;
+		overflow: hidden;
+		background: var(--color-den-900);
+	}
+
+	@media (min-width: 48rem) {
+		.notfound {
+			margin-top: -2.5rem;
+		}
+	}
+
+	picture,
+	img {
+		position: absolute;
+		z-index: -2;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	img {
+		object-fit: cover;
+		/* Wide: the car stands right of the middle. */
+		object-position: 68% 50%;
+	}
+
+	@media (orientation: portrait) {
+		img {
+			object-position: 50% 0%;
+		}
+	}
+
+	/* The scrim under the words: Den 950, dense at the foot, gone before the car. */
+	.notfound::after {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		background: linear-gradient(to top, oklch(17.9% 0.026 176.8 / 0.94) 0%, oklch(17.9% 0.026 176.8 / 0.8) 38%, oklch(17.9% 0.026 176.8 / 0) 72%);
+	}
+
+	@media (min-width: 64rem) and (orientation: landscape) {
+		.notfound::after {
+			background:
+				linear-gradient(to right, oklch(17.9% 0.026 176.8 / 0.78) 0%, oklch(17.9% 0.026 176.8 / 0) 58%),
+				linear-gradient(to top, oklch(17.9% 0.026 176.8 / 0.9) 0%, oklch(17.9% 0.026 176.8 / 0) 55%);
+		}
+
+		/* The scrim from the left darkens the sky behind the wordmark too. */
+		.wordmark {
+			color: var(--color-white);
+		}
+	}
+</style>
