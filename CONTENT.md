@@ -8,9 +8,10 @@ Last updated: 2026-12-03.
 
 | What | For | Status |
 | --- | --- | --- |
-| Read-through of the glovebox items (his facts of 2026-12-03, wording by Claude) | "Onderweg" on Over mij | on the page, not deployed |
+| Dutch read-through after the unslop pass of 2026-12-04 (27 lines in 9 files, `DECISIONS.md`); a number behind "razendsnel", plain words for "sociale activatie" and "dynamische content", soft skills that are his own | every page | pass done, live since 2026-12-04 |
+| Read-through of the glovebox items (his facts of 2026-12-03, wording by Claude) | "Onderweg" on Over mij | on the page, live |
 | Up to 5 more songs or artists | the car radio in "Onderweg" on Over mij | one song supplied 2026-12-03 |
-| A photo of himself, portrait format | "Onderweg" on Over mij | supplied 2026-12-03, on the page (not deployed) |
+| A photo of himself, portrait format | "Onderweg" on Over mij | supplied 2026-12-03, on the page, live |
 | His read of the 404's wording ("... en de auto zit vast in de modder", button "Takel me terug naar huis") and of the picture | 404 | built 2026-12-04, proposed wording |
 | A number with a source | Topobinder case (`metrics` is empty) | open since 2026-11-23 |
 | More screenshots or recordings | Topobinder and Schellekens Digital (`media` is empty) | open since 2026-11-23 |
@@ -88,7 +89,7 @@ Seven short sections: cookies (none), analytics and trackers (none), what the br
 
 The mark and the name, one line on who Andreas is, the four stops, mail, LinkedIn, GitHub, Schellekens Digital, the year and the link to the privacy page.
 
-## Play across the site (built 2026-12-03, not deployed; `DECISIONS.md`)
+## Play across the site (built 2026-12-03, deployed that day; `DECISIONS.md`)
 
 - The scene answers a click: the car toots silently ("Tuut"), the sign on Home swings, the office at Over mij speaks, the station leads to the Topobinder case, the phone box rattles and the page moves to the contact links.
 - Hidden: the key H, a line in the console.

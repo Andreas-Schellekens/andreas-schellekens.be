@@ -2,6 +2,23 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-12-04 (afternoon): the unslop pass and the Impeccable fixes (deployed)
+
+Cloudflare version `0af315d3`, from the working tree (not committed at the time of the deploy). Mains power. Lighthouse mobile against the live site with `chrome-headless-shell`, one run per page:
+
+| Page | Perf / A11y / BP / SEO | LCP | CLS | TBT |
+| --- | --- | --- | --- | --- |
+| `/nl` | 99 / 100 / 100 / 100 | 1.98 s | 0 | 0 ms |
+| `/nl/over-mij` | 99 / 100 / 100 / 100 | 1.98 s | 0 | 13 ms |
+| `/nl/projecten` | 99 / 100 / 100 / 100 | 2.08 s | 0 | 0 ms |
+| `/nl/projecten/topobinder` | 98 / 100 / 100 / 100 | 2.28 s | 0 | 0 ms |
+| `/nl/contact` | 99 / 100 / 100 / 100 | 1.98 s | 0 | 0 ms |
+
+- The 1.5 s of the deploy before this one was a single run on battery; these are in line with the mains runs of `a5f3cec3` (2.0 to 2.1 s).
+- First JS: Home 72.7 KB gzip, Projecten 72.6 KB (budget 70, which Andreas allowed to grow).
+- Checked on the live site by clicking Home, Over mij, Projecten, the Topobinder case, Contact and the privacy page at 390 and 1440: no failed request, no script error, no sideways scroll, no block left half shown, no broken picture; Over mij's journey stands in two columns at 1440 and in one on a phone; on Contact the links come before the button.
+- Not measured: the English pages, 360 and 1920 on the live site (checked locally before the deploy), drive frames (still the open question below), a real phone, Safari and Firefox, a screen reader.
+
 ## 2026-12-04 (later): the screen on Projecten (deployed)
 
 Cloudflare version `adcfedc4`, from the working tree (not committed at the time of the deploy). **On battery** (BatteryStatus 1), so the runs are noisier than usual. Lighthouse mobile against the live site with `chrome-headless-shell`, one run per page:

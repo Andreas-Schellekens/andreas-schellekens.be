@@ -8,7 +8,9 @@ The rule behind every part: **it comes from the site's own world** (the road, th
 
 - **Colour**: one hue, Den, in steps `den-50` (Mist) to `den-950`, plus one accent, Gloed (`ember`).
   - Roles: `paper` (page), `ink` (body text), `heading`, `muted` (labels), `line` (rules), `surface` (cards and icon discs).
-  - Gloed is for light sources and the primary action only: the car's light on the route, the main button, the focus ring.
+  - Gloed is for light sources and the primary action only: the car's light on the route, the main button, the focus ring. On the dark surfaces (Contact, a band, the 404) the focus ring is Mist: Gloed on den-800 is 2.5:1, under the 3:1 a ring needs (Andreas, 2026-12-04).
+  - `edge` is the border of an outlined control (a button, a tab, a chip): den-400 on the light pages, den-500 on the dark ones. `line` stays the hairline between rows.
+  - The primary button answers the pointer with a glow in Gloed (`lamp` in `app.css`), which also works with motion off. On Contact the mail row's disc is lit the same way: mail is that page's action.
 - **Type**: Syne for display, Instrument Sans for text. Never a monospace face; numbers use tabular figures.
   - Page title: `clamp(2.75rem, 7vw, 6.5rem)`, tracking -0.02em.
   - Section title: the `title-2` utility, `clamp(1.875rem, 3.1vw, 2.75rem)`.

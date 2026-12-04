@@ -2,6 +2,27 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-12-04 (afternoon): An unslop pass and an Impeccable review by two subagents; all proposals built (Andreas)
+
+Deployed the same day on his word ("Dit is goed het mag live", Cloudflare version `0af315d3`; numbers in `PERF.md`). He asked for two subagents, one for `/unslop` and one for `/impeccable:impeccable`, and then said: "Je mag van mij alle voorstellen oplossen en mist op donker is goed".
+
+- **Unslop** (the pass section 8 asks for): 27 lines in 9 content files, mostly CV language on Over mij and English that had drifted from the Dutch. No fact, name or number changed; the dictionary was left alone. Left for him because it needs his facts: a number behind "razendsnel" for Topobinder and its thin problem and approach, the generic soft skills, "sociale activatie" (spuddy.be), "dynamische content" (Hyperdrive), the generic steps on Home. His Dutch read-through is still owed.
+- **Impeccable** (v4.11.1; audit 18/20, critique 29/32, both run in one context): it fixed four defects. A pale hairline between the stage and the dark page of Contact on phones 390 and 412 wide (the stage is 42svh, a fraction of a pixel); the focus ring on dark surfaces; a jump on Projecten that landed under the route bar; "Alle projecten" on a case page that looked like plain text.
+- **Focus ring on dark is Mist** (his decision): Gloed on den-800 is 2.49:1. On Contact, in a band and on the 404 the ring is den-50 (13.6:1); elsewhere it stays Gloed.
+- **The proposals, all built**:
+  - The primary button glows in Gloed on hover (`lamp`), so it answers with motion off too. No new colour: the glow is the accent as a light.
+  - `text-wrap: balance` on section titles and `pretty` on running text, against a word alone on a last line.
+  - A role token `edge` (den-400, den-500 on dark) for the border of outlined controls, which was the hairline colour (1.33:1).
+  - Over mij from 1024 px: the title of the journey and of the ambitions stands left and stays in view, the road and the list run on the right. It used only the left half before.
+  - Projecten's closing band runs down to the footer.
+  - The footer keeps room for the route strip only where there is one (not on the 404 or the privacy page); its links are taller on a phone.
+  - A case's pictures: a strip takes a row of its own and the others close up round it, three in a row when that leaves none alone.
+  - Contact: the mail row's disc is lit in Gloed, and "Terug naar het begin" comes after the three rows instead of before them, also in the tab order. This moves the last stop's button away from where every other stop has its own; the other stops are unchanged.
+  - The privacy page's link back says "Terug naar het begin", not the 404's tow line.
+  - Topobinder's cover is the whole window at 1600x1000.
+- Checked: four sizes by screenshot, types, 82 unit tests, 70 smoke tests. Lighthouse was run on the live site after the deploy (`PERF.md`). Not checked: a real phone, Safari and Firefox, a screen reader. First JS 72.7 KB on Home, 72.6 on Projecten.
+- The Impeccable skill writes a cache file in `.impeccable/`; it is not in git.
+
 ## 2026-12-04: A monitor on Projecten that looks at his sites (Andreas)
 
 Deployed the same day on his word ("deploy maar", Cloudflare version `adcfedc4`; numbers in `PERF.md`). He found Projecten too still and proposed a real computer screen that looks at web pages, with his own monitor (a curved ultrawide).
