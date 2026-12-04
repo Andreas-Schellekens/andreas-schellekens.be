@@ -59,6 +59,7 @@ Each row: what was compared, what Andreas answered, and where the image is. The 
 | 2026-12-03 | Look of "Onderweg" | a a dark dashboard, b light cards | "variant a is goed maar houd ook variant b bij" | `variants/onderweg/` |
 | 2026-12-03 | The radio of "Onderweg" as a real car radio | c a head unit, d a tuner, e a screen | "Combinatie van c en d dus het knopje van de eerste en de lijntjes van de tweede" | `variants/onderweg-radio/` |
 | 2026-12-03 | What lies in the glovebox | things drawn in line, polaroids of his photos, a mix | "de mix lijkt me erg leuk zoals een foto van men echte pc" | `variants/onderweg-glovebox/` |
+| 2026-12-04 | The 404 page | the words beside a framed render, the render as the whole screen | "de 404 zou gaver zijn dat de render echt full screen is voor een 404 kunnen wel iets gewaagder doen" | `variants/notfound/` |
 
 Once, my recommendation and his choice differed: for the design system I read look b as the system and c's band as "the next template" if used everywhere (`DECISIONS.md`, 2026-11-22). He chose c, and c was built.
 

@@ -11,7 +11,7 @@ Last updated: 2026-12-03.
 | Read-through of the glovebox items (his facts of 2026-12-03, wording by Claude) | "Onderweg" on Over mij | on the page, not deployed |
 | Up to 5 more songs or artists | the car radio in "Onderweg" on Over mij | one song supplied 2026-12-03 |
 | A photo of himself, portrait format | "Onderweg" on Over mij | supplied 2026-12-03, on the page (not deployed) |
-| The wording for the 404 with the stuck car (his idea: "Takel me terug naar huis") | 404 | idea 2026-12-03, not built |
+| His read of the 404's wording ("... en de auto zit vast in de modder", button "Takel me terug naar huis") and of the picture | 404 | built 2026-12-04, proposed wording |
 | A number with a source | Topobinder case (`metrics` is empty) | open since 2026-11-23 |
 | More screenshots or recordings | Topobinder and Schellekens Digital (`media` is empty) | open since 2026-11-23 |
 | Read-through of the Schellekens Digital story | taken from schellekensdigital.be on 2026-11-23 | open |
@@ -20,7 +20,7 @@ Last updated: 2026-12-03.
 | Unslop pass and Dutch read-through of all copy | every page (section 8) | open |
 | Read-through of the privacy text (written by Claude, not legal advice) | Privacy | open since 2026-12-03 |
 | The 3 to 4 cases besides Topobinder, with permission for client work | Projecten (section 12) | open |
-| Whether Schellekens Digital and Broodkast stay featured cases or become rows | Projecten | open |
+| His read of the receipt in the glovebox (a joke slip of "Tankstation Topobinder": two coffees and a sandwich, 10,10; wording by Claude) | Over mij | built 2026-12-04, proposed wording |
 
 ## Tone
 
@@ -32,7 +32,7 @@ Last updated: 2026-12-03.
 
 | Part | What it says today | Missing or planned |
 | --- | --- | --- |
-| Hero | Name; "student Toegepaste Informatica en oprichter van Schellekens Digital", designs and builds websites and web apps; buttons "Start met rijden" and "Contact" | - |
+| Hero | Name; "student Toegepaste Informatica en oprichter van Schellekens Digital" (the sentence on designing and building websites left the hero on 2026-12-04, Andreas; it stays in the meta description); buttons "Start met rijden" and "Contact" | - |
 | Hoe ik werk | Three steps: strategy and structure, build and test, finish and improve | - |
 | Scene | Early morning, a road sign in place of a landmark | The sign and the car react to a click |
 
@@ -44,7 +44,7 @@ Last updated: 2026-12-03.
 | Waarom | Problems that are technically challenging and practically relevant; learns by designing, building and improving | - |
 | Ambities | Strong full-stack developer; products many people use daily; later a technical lead | - |
 | Skills | Front-end, back-end, API, data and AI, tools, soft skills, driving licence B | Confirmed by Andreas 2026-11-23 |
-| Onderweg | His photo; a glovebox with three items (games: with a story like Elden Ring or that make you think like Satisfactory; Pokémon cards, which he collects and where Topobinder comes from; building and repairing PCs); a car radio with five presets: "Southern Nights" by Glen Campbell, "Come On Eileen" by Dexys Midnight Runners, "Banger hart" by Rob de Nijs, and two radio stations from GTA V, West Coast Classics and Non-Stop-Pop FM (all from Andreas, 2026-12-03; the band behind "Come On Eileen" was filled in by Claude and confirmed by him) | First section of the page (Andreas, 2026-12-03). The glovebox is a mix of drawn things and polaroids: the three items are things for now. In the glovebox the games item is a controller rendered in 3D that turns under the pointer (a retro pad for now), the cards item a fan of the three cards he named. Hardware is a polaroid of his desk and PC (a provisional photo, his word). Still to supply: the final photo of his PC, if he wants another; a photo of his PC (and any other photo he wants in there), and his own wording of the items, which he finds not right yet. The sixth preset is free. |
+| Onderweg | His photo; a glovebox with four items (a till receipt as a joke, his pick of 2026-12-04; games: with a story like Elden Ring or that make you think like Satisfactory; Pokémon cards, which he collects and where Topobinder comes from; building and repairing PCs); a car radio with five presets: "Southern Nights" by Glen Campbell, "Come On Eileen" by Dexys Midnight Runners, "Banger hart" by Rob de Nijs, and two radio stations from GTA V, West Coast Classics and Non-Stop-Pop FM (all from Andreas, 2026-12-03; the band behind "Come On Eileen" was filled in by Claude and confirmed by him) | First section of the page (Andreas, 2026-12-03). The glovebox is a mix of drawn things and polaroids: the three items are things for now. In the glovebox the games item is a controller rendered in 3D that turns under the pointer (a retro pad for now), the cards item a fan of the three cards he named. Hardware is a polaroid of his desk and PC (a provisional photo, his word). Still to supply: the final photo of his PC, if he wants another; a photo of his PC (and any other photo he wants in there), and his own wording of the items, which he finds not right yet. The sixth preset is free. |
 | Scene | Late morning; house, workshop and office with a silhouette. A click on the building: a speech bubble with one of four short lines (`asides`) | Lines proposed by Claude, approved by Andreas on 2026-12-03 |
 
 Personal, outside study and work: his photo, hobbies and one song in "Onderweg". No hometown or anecdotes.
@@ -54,10 +54,10 @@ Personal, outside study and work: his photo, hobbies and one song in "Onderweg".
 | Part | What it says today | Missing or planned |
 | --- | --- | --- |
 | Lead | "Een greep uit wat ik gebouwd heb, van live producten tot lopend teamwerk." | - |
-| Case: Topobinder (own, 2026, live) | Pokémon card prices from Cardmarket and binders; rebuilt in Rust and SvelteKit; a cover | No metrics, no media beyond the cover |
-| Case: Schellekens Digital (own, 2026, live) | The one-person web agency, sites built by hand in Astro, the kintsugi story; a cover | No metrics, no media beyond the cover; story to be read through |
+| Case: Topobinder (own, 2026, live) | Pokémon card prices from Cardmarket and binders; rebuilt in Rust and SvelteKit; a cover and four pictures of the app (catalogue, a card with its price chart, price movers, grading) | No metrics |
+| Case: Schellekens Digital (own, 2026, live) | The one-person web agency, sites built by hand in Astro, the kintsugi story; a cover and four pictures of the site (the steps, the golden seam, the prices, the about page); featured (Andreas, 2026-12-04) | No metrics; story to be read through |
 | Short: Skolio (own, 2026) | School platform, Flutter and .NET, co-founder | Role and kind to confirm |
-| Short: Broodkast (own, 2026) | Dutch Discord bot in Rust | Featured or a row: open |
+| Short: Broodkast (own, 2026) | Dutch Discord bot in Rust | A row, not featured (Andreas, 2026-12-04) |
 | Short: Fieldcast (school, 2026) | ML web app, own models | Year to confirm |
 | Short: Poutrel (school, 2026) | Group web app in the TALL stack | - |
 | Short: Hyperdrive Festival (school, 2025) | Site for a fictional festival | - |
@@ -80,9 +80,7 @@ Seven short sections: cookies (none), analytics and trackers (none), what the br
 
 ## 404 (`src/lib/components/NotFound.svelte`, strings in `src/lib/i18n.ts`)
 
-"Verkeerde afslag": the page does not exist or has moved, a button to Home, the four stops. The turn-round sign makes its turn when clicked.
-
-**Planned, not built** (Andreas's idea, 2026-12-03): a Blender render of the V60 that left the road and sits stuck in the mud, with a line like "Takel me terug naar huis" on the button to Home. The wording is his to settle.
+"Verkeerde afslag": the page does not exist or has moved "en de auto zit vast in de modder", the button "Takel me terug naar huis" (his line), the four stops, all of it standing on a render of the V60 stuck in the mud beside the road that fills the screen (his word, 2026-12-04: a 404 may dare more). The sentence and the English ("Tow me back home") are proposals for him to read. The turn-round sign and its joke are gone.
 
 ## Footer (`src/lib/components/SiteFooter.svelte`, strings in `src/lib/i18n.ts`, addresses in `src/lib/site.ts`)
 
@@ -91,5 +89,5 @@ The mark and the name, one line on who Andreas is, the four stops, mail, LinkedI
 ## Play across the site (built 2026-12-03, not deployed; `DECISIONS.md`)
 
 - The scene answers a click: the car toots silently ("Tuut"), the sign on Home swings, the office at Over mij speaks, the station leads to the Topobinder case, the phone box rattles and the page moves to the contact links.
-- Hidden: the key H, the turn sign on the 404, a line in the console.
+- Hidden: the key H, a line in the console.
 - "Onderweg" on Over mij: see above.

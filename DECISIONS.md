@@ -2,6 +2,23 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-12-04: The 404 with the stuck car; Home's hero shorter; fresh pictures of his sites (Andreas)
+
+- **404**: he gave the go for his idea. `art/scripts/stuck.py` runs headless on `home.blend` (never saved): the car stands on the near verge, nose down and leaning, its wheels 0.23 m in a patch of mud that lies as a fine grid just over the verge; the grass scatter drops its points near the mud; a camera of its own. `export_stuck.mjs` grades it like Home and sets it on Home's sky. The picture takes the place of the turn-round sign, whose hidden joke goes with it (one decoration, not two). Button: "Takel me terug naar huis" (his line); the sentence above it is my proposal. Known weak spot: the edge of the mud reads a little like a sheet lying on the grass.
+- **404, the same day, bolder** (his word: the render should fill the screen, a 404 may dare more): the picture is the page, one screen tall and as wide as the window, with the words in white on the grass over a Den 950 scrim. Two renders, wide and upright, the car's lights on. The first form (text beside a framed picture) is in `docs/VARIANTS.md`.
+- **Glovebox, a fourth thing**: from four proposals he picked the till receipt ("Een kassabon is goed"). A new kind of item, `receipt` (shop, lines, total), drawn in CSS as a slip torn off at the foot; the figures are the text face's tabular ones, no monospace. What is on it is a joke by Claude for him to read: "Tankstation Topobinder", two coffees and a sandwich.
+- **More pictures of his sites** (his word): Topobinder got four on its case page (catalogue, a card, price movers, grading). They show card artwork, which has no licence; his decision, recorded in `ASSETS.md`. Schellekens Digital got two more (prices, about). Pictures on a case page are AVIF only, as the page asks for nothing else.
+- **Over mij, the light on the road**: at rest it lay half a rem above the first ring (his screenshot). It now rests on the ring and ends on the end of the road.
+- **Home**: "Ik ontwerp en bouw websites en webapps." left the hero (his word). The meta description keeps it: it is what a search result shows.
+- **Projecten**: Schellekens Digital stays a featured case, Broodkast stays a row (it already was).
+- **Pictures**: both sites were redesigned, so the covers were taken again, same crops as before (Topobinder still without card images). Schellekens Digital got two pictures on its case page: the steps and the golden seam of its closing section.
+
+## 2026-12-03 (night): Deployed; the drive frames are an open question
+
+Andreas asked for the deploy. Live as Cloudflare version `ae891403` (commit `ca53287`): Onderweg first on Over mij, the radio with a knob that turns, the glovebox with the controller, the cards and the polaroid. Checked on the live site by clicking from Home to Over mij at 390 and 1440; Lighthouse there 99/100/100/100 on the four stops, LCP 2.0 s (`PERF.md`).
+
+The drive frames measured far over budget before the deploy (48 to 78 frames over 32 ms per 10 drives). The build that was already live measures the same (58 to 71), so the deploy does not make it worse and went ahead. The cause is not found: GSAP page motion since 2026-11-28, or a noisy machine. To do first: interleaved runs of this build, the previous one and one from before 2026-11-28, on a quiet machine.
+
 ## 2026-12-03: The polaroid of his PC (Andreas)
 
 - Andreas sent a photo of his desk and PC: "voorlopige foto van de pc mag erin". Hardware is a polaroid now (`static/about/pc.{avif,webp}`, `ASSETS.md`); the print takes the shape of its photo (16:9 here) instead of a fixed 4:3, so nothing of the desk is cut off. The drawn things (`object`) are no longer used by the content but stay as the fallback for an item without a picture.

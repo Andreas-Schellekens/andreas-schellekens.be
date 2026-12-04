@@ -2,6 +2,31 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-12-03 (night): Onderweg with the radio and the glovebox, before and after the deploy
+
+Commit `ca53287`, deployed as Cloudflare version `ae891403`. Mains power; the machine was not quiet (several Claude processes, Discord, Firefox).
+
+**On Cloudflare** (Lighthouse mobile, `chrome-headless-shell`, one run per page):
+
+| Page | Performance | A11y / BP / SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|
+| Home, Over mij, Projecten, Contact | 99 | 100 / 100 / 100 | 2.0 s | 0 | 30 to 70 ms |
+
+**Locally before the deploy**: LCP 2.6 to 2.7 s on all four stops, also on the pages this work did not touch, so that is the local server on this evening and not the change. One run of Over mij scored 74 (TBT 1060 ms); the repeat 94 (TBT 180 ms): noise from the machine.
+
+**First JS**: 72.2 KB gzip on Home and Over mij, 71.3 KB on Projecten (budget 70; Andreas allowed it to grow on 2026-11-28, but there is no room found yet).
+
+**Drive frames: far over budget, and not from this work.** `npm run capture:gpu`, frames over 32 ms per 10 drives:
+
+| Build | Frames > 32 ms per 10 drives | Worst frame |
+|---|---|---|
+| `ca53287` (this deploy) | 48 to 78 | 376 to 649 ms |
+| `c7782e7` (what was live before, built in a temporary worktree) | 58 to 71 | 321 to 630 ms |
+
+The last clean numbers were 5 to 6 (2026-11-22). The version that was already live measures the same as this one, so the radio and the glovebox are not the cause. Not known which it is: the page motion with GSAP (since 2026-11-28, its drive frames were never measured) or this machine tonight. One batch per build is not a measurement: redo both, and a commit from before 2026-11-28, interleaved, on a quiet machine.
+
+**Not measured**: a real phone; memory (unchanged art, so 38/62 MB on phones and 71/115 MB at 1440 are assumed to hold).
+
 ## 2026-11-28 (evening): the motion build on Cloudflare
 
 Deployed (`dddf781`, version `fe2f1363`). Lighthouse 13.6.0 mobile against `https://andreas-schellekens.be`, Playwright's `chrome-headless-shell`, two runs per page, on mains. Not a quiet-machine batch.

@@ -59,6 +59,7 @@ Per rij: wat vergeleken werd, wat Andreas antwoordde en waar het beeld staat. De
 | 2026-12-03 | Uiterlijk van "Onderweg" | a een donker dashboard, b lichte kaarten | "variant a is goed maar houd ook variant b bij" | `variants/onderweg/` |
 | 2026-12-03 | De radio van "Onderweg" als echte autoradio | c een hoofdunit, d een tuner, e een scherm | "Combinatie van c en d dus het knopje van de eerste en de lijntjes van de tweede" | `variants/onderweg-radio/` |
 | 2026-12-03 | Wat er in het handschoenkastje ligt | getekende voorwerpen, polaroids van zijn foto's, een mix | "de mix lijkt me erg leuk zoals een foto van men echte pc" | `variants/onderweg-glovebox/` |
+| 2026-12-04 | De 404-pagina | de tekst naast een ingekaderde render, de render als het hele scherm | "de 404 zou gaver zijn dat de render echt full screen is voor een 404 kunnen wel iets gewaagder doen" | `variants/notfound/` |
 
 Eén keer verschilden de aanbeveling van Claude en zijn keuze: voor het designsysteem las Claude look b als het systeem, en de band van c als "het volgende sjabloon" als hij overal zou staan (`DECISIONS.md`, 2026-11-22). Andreas koos c, en c is gebouwd.
 
