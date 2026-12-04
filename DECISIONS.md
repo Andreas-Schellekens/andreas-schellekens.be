@@ -2,7 +2,21 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-12-04: A monitor on Projecten that looks at his sites (Andreas)
+
+Deployed the same day on his word ("deploy maar", Cloudflare version `adcfedc4`; numbers in `PERF.md`). He found Projecten too still and proposed a real computer screen that looks at web pages, with his own monitor (a curved ultrawide).
+
+- **What it is** (`Showcase.svelte`): a picture of a monitor with a hole where its picture is; behind the hole the site of a project, one long screenshot, scrolls down and back (one CSS animation of a transform, off with motion off). A tab per project, as radio inputs with `:has()`, so it works without script; under it the name, one sentence, the role, the tech and the way on. A project is on the screen when its content file has `screen` (src, alt, width, height): no code change for the next one, up to six.
+- **Pictures, not the live sites**: an embedded site is another host, which the privacy page rules out.
+- **The frame**: from two real variants (a monitor rendered for it, his desk photo with the screen cut out) he chose the render (`docs/VARIANTS.md`). The sites are almost twice as large in it, and the purple of the photo fought the Den palette. The model is his monitor's proportions without a brand (`art/scripts/monitor.py`).
+- **The list under it** (his word: it felt superfluous): a project on the screen is no longer in the list, so the featured cards and the "own" section are gone and the list is the school projects. The cards carried role, tech and result; role and tech now stand under the screen, the result only on the case page. `CaseCard.svelte` stays for a featured case without a screen.
+- **First paint**: the monitor and the sites take the class `late`; a site's picture loads when its tab is first shown. Projecten's first JS is 72.5 KB (budget 70, which he allowed to grow).
+- **Flavor Chef** (his word: a school project that may join the screen): a short project with a picture of its site, the fifth tab; summary and tech from its own site, role and year from him. The site is on a teammate's domain; whether the team agrees to the picture is his to confirm (`ASSETS.md`).
+- Not checked: a real phone, a screen reader on the tabs.
+
 ## 2026-12-04: The 404 with the stuck car; Home's hero shorter; fresh pictures of his sites (Andreas)
+
+Deployed the same day on his word (Cloudflare version `a5f3cec3`, commit `ea7a7e4`); checked on the live site by clicking through at 390 and 1440, numbers in `PERF.md`.
 
 - **404**: he gave the go for his idea. `art/scripts/stuck.py` runs headless on `home.blend` (never saved): the car stands on the near verge, nose down and leaning, its wheels 0.23 m in a patch of mud that lies as a fine grid just over the verge; the grass scatter drops its points near the mud; a camera of its own. `export_stuck.mjs` grades it like Home and sets it on Home's sky. The picture takes the place of the turn-round sign, whose hidden joke goes with it (one decoration, not two). Button: "Takel me terug naar huis" (his line); the sentence above it is my proposal. Known weak spot: the edge of the mud reads a little like a sheet lying on the grass.
 - **404, the same day, bolder** (his word: the render should fill the screen, a 404 may dare more): the picture is the page, one screen tall and as wide as the window, with the words in white on the grass over a Den 950 scrim. Two renders, wide and upright, the car's lights on. The first form (text beside a framed picture) is in `docs/VARIANTS.md`.

@@ -2,6 +2,36 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-12-04 (later): the screen on Projecten (deployed)
+
+Cloudflare version `adcfedc4`, from the working tree (not committed at the time of the deploy). **On battery** (BatteryStatus 1), so the runs are noisier than usual. Lighthouse mobile against the live site with `chrome-headless-shell`, one run per page:
+
+| Page | Perf / A11y / BP / SEO | LCP | CLS | TBT |
+| --- | --- | --- | --- | --- |
+| `/nl` | 100 / 100 / 100 / 100 | 1.5 s | 0 | 0 ms |
+| `/nl/projecten` | 100 / 100 / 100 / 100 | 1.5 s | 0 | 0 ms |
+
+- First JS: Projecten 72.5 KB gzip in 11 files, Home 72.4 KB (budget 70, which Andreas allowed to grow).
+- First view, local preview: images 77 KB on phones and 205 KB on desktop, unchanged. The monitor (10 KB AVIF) and the first site's picture (56 KB) are fetched after the first paint (`late`); each other site (70 to 128 KB) loads when its tab is first shown.
+- Checked on the live site by clicking from Home to Projecten at 390 and 1440: all five tabs show their picture, no failed request, no sideways scroll.
+- Not measured: the case pages and Over mij after this deploy (unchanged code), drive frames (still the open question below), a real phone.
+
+## 2026-12-04: the 404 with the stuck car, the receipt, more pictures on the cases (deployed)
+
+Commit `ea7a7e4`, Cloudflare version `a5f3cec3`. Mains power. Lighthouse mobile against the live site with `chrome-headless-shell`, one run per page:
+
+| Page | Performance | A11y / BP / SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|
+| Home | 99 | 100 / 100 / 100 | 2.0 s | 0 | 0 ms |
+| Over mij | 99 | 100 / 100 / 100 | 2.0 s | 0 | 30 ms |
+| Projecten | 99 | 100 / 100 / 100 | 2.0 s | 0 | 20 ms |
+| Case: Topobinder (four pictures now) | 99 | 100 / 100 / 100 | 2.1 s | 0 | 0 ms |
+| The 404 page (`/404`, served with 200; an unknown address cannot be measured, Lighthouse stops on its 404 status) | 100 | 100 / 100 / - | 0.9 s | 0 | - |
+
+First JS on Home: 72.4 KB gzip (72.2 before the receipt; budget 70). The 404's picture is 107 KB (wide, AVIF) or 62 KB (upright).
+
+**Not measured before this deploy**: local Lighthouse and the drive frames. The stage was not touched, and the drive frames are an open question of their own (the entry below).
+
 ## 2026-12-03 (night): Onderweg with the radio and the glovebox, before and after the deploy
 
 Commit `ca53287`, deployed as Cloudflare version `ae891403`. Mains power; the machine was not quiet (several Claude processes, Discord, Firefox).

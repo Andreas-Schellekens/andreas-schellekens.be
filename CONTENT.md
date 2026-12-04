@@ -54,10 +54,12 @@ Personal, outside study and work: his photo, hobbies and one song in "Onderweg".
 | Part | What it says today | Missing or planned |
 | --- | --- | --- |
 | Lead | "Een greep uit wat ik gebouwd heb, van live producten tot lopend teamwerk." | - |
+| The screen (2026-12-04, deployed) | A monitor on which the sites of Topobinder, Schellekens Digital, Skolio, Broodkast and Flavor Chef scroll past, a tab each, with the name, one sentence, role, tech and a link. These are not in the list under it, which holds the school projects | A project joins with `screen` in its content file; the school projects have no picture yet |
 | Case: Topobinder (own, 2026, live) | Pokémon card prices from Cardmarket and binders; rebuilt in Rust and SvelteKit; a cover and four pictures of the app (catalogue, a card with its price chart, price movers, grading) | No metrics |
 | Case: Schellekens Digital (own, 2026, live) | The one-person web agency, sites built by hand in Astro, the kintsugi story; a cover and four pictures of the site (the steps, the golden seam, the prices, the about page); featured (Andreas, 2026-12-04) | No metrics; story to be read through |
 | Short: Skolio (own, 2026) | School platform, Flutter and .NET, co-founder | Role and kind to confirm |
 | Short: Broodkast (own, 2026) | Dutch Discord bot in Rust | A row, not featured (Andreas, 2026-12-04) |
+| Short: Flavor Chef (school, 2026) | On the screen (Andreas, 2026-12-04): a cooking assistant with recipe search, tools and sources per answer; summary and tech taken from its own site | Role and year are his own (2026-12-04) |
 | Short: Fieldcast (school, 2026) | ML web app, own models | Year to confirm |
 | Short: Poutrel (school, 2026) | Group web app in the TALL stack | - |
 | Short: Hyperdrive Festival (school, 2025) | Site for a fictional festival | - |
