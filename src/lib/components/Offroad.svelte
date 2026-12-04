@@ -117,7 +117,7 @@
 				<div class="inside">
 					<ul>
 						{#each content.glovebox.items as item (item.title)}
-							<li class:polaroid={item.photo} class:real={item.cutout || item.fan || item.turn} class:thing={item.object && !item.photo && !item.cutout && !item.fan && !item.turn}>
+							<li class:polaroid={item.photo} class:real={item.cutout || item.fan || item.turn || item.receipt} class:thing={item.object && !item.photo && !item.cutout && !item.fan && !item.turn && !item.receipt}>
 								{#if item.fan}
 									<div class="fan">
 										{#each item.fan as card, n (card.src)}
@@ -137,6 +137,17 @@
 										style:background-image="image-set(url({item.turn.src}) type('image/avif'), url({item.turn.src.replace(/\.avif$/, '.webp')}) type('image/webp'))"
 										style:background-size="{item.turn.columns * 100}% {Math.ceil(item.turn.frames / item.turn.columns) * 100}%"
 									></div>
+								{:else if item.receipt}
+									<!-- A till receipt: the shop, the lines, the total, on a slip torn off at the foot. -->
+									<div class="receipt">
+										<div class="slip">
+											<p class="shop">{item.receipt.shop}</p>
+											{#each item.receipt.lines as line (line.label)}
+												<p class="line"><span>{line.label}</span><span>{line.amount}</span></p>
+											{/each}
+											<p class="line total"><span>{item.receipt.total.label}</span><span>{item.receipt.total.amount}</span></p>
+										</div>
+									</div>
 								{:else if item.cutout}
 									<div class="cutout">{@render picture(item.cutout)}</div>
 								{:else if item.photo}
@@ -624,6 +635,49 @@
 		background-repeat: no-repeat;
 		background-position: 0 0;
 		filter: drop-shadow(0 0.75rem 0.5rem oklch(23% 0.033 175 / 0.35));
+	}
+
+	/* A till receipt: a narrow white slip, torn off in a zigzag at the foot. The shadow is on the
+	   wrapper, because the mask that tears the slip would cut it off. */
+	.receipt {
+		width: min(100%, 11.5rem);
+		margin: 0 auto 0.75rem;
+		rotate: -2.5deg;
+		filter: drop-shadow(0 0.5rem 0.4rem oklch(23% 0.033 175 / 0.3));
+	}
+
+	.slip {
+		padding: 0.75rem 0.75rem 1.25rem;
+		background: var(--color-white);
+		color: var(--color-den-900);
+		font-size: 0.75rem;
+		font-variant-numeric: tabular-nums;
+		line-height: 1.35;
+		text-align: left;
+		mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 0.625rem 100%;
+	}
+
+	.shop {
+		padding-bottom: 0.4rem;
+		border-bottom: 1px dashed var(--color-den-400);
+		margin-bottom: 0.4rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-align: center;
+		text-transform: uppercase;
+	}
+
+	.line {
+		display: flex;
+		gap: 0.75rem;
+		justify-content: space-between;
+	}
+
+	.line.total {
+		padding-top: 0.4rem;
+		border-top: 1px dashed var(--color-den-400);
+		margin-top: 0.4rem;
+		font-weight: 700;
 	}
 
 	.cutout {

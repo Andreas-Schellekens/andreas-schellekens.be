@@ -71,6 +71,20 @@ offroad:
           width: 960
           height: 540
         text: "Pc's bouwen en repareren."
+      - title: Kassabon
+        receipt:
+          shop: Tankstation Topobinder
+          lines:
+            - label: Koffie, groot
+              amount: "2,80"
+            - label: Nog een koffie
+              amount: "2,80"
+            - label: Broodje voor onderweg
+              amount: "4,50"
+          total:
+            label: Totaal
+            amount: "10,10"
+        text: "Ligt hier al sinds de vorige rit."
   radio:
     title: Op de radio
     presets:

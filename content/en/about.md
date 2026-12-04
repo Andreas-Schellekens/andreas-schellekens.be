@@ -71,6 +71,20 @@ offroad:
           width: 960
           height: 540
         text: "Building and repairing PCs."
+      - title: Receipt
+        receipt:
+          shop: Topobinder filling station
+          lines:
+            - label: Coffee, large
+              amount: "2.80"
+            - label: Another coffee
+              amount: "2.80"
+            - label: Sandwich for the road
+              amount: "4.50"
+          total:
+            label: Total
+            amount: "10.10"
+        text: "Has been lying here since the last trip."
   radio:
     title: On the radio
     presets:

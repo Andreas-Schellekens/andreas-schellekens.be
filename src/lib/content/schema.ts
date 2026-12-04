@@ -55,6 +55,13 @@ export const TurnSheet = v.strictObject({
 	columns: v.pipe(v.number(), v.integer(), v.minValue(1))
 });
 
+/** A till receipt in the glovebox: a shop, what was bought and what it came to. Amounts are written as on the slip. */
+export const Receipt = v.strictObject({
+	shop: text,
+	lines: v.pipe(v.array(v.strictObject({ label: text, amount: text })), v.minLength(1), v.maxLength(6)),
+	total: v.strictObject({ label: text, amount: text })
+});
+
 /** The things that can lie in the glovebox of "Onderweg" (Offroad.svelte draws them). */
 export const GLOVEBOX_OBJECTS = ['controller', 'cards', 'memory'] as const;
 
@@ -80,7 +87,7 @@ export const AboutPage = v.strictObject({
 			photo: v.optional(CaseCover),
 			/**
 			 * Hobbies and games: a title and one sentence each. How an item lies in the glovebox:
-			 * with a `fan`, as a hand of up to three cards; with a `turn`, as a thing the
+			 * with a `receipt`, as a till slip; with a `fan`, as a hand of up to three cards; with a `turn`, as a thing the
 			 * visitor can turn round; with a `cutout` (a picture with a transparent
 			 * background), as that thing itself; with a `photo`, as a polaroid; with an `object`, as that
 			 * thing drawn; with none of these, as a note.
@@ -97,7 +104,8 @@ export const AboutPage = v.strictObject({
 								photo: v.optional(CaseCover),
 								cutout: v.optional(CaseCover),
 								turn: v.optional(TurnSheet),
-								fan: v.optional(v.pipe(v.array(CaseCover), v.minLength(1), v.maxLength(3)))
+								fan: v.optional(v.pipe(v.array(CaseCover), v.minLength(1), v.maxLength(3))),
+								receipt: v.optional(Receipt)
 							})
 						),
 						v.minLength(1)
