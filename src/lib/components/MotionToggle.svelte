@@ -15,7 +15,7 @@
 	type="button"
 	aria-pressed={stageState.motion}
 	onclick={() => setMotion(!stageState.motion)}
-	class="hidden h-8 shrink-0 items-center gap-1.5 rounded-full border border-line px-3 text-[13px] font-medium whitespace-nowrap text-ink hover:border-muted max-[379px]:px-2.5 js:inline-flex"
+	class="hidden h-8 shrink-0 items-center gap-1.5 rounded-full border border-edge px-3 text-[13px] font-medium whitespace-nowrap text-ink hover:border-muted max-[379px]:px-2.5 js:inline-flex"
 >
 	{words.label}
 	<span aria-hidden="true" class="text-muted motion-off:hidden">{words.on}</span>

@@ -33,7 +33,7 @@
 		<a
 			href={stopHref(locale, 'contact')}
 			data-magnet
-			class="inline-flex h-12.5 items-center rounded-full border border-line px-5.5 text-base font-medium text-ink no-underline hover:border-muted"
+			class="inline-flex h-12.5 items-center rounded-full border border-edge px-5.5 text-base font-medium text-ink no-underline hover:border-muted"
 		>
 			{copy.secondary}
 		</a>

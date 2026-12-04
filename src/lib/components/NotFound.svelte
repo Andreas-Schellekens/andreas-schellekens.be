@@ -59,7 +59,7 @@
 			<p class="mt-7">
 				<a
 					href={stopHref(locale, 'home')}
-					class="inline-flex h-12.5 items-center gap-2.5 rounded-full bg-ember px-5.5 text-base font-semibold whitespace-nowrap text-white no-underline"
+					class="inline-flex h-12.5 items-center gap-2.5 lamp rounded-full bg-ember px-5.5 text-base font-semibold whitespace-nowrap text-white no-underline"
 				>
 					{words.notFound.home}
 					<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">

@@ -175,7 +175,7 @@
 		height: 2.5rem;
 		align-items: center;
 		padding-inline: 1rem;
-		border: 1px solid var(--color-line);
+		border: 1px solid var(--color-edge);
 		border-radius: 9999px;
 		background: var(--color-paper);
 		color: var(--color-ink);

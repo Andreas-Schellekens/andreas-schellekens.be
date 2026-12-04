@@ -67,5 +67,5 @@
 </div>
 
 <p class="mt-12">
-	<a href={stopHref(data.locale, 'home')} class="font-medium text-ink underline underline-offset-4">{words.notFound.home}</a>
+	<a href={stopHref(data.locale, 'home')} class="font-medium text-ink underline underline-offset-4">{words.drive.restart}</a>
 </p>

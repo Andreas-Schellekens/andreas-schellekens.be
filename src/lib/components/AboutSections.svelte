@@ -22,9 +22,10 @@
 	<Offroad content={content.offroad} {locale} />
 {/if}
 
-<section aria-labelledby="journey" class={content.offroad ? 'mt-16 md:mt-24' : 'mt-14 md:mt-20'}>
-	<h2 id="journey" class="title-2 marking">{content.journey.title}</h2>
-	<ol class="road mt-8 max-w-3xl md:mt-10">
+<!-- On wide screens the title stands left and stays in view while its road or list scrolls past on the right. -->
+<section aria-labelledby="journey" class="{content.offroad ? 'mt-16 md:mt-24' : 'mt-14 md:mt-20'} lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-16">
+	<h2 id="journey" class="title-2 marking lg:sticky lg:top-24 lg:self-start">{content.journey.title}</h2>
+	<ol class="road mt-8 max-w-3xl md:mt-10 lg:mt-0">
 		<li class="driven" aria-hidden="true"></li>
 		<li class="marker" aria-hidden="true"><span></span></li>
 		{#each content.journey.stops as stop (stop.title)}
@@ -44,9 +45,9 @@
 </section>
 
 <!-- The ambitions are the road ahead: a dashed line, not yet driven, with a ring at each. -->
-<section aria-labelledby="ambitions" class="mt-16 md:mt-24">
-	<h2 id="ambitions" class="title-2 marking">{content.ambitions.title}</h2>
-	<ul class="ahead mt-6 max-w-3xl md:mt-8">
+<section aria-labelledby="ambitions" class="mt-16 md:mt-24 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-16">
+	<h2 id="ambitions" class="title-2 marking lg:sticky lg:top-24 lg:self-start">{content.ambitions.title}</h2>
+	<ul class="ahead mt-6 max-w-3xl md:mt-8 lg:mt-0">
 		{#each content.ambitions.items as item (item)}
 			<li class="reveal text-[clamp(1.0625rem,1.5vw,1.3125rem)] leading-relaxed text-ink">{item}</li>
 		{/each}

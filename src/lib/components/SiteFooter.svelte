@@ -9,16 +9,18 @@
 	 * Short lines only, no running text.
 	 * Contrast on den-900: Mist 15.1:1, den-200 11.4:1.
 	 */
-	let { locale }: { locale: Locale } = $props();
+	/** `strip`: the route strip floats over the foot of the page on a phone (every stop and case; not the 404 or the privacy page). */
+	let { locale, strip = false }: { locale: Locale; strip?: boolean } = $props();
 
 	const words = $derived(DICTIONARY[locale]);
 	const year = new Date().getFullYear();
-	const link = 'text-den-200 no-underline hover:text-den-50 hover:underline underline-offset-4';
+	/* Taller on a phone, for a thumb. */
+	const link = 'inline-block py-1.5 text-den-200 no-underline hover:text-den-50 hover:underline underline-offset-4 md:py-0';
 </script>
 
 <!-- The bottom padding on a phone keeps the last line clear of the route strip, which floats there. -->
 <footer class="bg-den-900 text-[15px] text-den-200">
-	<div class="mx-auto max-w-[1440px] px-5 pt-10 pb-28 md:px-12 md:pt-14 md:pb-10">
+	<div class="mx-auto max-w-[1440px] px-5 pt-10 {strip ? 'pb-28' : 'pb-10'} md:px-12 md:pt-14 md:pb-10">
 		<div class="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-[minmax(0,1fr)_auto_auto] md:gap-x-24">
 			<div class="col-span-2 md:col-span-1">
 				<!-- The mark beside the name, as in the header; together they lead Home. -->
@@ -30,7 +32,7 @@
 			</div>
 			<nav aria-label={words.footer.nav}>
 				<h2 class="font-semibold text-den-50">{words.notFound.route}</h2>
-				<ul class="mt-3 grid gap-2">
+				<ul class="mt-2 grid md:mt-3 md:gap-2">
 					{#each STOPS as stop (stop)}
 						<li><a href={stopHref(locale, stop)} class={link}>{words.stops[stop]}</a></li>
 					{/each}
@@ -38,7 +40,7 @@
 			</nav>
 			<div>
 				<h2 class="font-semibold text-den-50">{words.stops.contact}</h2>
-				<ul class="mt-3 grid gap-2">
+				<ul class="mt-2 grid md:mt-3 md:gap-2">
 					{#each PROFILES as profile (profile.href)}
 						<li><a href={profile.href} class={link}>{profile.label === 'mail' ? words.footer.mail : profile.label}</a></li>
 					{/each}

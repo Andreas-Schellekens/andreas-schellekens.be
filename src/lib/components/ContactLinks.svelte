@@ -3,7 +3,7 @@
 
 	/**
 	 * Contact under the stage: the ways to reach Andreas as large rows, each one link with its
-	 * icon. From the content file's frontmatter. The envelope is an own drawing; the LinkedIn and
+	 * icon. From the content file's frontmatter. Mail is the page's action: its disc is lit in Gloed. The envelope is an own drawing; the LinkedIn and
 	 * GitHub marks are the paths of Simple Icons (ASSETS.md), used to point at his profiles there.
 	 */
 	let { content }: { content: ContactContent } = $props();
@@ -25,7 +25,9 @@
 				class="group flex items-center gap-4 border-t border-line py-5 no-underline hover:border-muted md:gap-6 md:py-7"
 			>
 				<span
-					class="flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-heading transition-[color,border-color,scale] duration-300 ease-out group-hover:scale-110 group-hover:border-ember group-hover:text-ember motion-off:group-hover:scale-100 md:size-14"
+					class="flex size-11 shrink-0 items-center justify-center rounded-full border transition-[color,border-color,scale] duration-300 ease-out group-hover:scale-110 motion-off:group-hover:scale-100 md:size-14 {link.icon === 'mail'
+						? 'lamp border-ember bg-ember text-white'
+						: 'border-line bg-surface text-heading group-hover:border-ember group-hover:text-ember'}"
 					aria-hidden="true"
 				>
 					{#if link.icon === 'mail'}

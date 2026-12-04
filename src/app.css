@@ -31,6 +31,8 @@
 	--color-heading: var(--color-den-700);
 	--color-muted: var(--color-den-600);
 	--color-line: var(--color-den-200);
+	/* The edge of an outlined control (a button, a tab): stronger than a hairline. On Mist 2.8:1, on den-800 (den-500) 3.0:1. */
+	--color-edge: var(--color-den-400);
 	/* Cards and icon discs: white on a light page, a step lighter than the page on the dark one. */
 	--color-surface: var(--color-white);
 	/* Stage sky: from Mist at the top of the frame to this at the horizon (no seam with the page). */
@@ -59,6 +61,22 @@
 	line-height: 1.05;
 	letter-spacing: -0.02em;
 	color: var(--color-heading);
+	/* No word alone on a last line. */
+	text-wrap: balance;
+}
+
+/*
+ * The primary button answers the pointer as a lamp does: a glow in its own Gloed. It also works
+ * with motion off, where the arrow stands still.
+ */
+@utility lamp {
+	transition: box-shadow 200ms ease-out;
+
+	&:hover {
+		box-shadow:
+			0 0 0 3px oklch(53.5% 0.152 34 / 0.22),
+			0 6px 20px oklch(53.5% 0.152 34 / 0.4);
+	}
 }
 
 @utility marking {
@@ -106,6 +124,7 @@
 	--color-ink: var(--color-den-100);
 	--color-muted: var(--color-den-300);
 	--color-line: var(--color-den-600);
+	--color-edge: var(--color-den-500);
 	margin-inline: calc(50% - 50vw);
 	padding: 3.5rem max(1.25rem, calc(50vw - 672px)) 9.5rem;
 	background:
@@ -179,6 +198,16 @@
 	.light {
 		--color-paper: var(--stop-paper, var(--color-den-50));
 		background: var(--color-paper);
+		/* The stage above ends on a fraction of a pixel on most phones (42svh): without this the body
+		   (Mist) shows through as a hairline over the dark page of Contact. Painted under the stage. */
+		box-shadow: 0 -1px 0 var(--color-paper);
+	}
+
+	/* Gloed on den-800 is 2.5:1, under the 3:1 a focus ring needs: on the dark surfaces it is Mist (13.6:1). */
+	.light[data-light='contact'] :focus-visible,
+	.band :focus-visible,
+	.notfound :focus-visible {
+		outline-color: var(--color-den-50);
 	}
 
 	.light[data-light='contact'] {
@@ -186,6 +215,7 @@
 		--color-heading: var(--color-den-50);
 		--color-muted: var(--color-den-300);
 		--color-line: var(--color-den-600);
+		--color-edge: var(--color-den-500);
 		--color-surface: var(--color-den-700);
 		min-height: 60svh;
 		color: var(--color-ink);
@@ -219,6 +249,13 @@
 	:focus-visible {
 		outline: 2px solid var(--color-ember);
 		outline-offset: 3px;
+	}
+
+	/* Running text does not leave one word alone on its last line. */
+	p,
+	li,
+	dd {
+		text-wrap: pretty;
 	}
 
 	/*

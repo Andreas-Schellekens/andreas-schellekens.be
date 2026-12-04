@@ -73,7 +73,7 @@
 					<li>
 						<a
 							href="#{section.id}"
-							class="flex h-10 items-center justify-between gap-3 rounded-full border border-line px-4 text-[15px] font-medium text-ink no-underline hover:border-muted lg:h-auto lg:rounded-none lg:border-0 lg:border-t lg:px-0 lg:py-3 lg:text-base"
+							class="flex h-10 items-center justify-between gap-3 rounded-full border border-edge px-4 text-[15px] font-medium text-ink no-underline hover:border-muted lg:h-auto lg:rounded-none lg:border-0 lg:border-t lg:px-0 lg:py-3 lg:text-base"
 						>
 							{section.name} <span class="text-muted tabular-nums">{section.count}</span>
 						</a>
@@ -84,7 +84,7 @@
 	{/if}
 	<div class={indexed ? 'mt-8 lg:mt-0' : ''}>
 		{#if projects.featured.length > 0}
-			<section id="featured" aria-labelledby="featured-title" class="scroll-mt-6">
+			<section id="featured" aria-labelledby="featured-title" class="scroll-mt-6 md:scroll-mt-20">
 				<h2 id="featured-title" class="title-2 marking">{words.featured}</h2>
 				<ul class="mt-5 grid gap-5 md:gap-6 {projects.featured.length > 1 ? 'xl:grid-cols-2' : ''}">
 					{#each projects.featured as work (work.slug)}
@@ -94,7 +94,7 @@
 			</section>
 		{/if}
 		{#each projects.kinds as { kind, rows } (kind)}
-			<section id={kind} aria-labelledby="{kind}-title" class="mt-12 scroll-mt-6 md:mt-14">
+			<section id={kind} aria-labelledby="{kind}-title" class="mt-12 scroll-mt-6 md:mt-14 md:scroll-mt-20">
 				<h2 id="{kind}-title" class="title-2 marking">
 					{words.kinds[kind]}
 				</h2>

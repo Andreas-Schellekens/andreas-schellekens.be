@@ -12,6 +12,9 @@
 	const words = $derived(DICTIONARY[data.locale].cases);
 	const status = $derived(work.status in words.statuses ? words.statuses[work.status as keyof typeof words.statuses] : work.status);
 	const label = 'text-sm text-muted';
+
+	/** A picture more than twice as wide as it is high: a strip of a page. */
+	const wide = (item: { width: number; height: number }) => item.width / item.height > 2;
 </script>
 
 <PageMeta locale={data.locale} stop="projects" {work} />
@@ -92,9 +95,11 @@
 	{#if work.media.length > 0}
 		<section aria-labelledby="media" class="mt-10 md:mt-14">
 			<h2 id="media" class="sr-only">{words.media}</h2>
-			<div class="grid gap-6 md:grid-cols-2">
+			<!-- A wide strip takes a row of its own; the others close up round it, three in a row when
+			     that leaves none alone, so captions stand in line. -->
+			<div class="grid gap-6 md:grid-flow-row-dense {work.media.filter((item) => !wide(item)).length % 3 === 0 ? 'md:grid-cols-3' : 'md:grid-cols-2'}">
 				{#each work.media as item (item.src)}
-					<figure class="reveal">
+					<figure class="reveal {wide(item) ? 'md:col-span-full' : ''}">
 						<img
 							src={item.src}
 							alt={item.alt}
@@ -116,8 +121,8 @@
 			<a
 				href={link.href}
 				class={i === 0
-					? 'group inline-flex h-12.5 items-center gap-2.5 rounded-full bg-ember px-5.5 text-base font-semibold text-white no-underline'
-					: 'group inline-flex h-12.5 items-center gap-2.5 rounded-full border border-line px-5.5 text-base font-medium text-ink no-underline hover:border-muted'}
+					? 'group inline-flex h-12.5 items-center gap-2.5 lamp rounded-full bg-ember px-5.5 text-base font-semibold text-white no-underline'
+					: 'group inline-flex h-12.5 items-center gap-2.5 rounded-full border border-edge px-5.5 text-base font-medium text-ink no-underline hover:border-muted'}
 			>
 				{link.label}
 				<svg
@@ -135,6 +140,6 @@
 				</svg>
 			</a>
 		{/each}
-		<a href={stopHref(data.locale, 'projects')} class="text-base font-medium text-ink">{words.back}</a>
+		<a href={stopHref(data.locale, 'projects')} class="text-base font-medium text-ink underline underline-offset-4">{words.back}</a>
 	</footer>
 </article>

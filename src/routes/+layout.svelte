@@ -157,7 +157,7 @@
 	</div>
 </main>
 
-<SiteFooter {locale} />
+<SiteFooter {locale} strip={Boolean(stop)} />
 
 {#if stageState.variants?.perf}
 	<PerfHud preset={stageState.variants.preset} mode={stageState.variants.mode} />
