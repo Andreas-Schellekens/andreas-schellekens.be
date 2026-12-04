@@ -26,6 +26,10 @@ export interface Dictionary {
 		/** Accessible name of the index of sections on Projecten, the heading of the featured cases, and the sections per kind. */
 		index: string;
 		featured: string;
+		/** The screen on Projecten (Showcase.svelte): its name, and the links to a case page and to a site. */
+		screen: string;
+		toCase: string;
+		toSite: string;
 		kinds: Record<ProjectKind, string>;
 		role: string;
 		tech: string;
@@ -66,6 +70,9 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
 		cases: {
 			index: 'Soorten projecten',
 			featured: 'Uitgelicht',
+			screen: 'Op het scherm',
+			toCase: 'Bekijk de case',
+			toSite: 'Bekijk de site',
 			kinds: { client: 'Klantenwerk', own: 'Eigen werk', school: 'School' },
 			role: 'Mijn rol',
 			tech: 'Gebouwd met',
@@ -104,6 +111,9 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
 		cases: {
 			index: 'Kinds of projects',
 			featured: 'Featured',
+			screen: 'On the screen',
+			toCase: 'View the case',
+			toSite: 'View the site',
 			kinds: { client: 'Client work', own: 'Own work', school: 'School' },
 			role: 'My role',
 			tech: 'Built with',

@@ -201,12 +201,18 @@ test.describe('cases', () => {
 				await expect(page.locator('[data-stage] .sign')).toHaveCount(0);
 			});
 
-			test(`${c.projects} lists the case as a card with role, tech and result`, async ({ page }) => {
+			test(`${c.projects} shows the case on the screen with role and tech, and not again in the list`, async ({ page }) => {
 				await page.goto(c.projects);
-				const card = page.locator('main article', { hasText: 'Topobinder' });
-				await expect(card.getByRole('link', { name: 'Topobinder' })).toHaveAttribute('href', c.path);
-				await expect(card.locator('li')).toHaveText(['Rust', 'SvelteKit']);
-				await expect(card.locator('dt')).toHaveCount(3);
+				const screen = page.locator('.showcase');
+				const info = screen.locator('.info', { hasText: 'Topobinder' });
+				await expect(info).toBeVisible();
+				await expect(info.getByRole('link', { name: 'Topobinder' })).toHaveAttribute('href', c.path);
+				await expect(info).toContainText('Rust');
+				// The second tab shows the second project, without script.
+				await screen.locator('label').nth(1).click();
+				await expect(info).toBeHidden();
+				await expect(screen.locator('.info:visible h3')).toHaveText('Schellekens Digital');
+				await expect(page.locator('main article')).toHaveCount(0);
 			});
 		}
 	});
@@ -979,14 +985,15 @@ test.describe('the sections of a stop come from its content file', () => {
 	});
 });
 
-test.describe('covers on Projecten', () => {
+test.describe('the screen on Projecten', () => {
 	test('they are fetched after the first paint and take their place without a shift', async ({ page }) => {
 		await page.goto('/nl/projecten');
 		await hydrated(page);
-		const cover = page.locator('article picture img').first();
+		const cover = page.locator('.showcase picture img');
 		await cover.scrollIntoViewIfNeeded();
 		await page.waitForFunction(() => {
-			const images = [...document.querySelectorAll<HTMLImageElement>('article picture img')];
+			// The monitor and the site on it; the other sites load with their tab.
+			const images = [...document.querySelectorAll<HTMLImageElement>('.showcase picture img, .showcase .pane:first-child img')];
 			return images.length > 0 && images.every((i) => i.complete && i.naturalWidth > 1);
 		});
 		const result = await page.evaluate(
@@ -999,7 +1006,7 @@ test.describe('covers on Projecten', () => {
 						}
 					}).observe({ type: 'layout-shift', buffered: true });
 					const paint = performance.getEntriesByName('first-contentful-paint')[0].startTime;
-					const covers = performance.getEntriesByType('resource').filter((r) => r.name.includes('/cases/'));
+					const covers = performance.getEntriesByType('resource').filter((r) => /\/projects\/(monitor|screens\/)/.test(r.name));
 					setTimeout(() => resolve({ paint, firstCover: Math.min(...covers.map((r) => r.startTime)), shift }), 100);
 				})
 		);
@@ -1010,9 +1017,12 @@ test.describe('covers on Projecten', () => {
 	test.describe('without JavaScript', () => {
 		test.use({ javaScriptEnabled: false });
 
-		test('the covers are ordinary images', async ({ page }) => {
+		test('the monitor and the site on it are ordinary images, and the tabs still switch', async ({ page }) => {
 			await page.goto('/nl/projecten');
-			await expect(page.locator('article picture img').first()).toBeVisible();
+			await expect(page.locator('.showcase picture img')).toBeVisible();
+			await expect(page.locator('.showcase .pane img').first()).toBeVisible();
+			await page.locator('.showcase label').nth(1).click();
+			await expect(page.locator('.showcase .pane img').nth(1)).toBeVisible();
 		});
 	});
 });

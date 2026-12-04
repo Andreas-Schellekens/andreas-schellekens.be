@@ -9,5 +9,10 @@ tech:
   - Flutter
   - .NET
 link: "https://skolio.be/"
+screen:
+  src: /projects/screens/skolio.avif
+  alt: "The Skolio site, in Dutch."
+  width: 1376
+  height: 3600
 order: 1
 ---

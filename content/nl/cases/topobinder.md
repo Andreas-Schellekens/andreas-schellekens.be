@@ -21,6 +21,11 @@ cover:
   alt: "De startpagina van Topobinder: je verzameling, in kaart."
   width: 1280
   height: 800
+screen:
+  src: /projects/screens/topobinder.avif
+  alt: "De startpagina van Topobinder."
+  width: 1376
+  height: 997
 media:
   - src: /cases/topobinder/catalogue.avif
     alt: "De catalogus van Topobinder: een zoekveld, filters en een raster van Pokémonkaarten met hun prijs."

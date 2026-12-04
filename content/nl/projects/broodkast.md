@@ -8,5 +8,10 @@ summary: "Nederlandstalige Discord-bot die uitzendt wat jij volgt naar je kanaal
 tech:
   - Rust
 link: "https://broodkast.schellekensdigital.be/"
+screen:
+  src: /projects/screens/broodkast.avif
+  alt: "De site van Broodkast."
+  width: 1376
+  height: 2600
 order: 2
 ---

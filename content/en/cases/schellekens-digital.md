@@ -20,6 +20,11 @@ cover:
   alt: "The Schellekens Digital home page, in Dutch: websites made with care."
   width: 1280
   height: 800
+screen:
+  src: /projects/screens/schellekens-digital.avif
+  alt: "The Schellekens Digital home page, in Dutch."
+  width: 1376
+  height: 3600
 media:
   - src: /cases/schellekens-digital/steps.avif
     alt: "The steps on the Schellekens Digital site, in Dutch: first talk, design, build, online and upkeep."

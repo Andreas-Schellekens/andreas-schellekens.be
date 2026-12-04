@@ -20,6 +20,11 @@ cover:
   alt: "De startpagina van Schellekens Digital: websites met zorg gemaakt."
   width: 1280
   height: 800
+screen:
+  src: /projects/screens/schellekens-digital.avif
+  alt: "De startpagina van Schellekens Digital."
+  width: 1376
+  height: 3600
 media:
   - src: /cases/schellekens-digital/steps.avif
     alt: "De stappen op de site van Schellekens Digital: kennismaking, ontwerp, bouw, online en onderhoud."

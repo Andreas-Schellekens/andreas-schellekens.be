@@ -207,6 +207,12 @@ export const CaseMedia = v.strictObject({
 	caption: v.optional(text)
 });
 
+/**
+ * A long screenshot of a project's site for the screen on Projecten (Showcase.svelte): an AVIF under
+ * `static/`, as wide as the screen and as long as the page, which scrolls past in it.
+ */
+export const ProjectScreen = CaseCover;
+
 export const CasePage = v.strictObject({
 	title: text,
 	/** Same in every language, equal to the file name. */
@@ -230,6 +236,8 @@ export const CasePage = v.strictObject({
 	 * an AVIF under `static/`, with a WebP of the same name beside it as the fallback.
 	 */
 	cover: v.optional(CaseCover),
+	/** With one, the project is a tab of the screen on Projecten. */
+	screen: v.optional(ProjectScreen),
 	media: v.array(CaseMedia),
 	/** Featured cases are listed first on Projecten. */
 	featured: v.boolean(),
@@ -243,7 +251,7 @@ export type CaseContent = v.InferOutput<typeof CasePage> & { html: string };
  * What Projecten shows of a case. Only these fields are bundled with the pages (the `?card` query
  * in markdown.ts); the rest of a case loads with its own page, so the list can grow.
  */
-export const CARD_FIELDS = ['title', 'slug', 'year', 'status', 'kind', 'role', 'summary', 'tech', 'result', 'cover', 'featured', 'order'] as const;
+export const CARD_FIELDS = ['title', 'slug', 'year', 'status', 'kind', 'role', 'summary', 'tech', 'result', 'cover', 'screen', 'featured', 'order'] as const;
 export type CaseCardContent = Pick<CaseContent, (typeof CARD_FIELDS)[number]>;
 
 /**
@@ -261,6 +269,8 @@ export const ShortProject = v.strictObject({
 	tech: v.pipe(v.array(text), v.minLength(1)),
 	/** Where to see it, if anywhere. */
 	link: v.optional(v.pipe(text, v.url(), v.startsWith('https://'))),
+	/** With one, the project is a tab of the screen on Projecten. */
+	screen: v.optional(ProjectScreen),
 	/** Ascending within its kind. The same in both languages. */
 	order: v.pipe(v.number(), v.integer())
 });

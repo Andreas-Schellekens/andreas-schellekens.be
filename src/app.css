@@ -122,7 +122,7 @@
 }
 
 /*
- * A picture below the first view that waits for the first paint (the covers on Projecten). Without
+ * A picture below the first view that waits for the first paint (a case's cover, the screen on Projecten). Without
  * a box a lazy image is not fetched; its parent keeps the place with an aspect-ratio, so nothing
  * shifts when it arrives. Without JS it is an ordinary lazy image.
  */

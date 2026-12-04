@@ -1,5 +1,6 @@
 <script lang="ts">
 	import ProjectIndex from '#lib/components/ProjectIndex.svelte';
+	import Showcase from '#lib/components/Showcase.svelte';
 	import StopPage from '#lib/components/StopPage.svelte';
 	import type { ProjectList } from '#lib/content/cases.ts';
 	import type { PageProps } from './$types';
@@ -19,5 +20,6 @@
 </script>
 
 <StopPage locale={data.locale} stop="projects" content={data.content}>
+	<Showcase locale={data.locale} screens={data.projects.screens} />
 	<ProjectIndex locale={data.locale} projects={sample ?? data.projects} />
 </StopPage>

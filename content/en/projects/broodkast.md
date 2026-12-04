@@ -8,5 +8,10 @@ summary: "A Dutch-language Discord bot that broadcasts what you follow to your c
 tech:
   - Rust
 link: "https://broodkast.schellekensdigital.be/"
+screen:
+  src: /projects/screens/broodkast.avif
+  alt: "The Broodkast site, in Dutch."
+  width: 1376
+  height: 2600
 order: 2
 ---

@@ -21,6 +21,11 @@ cover:
   alt: "The Topobinder home page, in Dutch: your collection, mapped out."
   width: 1280
   height: 800
+screen:
+  src: /projects/screens/topobinder.avif
+  alt: "The Topobinder home page, in Dutch."
+  width: 1376
+  height: 997
 media:
   - src: /cases/topobinder/catalogue.avif
     alt: "The Topobinder catalogue, in Dutch: a search field, filters and a grid of Pokémon cards with their price."

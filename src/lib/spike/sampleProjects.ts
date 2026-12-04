@@ -35,6 +35,7 @@ const row = (title: string, summary: string, year: number, tech: string[], page 
 });
 
 export const SAMPLE: ProjectList = {
+	screens: [],
 	featured: [
 		featured('topobinder', 'Topobinder', 'own', ['Rust', 'Svelte'], 1),
 		featured('voorbeeld-garage', 'Voorbeeld: planning voor een garage', 'client', ['SvelteKit', 'PostgreSQL'], 2)

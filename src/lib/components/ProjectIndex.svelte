@@ -65,7 +65,7 @@
 	</li>
 {/snippet}
 
-<div class="mt-8 md:mt-10 {indexed ? 'gap-16 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)]' : ''}">
+<div class="mt-14 md:mt-16 {indexed ? 'gap-16 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)]' : ''}">
 	{#if indexed}
 		<nav aria-label={words.index} class="lg:sticky lg:top-22 lg:self-start">
 			<ul class="flex flex-wrap gap-2 lg:flex-col lg:gap-0 lg:border-b lg:border-line">

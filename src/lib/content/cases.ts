@@ -79,9 +79,24 @@ export interface ProjectRow {
 	/** Its case page, or where a short project can be seen; a short project may have neither. */
 	href?: string;
 	external?: boolean;
+	screen?: CaseCardContent['screen'];
+}
+
+/** A project on the screen of Projecten (Showcase.svelte): its site as a long picture, and where it leads. */
+export interface ProjectScreen {
+	slug: string;
+	title: string;
+	summary: string;
+	role: string;
+	tech: string[];
+	href?: string;
+	external?: boolean;
+	screen: NonNullable<CaseCardContent['screen']>;
 }
 
 export interface ProjectList {
+	/** The projects with a picture of their site, cases first: the tabs of the screen. They are not in the lists below. */
+	screens: ProjectScreen[];
 	/** Featured cases, shown large with role, tech and result. */
 	featured: CaseCardContent[];
 	/** The other projects per kind, in the order of PROJECT_KINDS; kinds without projects are left out. */
@@ -107,8 +122,13 @@ export async function projectsFor(locale: Locale): Promise<ProjectList> {
 			...cases.filter((work) => work.kind === kind && !work.featured).map((work) => ({ ...work, href: caseHref(locale, work.slug) })),
 			...shorts.filter((short) => short.kind === kind).map(({ link, ...short }) => ({ ...short, href: link, external: link !== undefined }))
 		].sort(compareRows);
+	const screens: ProjectScreen[] = [
+		...[...cases].sort(compareCases).map((work): ProjectRow => ({ ...work, href: caseHref(locale, work.slug) })),
+		...PROJECT_KINDS.flatMap((kind) => rows(kind).filter((row) => !cases.some((work) => work.slug === row.slug)))
+	].flatMap(({ slug, title, summary, role, tech, href, external, screen }) => (screen ? [{ slug, title, summary, role, tech, href, external, screen }] : []));
 	return {
-		featured: cases.filter((work) => work.featured).sort(compareCases),
-		kinds: PROJECT_KINDS.map((kind) => ({ kind, rows: rows(kind) })).filter(({ rows }) => rows.length > 0)
+		screens,
+		featured: cases.filter((work) => work.featured && !work.screen).sort(compareCases),
+		kinds: PROJECT_KINDS.map((kind) => ({ kind, rows: rows(kind).filter((row) => !row.screen) })).filter(({ rows }) => rows.length > 0)
 	};
 }
