@@ -1,7 +1,7 @@
 ---
 title: Andreas Schellekens
 description: Ik ben student Toegepaste Informatica en oprichter van Schellekens Digital. Ik ontwerp en bouw websites en webapps.
-lead: Ik ben student Toegepaste Informatica en oprichter van Schellekens Digital. Ik ontwerp en bouw websites en webapps.
+lead: Ik ben student Toegepaste Informatica en oprichter van Schellekens Digital.
 primary: Start met rijden
 secondary: Contact
 steps:
