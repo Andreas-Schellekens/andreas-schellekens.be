@@ -20,7 +20,27 @@ cover:
   alt: "De startpagina van Schellekens Digital: websites met zorg gemaakt."
   width: 1280
   height: 800
-media: []
+media:
+  - src: /cases/schellekens-digital/steps.avif
+    alt: "De stappen op de site van Schellekens Digital: kennismaking, ontwerp, bouw, online en onderhoud."
+    width: 1280
+    height: 800
+    caption: "Een website laten maken, stap voor stap."
+  - src: /cases/schellekens-digital/seam.avif
+    alt: "Het slot van de startpagina van Schellekens Digital, met gouden lijnen door het groen."
+    width: 1280
+    height: 444
+    caption: "De gouden naad in het slot van de pagina."
+  - src: /cases/schellekens-digital/prices.avif
+    alt: "De prijzenpagina van Schellekens Digital: een website vanaf 950 euro, onderhoud per maand en groter werk op offerte."
+    width: 1280
+    height: 800
+    caption: "De prijzen staan open op de site."
+  - src: /cases/schellekens-digital/about.avif
+    alt: "De pagina Over van Schellekens Digital: Hallo, ik ben Andreas, met een portret."
+    width: 1280
+    height: 800
+    caption: "Je praat met wie je site bouwt."
 featured: true
 order: 2
 ---

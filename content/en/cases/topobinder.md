@@ -21,7 +21,27 @@ cover:
   alt: "The Topobinder home page, in Dutch: your collection, mapped out."
   width: 1280
   height: 800
-media: []
+media:
+  - src: /cases/topobinder/catalogue.avif
+    alt: "The Topobinder catalogue, in Dutch: a search field, filters and a grid of Pokémon cards with their price."
+    width: 1280
+    height: 800
+    caption: "The catalogue: search and filter by set, type, rarity and price."
+  - src: /cases/topobinder/card.avif
+    alt: "A card in Topobinder, in Dutch: the picture, its details and a chart of the Cardmarket price."
+    width: 1280
+    height: 800
+    caption: "A card with its details and how its price moved."
+  - src: /cases/topobinder/trends.avif
+    alt: "The price movers page of Topobinder, in Dutch: two lists of the cards that rose and fell most."
+    width: 1280
+    height: 800
+    caption: "Price movers: what rose or fell most this week."
+  - src: /cases/topobinder/grading.avif
+    alt: "The grading page of Topobinder, in Dutch: four steps, with a box to pick a photo of the front."
+    width: 1280
+    height: 800
+    caption: "Grading: an estimate of a card's condition from photos."
 featured: true
 order: 1
 ---

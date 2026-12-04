@@ -20,7 +20,27 @@ cover:
   alt: "The Schellekens Digital home page, in Dutch: websites made with care."
   width: 1280
   height: 800
-media: []
+media:
+  - src: /cases/schellekens-digital/steps.avif
+    alt: "The steps on the Schellekens Digital site, in Dutch: first talk, design, build, online and upkeep."
+    width: 1280
+    height: 800
+    caption: "Having a website made, step by step."
+  - src: /cases/schellekens-digital/seam.avif
+    alt: "The closing section of the Schellekens Digital home page, with golden lines through the green."
+    width: 1280
+    height: 444
+    caption: "The golden seam in the closing section of the page."
+  - src: /cases/schellekens-digital/prices.avif
+    alt: "The prices page of Schellekens Digital, in Dutch: a website from 950 euros, upkeep per month and larger work on quote."
+    width: 1280
+    height: 800
+    caption: "The prices are open on the site."
+  - src: /cases/schellekens-digital/about.avif
+    alt: "The about page of Schellekens Digital, in Dutch: Hello, I am Andreas, with a portrait."
+    width: 1280
+    height: 800
+    caption: "You talk to the one who builds your site."
 featured: true
 order: 2
 ---
