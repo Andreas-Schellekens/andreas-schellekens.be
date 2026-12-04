@@ -7,22 +7,22 @@ journey:
   stops:
     - period: Voor 2024
       title: Nieuwsgierigheid eerst
-      text: "Technologie boeide me al lang voor mijn opleiding. Die nieuwsgierigheid maakte het logisch om in IT te starten aan Thomas More: ik wilde begrijpen hoe digitale producten werken en ze zelf verbeteren."
+      text: "Technologie boeide me al lang voor mijn opleiding. Daarom koos ik voor IT aan Thomas More: ik wilde begrijpen hoe digitale producten werken en ze zelf verbeteren."
     - period: 2018 tot 2024
       title: Sintclara College, Economie moderne talen
-      text: Tijdens Economie moderne talen ontwikkelde ik analytisch denken en sterke taalvaardigheid. Dat helpt me vandaag om technische oplossingen helder uit te leggen en gebruiksvriendelijk te bouwen.
+      text: In Economie moderne talen leerde ik analytisch denken en werd ik sterk in talen. Dat helpt me vandaag om technische oplossingen helder uit te leggen en gebruiksvriendelijk te bouwen.
     - period: "2024"
       title: Start aan Thomas More
       text: In 2024 startte ik Toegepaste Informatica aan Thomas More. Daar legde ik de basis in softwareontwikkeling, logisch denken en projectwerk.
     - period: "2025"
       title: Leren door te bouwen
-      text: Ik verdiepte mijn kennis door projectmatig te werken, nieuwe frameworks te verkennen en zowel frontend als backend in de praktijk te combineren.
+      text: In projecten probeerde ik nieuwe frameworks uit en bouwde ik zowel frontend als backend.
     - period: "2026"
       title: Nieuwe technologie blijven ontdekken
       text: "Ik leer bij door te bouwen: Topobinder in Rust en SvelteKit, Skolio in Flutter en .NET, en de site van Schellekens Digital in Astro."
 why:
   title: Waarom Toegepaste Informatica
-  text: "Ik koos voor deze richting omdat ik graag problemen oplos die zowel technisch uitdagend als praktisch relevant zijn. De mix van engineering, software en toepasbare projecten past bij hoe ik leer, namelijk door te ontwerpen, te bouwen en te verbeteren."
+  text: "Ik koos voor deze richting omdat ik graag problemen oplos die technisch uitdagend zijn en waar mensen iets aan hebben. De mix van engineering, software en projecten past bij hoe ik leer: door te ontwerpen, te bouwen en te verbeteren."
 # Proposed by Claude on 2026-12-03, waiting for Andreas's yes (CONTENT.md).
 asides:
   - "Even geduld, het compileert nog."
@@ -101,8 +101,8 @@ offroad:
 ambitions:
   title: Toekomst en professionele ambities
   items:
-    - Uitgroeien tot een sterke full-stack developer met bijzondere focus op frontend performance en gebruikerservaring.
-    - Meewerken aan digitale producten die dagelijks door veel mensen gebruikt worden.
+    - Een sterke full-stack developer worden, met de nadruk op frontend performance en gebruikerservaring.
+    - Meewerken aan digitale producten die veel mensen elke dag gebruiken.
     - Op termijn een technische leadrol opnemen waarin ik codekwaliteit en teamgroei combineer.
 skills:
   title: Skills

@@ -1,7 +1,7 @@
 ---
 title: Contact
-description: Share a short summary of your project, timing, and goals. I usually reply within 1-2 working days.
-lead: Share a short summary of your project, timing, and goals.
+description: Tell me briefly about your project, timing and goals. I usually reply within 1-2 working days.
+lead: Tell me briefly about your project, timing and goals.
 note: I usually reply within 1-2 working days.
 links:
   - icon: mail

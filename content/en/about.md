@@ -7,28 +7,28 @@ journey:
   stops:
     - period: Before 2024
       title: Curiosity came first
-      text: "Technology fascinated me long before my formal studies. That curiosity is why starting IT at Thomas More felt like the right step: I wanted to understand how digital products work and improve them myself."
+      text: "Technology fascinated me long before my studies. That is why I chose IT at Thomas More: I wanted to understand how digital products work and improve them myself."
     - period: 2018 to 2024
       title: Sintclara College, Economics and modern languages
-      text: Studying economics and modern languages strengthened my analytical thinking and communication skills, which now help me translate complex problems into clear, user-focused software.
+      text: Economics and modern languages taught me analytical thinking and made me good with languages. That helps me today to explain technical solutions clearly and to build software that is easy to use.
     - period: "2024"
       title: Started at Thomas More
       text: In 2024, I started Applied Computer Science at Thomas More, where I laid the foundation in software development, logic and project work.
     - period: "2025"
       title: Learning by building
-      text: I grew by working on practical projects, exploring new frameworks, and combining both frontend and backend development in real implementations.
+      text: In projects I tried out new frameworks and built both frontend and backend.
     - period: "2026"
-      title: Continuing to discover new technology
+      title: Still discovering new technology
       text: "I learn by building: Topobinder in Rust and SvelteKit, Skolio in Flutter and .NET, and the Schellekens Digital site in Astro."
 why:
   title: Why Applied Computer Science
-  text: "I chose this field because I enjoy solving problems that are both technically challenging and practically useful. The combination of engineering, software and applied projects fits how I learn, which is by designing, building and improving."
+  text: "I chose this field because I enjoy solving problems that are technically challenging and useful to people. The mix of engineering, software and projects fits how I learn: by designing, building and improving."
 # Proposed by Claude on 2026-12-03, waiting for Andreas's yes (CONTENT.md).
 asides:
   - "One moment, it is still compiling."
-  - "Do not disturb, I am in a flow."
+  - "Do not disturb, I am in the zone."
   - "Does it work on my machine? Yes."
-  - "Do knock, the door is open."
+  - "Feel free to knock, the door is open."
 # The photo and the facts are from Andreas (2026-12-03); the wording of the items is Claude's, for him to read through.
 offroad:
   title: On the road
@@ -48,7 +48,7 @@ offroad:
           height: 240
           frames: 24
           columns: 6
-        text: "Preferably games with an extensive story, like Elden Ring, or games that make you think, like Satisfactory. No standard shooters."
+        text: "Ideally games with a long story, like Elden Ring, or games that make you think, like Satisfactory. No standard shooters."
       - title: Pokémon cards
         fan:
           - src: /about/cards/card-1.avif
@@ -84,7 +84,7 @@ offroad:
           total:
             label: Total
             amount: "10.10"
-        text: "Has been lying here since the last trip."
+        text: "Been in here since the last trip."
   radio:
     title: On the radio
     presets:
@@ -99,10 +99,10 @@ offroad:
       - title: Non-Stop-Pop FM
         artist: Radio station from GTA V
 ambitions:
-  title: Future dreams and professional ambitions
+  title: Future and professional ambitions
   items:
-    - Grow into a strong full-stack developer with a special focus on frontend performance and user experience.
-    - Contribute to digital products used by many people in daily life.
+    - Become a strong full-stack developer, with the emphasis on frontend performance and user experience.
+    - Work on digital products that many people use every day.
     - Move into a technical leadership role where I combine code quality with team growth.
 skills:
   title: Skills

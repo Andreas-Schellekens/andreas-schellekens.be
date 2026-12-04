@@ -10,8 +10,8 @@ steps:
   items:
     - title: Strategy and structure
       text: "I turn your idea into a structure: what comes first, which steps a user goes through and how the screens are laid out."
-    - title: Build and validate
+    - title: Build and test
       text: I build it, for example in SvelteKit or Astro, and test for usability, speed and reliability as I go.
-    - title: Refine and ship
+    - title: Finish and improve
       text: I rework design, copy and interaction until the whole feels logical and is ready for real users.
 ---

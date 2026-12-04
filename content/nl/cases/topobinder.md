@@ -11,7 +11,7 @@ approach: Ik herbouwde ze in Rust en SvelteKit.
 tech:
   - Rust
   - SvelteKit
-result: Een razendsnelle, multifunctionele webapp voor verzamelaars van Pokémon-kaarten.
+result: "Een razendsnelle webapp voor verzamelaars van Pokémon-kaarten: catalogus, binders, prijsverloop, prijsstijgers en grading."
 metrics: []
 links:
   - label: topobinder.com
@@ -19,8 +19,8 @@ links:
 cover:
   src: /cases/topobinder/cover.avif
   alt: "De startpagina van Topobinder: je verzameling, in kaart."
-  width: 1280
-  height: 800
+  width: 1600
+  height: 1000
 screen:
   src: /projects/screens/topobinder.avif
   alt: "De startpagina van Topobinder."
