@@ -71,6 +71,8 @@
 	.road {
 		position: relative;
 		padding-left: 2.5rem;
+		/* Room under the last stop, so the light comes to rest on the end of the road, not past it. */
+		padding-bottom: 0.75rem;
 	}
 
 	.road::before,
@@ -145,9 +147,10 @@
 		height: 0;
 	}
 
+	/* At rest it lies on the first stop's ring (0.5rem down the road), not above it. */
 	.marker span {
 		position: absolute;
-		top: -0.375rem;
+		top: 0.125rem;
 		left: calc(-2.5rem + 0.4375rem + 3.5px - 0.375rem);
 		width: 0.75rem;
 		height: 0.75rem;
