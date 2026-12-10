@@ -2,7 +2,54 @@
 
 One place to see, per page, what the site says today, where that text lives, and what is missing or planned. Update it in the same commit that adds, removes or plans content. Rules for content are in `CLAUDE.md` section 8: never invent facts about Andreas, his work or his clients.
 
-Last updated: 2026-12-03.
+Last updated: 2026-12-10.
+
+## Sitemap: the order, and why
+
+Drafted by Claude on 2026-12-10 from `CLAUDE.md` sections 1 and 2 and from `DECISIONS.md`, where Andreas's choices are logged; his to read and correct.
+
+```
+/nl                      Home          early morning
+/nl/over-mij             Over mij      late morning
+/nl/projecten            Projecten     afternoon
+  /nl/projecten/topobinder
+  /nl/projecten/schellekens-digital
+/nl/contact              Contact       dusk
+/nl/privacy              Privacy       from the footer
+(any other address)      404
+```
+
+English mirrors it: `/en`, `/en/about`, `/en/projects` (and its cases), `/en/contact`, `/en/privacy`. Dutch is the default; a page is in one language only.
+
+Why this order:
+
+1. **The site is one road, so the pages are in one line.** Four stops, in the order a visitor's questions come: who is this (Home), can I trust him and where does he come from (Over mij), what has he made (Projecten), how do I reach him (Contact). The route map in the header shows the same line, and every stop ends with one button that drives on to the next.
+2. **The day runs along with it**, from early morning at Home to dusk at Contact, so the order can be felt and not only read. Contact is the destination: the last stop and the only dark page.
+3. **Four stops and no more.** A visitor must understand what Andreas built within 30 seconds on a phone. A fifth top-level page would lengthen the road and the navigation; more work becomes a case under Projecten.
+4. **Cases belong to Projecten.** The car stays parked there; a case is a room of that stop, not a stop of its own. Work that does not earn a page is one row on Projecten.
+5. **Privacy and the 404 stand beside the road.** Privacy is linked from the footer of every page; nobody travels to it.
+6. **No blog, no separate skills or CV page.** The skills are part of Over mij; the CV is a document Andreas sends, not a page.
+
+## Per page: the goal, for whom, and the one message
+
+Two kinds of visitor (`CLAUDE.md` section 1): a recruiter or teacher who wants to see craft, and an owner of a garage or transport company who arrives from Schellekens Digital and wants to see what Andreas can build. Drafted by Claude with the sitemap above; his to read and correct.
+
+| Page, section | Goal | Mostly for | The one message |
+| --- | --- | --- | --- |
+| Home, hero | Say who this is and start the trip | both | I am Andreas, a student of Toegepaste Informatica and the founder of Schellekens Digital |
+| Home, Hoe ik werk | Show that there is a method, in three steps | the owner | First I get clear what you need, then I build it and refine it step by step |
+| Over mij, Onderweg | Show the person, not only the CV | both | There is someone behind this: a face, hobbies, a song on the radio |
+| Over mij, traject | Give the background in time order | the recruiter or teacher | From curiosity to a degree in IT, learning by building |
+| Over mij, waarom and ambities | Say what drives him and where he is going | the recruiter or teacher | I want problems that are technically hard and of real use |
+| Over mij, skills | Reference material to check against a vacancy | the recruiter or teacher | What I work with, by group |
+| Projecten, the screen | Show the work itself before any text about it | both | These sites exist and you can open them |
+| Projecten, featured cases | Send the visitor into the two strongest stories | both | Topobinder and Schellekens Digital are products I built and run |
+| Projecten, the list per kind | Show the breadth: own work and school work | the recruiter or teacher | I have built in several stacks and in teams |
+| Projecten, closing band | Turn an interested owner towards Contact | the owner | Your project could be next |
+| A case page | Answer above the fold: what is it, what did I do, with what, what came of it | both | One product, my role in it, and its result |
+| Contact | Make writing easy and say what to expect | the owner | Tell me briefly about your project; I answer within one to two working days |
+| Privacy | Say plainly what the site stores | anyone who looks for it | No cookies, no trackers |
+| 404 | Get a lost visitor back on the road with a smile | anyone | Wrong turn; here are the four stops |
 
 ## Still to supply by Andreas
 
@@ -20,6 +67,8 @@ Last updated: 2026-12-03.
 | The role of every project, and the kinds assumed for three projects | Projecten | open |
 | Unslop pass and Dutch read-through of all copy | every page (section 8) | open |
 | Read-through of the privacy text (written by Claude, not legal advice) | Privacy | open since 2026-12-03 |
+| His read of the sitemap reasons and of the goal, audience and message per page (drafted by Claude from his logged choices) | this file, for the assignment | open since 2026-12-10 |
+| A test of the site with one or two people, and what they stumbled over | the design report for the assignment | open |
 | The 3 to 4 cases besides Topobinder, with permission for client work | Projecten (section 12) | open |
 | His read of the receipt in the glovebox (a joke slip of "Tankstation Topobinder": two coffees and a sandwich, 10,10; wording by Claude) | Over mij | built 2026-12-04, proposed wording |
 
@@ -94,3 +143,20 @@ The mark and the name, one line on who Andreas is, the four stops, mail, LinkedI
 - The scene answers a click: the car toots silently ("Tuut"), the sign on Home swings, the office at Over mij speaks, the station leads to the Topobinder case, the phone box rattles and the page moves to the contact links.
 - Hidden: the key H, a line in the console.
 - "Onderweg" on Over mij: see above.
+
+## Sources
+
+Where the content comes from. Images, models and fonts are listed one by one, with licence, in `ASSETS.md`.
+
+| Content | Source |
+| --- | --- |
+| The copy of Home, Over mij, Projecten and Contact, in both languages | Andreas's earlier site at andreas-schellekens.be, read on 2026-11-22 at his word (`DECISIONS.md`), then an unslop pass on 2026-11-22 and 2026-12-04 |
+| The Schellekens Digital case | His agency's site, schellekensdigital.be, read on 2026-11-23 |
+| The Topobinder case | His own description and the app at topobinder.com |
+| The short projects | His own descriptions; Flavor Chef's summary and tech from that project's own site |
+| Onderweg (photo, hobbies, the song, the things in the glovebox) | Supplied by Andreas on 2026-12-03 and 2026-12-04; wording by Claude, for him to read |
+| The lines in the scene, the 404, the receipt | Proposed by Claude, approved or still to be read by Andreas (see the list at the top) |
+| The privacy text | Written by Claude from what the site does; not legal advice |
+| Screenshots of his sites (covers, the screen, case pictures) | Taken from his own live sites (`ASSETS.md`) |
+| The landscape, the car, the buildings, the monitor, the 404 picture | Rendered in Blender from CC0 and CC BY sources (`ASSETS.md`) |
+| Typefaces | Syne and Instrument Sans, self-hosted (`ASSETS.md`) |
