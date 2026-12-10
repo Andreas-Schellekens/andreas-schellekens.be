@@ -22,6 +22,7 @@
 		"size": "node scripts/measure-js.mjs build/nl.html",
 		"first-view": "node scripts/measure-first-view.mjs",
 		"check:launch": "node scripts/check-launch.mjs",
+		"check:tokens": "node scripts/check-tokens.mjs",
 		"deploy": "npm run check:launch && npm run build && wrangler deploy",
 		"preview:lan": "vite preview --host --port 4173"
 	},
