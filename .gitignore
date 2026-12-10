@@ -38,3 +38,7 @@ playwright-report
 /art/**/*.blend
 /art/**/*.blend1
 /art/renders/
+
+# CV and cover letter: they hold a phone number and a home address, never publish them.
+/cv/
+/docs/variants/cv/
