@@ -35,6 +35,7 @@ What this file does not do: it adds no new facts. Where something is my reading 
 | 2026-11-28 | "Nog een beetje bland": GSAP and looser motion rules, motion on every page, deployed | `85fb683`, `dddf781` |
 | 2026-11-29 | Andreas asks whether Three.js would not have been better. Answer and outcome in section 4 | chat 3 |
 | 2026-12-03 | Footer and privacy page; a bug he found on the live site fixed; a clickable scene and "Onderweg"; `CONTENT.md`, `docs/VARIANTS.md`, this file | `92db3c8`, `2dbd3fa`, `bd51675`, `c3a2452` |
+| 2026-12-10 | The site checked against the minimum requirements of the school assignment: every click zone to 44 px, every loose value in the components to a token in one block, a script that guards it; `CONTENT.md` got the sitemap and its reasons, `AGENTS.md` says where tokens and components are; a design report drafted for him | `DECISIONS.md` 2026-12-10, `docs/ONTWERPVERSLAG.nl.md` |
 
 ## 3. Choices made from variants
 
@@ -109,7 +110,7 @@ The full list is at the end of `DECISIONS.md` ("Details considered and rejected"
 
 | What | Where |
 | --- | --- |
-| The brief, the rules and the current status | `CLAUDE.md` (and `AGENTS.md`, which points to it) |
+| The brief, the rules and the current status | `CLAUDE.md` (and `AGENTS.md`, its short version: where the tokens and the components are) |
 | Every choice with its reason, per date | `DECISIONS.md` |
 | The variants and their images | `docs/VARIANTS.md`, `docs/variants/` |
 | What the site says and what is still to come | `CONTENT.md` |

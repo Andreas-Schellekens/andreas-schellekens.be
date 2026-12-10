@@ -35,6 +35,7 @@ Wat dit bestand niet doet: het voegt geen nieuwe feiten toe. Waar iets een insch
 | 2026-11-28 | "Nog een beetje bland": GSAP en lossere bewegingsregels, beweging op elke pagina, gedeployed | `85fb683`, `dddf781` |
 | 2026-11-29 | Andreas vraagt of Three.js niet beter was geweest. Antwoord en uitkomst in deel 4 | chat 3 |
 | 2026-12-03 | Footer en privacypagina; een bug die hij op de live site vond opgelost; een klikbare scene en "Onderweg"; `CONTENT.md`, `docs/VARIANTS.md`, dit bestand | `92db3c8`, `2dbd3fa`, `bd51675`, `c3a2452` |
+| 2026-12-10 | De site nagelopen tegen de minimumeisen van de schoolopdracht: elke klikzone naar 44 px, elke losse waarde in de componenten naar een token in één blok, een script dat dat bewaakt; `CONTENT.md` kreeg de sitemap met de redenen, `AGENTS.md` zegt waar tokens en componenten staan; een ontwerpverslag in ontwerp voor hem | `DECISIONS.md` 2026-12-10, `docs/ONTWERPVERSLAG.nl.md` |
 
 ## 3. Keuzes uit varianten
 
@@ -109,7 +110,7 @@ De volledige lijst staat achteraan in `DECISIONS.md` ("Details considered and re
 
 | Wat | Waar |
 | --- | --- |
-| De opdracht, de regels en de huidige stand | `CLAUDE.md` (en `AGENTS.md`, dat ernaar verwijst) |
+| De opdracht, de regels en de huidige stand | `CLAUDE.md` (en `AGENTS.md`, de korte versie: waar de tokens en de componenten staan) |
 | Elke keuze met de reden, per datum | `DECISIONS.md` |
 | De varianten en hun beelden | `docs/VARIANTS.md`, `docs/variants/` |
 | Wat de site zegt en wat er nog komt | `CONTENT.md` |

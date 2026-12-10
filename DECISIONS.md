@@ -2,6 +2,28 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-12-10: Click zones of 44 px and no loose values, for the school assignment (Andreas)
+
+Andreas hands the site in for "UI/UX, individuele opdracht" (deadline 10 January 2027). Checked against its six minimum requirements, two fell short: click zones under 44 px, and loose values in the components where the assignment wants every colour, size and spacing as a token in one place with a semantic name. He said: "Ja, begin eraan". Committed that day on his word, not deployed.
+
+- **Click zones**: every control is now at least 44 px high and wide: the language link and the motion toggle in the header (the toggle keeps its 32 px pill, inside a 44 px button), the route links, every footer link, the tabs and the link on the screen of Projecten, the wordmark in the route bar, the links on the 404, the privacy page and the back link of a case.
+  - Exempt: a link inside running text (WCAG 2.5.8 allows it). A project row is one link that covers the whole row, so the row is the zone.
+  - The radio's six keys share the faceplate's width. Under 380 px the faceplate loses padding and under 360 px the dashboard runs from edge to edge, which keeps each key at 45 px down to 320 px. Hiding the empty sixth key was not an option: the dial and the needle count six slots.
+  - What it changed to the eye: the footer's rows are taller, the tabs on the screen are 44 px high (were 40), and on a phone the language link's box reaches 8 px into the empty end of the wordmark's row so the header stays two rows.
+- **Tokens**: everything is in the `@theme` block of `src/app.css`. 238 lengths in rem, 108 in px, 17 literal colours and 58 arbitrary Tailwind values left the components.
+  - Colour: components use roles (`accent`, `night`, `glass`, `panel`, `line-strong`, `on-night`, `highlight`, `metal-*` ...), never a palette step. The palette (`den-50` to `den-950`, `ember`, `white`) is for `app.css` only. A colour at part strength is `--alpha(token / n%)`.
+  - Type: six fixed steps between Tailwind's and fifteen fluid sizes, each named after what it is for (`text-title-page`, `text-lead`). Sizes that were in px are in rem now, so they follow the reader's font size.
+  - Lengths in a `<style>` block are `--spacing(n)`, radii `--radius-*`, borders multiples of `--hairline`, media queries `theme(--breakpoint-md)`; the block is `<style lang="postcss">` and starts with `@reference` to `app.css` (without the `lang`, `npm run check` warns about an at-rule it does not know).
+  - New breakpoints `2xs` (360 px) and `xs` (380 px); widths `page`, `measure`, `lead`, `statement`.
+  - The values did not change: the same number under a name. The fifteen fluid sizes are many for a type scale; merging them would change the approved design, so that is Andreas's call and not done.
+- **Checks that keep it so**: `npm run check:tokens` (`scripts/check-tokens.mjs`) fails on a px or rem length, a literal colour or a palette step in any Svelte file's markup or style; it found 192 in five of the old files and none now. Three smoke tests measure every control on seven pages at 320, 390 and 1440 px; with one footer link made 32 px high they fail.
+- **`AGENTS.md`** is no longer a pointer only: it says where the tokens and the components are, as the assignment asks. **`CONTENT.md`** got the sitemap with its order and why, the goal, audience and message per page, and the sources; drafted from his logged choices, for him to read.
+- **Checked**: the token move changed no pixel. Full-page pictures of every page and state (ten pages, the open glovebox, a tab of the screen, the route strip) at 320, 360, 390, 768, 1440 and 1920 px, taken after the click zones and again after the tokens: 76 of 78 are identical on the dev server and 48 of 50 on the build (320, 360, 390, 1440); the others are the privacy page, where a heading sits 1 px higher or lower from run to run, also between two runs of the same code. Types without warnings, 82 unit tests, 73 smoke tests, the launch check. The radio keys measure 45 px or more at every width from 320 to 390. No sideways scroll at 320.
+- **What it cost**: the CSS grew, because `calc(var(--spacing) * 3)` is longer than `.75rem`: the main sheet from 46.0 to 50.8 KB raw (10.7 KB gzip), Over mij's from 15.8 to 22.3 KB (3.6 KB gzip). First JS is 72.5 KB, as before.
+- **Not checked**: Lighthouse and drive frames (they wait for the deploy, on mains), a real phone, Safari and Firefox, a screen reader, 200 % zoom after this change (it passed before it).
+- Rejected: a second token file or CSS variables outside `@theme` (Tailwind v4's `@theme` is the one place); a lint dependency for this (a 50-line script does it).
+- Sources: Tailwind v4 functions and directives (`--spacing()`, `--alpha()`, `theme()`, `@reference`), https://tailwindcss.com/docs/functions-and-directives , checked against the installed 4.3.5 by compiling.
+
 ## 2026-12-04 (afternoon): An unslop pass and an Impeccable review by two subagents; all proposals built (Andreas)
 
 Deployed the same day on his word ("Dit is goed het mag live", Cloudflare version `0af315d3`; numbers in `PERF.md`). He asked for two subagents, one for `/unslop` and one for `/impeccable:impeccable`, and then said: "Je mag van mij alle voorstellen oplossen en mist op donker is goed".
