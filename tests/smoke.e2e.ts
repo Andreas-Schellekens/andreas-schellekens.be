@@ -1247,3 +1247,47 @@ test.describe('the car radio of Onderweg', () => {
 		await expect(page.locator('[data-dash] .track').nth(1)).toBeVisible();
 	});
 });
+
+/*
+ * A finger needs 44 px (WCAG 2.5.8; the school assignment asks for it). Exempt: a link inside
+ * running text. A project row is one link that covers the whole row, so the row is measured.
+ */
+test.describe('click zones', () => {
+	const PAGES = ['/nl', '/nl/over-mij', '/nl/projecten', '/nl/projecten/topobinder', '/nl/contact', '/nl/privacy', '/404'];
+
+	for (const width of [320, 390, 1440]) {
+		test(`every control is at least 44 px high and wide at ${width} px`, async ({ page }) => {
+			await page.setViewportSize({ width, height: 800 });
+			// With reduced motion every block stands in place, so nothing is measured mid-entrance.
+			await page.emulateMedia({ reducedMotion: 'reduce' });
+			for (const path of PAGES) {
+				await page.goto(path);
+				await page.waitForLoadState('networkidle');
+				const small = await page.evaluate(() => {
+					document.querySelectorAll('details').forEach((details) => (details.open = true));
+					const found: string[] = [];
+					for (const control of document.querySelectorAll<HTMLElement>('a, button, label[for], summary, select, textarea')) {
+						if (control.closest('[data-stage]')) continue;
+						const style = getComputedStyle(control);
+						const parent = control.parentElement;
+						const inText =
+							control.tagName === 'A' &&
+							style.display.startsWith('inline') &&
+							parent !== null &&
+							parent.matches('p, li, dd, span') &&
+							(parent.textContent ?? '').trim().length > (control.textContent ?? '').trim().length + 2;
+						if (inText) continue;
+						// A link whose ::after covers its row: the row is the zone.
+						const zone = getComputedStyle(control, '::after').position === 'absolute' ? (control.closest('.relative') ?? control) : control;
+						const box = zone.getBoundingClientRect();
+						if (box.width < 2 || box.height < 2 || style.visibility === 'hidden') continue;
+						if (box.width < 43.5 || box.height < 43.5)
+							found.push(`${control.tagName.toLowerCase()} "${(control.textContent ?? '').trim().slice(0, 24)}" ${Math.round(box.width)}x${Math.round(box.height)}`);
+					}
+					return found;
+				});
+				expect(small, `${path} at ${width} px`).toEqual([]);
+			}
+		});
+	}
+});
