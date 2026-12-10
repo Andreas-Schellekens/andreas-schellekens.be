@@ -19,10 +19,10 @@
 	The stage frame tucks its clear sky under this header.
 -->
 <header class="relative z-10" data-site-header>
-	<div class="mx-auto flex max-w-[1440px] flex-wrap items-center md:h-19 md:flex-nowrap md:gap-8 md:px-12">
+	<div class="mx-auto flex max-w-page flex-wrap items-center md:h-19 md:flex-nowrap md:gap-8 md:px-12">
 		<a
 			href={stopHref(locale, 'home')}
-			class="flex h-14 flex-1 items-center gap-3 pl-5 font-display text-[clamp(11px,calc((100vw-178px)/16),13px)] font-bold tracking-[0.08em] whitespace-nowrap text-heading no-underline md:h-auto md:flex-none md:pl-0 md:text-[15px] md:tracking-[0.12em]"
+			class="flex h-14 flex-1 items-center gap-3 pl-5 font-display text-wordmark font-bold tracking-wordmark whitespace-nowrap text-heading no-underline md:h-11 md:flex-none md:pl-0 md:text-caption md:tracking-wordmark-wide"
 		>
 			<!-- The mark, from 768 px: on a phone the row has no room to spare. -->
 			<span class="mark hidden size-8 shrink-0 md:block" aria-hidden="true"></span>
@@ -31,16 +31,17 @@
 		<div class="order-last w-full px-3 md:order-none md:flex md:w-auto md:flex-1 md:justify-center md:px-0">
 			<SiteNav {locale} {current} />
 		</div>
-		<div class="ml-auto flex items-center gap-1 pr-2 md:gap-2 md:pr-0">
+		<div class="ml-auto flex items-center pr-2 md:gap-2 md:pr-0">
 			<!--
 				The same stop in the other language: the car stays parked, only the words change.
 				A quiet text link, not a pill, so it fits beside the motion toggle on a phone.
+				44 px for a finger: on a phone its box reaches 8 px into the empty end of the wordmark's row.
 			-->
 			<a
 				href={switchHref ?? stopHref(other, current)}
 				hreflang={DICTIONARY[other].lang}
 				lang={DICTIONARY[other].lang}
-				class="inline-flex h-8 min-w-7 items-center justify-center px-1 text-[13px] font-semibold text-muted no-underline hover:text-ink"
+				class="-ml-2 inline-flex h-11 min-w-11 items-center justify-center px-1 text-label md:ml-0 font-semibold text-muted no-underline hover:text-ink"
 			>
 				{switchTo.short}<span class="sr-only"> · {switchTo.name}</span>
 			</a>

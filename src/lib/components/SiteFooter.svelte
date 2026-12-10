@@ -14,42 +14,42 @@
 
 	const words = $derived(DICTIONARY[locale]);
 	const year = new Date().getFullYear();
-	/* Taller on a phone, for a thumb. */
-	const link = 'inline-block py-1.5 text-den-200 no-underline hover:text-den-50 hover:underline underline-offset-4 md:py-0';
+	/* 44 px tall, for a finger. */
+	const link = 'inline-flex min-h-11 min-w-11 items-center text-on-night-muted no-underline hover:text-on-night hover:underline underline-offset-4';
 </script>
 
 <!-- The bottom padding on a phone keeps the last line clear of the route strip, which floats there. -->
-<footer class="bg-den-900 text-[15px] text-den-200">
-	<div class="mx-auto max-w-[1440px] px-5 pt-10 {strip ? 'pb-28' : 'pb-10'} md:px-12 md:pt-14 md:pb-10">
+<footer class="bg-night text-caption text-on-night-muted">
+	<div class="mx-auto max-w-page px-5 pt-10 {strip ? 'pb-28' : 'pb-10'} md:px-12 md:pt-14 md:pb-10">
 		<div class="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-[minmax(0,1fr)_auto_auto] md:gap-x-24">
 			<div class="col-span-2 md:col-span-1">
 				<!-- The mark beside the name, as in the header; together they lead Home. -->
-				<a href={stopHref(locale, 'home')} class="inline-flex items-center gap-3 font-display text-lg font-bold text-den-50 no-underline">
+				<a href={stopHref(locale, 'home')} class="inline-flex min-h-11 items-center gap-3 font-display text-lg font-bold text-on-night no-underline">
 					<span class="mark size-9 shrink-0" aria-hidden="true"></span>
 					{SITE_NAME}
 				</a>
-				<p class="mt-3 max-w-[22rem]">{words.footer.role}</p>
+				<p class="mt-3 max-w-88">{words.footer.role}</p>
 			</div>
 			<nav aria-label={words.footer.nav}>
-				<h2 class="font-semibold text-den-50">{words.notFound.route}</h2>
-				<ul class="mt-2 grid md:mt-3 md:gap-2">
+				<h2 class="font-semibold text-on-night">{words.notFound.route}</h2>
+				<ul class="mt-1 grid">
 					{#each STOPS as stop (stop)}
 						<li><a href={stopHref(locale, stop)} class={link}>{words.stops[stop]}</a></li>
 					{/each}
 				</ul>
 			</nav>
 			<div>
-				<h2 class="font-semibold text-den-50">{words.stops.contact}</h2>
-				<ul class="mt-2 grid md:mt-3 md:gap-2">
+				<h2 class="font-semibold text-on-night">{words.stops.contact}</h2>
+				<ul class="mt-1 grid">
 					{#each PROFILES as profile (profile.href)}
 						<li><a href={profile.href} class={link}>{profile.label === 'mail' ? words.footer.mail : profile.label}</a></li>
 					{/each}
 				</ul>
 			</div>
 		</div>
-		<div class="mt-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-den-50/15 pt-6 text-sm">
+		<div class="mt-10 flex flex-wrap items-center justify-between gap-x-8 border-t border-on-night/15 pt-3 text-sm">
 			<p class="tabular-nums">© {year} {SITE_NAME}</p>
-			<a href={privacyHref(locale)} class="text-den-200 underline underline-offset-4 hover:text-den-50">{words.footer.privacy}</a>
+			<a href={privacyHref(locale)} class="inline-flex min-h-11 items-center text-on-night-muted underline underline-offset-4 hover:text-on-night">{words.footer.privacy}</a>
 		</div>
 	</div>
 </footer>

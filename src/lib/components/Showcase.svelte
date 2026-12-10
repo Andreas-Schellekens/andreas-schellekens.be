@@ -75,10 +75,10 @@
 				<div class="info">
 					<h3 class="font-display text-xl font-bold text-heading md:text-2xl">{item.title}</h3>
 					<p class="mt-1.5 text-muted">{item.summary}</p>
-					<p class="mt-2 text-[15px] leading-[1.5] text-muted"><span class="text-ink">{item.role}</span><br />{item.tech.join(', ')}</p>
+					<p class="mt-2 text-caption leading-normal text-muted"><span class="text-ink">{item.role}</span><br />{item.tech.join(', ')}</p>
 					{#if item.href}
-						<p class="mt-3">
-							<a href={item.href} rel={item.external ? 'noopener' : undefined} class="font-semibold text-ink underline underline-offset-4">
+						<p class="mt-1">
+							<a href={item.href} rel={item.external ? 'noopener' : undefined} class="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-4">
 								{item.external ? words.toSite : words.toCase} <span class="sr-only">{item.title}</span>
 							</a>
 						</p>
@@ -89,7 +89,9 @@
 	</section>
 {/if}
 
-<style>
+<style lang="postcss">
+	@reference '../../app.css';
+
 	.showcase {
 		display: grid;
 		justify-items: center;
@@ -102,13 +104,13 @@
 
 	.frame {
 		position: relative;
-		width: min(100%, 60rem);
+		width: min(100%, --spacing(240));
 		margin-inline: auto;
 	}
 
 	/* On a phone the monitor is wider than the page, so its picture is as large as the page allows
 	   (main clips what sticks out). */
-	@media (max-width: 47.99rem) {
+	@media (width < theme(--breakpoint-md)) {
 		.frame {
 			width: 122%;
 			margin-inline: -11%;
@@ -120,7 +122,7 @@
 		position: absolute;
 		overflow: hidden;
 		container-type: size;
-		background: var(--color-den-950);
+		background: var(--color-glass);
 	}
 
 	.frame > picture,
@@ -164,22 +166,23 @@
 	.tabs {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.5rem;
+		gap: --spacing(2);
 		justify-content: center;
 		/* The foot's shadow is part of the picture: the tabs stand close under the foot. */
-		margin-top: -0.5rem;
+		margin-top: --spacing(-2);
 	}
 
 	label {
 		display: inline-flex;
-		height: 2.5rem;
+		/* 44 px, for a finger. */
+		height: --spacing(11);
 		align-items: center;
-		padding-inline: 1rem;
-		border: 1px solid var(--color-edge);
-		border-radius: 9999px;
+		padding-inline: --spacing(4);
+		border: var(--hairline) solid var(--color-edge);
+		border-radius: var(--radius-pill);
 		background: var(--color-paper);
 		color: var(--color-ink);
-		font-size: 0.9375rem;
+		font-size: var(--text-caption);
 		font-weight: 500;
 		cursor: pointer;
 		transition:
@@ -193,8 +196,8 @@
 	}
 
 	.about {
-		max-width: 38rem;
-		margin-top: 1.25rem;
+		max-width: --spacing(152);
+		margin-top: --spacing(5);
 		text-align: center;
 	}
 
@@ -214,9 +217,9 @@
 	.showcase:has(> input:nth-of-type(4):checked) label:nth-child(4),
 	.showcase:has(> input:nth-of-type(5):checked) label:nth-child(5),
 	.showcase:has(> input:nth-of-type(6):checked) label:nth-child(6) {
-		border-color: var(--color-den-900);
-		background: var(--color-den-900);
-		color: var(--color-white);
+		border-color: var(--color-night);
+		background: var(--color-night);
+		color: var(--color-highlight);
 	}
 
 	.showcase:has(> input:nth-of-type(1):focus-visible) label:nth-child(1),
@@ -225,7 +228,7 @@
 	.showcase:has(> input:nth-of-type(4):focus-visible) label:nth-child(4),
 	.showcase:has(> input:nth-of-type(5):focus-visible) label:nth-child(5),
 	.showcase:has(> input:nth-of-type(6):focus-visible) label:nth-child(6) {
-		outline: 2px solid var(--color-ember);
-		outline-offset: 2px;
+		outline: calc(var(--hairline) * 2) solid var(--color-accent);
+		outline-offset: calc(var(--hairline) * 2);
 	}
 </style>

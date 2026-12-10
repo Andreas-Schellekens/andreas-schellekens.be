@@ -30,12 +30,12 @@
 			<h1
 				tabindex="-1"
 				aria-label={work.title}
-				class="font-display text-[clamp(2.75rem,7vw,6.5rem)] leading-none font-bold tracking-[-0.02em] text-heading"
+				class="font-display text-title-page leading-none font-bold tracking-title text-heading"
 			>
 				<RisingTitle text={work.title} />
 			</h1>
 			<p class="follow mt-4 flex items-center gap-2.5"><span class="plate tabular-nums">{work.year}</span><span class={label}>{status}</span></p>
-			<p class="follow mt-4 max-w-[38rem] text-[17px] leading-[1.55] text-muted md:text-[1.3125rem]" style:--step="1">{work.summary}</p>
+			<p class="follow mt-4 max-w-measure text-body-lg leading-lead text-muted md:text-intro-lg" style:--step="1">{work.summary}</p>
 		</div>
 		<div class="follow lg:pt-7" style:--step="2">
 			<CaseFacts {work} {words} />
@@ -63,7 +63,7 @@
 			<ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 				{#each work.metrics as metric (metric.label)}
 					<li class="reveal rounded-2xl border border-line bg-surface p-5">
-						<p class="font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-tight font-bold tracking-[-0.01em] text-heading [font-variant-numeric:tabular-nums]">
+						<p class="font-display text-title-figure leading-tight font-bold tracking-snug text-heading [font-variant-numeric:tabular-nums]">
 							{metric.value}
 						</p>
 						<p class="mt-1 text-base font-medium text-ink">{metric.label}</p>
@@ -77,17 +77,17 @@
 	<div class="mt-10 grid gap-10 md:mt-14 lg:grid-cols-2 lg:gap-20">
 		<section aria-labelledby="problem" class="reveal">
 			<h2 id="problem" class="title-2 marking">{words.problem}</h2>
-			<p class="mt-3 max-w-[38rem] text-[17px] leading-[1.6] text-ink">{work.problem}</p>
+			<p class="mt-3 max-w-measure text-body-lg leading-body text-ink">{work.problem}</p>
 		</section>
 		<section aria-labelledby="approach" class="reveal">
 			<h2 id="approach" class="title-2 marking">{words.approach}</h2>
-			<p class="mt-3 max-w-[38rem] text-[17px] leading-[1.6] text-ink">{work.approach}</p>
+			<p class="mt-3 max-w-measure text-body-lg leading-body text-ink">{work.approach}</p>
 		</section>
 	</div>
 
 	<!-- Optional story from the case file's own body. -->
 	{#if work.html.trim()}
-		<div class="story reveal mt-12 max-w-[38rem] text-[17px] *:mt-5 *:leading-[1.6] *:text-ink md:mt-16 [&_a]:underline [&>h2]:mt-0 [&>h2+p]:mt-3 [&>p+h2]:mt-12">
+		<div class="story reveal mt-12 max-w-measure text-body-lg *:mt-5 *:leading-body *:text-ink md:mt-16 [&_a]:underline [&>h2]:mt-0 [&>h2+p]:mt-3 [&>p+h2]:mt-12">
 			{@html work.html}
 		</div>
 	{/if}
@@ -121,7 +121,7 @@
 			<a
 				href={link.href}
 				class={i === 0
-					? 'group inline-flex h-12.5 items-center gap-2.5 lamp rounded-full bg-ember px-5.5 text-base font-semibold text-white no-underline'
+					? 'group inline-flex h-12.5 items-center gap-2.5 lamp rounded-full bg-accent px-5.5 text-base font-semibold text-on-accent no-underline'
 					: 'group inline-flex h-12.5 items-center gap-2.5 rounded-full border border-edge px-5.5 text-base font-medium text-ink no-underline hover:border-muted'}
 			>
 				{link.label}
@@ -140,6 +140,6 @@
 				</svg>
 			</a>
 		{/each}
-		<a href={stopHref(data.locale, 'projects')} class="text-base font-medium text-ink underline underline-offset-4">{words.back}</a>
+		<a href={stopHref(data.locale, 'projects')} class="inline-flex min-h-11 items-center text-base font-medium text-ink underline underline-offset-4">{words.back}</a>
 	</footer>
 </article>

@@ -33,15 +33,15 @@
 				<span class="ring" aria-hidden="true"></span>
 				<p class="plate tabular-nums">{stop.period}</p>
 				<h3 class="rise mt-2 font-display text-xl leading-snug font-bold text-heading md:text-2xl">{stop.title}</h3>
-				<p class="rise mt-2 max-w-[38rem] leading-relaxed text-ink">{stop.text}</p>
+				<p class="rise mt-2 max-w-measure leading-relaxed text-ink">{stop.text}</p>
 			</li>
 		{/each}
 	</ol>
 </section>
 
 <section aria-labelledby="why" class="band mt-16 md:mt-24" style:--band-image={building ? `url(${building})` : undefined}>
-	<h2 id="why" class="title-2 marking md:text-[clamp(2.25rem,4.2vw,3.5rem)]">{content.why.title}</h2>
-	<p data-rise class="mt-5 max-w-[44rem] text-[clamp(1.25rem,2vw,1.75rem)] leading-[1.45] md:max-w-[min(44rem,52%)]">{content.why.text}</p>
+	<h2 id="why" class="title-2 marking md:text-title-statement">{content.why.title}</h2>
+	<p data-rise class="mt-5 max-w-statement text-lead-statement leading-statement md:max-w-[min(var(--container-statement),52%)]">{content.why.text}</p>
 </section>
 
 <!-- The ambitions are the road ahead: a dashed line, not yet driven, with a ring at each. -->
@@ -49,17 +49,17 @@
 	<h2 id="ambitions" class="title-2 marking lg:sticky lg:top-24 lg:self-start">{content.ambitions.title}</h2>
 	<ul class="ahead mt-6 max-w-3xl md:mt-8 lg:mt-0">
 		{#each content.ambitions.items as item (item)}
-			<li class="reveal text-[clamp(1.0625rem,1.5vw,1.3125rem)] leading-relaxed text-ink">{item}</li>
+			<li class="reveal text-list leading-relaxed text-ink">{item}</li>
 		{/each}
 	</ul>
 </section>
 
 <section aria-labelledby="skills" class="panel mt-16 md:mt-24">
 	<h2 id="skills" class="title-2 marking">{content.skills.title}</h2>
-	<p data-rise class="mt-3 max-w-[38rem] leading-relaxed text-muted">{content.skills.intro}</p>
-	<dl class="mt-6 grid max-w-5xl gap-x-16 border-b border-den-300 md:mt-8 md:grid-cols-2">
+	<p data-rise class="mt-3 max-w-measure leading-relaxed text-muted">{content.skills.intro}</p>
+	<dl class="mt-6 grid max-w-5xl gap-x-16 border-b border-line-strong md:mt-8 md:grid-cols-2">
 		{#each content.skills.groups as group (group.title)}
-			<div class="reveal border-t border-den-300 py-4">
+			<div class="reveal border-t border-line-strong py-4">
 				<dt class="plate">{group.title}</dt>
 				<dd class="mt-2 leading-relaxed text-ink">{group.items.join(', ')}</dd>
 			</div>
@@ -67,44 +67,46 @@
 	</dl>
 </section>
 
-<style>
+<style lang="postcss">
+	@reference '../../app.css';
+
 	/* The road: a pale line with a dashed centre, like the route in the navigation. */
 	.road {
 		position: relative;
-		padding-left: 2.5rem;
+		padding-left: --spacing(10);
 		/* Room under the last stop, so the light comes to rest on the end of the road, not past it. */
-		padding-bottom: 0.75rem;
+		padding-bottom: --spacing(3);
 	}
 
 	.road::before,
 	.road::after {
 		content: '';
 		position: absolute;
-		top: 0.25rem;
-		bottom: 0.25rem;
-		left: 0.4375rem;
+		top: --spacing(1);
+		bottom: --spacing(1);
+		left: --spacing(1.75);
 	}
 
 	.road::before {
-		width: 7px;
-		border-radius: 9999px;
+		width: calc(var(--hairline) * 7);
+		border-radius: var(--radius-pill);
 		background: var(--color-line);
 	}
 
 	.road::after {
-		left: calc(0.4375rem + 3px);
-		width: 1px;
-		background: repeating-linear-gradient(to bottom, var(--color-paper) 0 3px, transparent 3px 7px);
+		left: calc(--spacing(1.75) + calc(var(--hairline) * 3));
+		width: var(--hairline);
+		background: repeating-linear-gradient(to bottom, var(--color-paper) 0 calc(var(--hairline) * 3), transparent calc(var(--hairline) * 3) calc(var(--hairline) * 7));
 	}
 
 	/* The road already driven: grows from the top to the car's light (motion/page.ts). */
 	.driven {
 		position: absolute;
-		top: 0.25rem;
-		bottom: 0.25rem;
-		left: calc(0.4375rem + 2px);
-		width: 3px;
-		border-radius: 9999px 9999px 0 0;
+		top: --spacing(1);
+		bottom: --spacing(1);
+		left: calc(--spacing(1.75) + calc(var(--hairline) * 2));
+		width: calc(var(--hairline) * 3);
+		border-radius: var(--radius-pill) var(--radius-pill) 0 0;
 		background: var(--color-heading);
 		transform: scaleY(0);
 		transform-origin: top;
@@ -115,19 +117,19 @@
 	}
 
 	.stop + .stop {
-		margin-top: 2.25rem;
+		margin-top: --spacing(9);
 	}
 
 	/* A stop on the road: the ring of the navigation's dots. */
 	.ring {
 		position: absolute;
 		z-index: 1;
-		top: 0.125rem;
-		left: calc(-2.5rem + 0.4375rem + 3.5px - 0.375rem);
-		width: 0.75rem;
-		height: 0.75rem;
-		border: 2px solid var(--color-muted);
-		border-radius: 9999px;
+		top: --spacing(0.5);
+		left: calc(--spacing(-10) + --spacing(1.75) + calc(var(--hairline) * 3.5) - --spacing(1.5));
+		width: --spacing(3);
+		height: --spacing(3);
+		border: calc(var(--hairline) * 2) solid var(--color-muted);
+		border-radius: var(--radius-pill);
 		background: var(--color-paper);
 		transition:
 			background-color 200ms ease-out,
@@ -151,44 +153,44 @@
 	/* At rest it lies on the first stop's ring (0.5rem down the road), not above it. */
 	.marker span {
 		position: absolute;
-		top: 0.125rem;
-		left: calc(-2.5rem + 0.4375rem + 3.5px - 0.375rem);
-		width: 0.75rem;
-		height: 0.75rem;
-		border-radius: 9999px;
-		background: var(--color-ember);
-		box-shadow: 0 0 14px 3px oklch(53.5% 0.152 34 / 0.5);
+		top: --spacing(0.5);
+		left: calc(--spacing(-10) + --spacing(1.75) + calc(var(--hairline) * 3.5) - --spacing(1.5));
+		width: --spacing(3);
+		height: --spacing(3);
+		border-radius: var(--radius-pill);
+		background: var(--color-accent);
+		box-shadow: 0 0 --spacing(3.5) calc(var(--hairline) * 3) --alpha(var(--color-accent) / 50%);
 	}
 
 	.ahead {
 		position: relative;
-		padding-left: 2.5rem;
+		padding-left: --spacing(10);
 	}
 
 	.ahead::before {
 		content: '';
 		position: absolute;
-		top: 0.75rem;
-		bottom: 0.75rem;
-		left: calc(0.4375rem + 2px);
-		width: 3px;
-		background: repeating-linear-gradient(to bottom, var(--color-den-300) 0 0.625rem, transparent 0.625rem 1.125rem);
+		top: --spacing(3);
+		bottom: --spacing(3);
+		left: calc(--spacing(1.75) + calc(var(--hairline) * 2));
+		width: calc(var(--hairline) * 3);
+		background: repeating-linear-gradient(to bottom, var(--color-line-strong) 0 --spacing(2.5), transparent --spacing(2.5) --spacing(4.5));
 	}
 
 	.ahead li {
 		position: relative;
-		padding: 0.625rem 0;
+		padding: --spacing(2.5) 0;
 	}
 
 	.ahead li::before {
 		content: '';
 		position: absolute;
-		top: 1.05rem;
-		left: calc(-2.5rem + 0.4375rem + 3.5px - 0.375rem);
-		width: 0.75rem;
-		height: 0.75rem;
-		border: 2px solid var(--color-muted);
-		border-radius: 9999px;
+		top: --spacing(4.2);
+		left: calc(--spacing(-10) + --spacing(1.75) + calc(var(--hairline) * 3.5) - --spacing(1.5));
+		width: --spacing(3);
+		height: --spacing(3);
+		border: calc(var(--hairline) * 2) solid var(--color-muted);
+		border-radius: var(--radius-pill);
 		background: var(--color-paper);
 	}
 

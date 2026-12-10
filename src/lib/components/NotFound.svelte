@@ -41,10 +41,10 @@
 		<img src="/notfound/stuck-wide.webp" alt="" width="1920" height="1080" decoding="async" fetchpriority="high" />
 	</picture>
 
-	<div class="mx-auto flex min-h-svh w-full max-w-[1440px] flex-col px-5 pt-6 pb-10 md:px-12 md:pt-10 md:pb-14">
+	<div class="mx-auto flex min-h-svh w-full max-w-page flex-col px-5 pt-6 pb-10 md:px-12 md:pt-10 md:pb-14">
 		<a
 			href={stopHref(locale, 'home')}
-			class="wordmark inline-flex items-center gap-3 self-start font-display text-[13px] font-bold tracking-[0.08em] text-den-800 no-underline md:text-[15px] md:tracking-[0.12em]"
+			class="wordmark inline-flex min-h-11 items-center gap-3 self-start font-display text-label font-bold tracking-wordmark text-dusk no-underline md:text-caption md:tracking-wordmark-wide"
 		>
 			<span class="mark size-8 shrink-0" aria-hidden="true"></span>
 			ANDREAS SCHELLEKENS
@@ -52,14 +52,14 @@
 
 		<div class="mt-auto pt-10">
 			<p><span class="plate tabular-nums">{status}</span></p>
-			<h1 tabindex="-1" class="mt-4 max-w-[9ch] font-display text-[clamp(3rem,8vw,6.5rem)] leading-[0.92] font-bold tracking-[-0.03em] text-white">
+			<h1 tabindex="-1" class="mt-4 max-w-[9ch] font-display text-title-404 leading-sign font-bold tracking-sign text-highlight">
 				{copy.title}
 			</h1>
-			<p class="mt-5 max-w-[30rem] text-[clamp(1.125rem,1.6vw,1.375rem)] leading-[1.5] text-den-100">{copy.text}</p>
+			<p class="mt-5 max-w-120 text-lead-404 leading-normal text-on-night-soft">{copy.text}</p>
 			<p class="mt-7">
 				<a
 					href={stopHref(locale, 'home')}
-					class="inline-flex h-12.5 items-center gap-2.5 lamp rounded-full bg-ember px-5.5 text-base font-semibold whitespace-nowrap text-white no-underline"
+					class="inline-flex h-12.5 items-center gap-2.5 lamp rounded-full bg-accent px-5.5 text-base font-semibold whitespace-nowrap text-on-accent no-underline"
 				>
 					{words.notFound.home}
 					<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -68,11 +68,11 @@
 				</a>
 			</p>
 
-			<nav aria-label={words.nav} class="mt-10 border-t border-white/25 pt-5 md:mt-12">
-				<h2 class="text-sm font-semibold text-den-200">{words.notFound.route}</h2>
-				<ul class="mt-2 flex flex-wrap gap-x-8 gap-y-2 text-lg">
+			<nav aria-label={words.nav} class="mt-10 border-t border-highlight/25 pt-5 md:mt-12">
+				<h2 class="text-sm font-semibold text-on-night-muted">{words.notFound.route}</h2>
+				<ul class="mt-1 flex flex-wrap gap-x-8 text-lg">
 					{#each STOPS as stop (stop)}
-						<li><a href={stopHref(locale, stop)} class="font-medium text-white underline underline-offset-4">{words.stops[stop]}</a></li>
+						<li><a href={stopHref(locale, stop)} class="inline-flex min-h-11 min-w-11 items-center font-medium text-highlight underline underline-offset-4">{words.stops[stop]}</a></li>
 					{/each}
 				</ul>
 			</nav>
@@ -80,21 +80,23 @@
 	</div>
 </div>
 
-<style>
+<style lang="postcss">
+	@reference '../../app.css';
+
 	/* As wide as the window and a screen tall, out of the page's own padding (+layout.svelte:
 	   1.5rem above, 2.5rem from 48rem, 6rem below); main clips the width of a scrollbar. */
 	.notfound {
 		position: relative;
 		isolation: isolate;
 		width: 100vw;
-		margin: -1.5rem calc(50% - 50vw) -6rem;
+		margin: --spacing(-6) calc(50% - 50vw) --spacing(-24);
 		overflow: hidden;
-		background: var(--color-den-900);
+		background: var(--color-night);
 	}
 
-	@media (min-width: 48rem) {
+	@media (width >= theme(--breakpoint-md)) {
 		.notfound {
-			margin-top: -2.5rem;
+			margin-top: --spacing(-10);
 		}
 	}
 
@@ -125,19 +127,19 @@
 		position: absolute;
 		z-index: -1;
 		inset: 0;
-		background: linear-gradient(to top, oklch(17.9% 0.026 176.8 / 0.94) 0%, oklch(17.9% 0.026 176.8 / 0.8) 38%, oklch(17.9% 0.026 176.8 / 0) 72%);
+		background: linear-gradient(to top, --alpha(var(--color-glass) / 94%) 0%, --alpha(var(--color-glass) / 80%) 38%, --alpha(var(--color-glass) / 0%) 72%);
 	}
 
-	@media (min-width: 64rem) and (orientation: landscape) {
+	@media (width >= theme(--breakpoint-lg)) and (orientation: landscape) {
 		.notfound::after {
 			background:
-				linear-gradient(to right, oklch(17.9% 0.026 176.8 / 0.78) 0%, oklch(17.9% 0.026 176.8 / 0) 58%),
-				linear-gradient(to top, oklch(17.9% 0.026 176.8 / 0.9) 0%, oklch(17.9% 0.026 176.8 / 0) 55%);
+				linear-gradient(to right, --alpha(var(--color-glass) / 78%) 0%, --alpha(var(--color-glass) / 0%) 58%),
+				linear-gradient(to top, --alpha(var(--color-glass) / 90%) 0%, --alpha(var(--color-glass) / 0%) 55%);
 		}
 
 		/* The scrim from the left darkens the sky behind the wordmark too. */
 		.wordmark {
-			color: var(--color-white);
+			color: var(--color-highlight);
 		}
 	}
 </style>

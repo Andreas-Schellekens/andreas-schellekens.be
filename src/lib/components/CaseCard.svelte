@@ -42,11 +42,11 @@
 		</picture>
 	{/if}
 	<div>
-		<h2 class="font-display text-[clamp(1.5rem,2.4vw,2.25rem)] leading-tight font-bold tracking-[-0.01em] text-heading">
+		<h2 class="font-display text-title-card leading-tight font-bold tracking-snug text-heading">
 			<a href={caseHref(locale, work.slug)} class="no-underline after:absolute after:inset-0 after:content-['']">{work.title}</a>
 		</h2>
 		<p class="mt-2.5 flex items-center gap-2.5"><span class="plate tabular-nums">{work.year}</span><span class="text-sm text-muted">{status}</span></p>
-		<p class="mt-3 max-w-[38rem] text-[17px] leading-[1.55] text-ink">{work.summary}</p>
+		<p class="mt-3 max-w-measure text-body-lg leading-lead text-ink">{work.summary}</p>
 	</div>
 	<CaseFacts {work} {words} />
 	<p class="mt-auto inline-flex {wide ? 'lg:col-span-2' : ''} items-center gap-2 text-base font-semibold text-ink" aria-hidden="true">

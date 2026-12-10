@@ -16,7 +16,7 @@
 	};
 </script>
 
-<p data-rise class="mt-8 max-w-[38rem] leading-relaxed text-ink md:mt-10">{content.note}</p>
+<p data-rise class="mt-8 max-w-measure leading-relaxed text-ink md:mt-10">{content.note}</p>
 <ul class="mt-6 border-b border-line">
 	{#each content.links as link (link.href)}
 		<li class="reveal">
@@ -26,8 +26,8 @@
 			>
 				<span
 					class="flex size-11 shrink-0 items-center justify-center rounded-full border transition-[color,border-color,scale] duration-300 ease-out group-hover:scale-110 motion-off:group-hover:scale-100 md:size-14 {link.icon === 'mail'
-						? 'lamp border-ember bg-ember text-white'
-						: 'border-line bg-surface text-heading group-hover:border-ember group-hover:text-ember'}"
+						? 'lamp border-accent bg-accent text-on-accent'
+						: 'border-line bg-surface text-heading group-hover:border-accent group-hover:text-accent'}"
 					aria-hidden="true"
 				>
 					{#if link.icon === 'mail'}
@@ -41,14 +41,14 @@
 				</span>
 				<span class="min-w-0 flex-1 transition-transform duration-300 ease-out group-hover:translate-x-1.5 motion-off:group-hover:translate-x-0">
 					<span class="block text-sm text-muted">{link.label}</span>
-					<span class="mt-1 block font-display text-[clamp(1.0625rem,4.3vw,1.75rem)] leading-tight font-bold break-words text-heading">
+					<span class="mt-1 block font-display text-title-link leading-tight font-bold break-words text-heading">
 						<!-- An address breaks before its @, not in the middle of a word. -->
 						{#each link.value.split('@') as part, n (n)}{#if n}<wbr />@{/if}{part}{/each}
 					</span>
 				</span>
 				<svg
 					aria-hidden="true"
-					class="shrink-0 text-muted transition-transform duration-200 ease-out group-hover:translate-x-1 group-hover:text-ember motion-off:group-hover:translate-x-0"
+					class="shrink-0 text-muted transition-transform duration-200 ease-out group-hover:translate-x-1 group-hover:text-accent motion-off:group-hover:translate-x-0"
 					width="24"
 					height="24"
 					viewBox="0 0 16 16"

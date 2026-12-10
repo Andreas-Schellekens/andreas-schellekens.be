@@ -23,16 +23,16 @@
 		left: calc(50% + var(--post) * var(--h));
 		translate: -50% 0;
 		padding: 0 0 calc(0.13 * var(--h));
-		background: linear-gradient(var(--color-den-700), var(--color-den-700)) 50% 100% / calc(0.005 * var(--h)) calc(0.13 * var(--h)) no-repeat;
+		background: linear-gradient(var(--color-brand), var(--color-brand)) 50% 100% / calc(0.005 * var(--h)) calc(0.13 * var(--h)) no-repeat;
 	}
 
 	span {
 		display: block;
 		padding: calc(0.007 * var(--h)) calc(0.014 * var(--h));
-		border: calc(0.003 * var(--h)) solid var(--color-den-900);
+		border: calc(0.003 * var(--h)) solid var(--color-night);
 		border-radius: calc(0.005 * var(--h));
 		background: var(--color-paper);
-		color: var(--color-den-900);
+		color: var(--color-night);
 		font: 600 calc(0.024 * var(--h)) / 1 var(--font-sans);
 		white-space: nowrap;
 	}

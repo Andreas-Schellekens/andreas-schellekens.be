@@ -24,11 +24,11 @@
 
 {#snippet row(project: ProjectRow)}
 	<li
-		class="group reveal relative grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1.5 border-t border-line py-4 md:grid-cols-[4rem_minmax(0,1.4fr)_minmax(0,1fr)_1.25rem] md:py-5 {project.href ? 'hover:border-muted' : ''}"
+		class="group reveal relative grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1.5 border-t border-line py-4 md:grid-cols-project-row md:py-5 {project.href ? 'hover:border-muted' : ''}"
 	>
-		<p class="order-2 text-[15px] text-muted tabular-nums md:order-none">{project.year}</p>
+		<p class="order-2 text-caption text-muted tabular-nums md:order-none">{project.year}</p>
 		<div class="order-1 md:order-none {project.href ? 'transition-transform duration-300 ease-out group-hover:translate-x-1.5 motion-off:group-hover:translate-x-0' : ''}">
-			<h3 class="text-[1.0625rem] leading-snug font-semibold text-heading md:text-lg">
+			<h3 class="text-body-lg leading-snug font-semibold text-heading md:text-lg">
 				{#if project.href}
 					<a
 						href={project.href}
@@ -41,9 +41,9 @@
 					{project.title}
 				{/if}
 			</h3>
-			<p class="mt-0.5 text-[15px] leading-[1.5] text-muted">{project.summary}</p>
+			<p class="mt-0.5 text-caption leading-normal text-muted">{project.summary}</p>
 		</div>
-		<p class="order-3 col-span-2 text-[15px] leading-[1.5] text-muted md:order-none md:col-span-1">
+		<p class="order-3 col-span-2 text-caption leading-normal text-muted md:order-none md:col-span-1">
 			<span class="text-ink">{project.role}</span><br />{project.tech.join(', ')}
 		</p>
 		<p class="hidden text-ink md:block" aria-hidden="true">
@@ -65,7 +65,7 @@
 	</li>
 {/snippet}
 
-<div class="mt-14 md:mt-16 {indexed ? 'gap-16 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)]' : ''}">
+<div class="mt-14 md:mt-16 {indexed ? 'gap-16 lg:grid lg:grid-cols-project-index' : ''}">
 	{#if indexed}
 		<nav aria-label={words.index} class="lg:sticky lg:top-22 lg:self-start">
 			<ul class="flex flex-wrap gap-2 lg:flex-col lg:gap-0 lg:border-b lg:border-line">
@@ -73,7 +73,7 @@
 					<li>
 						<a
 							href="#{section.id}"
-							class="flex h-10 items-center justify-between gap-3 rounded-full border border-edge px-4 text-[15px] font-medium text-ink no-underline hover:border-muted lg:h-auto lg:rounded-none lg:border-0 lg:border-t lg:px-0 lg:py-3 lg:text-base"
+							class="flex h-10 items-center justify-between gap-3 rounded-full border border-edge px-4 text-caption font-medium text-ink no-underline hover:border-muted lg:h-auto lg:rounded-none lg:border-0 lg:border-t lg:px-0 lg:py-3 lg:text-base"
 						>
 							{section.name} <span class="text-muted tabular-nums">{section.count}</span>
 						</a>

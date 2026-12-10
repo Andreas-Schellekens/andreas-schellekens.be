@@ -125,7 +125,7 @@ const MORNING = sky('var(--color-horizon)');
  * frame heights from the car anchor, as in art/scripts/light_study.mjs.
  */
 const GLOW = { x: 0.92, y: 0.215, width: 1.38, height: 0.22 };
-const ember = (alpha: number) => `color-mix(in oklch, var(--color-ember) ${alpha * 100}%, transparent)`;
+const ember = (alpha: number) => `color-mix(in oklch, var(--color-accent) ${alpha * 100}%, transparent)`;
 const DUSK =
 	`radial-gradient(ellipse calc(${GLOW.width} * var(--h)) calc(${GLOW.height} * var(--h)) at calc(var(--anchor) + ${GLOW.x} * var(--h)) calc(${GLOW.y} * var(--h)), ` +
 	`${ember(0.5)}, ${ember(0.18)} 45%, transparent), ${sky('var(--color-horizon-dusk)')}`;

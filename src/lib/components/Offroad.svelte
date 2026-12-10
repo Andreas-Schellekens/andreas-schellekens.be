@@ -40,7 +40,7 @@
 <section aria-labelledby="offroad" class="mt-14 md:mt-20">
 	<h2 id="offroad" class="title-2 marking">{content.title}</h2>
 	{#if content.intro}
-		<p data-rise class="mt-3 max-w-[38rem] leading-relaxed text-muted">{content.intro}</p>
+		<p data-rise class="mt-3 max-w-measure leading-relaxed text-muted">{content.intro}</p>
 	{/if}
 
 	<div class="dash reveal mt-8" class:with-photo={content.photo} data-dash>
@@ -182,24 +182,26 @@
 	</div>
 </section>
 
-<style>
+<style lang="postcss">
+	@reference '../../app.css';
+
 	/* The dashboard: one dark panel, the photo at the left, the radio and the glovebox beside it. */
 	.dash {
 		display: grid;
-		gap: 1rem;
-		padding: 1rem;
-		border-radius: 1rem;
-		background: var(--color-den-900);
+		gap: --spacing(4);
+		padding: --spacing(4);
+		border-radius: var(--radius-2xl);
+		background: var(--color-night);
 	}
 
-	@media (min-width: 48rem) {
+	@media (width >= theme(--breakpoint-md)) {
 		.dash {
-			gap: 1.25rem;
-			padding: 1.5rem;
+			gap: --spacing(5);
+			padding: --spacing(6);
 		}
 
 		.dash.with-photo {
-			grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+			grid-template-columns: minmax(0, --spacing(68)) minmax(0, 1fr);
 			/* The radio keeps its height; the glovebox takes what it needs when it opens. */
 			grid-template-rows: auto 1fr;
 			align-items: start;
@@ -213,9 +215,9 @@
 	.photo {
 		display: block;
 		overflow: hidden;
-		max-width: 17rem;
-		border-radius: 0.75rem;
-		background: var(--color-den-800);
+		max-width: --spacing(68);
+		border-radius: var(--radius-xl);
+		background: var(--color-dusk);
 	}
 
 	.photo img {
@@ -233,31 +235,46 @@
 	.radio,
 	.glovebox {
 		min-width: 0;
-		border: 1px solid var(--color-den-300);
-		border-radius: 0.75rem;
-		background: var(--color-den-100);
-		color: var(--color-den-900);
+		border: var(--hairline) solid var(--color-line-strong);
+		border-radius: var(--radius-xl);
+		background: var(--color-panel);
+		color: var(--color-ink);
 	}
 
 	.radio {
 		margin: 0;
-		padding: 1rem;
+		padding: --spacing(4);
+	}
+
+	/* Narrow phones: each of the six keys keeps 44 px for a finger, so the faceplate takes the
+	   room: less padding under 384 px, and under 360 px the dashboard runs from edge to edge. */
+	@media (width < theme(--breakpoint-xs)) {
+		.radio {
+			padding-inline: --spacing(2);
+		}
+	}
+
+	@media (width < theme(--breakpoint-2xs)) {
+		.dash {
+			margin-inline: --spacing(-5);
+			border-radius: 0;
+		}
 	}
 
 	legend {
 		float: left;
 		width: 100%;
 		padding: 0;
-		font-size: 0.875rem;
+		font-size: var(--text-sm);
 		font-weight: 600;
-		color: var(--color-den-600);
+		color: var(--color-muted);
 	}
 
 	/* The inputs are there for the keyboard and for screen readers; the numbers are their labels. */
 	input {
 		position: absolute;
-		width: 1px;
-		height: 1px;
+		width: var(--hairline);
+		height: var(--hairline);
 		overflow: hidden;
 		clip-path: inset(50%);
 		white-space: nowrap;
@@ -267,9 +284,9 @@
 		clear: both;
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
-		column-gap: 1rem;
+		column-gap: --spacing(4);
 		align-items: center;
-		padding-top: 0.75rem;
+		padding-top: --spacing(3);
 	}
 
 	/* The checked preset: its index for the knob and the needle. */
@@ -291,32 +308,32 @@
 
 	.knob {
 		position: relative;
-		width: 3.75rem;
-		height: 3.75rem;
-		margin: 0 0.25rem 0.75rem;
+		width: --spacing(15);
+		height: --spacing(15);
+		margin: 0 --spacing(1) --spacing(3);
 		border-radius: 50%;
 		background: conic-gradient(
-			var(--color-den-300),
-			var(--color-den-500),
-			var(--color-den-200),
-			var(--color-den-600),
-			var(--color-den-300),
-			var(--color-den-500),
-			var(--color-den-200),
-			var(--color-den-600),
-			var(--color-den-300)
+			var(--color-metal),
+			var(--color-metal-shade),
+			var(--color-metal-light),
+			var(--color-metal-dark),
+			var(--color-metal),
+			var(--color-metal-shade),
+			var(--color-metal-light),
+			var(--color-metal-dark),
+			var(--color-metal)
 		);
 		box-shadow:
-			0 0 0 4px var(--color-den-200),
-			0 0 0 5px var(--color-den-400);
+			0 0 0 --spacing(1) var(--color-metal-light),
+			0 0 0 calc(var(--hairline) * 5) var(--color-metal-mid);
 		rotate: calc(var(--at, 0) * 48deg);
 		transition: rotate 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
 	}
 
-	@media (min-width: 48rem) {
+	@media (width >= theme(--breakpoint-md)) {
 		.knob {
-			width: 4.75rem;
-			height: 4.75rem;
+			width: --spacing(19);
+			height: --spacing(19);
 		}
 	}
 
@@ -324,7 +341,7 @@
 		position: absolute;
 		inset: 20%;
 		border-radius: 50%;
-		background: radial-gradient(circle at 35% 30%, var(--color-den-100), var(--color-den-400));
+		background: radial-gradient(circle at 35% 30%, var(--color-metal-shine), var(--color-metal-mid));
 		content: '';
 		pointer-events: none;
 	}
@@ -334,11 +351,11 @@
 		top: 5%;
 		left: 50%;
 		z-index: 1;
-		width: 0.375rem;
-		height: 0.375rem;
-		margin-left: -0.1875rem;
+		width: --spacing(1.5);
+		height: --spacing(1.5);
+		margin-left: --spacing(-0.75);
 		border-radius: 50%;
-		background: var(--color-ember);
+		background: var(--color-accent);
 		pointer-events: none;
 	}
 
@@ -363,14 +380,14 @@
 	.display {
 		display: grid;
 		min-width: 0;
-		min-height: 4rem;
+		min-height: --spacing(16);
 		align-items: center;
-		padding-bottom: 0.75rem;
+		padding-bottom: --spacing(3);
 	}
 
-	@media (max-width: 47.99rem) {
+	@media (width < theme(--breakpoint-md)) {
 		.display {
-			min-height: 5.75rem;
+			min-height: --spacing(23);
 		}
 	}
 
@@ -391,31 +408,31 @@
 	.title {
 		display: block;
 		font-family: var(--font-display);
-		font-size: clamp(1.375rem, 2.6vw, 2rem);
+		font-size: var(--text-title-track);
 		font-weight: 700;
 		line-height: 1.2;
-		color: var(--color-den-700);
+		color: var(--color-heading);
 	}
 
 	.artist {
 		display: block;
-		margin-top: 0.125rem;
-		font-size: 0.875rem;
-		color: var(--color-den-600);
+		margin-top: --spacing(0.5);
+		font-size: var(--text-sm);
+		color: var(--color-muted);
 	}
 
 	/* The dial: fine lines, a longer one at each preset, and the needle (Gloed: a light source). */
 	.scale {
 		position: relative;
 		grid-column: 1 / -1;
-		height: 2.75rem;
+		height: --spacing(11);
 		overflow: hidden;
-		border-radius: 0.375rem;
+		border-radius: var(--radius-md);
 		background:
-			repeating-linear-gradient(to right, var(--color-den-400) 0 1px, transparent 1px calc(100% / 30)) 0 100% / 100% 35% no-repeat,
-			repeating-linear-gradient(to right, var(--color-den-200) 0 2px, transparent 2px calc(100% / 6)) calc(100% / 12) 100% / 100% 60% no-repeat,
-			var(--color-den-950);
-		box-shadow: inset 0 2px 8px oklch(0% 0 0 / 0.55);
+			repeating-linear-gradient(to right, var(--color-edge) 0 var(--hairline), transparent var(--hairline) calc(100% / 30)) 0 100% / 100% 35% no-repeat,
+			repeating-linear-gradient(to right, var(--color-line) 0 calc(var(--hairline) * 2), transparent calc(var(--hairline) * 2) calc(100% / 6)) calc(100% / 12) 100% / 100% 60% no-repeat,
+			var(--color-glass);
+		box-shadow: inset 0 calc(var(--hairline) * 2) --spacing(2) --alpha(black / 55%);
 	}
 
 	.needle {
@@ -429,10 +446,10 @@
 		position: absolute;
 		top: 0;
 		bottom: 0;
-		left: -1.5px;
-		width: 3px;
-		background: var(--color-ember);
-		box-shadow: 0 0 12px var(--color-ember);
+		left: calc(var(--hairline) * -1.5);
+		width: calc(var(--hairline) * 3);
+		background: var(--color-accent);
+		box-shadow: 0 0 --spacing(3) var(--color-accent);
 		content: '';
 	}
 
@@ -444,11 +461,11 @@
 
 	.key {
 		display: grid;
-		height: 2.75rem;
+		height: --spacing(11);
 		place-items: center;
 		font-family: var(--font-display);
 		font-weight: 700;
-		color: var(--color-den-700);
+		color: var(--color-heading);
 	}
 
 	label.key {
@@ -456,7 +473,7 @@
 	}
 
 	.key.empty {
-		color: var(--color-den-400);
+		color: var(--color-unlit);
 	}
 
 	/* The tuned station: darker, with a line in Gloed under it. */
@@ -466,8 +483,8 @@
 	input:nth-of-type(4):checked ~ .face .key:nth-child(4),
 	input:nth-of-type(5):checked ~ .face .key:nth-child(5),
 	input:nth-of-type(6):checked ~ .face .key:nth-child(6) {
-		color: var(--color-den-900);
-		box-shadow: inset 0 -3px 0 var(--color-ember);
+		color: var(--color-ink);
+		box-shadow: inset 0 calc(var(--hairline) * -3) 0 var(--color-accent);
 	}
 
 	input:nth-of-type(1):focus-visible ~ .face .key:nth-child(1),
@@ -476,8 +493,8 @@
 	input:nth-of-type(4):focus-visible ~ .face .key:nth-child(4),
 	input:nth-of-type(5):focus-visible ~ .face .key:nth-child(5),
 	input:nth-of-type(6):focus-visible ~ .face .key:nth-child(6) {
-		outline: 2px solid var(--color-ember);
-		outline-offset: 3px;
+		outline: calc(var(--hairline) * 2) solid var(--color-accent);
+		outline-offset: calc(var(--hairline) * 3);
 	}
 
 	/* The speaker beside the dial, where there is room. */
@@ -485,9 +502,9 @@
 		display: none;
 	}
 
-	@media (min-width: 64rem) {
+	@media (width >= theme(--breakpoint-lg)) {
 		.face {
-			grid-template-columns: auto minmax(0, 1fr) 9rem;
+			grid-template-columns: auto minmax(0, 1fr) --spacing(36);
 		}
 
 		.scale,
@@ -499,19 +516,19 @@
 			display: block;
 			grid-area: 1 / 3 / span 3;
 			align-self: stretch;
-			border-radius: 0.5rem;
-			background: radial-gradient(circle, var(--color-den-600) 1.5px, transparent 2px) 0 0 / 0.625rem 0.625rem var(--color-den-200);
+			border-radius: var(--radius-lg);
+			background: radial-gradient(circle, var(--color-metal-dark) calc(var(--hairline) * 1.5), transparent calc(var(--hairline) * 2)) 0 0 / --spacing(2.5) --spacing(2.5) var(--color-metal-light);
 		}
 	}
 
 	/* The glovebox, a drawer: the summary is its front, with a pull. */
 	summary {
 		display: flex;
-		min-height: 3.5rem;
+		min-height: --spacing(14);
 		align-items: center;
 		justify-content: space-between;
-		gap: 1rem;
-		padding: 0.75rem 1rem;
+		gap: --spacing(4);
+		padding: --spacing(3) --spacing(4);
 		font-weight: 600;
 		list-style: none;
 		cursor: pointer;
@@ -522,43 +539,43 @@
 	}
 
 	.pull {
-		width: 2rem;
-		height: 2rem;
+		width: --spacing(8);
+		height: --spacing(8);
 		flex: none;
 		border-radius: 50%;
-		background: radial-gradient(circle at 35% 30%, var(--color-den-300), var(--color-den-600));
-		box-shadow: 0 2px 0 var(--color-den-300);
+		background: radial-gradient(circle at 35% 30%, var(--color-metal), var(--color-metal-dark));
+		box-shadow: 0 calc(var(--hairline) * 2) 0 var(--color-metal);
 		transition: translate 200ms ease-out;
 	}
 
 	summary:hover .pull {
-		translate: 0 2px;
+		translate: 0 calc(var(--hairline) * 2);
 	}
 
 	/* The things lie in a space with depth: they turn up out of the box when it opens (motion/dash.ts). */
 	.glovebox ul {
-		perspective: 40rem;
+		perspective: --spacing(160);
 		display: grid;
 		/* Each thing keeps its own height: a note is not as tall as the polaroid beside it. */
 		align-items: start;
-		gap: 0.75rem;
-		padding: 0.25rem 1rem 1rem;
+		gap: --spacing(3);
+		padding: --spacing(1) --spacing(4) --spacing(4);
 	}
 
-	@media (min-width: 40rem) {
+	@media (width >= theme(--breakpoint-sm)) {
 		.glovebox ul {
-			grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(--spacing(52), 1fr));
 		}
 	}
 
 	/* What is inside lies loose, like papers. */
 	.glovebox li {
-		padding: 0.875rem 1rem;
-		border-radius: 0.5rem;
-		background: var(--color-den-50);
+		padding: --spacing(3.5) --spacing(4);
+		border-radius: var(--radius-lg);
+		background: var(--color-note);
 		box-shadow:
-			0 1px 0 var(--color-den-300),
-			0 6px 14px oklch(23% 0.033 175 / 0.12);
+			0 var(--hairline) 0 var(--color-line-strong),
+			0 --spacing(1.5) --spacing(3.5) --alpha(var(--color-night) / 12%);
 	}
 
 	.glovebox li:nth-child(odd) {
@@ -573,22 +590,22 @@
 	.glovebox li.thing {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
-		gap: 0.875rem;
+		gap: --spacing(3.5);
 		align-items: start;
 	}
 
 	.glovebox svg {
-		width: 3rem;
-		height: 3rem;
+		width: --spacing(12);
+		height: --spacing(12);
 		fill: none;
-		stroke: var(--color-den-700);
+		stroke: var(--color-heading);
 		stroke-width: 2;
 		stroke-linecap: round;
 		stroke-linejoin: round;
 	}
 
 	.glovebox svg .lit {
-		fill: var(--color-ember);
+		fill: var(--color-accent);
 		stroke: none;
 	}
 
@@ -601,16 +618,16 @@
 
 	/* A polaroid: the photo in a white frame, wider at the bottom, where the line is written. */
 	.glovebox li.polaroid {
-		padding: 0.5rem 0.5rem 0.875rem;
-		border-radius: 0.1875rem;
-		background: var(--color-white);
+		padding: --spacing(2) --spacing(2) --spacing(3.5);
+		border-radius: --spacing(0.75);
+		background: var(--color-surface);
 	}
 
 	/* The print takes the shape of its photo. */
 	.print {
 		overflow: hidden;
-		margin-bottom: 0.625rem;
-		background: var(--color-den-200);
+		margin-bottom: --spacing(2.5);
+		background: var(--color-line);
 	}
 
 	.print :global(img) {
@@ -622,7 +639,7 @@
 	 * or under it. Its shadow is in the picture's own shape.
 	 */
 	.glovebox li.real {
-		padding: 0.5rem 0.5rem 0.75rem;
+		padding: --spacing(2) --spacing(2) --spacing(3);
 		background: none;
 		box-shadow: none;
 		text-align: center;
@@ -630,37 +647,37 @@
 
 	/* A thing to turn round: one cell of its sheet shows; the rest lies outside the box. */
 	.turn {
-		width: min(100%, 14rem);
-		margin: 0 auto 0.25rem;
+		width: min(100%, --spacing(56));
+		margin: 0 auto --spacing(1);
 		background-repeat: no-repeat;
 		background-position: 0 0;
-		filter: drop-shadow(0 0.75rem 0.5rem oklch(23% 0.033 175 / 0.35));
+		filter: drop-shadow(0 --spacing(3) --spacing(2) --alpha(var(--color-night) / 35%));
 	}
 
 	/* A till receipt: a narrow white slip, torn off in a zigzag at the foot. The shadow is on the
 	   wrapper, because the mask that tears the slip would cut it off. */
 	.receipt {
-		width: min(100%, 11.5rem);
-		margin: 0 auto 0.75rem;
+		width: min(100%, --spacing(46));
+		margin: 0 auto --spacing(3);
 		rotate: -2.5deg;
-		filter: drop-shadow(0 0.5rem 0.4rem oklch(23% 0.033 175 / 0.3));
+		filter: drop-shadow(0 --spacing(2) --spacing(1.6) --alpha(var(--color-night) / 30%));
 	}
 
 	.slip {
-		padding: 0.75rem 0.75rem 1.25rem;
-		background: var(--color-white);
-		color: var(--color-den-900);
-		font-size: 0.75rem;
+		padding: --spacing(3) --spacing(3) --spacing(5);
+		background: var(--color-surface);
+		color: var(--color-ink);
+		font-size: var(--text-tiny);
 		font-variant-numeric: tabular-nums;
 		line-height: 1.35;
 		text-align: left;
-		mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 0.625rem 100%;
+		mask: conic-gradient(from -45deg at bottom, transparent, black 1deg 89deg, transparent 90deg) 50% / --spacing(2.5) 100%;
 	}
 
 	.shop {
-		padding-bottom: 0.4rem;
-		border-bottom: 1px dashed var(--color-den-400);
-		margin-bottom: 0.4rem;
+		padding-bottom: --spacing(1.6);
+		border-bottom: var(--hairline) dashed var(--color-edge);
+		margin-bottom: --spacing(1.6);
 		font-weight: 600;
 		letter-spacing: 0.04em;
 		text-align: center;
@@ -669,21 +686,21 @@
 
 	.line {
 		display: flex;
-		gap: 0.75rem;
+		gap: --spacing(3);
 		justify-content: space-between;
 	}
 
 	.line.total {
-		padding-top: 0.4rem;
-		border-top: 1px dashed var(--color-den-400);
-		margin-top: 0.4rem;
+		padding-top: --spacing(1.6);
+		border-top: var(--hairline) dashed var(--color-edge);
+		margin-top: --spacing(1.6);
 		font-weight: 700;
 	}
 
 	.cutout {
-		width: min(100%, 11rem);
-		margin: 0 auto 0.75rem;
-		filter: drop-shadow(0 0.75rem 0.5rem oklch(23% 0.033 175 / 0.35));
+		width: min(100%, --spacing(44));
+		margin: 0 auto --spacing(3);
+		filter: drop-shadow(0 --spacing(3) --spacing(2) --alpha(var(--color-night) / 35%));
 	}
 
 	.cutout :global(img) {
@@ -693,21 +710,21 @@
 	/* A hand of cards: fanned, the middle one highest; they spread under the pointer, the one hover effect in the box (Andreas). */
 	.fan {
 		display: flex;
-		height: 9.5rem;
+		height: --spacing(38);
 		align-items: center;
 		justify-content: center;
-		margin-bottom: 0.75rem;
+		margin-bottom: --spacing(3);
 	}
 
 	.card {
 		flex: none;
-		width: 5.75rem;
-		margin-inline: -1.5rem;
+		width: --spacing(23);
+		margin-inline: --spacing(-6);
 		overflow: hidden;
-		border-radius: 0.3125rem;
-		box-shadow: 0 0.5rem 0.75rem oklch(23% 0.033 175 / 0.3);
+		border-radius: --spacing(1.25);
+		box-shadow: 0 --spacing(2) --spacing(3) --alpha(var(--color-night) / 30%);
 		rotate: calc(var(--n) * 9deg);
-		translate: 0 calc(var(--n) * var(--n) * 0.35rem);
+		translate: 0 calc(var(--n) * var(--n) * --spacing(1.4));
 		transition:
 			rotate 300ms cubic-bezier(0.2, 0.7, 0.2, 1),
 			translate 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -715,11 +732,11 @@
 
 	.glovebox li:hover .card {
 		rotate: calc(var(--n) * 16deg);
-		translate: calc(var(--n) * 1.5rem) calc(var(--n) * var(--n) * 0.6rem);
+		translate: calc(var(--n) * --spacing(6)) calc(var(--n) * var(--n) * --spacing(2.4));
 	}
 
 	.glovebox li.polaroid div {
-		padding-inline: 0.375rem;
+		padding-inline: --spacing(1.5);
 	}
 
 	.glovebox li.polaroid:nth-child(n) {
@@ -733,8 +750,8 @@
 	}
 
 	.glovebox li p {
-		margin-top: 0.25rem;
-		font-size: 0.9375rem;
+		margin-top: --spacing(1);
+		font-size: var(--text-caption);
 		line-height: 1.5;
 	}
 

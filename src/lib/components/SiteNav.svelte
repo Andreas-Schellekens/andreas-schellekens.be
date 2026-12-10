@@ -72,21 +72,21 @@
 				<path d={route.d} fill="none" stroke="var(--color-paper)" stroke-width="1" stroke-dasharray="3 4" />
 			</svg>
 		{/if}
-		<ol class={['relative grid grid-cols-4', compact ? 'md:w-[26rem]' : 'md:w-[30rem]']}>
+		<ol class={['relative grid grid-cols-4', compact ? 'md:w-104' : 'md:w-120']}>
 			{#each STOPS as stop, i (stop)}
 				<li class="flex justify-center">
 					<a
 						href={stopHref(locale, stop)}
 						aria-current={stop === current ? 'page' : undefined}
 						class={[
-							'group flex flex-col items-center justify-center px-1 font-medium text-muted hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink',
-							compact ? 'min-h-11 gap-1 text-[12px] md:text-[13px]' : 'min-h-13 gap-2 text-[13px] md:min-h-11 md:text-[15px]'
+							'group flex min-w-11 flex-col items-center justify-center px-1 font-medium text-muted hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink',
+							compact ? 'min-h-11 gap-1 text-tiny md:text-label' : 'min-h-13 gap-2 text-label md:min-h-11 md:text-caption'
 						]}
 					>
 						<span
 							bind:this={dots[i]}
 							data-route-dot
-							class="size-2.5 rounded-full border-2 border-muted bg-paper group-aria-[current=page]:border-ember group-aria-[current=page]:bg-ember group-aria-[current=page]:shadow-[0_0_14px_3px_oklch(53.5%_0.152_34/0.5)] js:group-aria-[current=page]:bg-paper js:group-aria-[current=page]:shadow-none"
+							class="size-2.5 rounded-full border-2 border-muted bg-paper group-aria-[current=page]:border-accent group-aria-[current=page]:bg-accent group-aria-[current=page]:shadow-beacon js:group-aria-[current=page]:bg-paper js:group-aria-[current=page]:shadow-none"
 						></span>
 						{DICTIONARY[locale].stops[stop]}
 					</a>
@@ -97,7 +97,7 @@
 			bind:this={marker}
 			data-route-marker
 			aria-hidden="true"
-			class="pointer-events-none absolute top-0 left-0 -mt-1.5 -ml-1.5 hidden size-3 rounded-full bg-ember shadow-[0_0_14px_3px_oklch(53.5%_0.152_34/0.5)] will-change-transform js:block"
+			class="pointer-events-none absolute top-0 left-0 -mt-1.5 -ml-1.5 hidden size-3 rounded-full bg-accent shadow-beacon will-change-transform js:block"
 		></span>
 	</div>
 </nav>

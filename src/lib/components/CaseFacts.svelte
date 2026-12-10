@@ -9,7 +9,7 @@
 	let { work, words, results = true }: { work: Pick<CaseCardContent, 'role' | 'tech' | 'result'>; words: Dictionary['cases']; results?: boolean } = $props();
 </script>
 
-<dl class="grid gap-x-8 gap-y-4 text-[15px] leading-[1.5] md:text-base">
+<dl class="grid gap-x-8 gap-y-4 text-caption leading-normal md:text-base">
 	<div>
 		<dt class="text-sm text-muted">{words.role}</dt>
 		<dd class="mt-1 text-ink">{work.role}</dd>

@@ -149,7 +149,7 @@
 		<!-- The page under the stage takes the light of its stop (app.css, "the light of the stop"). -->
 		{#key page.url.pathname}
 			<div in:fade={{ duration: 150 }} class="light" data-light={stop}>
-				<div class="mx-auto max-w-[1440px] px-5 pt-6 pb-24 md:px-12 md:pt-10">
+				<div class="mx-auto max-w-page px-5 pt-6 pb-24 md:px-12 md:pt-10">
 					{@render children()}
 				</div>
 			</div>

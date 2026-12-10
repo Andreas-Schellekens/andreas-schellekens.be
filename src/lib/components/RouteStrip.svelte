@@ -32,18 +32,20 @@
 	</div>
 </div>
 
-<style>
+<style lang="postcss">
+	@reference '../../app.css';
+
 	/* Phone: a pill at the bottom. */
 	.strip {
 		position: fixed;
 		z-index: 40;
-		bottom: max(0.75rem, env(safe-area-inset-bottom));
-		left: 0.75rem;
-		right: 0.75rem;
+		bottom: max(--spacing(3), env(safe-area-inset-bottom));
+		left: --spacing(3);
+		right: --spacing(3);
 		background: var(--color-paper);
-		border: 1px solid var(--color-line);
-		border-radius: 1.25rem;
-		box-shadow: 0 6px 24px -8px oklch(23% 0.033 175 / 0.28);
+		border: var(--hairline) solid var(--color-line);
+		border-radius: --spacing(5);
+		box-shadow: 0 --spacing(1.5) --spacing(6) --spacing(-2) --alpha(var(--color-night) / 28%);
 		opacity: 0;
 		transform: translateY(150%);
 		transition:
@@ -58,7 +60,7 @@
 
 	.inner {
 		position: relative;
-		padding: 0 0.75rem;
+		padding: 0 --spacing(3);
 	}
 
 	.wordmark {
@@ -66,14 +68,14 @@
 	}
 
 	/* Desktop: a bar across the top, the wordmark at the left of the column, the route centred. */
-	@media (min-width: 48rem) {
+	@media (width >= theme(--breakpoint-md)) {
 		.strip {
 			top: 0;
 			bottom: auto;
 			left: 0;
 			right: 0;
 			border: 0;
-			border-bottom: 1px solid var(--color-line);
+			border-bottom: var(--hairline) solid var(--color-line);
 			border-radius: 0;
 			box-shadow: none;
 			transform: translateY(-100%);
@@ -83,20 +85,23 @@
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			height: 3.5rem;
-			max-width: 1440px;
+			height: --spacing(14);
+			max-width: var(--container-page);
 			margin: 0 auto;
-			padding: 0 3rem;
+			padding: 0 --spacing(12);
 		}
 
 		.wordmark {
-			display: block;
+			display: flex;
+			align-items: center;
+			/* 44 px, for a finger. */
+			min-height: --spacing(11);
 			position: absolute;
-			left: 3rem;
+			left: --spacing(12);
 			font-family: var(--font-display);
-			font-size: 13px;
+			font-size: var(--text-label);
 			font-weight: 700;
-			letter-spacing: 0.12em;
+			letter-spacing: var(--tracking-wordmark-wide);
 			color: var(--color-heading);
 			text-decoration: none;
 			white-space: nowrap;

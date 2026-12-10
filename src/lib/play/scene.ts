@@ -111,9 +111,9 @@ export function playScene(context: () => PlayContext): () => void {
 		const box = stage.getBoundingClientRect();
 		const el = extra(
 			stage,
-			`top:${Math.max(y - box.top, 48)}px;translate:-50% -100%;width:max-content;max-width:min(16rem,${box.width - 24}px);padding:0.4rem 0.7rem;` +
-				'border:1.5px solid var(--color-den-900);border-radius:0.7rem;background:var(--color-den-50);color:var(--color-den-900);' +
-				'font:600 0.875rem/1.3 var(--font-sans);text-align:center;transform-origin:50% 100%;z-index:1'
+			`top:${Math.max(y - box.top, 48)}px;translate:-50% -100%;width:max-content;max-width:min(calc(var(--spacing)*64),${box.width - 24}px);padding:calc(var(--spacing)*1.6) calc(var(--spacing)*2.8);` +
+				'border:calc(var(--hairline)*1.5) solid var(--color-night);border-radius:calc(var(--spacing)*2.8);background:var(--color-note);color:var(--color-night);' +
+				'font:600 var(--text-sm)/1.3 var(--font-sans);text-align:center;transform-origin:50% 100%;z-index:1'
 		);
 		el.textContent = text;
 		// Kept inside the stage, which clips what leaves it.

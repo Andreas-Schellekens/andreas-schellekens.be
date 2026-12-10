@@ -30,11 +30,11 @@
 			<h1
 				tabindex="-1"
 				aria-label={content.title}
-				class="font-display text-[clamp(2.75rem,7vw,6.5rem)] leading-none font-bold tracking-[-0.02em] text-heading"
+				class="font-display text-title-page leading-none font-bold tracking-title text-heading"
 			>
 				<RisingTitle text={content.title} />
 			</h1>
-			<p class="follow mt-4 max-w-[40rem] text-[clamp(1.125rem,1.7vw,1.5rem)] leading-[1.5] text-muted">{content.lead}</p>
+			<p class="follow mt-4 max-w-lead text-lead leading-normal text-muted">{content.lead}</p>
 		</div>
 		{#if !last}<div class="follow" style:--step="1"><DriveOn {locale} {stop} /></div>{/if}
 	</div>
@@ -47,7 +47,7 @@
 	<!-- The band is the page's last block: it runs down to the footer (the page's bottom padding is 6rem). -->
 	<div class={band ? 'band -mb-24 mt-16 md:mt-24' : ''} style:--band-image={band ? `url(${band})` : undefined}>
 		<div
-			class="md max-w-2xl *:mt-6 *:leading-relaxed *:text-ink md:max-w-[min(42rem,52%)] [&_a]:underline [&_h2]:title-2 [&_h2]:marking [&_h2]:mt-0 [&_h3]:mt-8 [&_h3]:text-[1.0625rem] [&_h3]:font-semibold [&_h3]:text-heading [&_h3+*]:mt-2 [&_li]:mt-1.5 [&_ul]:list-disc [&_ul]:pl-5"
+			class="md max-w-2xl *:mt-6 *:leading-relaxed *:text-ink md:max-w-[min(var(--container-2xl),52%)] [&_a]:underline [&_h2]:title-2 [&_h2]:marking [&_h2]:mt-0 [&_h3]:mt-8 [&_h3]:text-body-lg [&_h3]:font-semibold [&_h3]:text-heading [&_h3+*]:mt-2 [&_li]:mt-1.5 [&_ul]:list-disc [&_ul]:pl-5"
 		>
 			{@html content.html}
 		</div>

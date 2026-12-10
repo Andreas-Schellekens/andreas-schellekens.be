@@ -18,7 +18,7 @@
 	<a
 		href={stopHref(locale, next)}
 		data-magnet
-		class="group inline-flex h-12.5 shrink-0 items-center gap-2.5 lamp rounded-full bg-ember px-5.5 text-base font-semibold whitespace-nowrap text-white no-underline"
+		class="group inline-flex h-12.5 shrink-0 items-center gap-2.5 lamp rounded-full bg-accent px-5.5 text-base font-semibold whitespace-nowrap text-on-accent no-underline"
 	>
 		{label ?? words.drive.to(words.stops[next])}
 		<svg

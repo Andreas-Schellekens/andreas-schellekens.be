@@ -766,7 +766,9 @@
 	<div class="fade" data-light={stopFromPath(page.url.pathname)}></div>
 </div>
 
-<style>
+<style lang="postcss">
+	@reference '../../app.css';
+
 	.stage {
 		--h: var(--stage-h);
 		--anchor: 50%;
@@ -776,7 +778,7 @@
 		contain: strict;
 	}
 
-	@media (min-width: 768px) {
+	@media (width >= theme(--breakpoint-md)) {
 		.stage {
 			--anchor: 55%;
 		}
@@ -801,7 +803,7 @@
 		pointer-events: none;
 	}
 
-	@media (max-width: 767px) and (max-aspect-ratio: 4/7) {
+	@media (width < theme(--breakpoint-md)) and (max-aspect-ratio: 4/7) {
 		.poster {
 			left: calc(var(--anchor) + var(--pl) * var(--h));
 			width: calc(var(--pw) * var(--h));

@@ -6,8 +6,13 @@
 @custom-variant motion-off (&:where([data-motion='off'], [data-motion='off'] *));
 
 /*
+ * Every design token of the site lives in this @theme block: colour, type, spacing, radius, line
+ * weight, shadow, breakpoints. Components use the names, never a loose value.
+ *
  * Den colour system (DECISIONS.md): one hue in lightness steps, plus one accent.
  * Main Den = den-700, secondary Mist = den-50, accent Gloed = ember.
+ * The steps (den-50 to den-950, ember, white) are the palette: only this file uses them. A
+ * component takes a role below (ink, heading, muted, line, accent, night, ...).
  * Roles: ink (body text, 15:1 on Mist), heading, muted (6.6:1), line (decorative only).
  */
 @theme {
@@ -26,7 +31,18 @@
 	--color-ember: oklch(53.5% 0.152 34); /* #B4432A Gloed: primary action, focus, light sources */
 	--color-white: oklch(100% 0 0);
 
+	/* The accent: the primary action, the focus ring, light sources. Text on it is white (5.4:1). */
+	--color-accent: var(--color-ember);
+	--color-on-accent: var(--color-white);
+	/* Den itself, where it must not change with the stop: the pole of the road sign. */
+	--color-brand: var(--color-den-700);
+	/* The brightest text: a title on a photograph, the selected tab on the screen. */
+	--color-highlight: var(--color-white);
+
 	--color-paper: var(--color-den-50);
+	/* The page in the light of a stop (see `.light` below); Home keeps Mist. */
+	--color-paper-late-morning: oklch(97.6% 0.006 172); /* Over mij */
+	--color-paper-afternoon: oklch(97% 0.009 165); /* Projecten */
 	--color-ink: var(--color-den-900);
 	--color-heading: var(--color-den-700);
 	--color-muted: var(--color-den-600);
@@ -35,6 +51,32 @@
 	--color-edge: var(--color-den-400);
 	/* Cards and icon discs: white on a light page, a step lighter than the page on the dark one. */
 	--color-surface: var(--color-white);
+	/* A rule where `line` would vanish: on a panel, on the dashboard. */
+	--color-line-strong: var(--color-den-300);
+	/* A block a step darker than the page (the skills), and the faceplates of the dashboard. */
+	--color-panel: var(--color-den-100);
+	/* A slip of paper lying in something: the things in the glovebox, a speech bubble. */
+	--color-note: var(--color-den-50);
+	/* An unlit number or lamp. Decorative, never text to read (2.5:1 on a panel). */
+	--color-unlit: var(--color-den-400);
+
+	/* The dark surfaces, which do not change with the stop. Dusk: Contact's page, a band.
+	   Night: the footer, the dashboard, the 404. Glass: a display (the tuner, the screen's room). */
+	--color-dusk: var(--color-den-800);
+	--color-night: var(--color-den-900);
+	--color-glass: var(--color-den-950);
+	/* Text on those: Mist for headings and links (15.1:1 on night), a step down for running text (11.4:1). */
+	--color-on-night: var(--color-den-50);
+	--color-on-night-muted: var(--color-den-200);
+	--color-on-night-soft: var(--color-den-100);
+
+	/* Brushed metal, for drawn car parts only (the radio's knob, its grille, the glovebox handle). */
+	--color-metal-shine: var(--color-den-100);
+	--color-metal-light: var(--color-den-200);
+	--color-metal: var(--color-den-300);
+	--color-metal-mid: var(--color-den-400);
+	--color-metal-shade: var(--color-den-500);
+	--color-metal-dark: var(--color-den-600);
 	/* Stage sky: from Mist at the top of the frame to this at the horizon (no seam with the page). */
 	--color-horizon: oklch(91.4% 0.014 169.2); /* #DAE6E1 */
 	--color-horizon-late-morning: oklch(92.1% 0.014 169.2); /* #DCE8E3, Over mij */
@@ -45,6 +87,66 @@
 	--font-*: initial;
 	--font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
 	--font-display: 'Syne Variable', 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+	/*
+	 * Type scale, on top of Tailwind's (text-sm, text-base, text-lg ...). The fixed steps fill the
+	 * gaps between those; the fluid ones grow with the window, one per kind of title or lead.
+	 */
+	--text-tiny: 0.75rem; /* 12 px: the route strip's labels */
+	--text-label: 0.8125rem; /* 13 px: controls in the header, a plate */
+	--text-caption: 0.9375rem; /* 15 px: the footer, a caption */
+	--text-body-lg: 1.0625rem; /* 17 px: a lead on a phone, a row's title */
+	--text-intro: 1.1875rem; /* 19 px */
+	--text-intro-lg: 1.3125rem; /* 21 px: the lead of a page from 768 px */
+	--text-wordmark: clamp(0.6875rem, calc((100vw - 11.125rem) / 16), 0.8125rem); /* fits the phone header from 320 px */
+	--text-title-page: clamp(2.75rem, 7vw, 6.5rem);
+	--text-title-hero: clamp(2.5rem, 5.8vw, 6.5rem);
+	--text-title-404: clamp(3rem, 8vw, 6.5rem);
+	--text-title-legal: clamp(2.25rem, 6vw, 5rem);
+	--text-title-statement: clamp(2.25rem, 4.2vw, 3.5rem);
+	--text-title-section: clamp(1.875rem, 3.1vw, 2.75rem);
+	--text-title-figure: clamp(1.75rem, 3vw, 2.75rem);
+	--text-title-card: clamp(1.5rem, 2.4vw, 2.25rem);
+	--text-title-track: clamp(1.375rem, 2.6vw, 2rem);
+	--text-title-link: clamp(1.0625rem, 4.3vw, 1.75rem);
+	--text-lead: clamp(1.125rem, 1.7vw, 1.5rem);
+	--text-lead-statement: clamp(1.25rem, 2vw, 1.75rem);
+	--text-lead-404: clamp(1.125rem, 1.6vw, 1.375rem);
+	--text-list: clamp(1.0625rem, 1.5vw, 1.3125rem);
+
+	--tracking-sign: -0.03em;
+	--tracking-title: -0.02em;
+	--tracking-hero: -0.015em;
+	--tracking-snug: -0.01em;
+	--tracking-wordmark: 0.08em;
+	--tracking-wordmark-wide: 0.12em;
+
+	--leading-sign: 0.92;
+	--leading-statement: 1.45;
+	--leading-lead: 1.55;
+	--leading-body: 1.6;
+
+	/* Widths. Page: the widest the content gets. Measure: a comfortable line of text. */
+	--container-page: 90rem;
+	--container-measure: 38rem;
+	--container-lead: 40rem;
+	--container-statement: 44rem;
+	/* The header's height from 768 px, for what must fill the rest of the screen. */
+	--spacing-header: 4.75rem;
+
+	/* Narrow phones, below Tailwind's sm. */
+	--breakpoint-2xs: 22.5rem; /* 360 px */
+	--breakpoint-xs: 23.75rem; /* 380 px */
+
+	--radius-pill: 9999px;
+	/* The weight of a hairline: borders, rings, ticks are multiples of it. */
+	--hairline: 1px;
+
+	/* The glow of a light source in Gloed: the car's light on the route. */
+	--shadow-beacon: 0 0 14px 3px --alpha(var(--color-accent) / 50%);
+
+	--grid-template-columns-project-row: 4rem minmax(0, 1.4fr) minmax(0, 1fr) 1.25rem;
+	--grid-template-columns-project-index: 14rem minmax(0, 1fr);
 }
 
 /*
@@ -56,10 +158,10 @@
 /* A section title, with the road marking (three dashes) that opens every section. */
 @utility title-2 {
 	font-family: var(--font-display);
-	font-size: clamp(1.875rem, 3.1vw, 2.75rem);
+	font-size: var(--text-title-section);
 	font-weight: 700;
 	line-height: 1.05;
-	letter-spacing: -0.02em;
+	letter-spacing: var(--tracking-title);
 	color: var(--color-heading);
 	/* No word alone on a last line. */
 	text-wrap: balance;
@@ -74,8 +176,8 @@
 
 	&:hover {
 		box-shadow:
-			0 0 0 3px oklch(53.5% 0.152 34 / 0.22),
-			0 6px 20px oklch(53.5% 0.152 34 / 0.4);
+			0 0 0 3px --alpha(var(--color-accent) / 22%),
+			0 6px 20px --alpha(var(--color-accent) / 40%);
 	}
 }
 
@@ -102,11 +204,11 @@
 @utility plate {
 	display: inline-block;
 	padding: 0.1875rem 0.5rem;
-	border: 1.5px solid var(--color-den-900);
-	border-radius: 0.25rem;
+	border: 1.5px solid var(--color-night);
+	border-radius: var(--radius-sm);
 	background: var(--color-white);
-	color: var(--color-den-900);
-	font-size: 0.8125rem;
+	color: var(--color-night);
+	font-size: var(--text-label);
 	font-weight: 600;
 	line-height: 1.1;
 }
@@ -120,8 +222,8 @@
  * Contrast on den-800: Mist 13.6:1, den-100 12.2:1.
  */
 @utility band {
-	--color-heading: var(--color-den-50);
-	--color-ink: var(--color-den-100);
+	--color-heading: var(--color-on-night);
+	--color-ink: var(--color-on-night-soft);
 	--color-muted: var(--color-den-300);
 	--color-line: var(--color-den-600);
 	--color-edge: var(--color-den-500);
@@ -129,14 +231,14 @@
 	padding: 3.5rem max(1.25rem, calc(50vw - 672px)) 9.5rem;
 	background:
 		var(--band-shown, none) right max(1.25rem, calc(50vw - 672px)) bottom 0 / auto 7.5rem no-repeat,
-		var(--color-den-800);
+		var(--color-dusk);
 	color: var(--color-ink);
 
 	@media (min-width: 48rem) {
 		padding: 5rem max(3rem, calc(50vw - 672px));
 		background:
 			var(--band-shown, none) right max(3rem, calc(50vw - 672px)) bottom 0 / auto 11rem no-repeat,
-			var(--color-den-800);
+			var(--color-dusk);
 	}
 }
 
@@ -157,7 +259,7 @@
 @utility panel {
 	margin-inline: -1.25rem;
 	padding: 2rem 1.25rem;
-	background: var(--color-den-100);
+	background: var(--color-panel);
 
 	@media (min-width: 48rem) {
 		margin-inline: -3rem;
@@ -184,15 +286,15 @@
 	}
 
 	[data-light='about'] {
-		--stop-paper: oklch(97.6% 0.006 172);
+		--stop-paper: var(--color-paper-late-morning);
 	}
 
 	[data-light='projects'] {
-		--stop-paper: oklch(97% 0.009 165);
+		--stop-paper: var(--color-paper-afternoon);
 	}
 
 	[data-light='contact'] {
-		--stop-paper: var(--color-den-800);
+		--stop-paper: var(--color-dusk);
 	}
 
 	.light {
@@ -207,12 +309,12 @@
 	.light[data-light='contact'] :focus-visible,
 	.band :focus-visible,
 	.notfound :focus-visible {
-		outline-color: var(--color-den-50);
+		outline-color: var(--color-on-night);
 	}
 
 	.light[data-light='contact'] {
-		--color-ink: var(--color-den-50);
-		--color-heading: var(--color-den-50);
+		--color-ink: var(--color-on-night);
+		--color-heading: var(--color-on-night);
 		--color-muted: var(--color-den-300);
 		--color-line: var(--color-den-600);
 		--color-edge: var(--color-den-500);
@@ -247,7 +349,7 @@
 	}
 
 	:focus-visible {
-		outline: 2px solid var(--color-ember);
+		outline: 2px solid var(--color-accent);
 		outline-offset: 3px;
 	}
 
