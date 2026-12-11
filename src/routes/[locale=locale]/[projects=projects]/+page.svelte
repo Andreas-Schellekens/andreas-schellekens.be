@@ -13,13 +13,16 @@
 	 * client only (the pages are prerendered) and imported on demand, so it is in no page's bundle.
 	 */
 	let sample = $state<ProjectList | null>(null);
+	/** `?tabs=below` shows the tabs of the screen under the monitor: a variant kept to compare (docs/VARIANTS.md). */
+	let tabs = $state<'above' | 'below'>('above');
 	$effect(() => {
+		tabs = new URLSearchParams(location.search).get('tabs') === 'below' ? 'below' : 'above';
 		if (new URLSearchParams(location.search).get('list') !== 'sample') return void (sample = null);
 		import('#lib/spike/sampleProjects.ts').then((module) => (sample = module.SAMPLE));
 	});
 </script>
 
 <StopPage locale={data.locale} stop="projects" content={data.content}>
-	<Showcase locale={data.locale} screens={data.projects.screens} />
+	<Showcase locale={data.locale} screens={data.projects.screens} {tabs} />
 	<ProjectIndex locale={data.locale} projects={sample ?? data.projects} />
 </StopPage>
