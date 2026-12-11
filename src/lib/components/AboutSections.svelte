@@ -3,6 +3,7 @@
 	import { LANDMARK } from '#lib/stage/scene.ts';
 	import type { Locale } from '#lib/stops.ts';
 	import Offroad from './Offroad.svelte';
+	import Skills from './Skills.svelte';
 
 	/**
 	 * Over mij under the stage: first "Onderweg" (his photo, the radio, the glovebox), then the journey as a road with its stops, why as the stop's band (with
@@ -54,18 +55,7 @@
 	</ul>
 </section>
 
-<section aria-labelledby="skills" class="panel mt-16 md:mt-24">
-	<h2 id="skills" class="title-2 marking">{content.skills.title}</h2>
-	<p data-rise class="mt-3 max-w-measure leading-relaxed text-muted">{content.skills.intro}</p>
-	<dl class="mt-6 grid max-w-5xl gap-x-16 border-b border-line-strong md:mt-8 md:grid-cols-2">
-		{#each content.skills.groups as group (group.title)}
-			<div class="reveal border-t border-line-strong py-4">
-				<dt class="plate">{group.title}</dt>
-				<dd class="mt-2 leading-relaxed text-ink">{group.items.join(', ')}</dd>
-			</div>
-		{/each}
-	</dl>
-</section>
+<Skills content={content.skills} />
 
 <style lang="postcss">
 	@reference '../../app.css';
