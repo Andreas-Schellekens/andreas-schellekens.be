@@ -41,7 +41,7 @@ Two kinds of visitor (`CLAUDE.md` section 1): a recruiter or teacher who wants t
 | Over mij, Onderweg | Show the person, not only the CV | both | There is someone behind this: a face, hobbies, a song on the radio |
 | Over mij, traject | Give the background in time order | the recruiter or teacher | From curiosity to a degree in IT, learning by building |
 | Over mij, waarom and ambities | Say what drives him and where he is going | the recruiter or teacher | I want problems that are technically hard and of real use |
-| Over mij, skills | Reference material to check against a vacancy | the recruiter or teacher | What I work with, by group |
+| Over mij, skills (a signpost, a sign per group) | Reference material to check against a vacancy | the recruiter or teacher | What I work with, by group |
 | Projecten, the screen | Show the work itself before any text about it | both | These sites exist and you can open them |
 | Projecten, featured cases | Send the visitor into the two strongest stories | both | Topobinder and Schellekens Digital are products I built and run |
 | Projecten, the list per kind | Show the breadth: own work and school work | the recruiter or teacher | I have built in several stacks and in teams |

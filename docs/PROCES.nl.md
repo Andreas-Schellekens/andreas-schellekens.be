@@ -62,6 +62,7 @@ Per rij: wat vergeleken werd, wat Andreas antwoordde en waar het beeld staat. De
 | 2026-12-03 | Wat er in het handschoenkastje ligt | getekende voorwerpen, polaroids van zijn foto's, een mix | "de mix lijkt me erg leuk zoals een foto van men echte pc" | `variants/onderweg-glovebox/` |
 | 2026-12-04 | De 404-pagina | de tekst naast een ingekaderde render, de render als het hele scherm | "de 404 zou gaver zijn dat de render echt full screen is voor een 404 kunnen wel iets gewaagder doen" | `variants/notfound/` |
 | 2026-12-04 | Het scherm op Projecten | een monitor die ervoor gerenderd is, zijn eigen bureaufoto met het scherm uitgesneden | "De gerenderde monitor is erg nice doe die maar" | `variants/showcase/` |
+| 2026-12-11 | De skills op Over mij, nadat hij de lijst "saai geworden" vond | a een wegwijzer met een bord per groep, b elke skill een nummerplaat, c een grote index in het titellettertype | "a wil ik" | `variants/skills/sheet-1440.png` |
 
 Eén keer verschilden de aanbeveling van Claude en zijn keuze: voor het designsysteem las Claude look b als het systeem, en de band van c als "het volgende sjabloon" als hij overal zou staan (`DECISIONS.md`, 2026-11-22). Andreas koos c, en c is gebouwd.
 

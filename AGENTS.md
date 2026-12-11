@@ -18,7 +18,7 @@ All tokens are in the `@theme` block at the top of [`src/app.css`](src/app.css).
 | Spacing | Tailwind's scale (`--spacing`, 0.25rem a step), `--spacing-header` | `mt-6`, and `--spacing(6)` in a `<style>` block |
 | Widths | `--container-page`, `--container-measure`, `--container-lead`, `--container-statement` | `max-w-measure` |
 | Radius, line, shadow | `--radius-*`, `--radius-pill`, `--hairline`, `--shadow-beacon` | `var(--radius-xl)`, `calc(var(--hairline) * 2)` |
-| Breakpoints | `2xs` 360, `xs` 380, then Tailwind's `sm`, `md` 768, `lg` 1024 | `md:`, `max-xs:`, `@media (width >= theme(--breakpoint-md))` |
+| Breakpoints | `2xs` 360, `xs` 380, then Tailwind's `sm`, `md` 768, `lg` 1024, and `wide` 1104 (the header) | `md:`, `max-xs:`, `@media (width >= theme(--breakpoint-md))` |
 
 Rules:
 

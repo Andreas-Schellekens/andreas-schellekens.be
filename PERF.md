@@ -2,6 +2,41 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-12-11: the motion toggle, the screen's tabs, the header on tablets, the signpost (deployed)
+
+Cloudflare version `ba22e677`, from commit `b401f06`. **On battery** (status 1, CPU at 3 %): an indication. Lighthouse mobile against the live site with `chrome-headless-shell`:
+
+| Page | Perf / A11y / BP / SEO | LCP | CLS | TBT |
+| --- | --- | --- | --- | --- |
+| `/nl` | 99 / 100 / 100 / 100 | 2.01 s | 0 | 86 ms |
+| `/nl/over-mij` | 95 to 97 / 100 / 100 / 100 | 1.99 to 2.00 s | 0 | 153 to 222 ms (three runs) |
+| `/nl/projecten` | 96 to 99 / 100 / 100 / 100 | 2.08 to 2.09 s | 0 | 69 to 199 ms (three runs) |
+| `/nl/projecten/topobinder` | 98 / 100 / 100 / 100 | 2.30 s | 0 | 68 ms |
+| `/nl/contact` | 98 / 100 / 100 / 100 | 2.00 s | 0 | 140 ms |
+
+- LCP is where it was. TBT moves from run to run on battery (Projecten 199, 87, 69 ms); Over mij stays the highest (130 ms on 2026-12-10, 153 to 222 now). Redo on mains before reading anything into it.
+- First JS: 72.7 KB gzip on Home and Over mij, 73.1 KB on Projecten (budget 70, which Andreas allowed to grow); with the three skills looks in the code it was 73.3 KB.
+- Checked on the live site: with motion turned off without a reload, no blurred row shows during the next click (the drive is off); an arrow of the screen leaves the page where it is and the screen's line reads "Op het scherm: 5 projecten, kies er een"; seven signs on Over mij; no sideways scroll at 768, 834, 1024, 1103 and 1104 px, the motion toggle inside the window at each; the click-through of 2026-12-10 again at 390 and 1440 without a failed request or script error; every control 44 px or more at 320, 390 and 1440.
+- Not measured: the English pages on the live site, drive frames, a real phone or tablet, Safari and Firefox, a screen reader.
+
+## 2026-12-10: click zones of 44 px and every value a token (deployed)
+
+Cloudflare version `1e28f3a2`, from commit `a673c1e`. **On battery** (status 1), with Steam, Discord and the Epic launcher open and the CPU at 3 %: an indication, to redo on mains. Lighthouse mobile against the live site with `chrome-headless-shell`, one run per page:
+
+| Page | Perf / A11y / BP / SEO | LCP | CLS | TBT |
+| --- | --- | --- | --- | --- |
+| `/nl` | 98 / 100 / 100 / 100 | 2.00 s | 0 | 116 ms |
+| `/nl/over-mij` | 98 / 100 / 100 / 100 | 2.02 s | 0 | 130 ms |
+| `/nl/projecten` | 99 / 100 / 100 / 100 | 2.01 s | 0 | 42 ms |
+| `/nl/projecten/topobinder` | 98 / 100 / 100 / 100 | 2.29 s | 0 | 57 ms |
+| `/nl/contact` | 99 / 100 / 100 / 100 | 1.99 s | 0 | 45 ms |
+
+- LCP is where it was on 2026-12-04 (1.98 to 2.28 s), so the larger CSS (main sheet 46.0 to 50.8 KB raw, Over mij's 15.8 to 22.3 KB) did not cost a measurable first paint. TBT is higher than then (0 to 13 ms); on battery that says little, and no script changed.
+- First JS: 72.5 KB gzip on Home (budget 70, which Andreas allowed to grow).
+- No Lighthouse run on the local build before the deploy: Andreas asked for the deploy while the laptop was on battery.
+- Checked on the live site by clicking Home, Over mij, Projecten, the Topobinder case, Contact and the privacy page at 390 and 1440: no failed request, no script error, no sideways scroll, no block left half shown, no broken picture. Every control measures 44 px or more at 320, 390 and 1440 on seven pages (a project row is one link and is measured as the row). No sideways scroll at 320 or at 200 % zoom (640 px wide). No contrast failure at 390; the scan flags the wordmark on the 404, which stands on the light sky of the picture and reads fine.
+- Not measured: the English pages on the live site, 360 and 1920 there, drive frames, a real phone, Safari and Firefox, a screen reader.
+
 ## 2026-12-04 (afternoon): the unslop pass and the Impeccable fixes (deployed)
 
 Cloudflare version `0af315d3`, from the working tree (not committed at the time of the deploy). Mains power. Lighthouse mobile against the live site with `chrome-headless-shell`, one run per page:

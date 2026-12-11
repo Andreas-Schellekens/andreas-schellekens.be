@@ -37,7 +37,7 @@ Every token is in the `@theme` block at the top of `src/app.css`, and nowhere el
 - **Spacing**: Tailwind's scale, 0.25rem a step (`mt-6`; in a `<style>` block `--spacing(6)`). `--spacing-header` is the header's height from 768 px.
 - **Widths**: `max-w-page` (90rem, the widest the content gets), `max-w-measure` (38rem, a line of text), `max-w-lead` (40rem), `max-w-statement` (44rem).
 - **Radius, line, shadow**: Tailwind's `--radius-*` plus `--radius-pill`; `--hairline` (1 px: borders, rings and ticks are multiples of it); `shadow-beacon`, the glow of the car's light.
-- **Breakpoints**: `2xs` 360 px and `xs` 380 px for narrow phones, then Tailwind's (`sm` 640, `md` 768, `lg` 1024). In a `<style>` block: `@media (width >= theme(--breakpoint-md))`.
+- **Breakpoints**: `2xs` 360 px and `xs` 380 px for narrow phones, then Tailwind's (`sm` 640, `md` 768, `lg` 1024), and `wide` 1104 px, from where the header's one row holds the wordmark beside the route (under it, from 768 px, the mark stands alone). In a `<style>` block: `@media (width >= theme(--breakpoint-md))`.
 - **In a `<style>` block**: write `<style lang="postcss">` and start with `@reference '../../app.css';` (the path to `app.css`), which makes `--spacing()`, `--alpha()` and `theme()` work there without adding any CSS. The `lang` keeps `npm run check` from warning about an at-rule it does not know.
 
 ## The light of the stop
@@ -62,7 +62,8 @@ On the dark page the role tokens change (`ink`, `heading`, `muted`, `line`, `sur
 | Road | a pale line with a dashed centre and a ring per stop | the route map in the navigation | a sequence that has happened: the journey on Over mij, the steps on Home |
 | Road ahead | a dashed line with a ring per item | the road not yet driven | things that lie ahead: the ambitions |
 | Band | a dark strip across the whole window, with the stop's building on its lower edge | the buildings at the stops | `class="band"` with `--band-image`. **At most one per stop.** The image shows after the page has loaded |
-| Panel | a block a step darker than the page | the concrete of the forecourts | `class="panel"` for reference material (the skills) |
+| Panel | a block a step darker than the page | the concrete of the forecourts | `class="panel"` for reference material |
+| Signpost | a pole with a dark sign per group, each as long as what it says, with a point at its far end | the direction signs along the road | `Skills.svelte`: the skills of Over mij. A sign is not a link: no arrow, no hover |
 | Card | a white (`surface`) block with a thin border, the cover on top | the work itself | featured cases only |
 | The car's light | a small disc in Gloed with a glow | the car | marks where the visitor is: on the route, on the journey |
 

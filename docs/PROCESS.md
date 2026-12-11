@@ -62,6 +62,7 @@ Each row: what was compared, what Andreas answered, and where the image is. The 
 | 2026-12-03 | What lies in the glovebox | things drawn in line, polaroids of his photos, a mix | "de mix lijkt me erg leuk zoals een foto van men echte pc" | `variants/onderweg-glovebox/` |
 | 2026-12-04 | The 404 page | the words beside a framed render, the render as the whole screen | "de 404 zou gaver zijn dat de render echt full screen is voor een 404 kunnen wel iets gewaagder doen" | `variants/notfound/` |
 | 2026-12-04 | The screen on Projecten | a monitor rendered for it, his own desk photo with the screen cut out | "De gerenderde monitor is erg nice doe die maar" | `variants/showcase/` |
+| 2026-12-11 | The skills on Over mij, after he found the list "saai geworden" | a a signpost with a sign per group, b every skill a number plate, c a large index in the display face | "a wil ik" | `variants/skills/sheet-1440.png` |
 
 Once, my recommendation and his choice differed: for the design system I read look b as the system and c's band as "the next template" if used everywhere (`DECISIONS.md`, 2026-11-22). He chose c, and c was built.
 
