@@ -19,14 +19,18 @@
 	The stage frame tucks its clear sky under this header.
 -->
 <header class="relative z-10" data-site-header>
-	<div class="mx-auto flex max-w-page flex-wrap items-center md:h-19 md:flex-nowrap md:gap-8 md:px-12">
+	<div class="mx-auto flex max-w-page flex-wrap items-center md:h-19 md:flex-nowrap md:gap-4 md:px-12 wide:gap-8">
 		<a
 			href={stopHref(locale, 'home')}
-			class="flex h-14 flex-1 items-center gap-3 pl-5 font-display text-wordmark font-bold tracking-wordmark whitespace-nowrap text-heading no-underline md:h-11 md:flex-none md:pl-0 md:text-caption md:tracking-wordmark-wide"
+			class="flex h-14 flex-1 items-center gap-3 pl-5 font-display text-wordmark font-bold tracking-wordmark whitespace-nowrap text-heading no-underline md:h-11 md:min-w-11 md:flex-none md:pl-0 md:text-caption md:tracking-wordmark-wide"
 		>
-			<!-- The mark, from 768 px: on a phone the row has no room to spare. -->
+			<!--
+				The mark, from 768 px: on a phone the row has no room to spare. Between 768 and 1104 px the
+				one row has no room for the name beside the route, so the mark stands alone there (the name
+				stays for a screen reader); it used to push Contact and the controls off the screen.
+			-->
 			<span class="mark hidden size-8 shrink-0 md:block" aria-hidden="true"></span>
-			ANDREAS SCHELLEKENS
+			<span class="md:max-wide:sr-only">ANDREAS SCHELLEKENS</span>
 		</a>
 		<div class="order-last w-full px-3 md:order-none md:flex md:w-auto md:flex-1 md:justify-center md:px-0">
 			<SiteNav {locale} {current} />

@@ -137,6 +137,7 @@
 	/* Narrow phones, below Tailwind's sm. */
 	--breakpoint-2xs: 22.5rem; /* 360 px */
 	--breakpoint-xs: 23.75rem; /* 380 px */
+	--breakpoint-wide: 69rem; /* 1104 px: from here the header's row holds the wordmark beside the route */
 
 	--radius-pill: 9999px;
 	/* The weight of a hairline: borders, rings, ticks are multiples of it. */

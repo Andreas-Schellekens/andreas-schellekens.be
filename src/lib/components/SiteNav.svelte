@@ -72,7 +72,7 @@
 				<path d={route.d} fill="none" stroke="var(--color-paper)" stroke-width="1" stroke-dasharray="3 4" />
 			</svg>
 		{/if}
-		<ol class={['relative grid grid-cols-4', compact ? 'md:w-104' : 'md:w-120']}>
+		<ol class={['relative grid grid-cols-4', compact ? 'md:w-104' : 'md:w-104 wide:w-120']}>
 			{#each STOPS as stop, i (stop)}
 				<li class="flex justify-center">
 					<a
