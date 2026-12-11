@@ -452,7 +452,10 @@
 	});
 
 	$effect(() => {
-		if (tier0 && stageState.motion) {
+		// Read first: the controller does not exist yet when this first runs, and a value read only
+		// behind `controller?.` would never be tracked, so the toggle would not reach the drive.
+		const motion = stageState.motion;
+		if (tier0 && motion) {
 			// Motion turned on: from the poster to the layered stage, at the stop the poster shows.
 			tier0 = false;
 			swaps++;
@@ -460,7 +463,7 @@
 			mounted = opaque = [posterArt];
 			void mountLayers();
 		}
-		controller?.setMotion(stageState.motion);
+		controller?.setMotion(motion);
 	});
 
 	beforeNavigate((navigation) => {
