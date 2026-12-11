@@ -894,6 +894,61 @@ test('the motion toggle turns the drive off and is remembered', async ({ page })
 	expect((await stageState(page)).frames).toBe(0);
 });
 
+// Between 768 and 1104 px the header's one row had no room for the wordmark beside the route:
+// Contact and the controls stood off the screen (found 2026-12-11).
+for (const width of [768, 834, 1024, 1103]) {
+	test(`the header fits the window at ${width} px: nothing to scroll sideways`, async ({ page }) => {
+		await page.setViewportSize({ width, height: 800 });
+		await page.goto('/nl/over-mij');
+		expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+		await expect(page.getByRole('button', { name: 'Beweging' })).toBeInViewport({ ratio: 1 });
+		await expect(nav(page).getByRole('link', { name: 'Contact' })).toBeInViewport({ ratio: 1 });
+	});
+}
+
+test('a tab or an arrow of the screen on Projecten changes the project and leaves the page where it is', async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/nl/projecten');
+	await hydrated(page);
+	const shown = page.locator('.showcase .info:visible h3');
+	await page.locator('.showcase .about').scrollIntoViewIfNeeded();
+	let at = await page.evaluate(() => scrollY);
+	await page.getByRole('button', { name: 'Volgend project' }).click();
+	await expect(shown).toHaveText('Schellekens Digital');
+	expect(await page.evaluate(() => scrollY)).toBe(at);
+	await page.getByRole('button', { name: 'Vorig project' }).click();
+	await page.getByRole('button', { name: 'Vorig project' }).click();
+	await expect(shown).toHaveText('Flavor Chef');
+
+	// A tab at the foot of the window: its input must not pull the page anywhere.
+	await page.locator('.showcase .tabs').evaluate((tabs) => tabs.scrollIntoView({ block: 'end' }));
+	at = await page.evaluate(() => scrollY);
+	await page.locator('.showcase label', { hasText: 'Skolio' }).click();
+	await expect(shown).toHaveText('Skolio');
+	expect(await page.evaluate(() => scrollY)).toBe(at);
+});
+
+test('the motion toggle stops the drive at once, without a reload', async ({ page }) => {
+	await page.goto('/nl');
+	await hydrated(page);
+	// The layered stage is up: the toggle has to reach its controller.
+	await nav(page).getByRole('link', { name: 'Over mij' }).click();
+	await expect(heading(page)).toHaveText('Over mij');
+	await expect.poll(async () => (await stageState(page)).running).toBe(false);
+	const before = (await stageState(page)).frames;
+	expect(before).toBeGreaterThan(0);
+
+	await page.getByRole('button', { name: 'Beweging' }).click();
+	await nav(page).getByRole('link', { name: 'Contact' }).click();
+	await expect(heading(page)).toHaveText('Contact');
+	await page.waitForTimeout(400);
+	const state = await stageState(page);
+	expect(state.running).toBe(false);
+	expect(state.frames).toBe(before);
+	expect(state.targetStop).toBe('contact');
+});
+
 // Shifts right after a click are the navigation itself (Home has a hero above the stage, the
 // other stops do not); CLS leaves them out via hadRecentInput, and so does this test.
 test('no layout shift on load or during navigation', async ({ page }) => {
@@ -1129,7 +1184,7 @@ test('after a click from Home, the last blocks of a stop still come in (measured
 		await page.waitForTimeout(100);
 	}
 	await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
-	const last = page.locator('#skills ~ dl > div').last();
+	const last = page.locator('#skills ~ ul > li').last();
 	await expect(last).toContainText('Rijbewijs B');
 	await expect.poll(() => last.evaluate((el) => getComputedStyle(el).transform), { timeout: 4000 }).toBe('none');
 });
@@ -1266,7 +1321,7 @@ test.describe('click zones', () => {
 				const small = await page.evaluate(() => {
 					document.querySelectorAll('details').forEach((details) => (details.open = true));
 					const found: string[] = [];
-					for (const control of document.querySelectorAll<HTMLElement>('a, button, label[for], summary, select, textarea')) {
+					for (const control of document.querySelectorAll<HTMLElement>('a, button, label[for], label:has(input), summary, select, textarea')) {
 						if (control.closest('[data-stage]')) continue;
 						const style = getComputedStyle(control);
 						const parent = control.parentElement;
