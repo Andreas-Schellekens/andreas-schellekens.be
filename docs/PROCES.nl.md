@@ -6,7 +6,7 @@ Een overzicht van het proces achter andreas-schellekens.be, geschreven voor iema
 
 - **De drie chatsessies** met Claude Code waarin de site gebouwd is: "Motion en visual spike planning" (2026-11-17 tot 2026-11-20), "M4 project setup" (2026-11-20 tot 2026-11-25) en "Site animaties toevoegen" (2026-11-28 tot 2026-12-03). De berichten van Andreas staan er letterlijk in, zoals hij ze typte, met typfouten.
 - **`DECISIONS.md`**: het logboek van elke keuze met de reden, geschreven op de dag zelf (84 gedateerde items, in het Engels).
-- **De git-geschiedenis**: 157 commits tussen 2026-11-17 en 2026-12-23, op `main` (tot 2026-12-04 op branch `m1-motion-spike`).
+- **De git-geschiedenis**: 160 commits tussen 2026-11-17 en 2026-12-23, op `main` (tot 2026-12-04 op branch `m1-motion-spike`).
 - **`PERF.md`**: elke meting, met hoe ze gemeten is.
 
 Wat dit bestand niet doet: het voegt geen nieuwe feiten toe. Waar iets een inschatting van Claude is en niet vastligt, staat dat erbij.
@@ -36,7 +36,7 @@ Wat dit bestand niet doet: het voegt geen nieuwe feiten toe. Waar iets een insch
 | 2026-11-29 | Andreas vraagt of Three.js niet beter was geweest. Antwoord en uitkomst in deel 4 | chat 3 |
 | 2026-12-03 | Footer en privacypagina; een bug die hij op de live site vond opgelost; een klikbare scene en "Onderweg"; `CONTENT.md`, `docs/VARIANTS.md`, dit bestand | `92db3c8`, `2dbd3fa`, `bd51675`, `c3a2452` |
 | 2026-12-10 | De site nagelopen tegen de minimumeisen van de schoolopdracht: elke klikzone naar 44 px, elke losse waarde in de componenten naar een token in één blok, een script dat dat bewaakt; `CONTENT.md` kreeg de sitemap met de redenen, `AGENTS.md` zegt waar tokens en componenten staan; een ontwerpverslag in ontwerp voor hem | `DECISIONS.md` 2026-12-10, `docs/ONTWERPVERSLAG.nl.md` |
-| 2026-12-23 | Afwerkronde op zijn woord ("Alle stappen zijn goed begin maar"): zijn werk op Home in drie looks, de naamsvermelding voor het model van de auto, beelden voor gedeelde links, het verhaal van Topobinder uit zijn eigen antwoorden, een case over deze site. Dezelfde avond live gezet | `4f3cccb` tot en met `8c70a10`, `DECISIONS.md` 2026-12-23 |
+| 2026-12-23 | Afwerkronde op zijn woord ("Alle stappen zijn goed begin maar"): zijn werk op Home in drie looks, de naamsvermelding voor het model van de auto, beelden voor gedeelde links, het verhaal van Topobinder uit zijn eigen antwoorden, een case over deze site. Dezelfde avond live gezet | `4f3cccb` tot en met `9ff805c`, `DECISIONS.md` 2026-12-23 |
 
 ## 3. Keuzes uit varianten
 

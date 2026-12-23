@@ -6,7 +6,7 @@ An overview of the process behind andreas-schellekens.be, written for someone wh
 
 - **The three chat sessions** with Claude Code in which the site was built: "Motion en visual spike planning" (2026-11-17 to 2026-11-20), "M4 project setup" (2026-11-20 to 2026-11-25) and "Site animaties toevoegen" (2026-11-28 to 2026-12-03). Andreas's own messages are quoted as he typed them, in Dutch, typos included.
 - **`DECISIONS.md`**: the log of every choice and its reason, written on the day itself (84 dated entries).
-- **The git history**: 157 commits between 2026-11-17 and 2026-12-23, on `main` (until 2026-12-04 on branch `m1-motion-spike`).
+- **The git history**: 160 commits between 2026-11-17 and 2026-12-23, on `main` (until 2026-12-04 on branch `m1-motion-spike`).
 - **`PERF.md`**: every measurement, with how it was measured.
 
 What this file does not do: it adds no new facts. Where something is my reading (Claude's) and not on record, it says so.
@@ -36,7 +36,7 @@ What this file does not do: it adds no new facts. Where something is my reading 
 | 2026-11-29 | Andreas asks whether Three.js would not have been better. Answer and outcome in section 4 | chat 3 |
 | 2026-12-03 | Footer and privacy page; a bug he found on the live site fixed; a clickable scene and "Onderweg"; `CONTENT.md`, `docs/VARIANTS.md`, this file | `92db3c8`, `2dbd3fa`, `bd51675`, `c3a2452` |
 | 2026-12-10 | The site checked against the minimum requirements of the school assignment: every click zone to 44 px, every loose value in the components to a token in one block, a script that guards it; `CONTENT.md` got the sitemap and its reasons, `AGENTS.md` says where tokens and components are; a design report drafted for him | `DECISIONS.md` 2026-12-10, `docs/ONTWERPVERSLAG.nl.md` |
-| 2026-12-23 | Finishing round on his word ("Alle stappen zijn goed begin maar"): his work on Home in three looks, the credit for the car's model, pictures for shared links, the Topobinder story from his own answers, a case about this site. Live the same evening | `4f3cccb` up to `8c70a10`, `DECISIONS.md` 2026-12-23 |
+| 2026-12-23 | Finishing round on his word ("Alle stappen zijn goed begin maar"): his work on Home in three looks, the credit for the car's model, pictures for shared links, the Topobinder story from his own answers, a case about this site. Live the same evening | `4f3cccb` up to `9ff805c`, `DECISIONS.md` 2026-12-23 |
 
 ## 3. Choices made from variants
 
