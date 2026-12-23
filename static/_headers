@@ -1,6 +1,9 @@
-# Cloudflare reads this file. Files with a hash in their name never change: keep them a year.
+# Cloudflare reads this file. These headers go out with a 404 too, and there is no rule per status.
+# Scripts and styles: an hour, then the browser asks whether they changed. Right after a deploy a new
+# file can be missing for about a minute, and a browser would keep that 404 for as long as this says.
 /_app/immutable/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=3600
+# The scenes: a hash in the name, and they hardly ever change. Keep them a year.
 /stage/*
   Cache-Control: public, max-age=31536000, immutable
 /*
