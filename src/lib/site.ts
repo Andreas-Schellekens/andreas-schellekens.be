@@ -4,6 +4,9 @@ export const SITE_URL = 'https://andreas-schellekens.be';
 /** Whose site it is: the Home title, the suffix of every other title, and the schema.org Person. */
 export const SITE_NAME = 'Andreas Schellekens';
 
+/** The size of the picture a shared link shows: static/share/<stop>.jpg (scripts/export-share.mjs), and a case's own (routes/share/cases). */
+export const SHARE_SIZE = { width: 1200, height: 630 } as const;
+
 /**
  * Where else to find Andreas, for the footer: the same addresses as content/<locale>/contact.md
  * (site.spec.ts keeps them equal), plus his agency. `mail` is named per language by the dictionary.

@@ -28,6 +28,8 @@
 	<meta property="og:title" content="{data.content.title} · {SITE_NAME}" />
 	<meta property="og:description" content={data.content.description} />
 	<meta property="og:url" content={SITE_URL + privacyHref(data.locale)} />
+	<meta property="og:image" content="{SITE_URL}/share/home.jpg" />
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <div class="flex items-center justify-between gap-4">

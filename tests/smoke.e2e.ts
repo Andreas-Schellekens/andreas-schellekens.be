@@ -139,6 +139,12 @@ test.describe('search and sharing', () => {
 				await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', SITE + path);
 				await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', SITE + path);
 				await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', title);
+				// The picture of a shared link: there, a JPEG, of the size it says.
+				const picture = (await page.locator('meta[property="og:image"]').getAttribute('content'))!;
+				expect(picture.startsWith(`${SITE}/share/`), picture).toBe(true);
+				const file = await page.request.get(picture.replace(SITE, ''));
+				expect(file.status(), picture).toBe(200);
+				expect(file.headers()['content-type'], picture).toBe('image/jpeg');
 				const people = page.locator('script[type="application/ld+json"]');
 				if (path === '/nl' || path === '/en') {
 					const person = JSON.parse((await people.textContent())!);

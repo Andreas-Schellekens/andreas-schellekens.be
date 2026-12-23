@@ -1,14 +1,15 @@
 <script lang="ts">
 	import type { CaseContent, StopContent } from '#lib/content/schema.ts';
 	import { DICTIONARY } from '#lib/i18n.ts';
-	import { SITE_NAME, SITE_URL } from '#lib/site.ts';
+	import { SHARE_SIZE, SITE_NAME, SITE_URL } from '#lib/site.ts';
 	import { caseHref, LOCALES, stopHref, type Locale, type StopId } from '#lib/stops.ts';
 
 	/**
 	 * Everything a page tells search engines and link previews (CLAUDE.md section 9): a unique
 	 * title and description per page and language, the canonical URL, its language alternates, Open
-	 * Graph, and on Home the schema.org Person. A case page (`work`) adds its schema.org
-	 * CreativeWork; its description is the case's summary. The Open Graph image comes with the posters (M7).
+	 * Graph with a picture, and on Home the schema.org Person. A case page (`work`) adds its schema.org
+	 * CreativeWork; its description is the case's summary. The
+	 * picture is the stop's scene, or a case's own cover (site.ts, SHARE_SIZE).
 	 */
 	let { locale, stop, content, work }: { locale: Locale; stop: StopId; content?: StopContent; work?: CaseContent } = $props();
 
@@ -17,6 +18,7 @@
 	/** This page's URL in a locale: a case keeps its slug across languages. */
 	const hrefIn = (target: Locale) => (work ? caseHref(target, work.slug) : stopHref(target, stop));
 	const url = $derived(SITE_URL + hrefIn(locale));
+	const picture = $derived(`${SITE_URL}/share/${work?.cover ? `cases/${work.slug}` : stop}.jpg`);
 
 	// Only facts this repo can back up; profiles (sameAs) and a job title wait for Andreas.
 	const person = $derived({ '@type': 'Person', name: SITE_NAME, url: SITE_URL + stopHref(locale, 'home') });
@@ -54,6 +56,11 @@
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
 	<meta property="og:url" content={url} />
+	<meta property="og:image" content={picture} />
+	<meta property="og:image:width" content={String(SHARE_SIZE.width)} />
+	<meta property="og:image:height" content={String(SHARE_SIZE.height)} />
+	<meta property="og:image:alt" content={work?.cover?.alt ?? SITE_NAME} />
+	<meta name="twitter:card" content="summary_large_image" />
 	{#if work || stop === 'home'}
 		{@html `<script type="application/ld+json">${jsonLd}<\/script>`}
 	{/if}
