@@ -28,8 +28,12 @@ There is no contact form. If you email me, I use your name, your email address a
 
 This site links to LinkedIn, GitHub and projects of my own and of clients, among others. The privacy policy of those sites applies there.
 
+## Credits
+
+3D model of the car: [Volvo V60 Polestar (2013)](https://sketchfab.com/3d-models/504ce39150fe49c7979f702d5f0f8580) by myedsu, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), modified.
+
 ## Questions
 
 This site belongs to Andreas Schellekens. If you have a question about your data, email [andreas.schellekens8@gmail.com](mailto:andreas.schellekens8@gmail.com).
 
-Last updated on 3 December 2026.
+Last updated on 23 December 2026.

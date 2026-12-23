@@ -1198,19 +1198,20 @@ test.describe('footer and privacy page', () => {
 
 		test('every page ends on the footer, which links to the privacy page in the page language', async ({ page }) => {
 			for (const [path, href, name] of [
-				['/nl', '/nl/privacy', 'Privacy en cookies'],
-				['/en/projects', '/en/privacy', 'Privacy and cookies'],
-				['/nl/privacy', '/nl/privacy', 'Privacy en cookies']
+				['/nl', '/nl/privacy', 'Privacy, cookies en credits'],
+				['/en/projects', '/en/privacy', 'Privacy, cookies and credits'],
+				['/nl/privacy', '/nl/privacy', 'Privacy, cookies en credits'],
+				['/404', '/nl/privacy', 'Privacy, cookies en credits']
 			]) {
 				await page.goto(path);
 				await expect(page.getByRole('contentinfo').last().getByRole('link', { name })).toHaveAttribute('href', href);
 			}
-			// The licence of the car's model (CC BY) asks for this credit on the site itself.
-			for (const path of ['/nl', '/en/projects', '/nl/privacy', '/404']) {
+			// The licence of the car's model (CC BY) asks for this credit; every page leads to it through the link above.
+			for (const path of ['/nl/privacy', '/en/privacy']) {
 				await page.goto(path);
-				const foot = page.getByRole('contentinfo').last();
-				await expect(foot).toContainText('myedsu');
-				await expect(foot.getByRole('link', { name: 'CC BY 4.0' })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/4.0/');
+				const credit = page.getByRole('main').getByRole('paragraph').filter({ hasText: 'myedsu' });
+				await expect(credit.getByRole('link', { name: 'Volvo V60 Polestar (2013)' })).toHaveAttribute('href', /^https:\/\/sketchfab\.com\//);
+				await expect(credit.getByRole('link', { name: 'CC BY 4.0' })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/4.0/');
 			}
 			await page.goto('/nl/privacy');
 			await expect(heading(page)).toHaveAttribute('aria-label', 'Privacy en cookies');

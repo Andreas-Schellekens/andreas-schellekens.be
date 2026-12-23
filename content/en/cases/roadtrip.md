@@ -33,7 +33,7 @@ screen:
   src: /projects/screens/roadtrip.avif
   alt: "Home of this site, in Dutch, from the car in the landscape down to the footer."
   width: 1376
-  height: 2703
+  height: 2678
 media:
   - src: /cases/roadtrip/day.avif
     alt: "The same landscape four times: Home in the morning, About with a house and a workshop, Projects with a filling station and Contact at dusk with a phone box."

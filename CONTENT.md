@@ -132,7 +132,7 @@ Personal, outside study and work: his photo, hobbies and one song in "Onderweg".
 
 ## Privacy (`content/<locale>/privacy.md`)
 
-Seven short sections: cookies (none), analytics and trackers (none), what the browser remembers (the motion choice), hosting (Cloudflare), email, links to other sites, questions; the date it was last updated. It describes the site as built: analytics, a contact form, anything stored in the browser or loaded from another host changes this text. Nothing planned here stores data or adds another party.
+Eight short sections: cookies (none), analytics and trackers (none), what the browser remembers (the motion choice), hosting (Cloudflare), email, links to other sites, credits (the 3D model of the car), questions; the date it was last updated. It describes the site as built: analytics, a contact form, anything stored in the browser or loaded from another host changes this text. Nothing planned here stores data or adds another party.
 
 ## 404 (`src/lib/components/NotFound.svelte`, strings in `src/lib/i18n.ts`)
 
@@ -140,7 +140,7 @@ Seven short sections: cookies (none), analytics and trackers (none), what the br
 
 ## Footer (`src/lib/components/SiteFooter.svelte`, strings in `src/lib/i18n.ts`, addresses in `src/lib/site.ts`)
 
-The mark and the name, one line on who Andreas is, the four stops, mail, LinkedIn, GitHub, Schellekens Digital, the year, the link to the privacy page and the credit for the 3D model of the car (its licence asks for it).
+The mark and the name, one line on who Andreas is, the four stops, mail, LinkedIn, GitHub, Schellekens Digital, the year, the link to the privacy page, which also holds the credit for the 3D model of the car (its licence asks for it, and for a way to find it: hence "credits" in the link).
 
 ## Play across the site (built 2026-12-03, deployed that day; `DECISIONS.md`)
 
