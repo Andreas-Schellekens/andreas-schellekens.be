@@ -6,13 +6,22 @@ status: live
 kind: own
 role: Ik maakte alles zelf.
 summary: Zoek een Pokémon-kaart en zie meteen de trendprijs op Cardmarket. Met een account leg je kaarten in binders en volg je wat ze waard zijn.
-problem: De vorige versie was een trage app die ik zelf niet gebruikte, terwijl ik dat wel wou.
-approach: Ik herbouwde ze in Rust en SvelteKit.
+problem: "De vorige versie was traag, omdat ze op een slechte API steunde. Ik gebruikte ze zelf niet, terwijl ik dat wel wou."
+approach: "Ik herbouwde de app in Rust en SvelteKit. Het moeilijkste was de data: de kaarten en de prijzen komen uit verschillende bronnen, en elke kaart moet bij de juiste prijs terechtkomen. Is die koppeling niet zeker, dan toont Topobinder geen prijs."
 tech:
   - Rust
   - SvelteKit
 result: "Een razendsnelle webapp voor verzamelaars van Pokémon-kaarten: catalogus, binders, prijsverloop, prijsstijgers en grading."
-metrics: []
+metrics:
+  - label: kaarten in de catalogus
+    value: "20.965"
+    source: topobinder.com, 23 december 2026
+  - label: sets, van 1996 tot nu
+    value: "186"
+    source: topobinder.com, 23 december 2026
+  - label: antwoordtijd van de server
+    value: 30 tot 40 ms
+    source: Lighthouse, drie metingen op 23 december 2026
 links:
   - label: topobinder.com
     href: "https://topobinder.com"
@@ -50,3 +59,9 @@ media:
 featured: true
 order: 1
 ---
+
+## Elke dag nieuwe prijzen
+
+Waar ik het meest trots op ben, is de price refresh. Elke dag neemt Topobinder de nieuwe prijslijst van Cardmarket over, dus je ziet bij een kaart altijd een recente trendprijs in euro.
+
+De app houdt die prijzen ook bij, sinds 16 november 2026. Daardoor zie je hoe de prijs van een kaart verloopt, en welke kaarten het sterkst stijgen of dalen.
