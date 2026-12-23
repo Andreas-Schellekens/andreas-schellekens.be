@@ -14,3 +14,15 @@ export const PROFILES = [
 	{ label: 'GitHub', href: 'https://github.com/Andreas-Schellekens' },
 	{ label: 'Schellekens Digital', href: 'https://schellekensdigital.be' }
 ] as const;
+
+/**
+ * The model of the car, which stands in every scene. Its licence (CC BY 4.0) asks for the maker, the
+ * licence and that it was changed, on the site itself (ASSETS.md): the foot of every page says so.
+ */
+export const CAR_CREDIT = {
+	title: 'Volvo V60 Polestar (2013)',
+	author: 'myedsu',
+	href: 'https://sketchfab.com/3d-models/504ce39150fe49c7979f702d5f0f8580',
+	licence: 'CC BY 4.0',
+	licenceHref: 'https://creativecommons.org/licenses/by/4.0/'
+} as const;

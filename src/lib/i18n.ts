@@ -58,8 +58,11 @@ export interface Dictionary {
 	notFound: { title: string; text: string; home: string; route: string };
 	/** Any other error. */
 	error: { title: string; text: string };
-	/** The foot of every page (SiteFooter.svelte): who Andreas is in one line, the label of its navigation, the mail link and the link to the privacy page. */
-	footer: { role: string; nav: string; mail: string; privacy: string };
+	/**
+	 * The foot of every page (SiteFooter.svelte): who Andreas is in one line, the label of its navigation, the mail link,
+	 * the link to the privacy page, and the credit for the model of the car (site.ts, CAR_CREDIT): what it is, who made it, that it was changed.
+	 */
+	footer: { role: string; nav: string; mail: string; privacy: string; car: string; by: string; changed: string };
 	/** "Onderweg" on Over mij (Offroad.svelte): how a preset key of the radio is named for a screen reader. */
 	offroad: { preset: string };
 }
@@ -107,7 +110,7 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
 			route: 'De route'
 		},
 		error: { title: 'Er ging iets mis', text: 'Probeer het opnieuw, of rij verder vanaf een van de stops.' },
-		footer: { role: 'Student Toegepaste Informatica en oprichter van Schellekens Digital.', nav: 'Voettekst', mail: 'E-mail', privacy: 'Privacy en cookies' },
+		footer: { role: 'Student Toegepaste Informatica en oprichter van Schellekens Digital.', nav: 'Voettekst', mail: 'E-mail', privacy: 'Privacy en cookies', car: '3D-model van de auto', by: 'van', changed: 'aangepast' },
 		offroad: { preset: 'Voorkeuzetoets' }
 	},
 	en: {
@@ -152,7 +155,7 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
 			route: 'The route'
 		},
 		error: { title: 'Something went wrong', text: 'Try again, or drive on from one of the stops.' },
-		footer: { role: 'Student of Applied Computer Science and founder of Schellekens Digital.', nav: 'Footer', mail: 'Email', privacy: 'Privacy and cookies' },
+		footer: { role: 'Student of Applied Computer Science and founder of Schellekens Digital.', nav: 'Footer', mail: 'Email', privacy: 'Privacy and cookies', car: '3D model of the car', by: 'by', changed: 'modified' },
 		offroad: { preset: 'Preset' }
 	}
 };

@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { DICTIONARY } from '#lib/i18n.ts';
-	import { PROFILES, SITE_NAME } from '#lib/site.ts';
+	import { CAR_CREDIT, PROFILES, SITE_NAME } from '#lib/site.ts';
 	import { STOPS, privacyHref, stopHref, type Locale } from '#lib/stops.ts';
 
 	/**
 	 * The foot of every page: whose site it is, the route once more, where else to find Andreas,
 	 * and the link to the privacy and cookie statement (a page of its own; DECISIONS.md, 2026-12-03).
+	 * Last, the credit the licence of the car's model asks for.
 	 * Short lines only, no running text.
 	 * Contrast on den-900: Mist 15.1:1, den-200 11.4:1.
 	 */
@@ -51,5 +52,9 @@
 			<p class="tabular-nums">© {year} {SITE_NAME}</p>
 			<a href={privacyHref(locale)} class="inline-flex min-h-11 items-center text-on-night-muted underline underline-offset-4 hover:text-on-night">{words.footer.privacy}</a>
 		</div>
+		<p class="mt-1 text-label leading-relaxed">
+			{words.footer.car}: <a href={CAR_CREDIT.href} class="underline underline-offset-4 hover:text-on-night">{CAR_CREDIT.title}</a>
+			{words.footer.by} {CAR_CREDIT.author}, <a href={CAR_CREDIT.licenceHref} class="underline underline-offset-4 hover:text-on-night">{CAR_CREDIT.licence}</a>, {words.footer.changed}.
+		</p>
 	</div>
 </footer>

@@ -1161,6 +1161,13 @@ test.describe('footer and privacy page', () => {
 				await page.goto(path);
 				await expect(page.getByRole('contentinfo').last().getByRole('link', { name })).toHaveAttribute('href', href);
 			}
+			// The licence of the car's model (CC BY) asks for this credit on the site itself.
+			for (const path of ['/nl', '/en/projects', '/nl/privacy', '/404']) {
+				await page.goto(path);
+				const foot = page.getByRole('contentinfo').last();
+				await expect(foot).toContainText('myedsu');
+				await expect(foot.getByRole('link', { name: 'CC BY 4.0' })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/4.0/');
+			}
 			await page.goto('/nl/privacy');
 			await expect(heading(page)).toHaveAttribute('aria-label', 'Privacy en cookies');
 			await expect(page.getByRole('heading', { name: 'Cookies', exact: true })).toBeVisible();
