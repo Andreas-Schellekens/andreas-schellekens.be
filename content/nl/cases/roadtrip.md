@@ -19,10 +19,10 @@ result: "Een site in twee talen waarop je van stop naar stop rijdt. Ze werkt ook
 metrics:
   - label: tot het grootste beeld van Home er staat
     value: 2,0 s
-    source: Lighthouse, nagebootste telefoon, 11 december 2026
+    source: Lighthouse, nagebootste telefoon, 23 december 2026
   - label: voor toegankelijkheid, best practices en SEO
     value: 100 op 100
-    source: Lighthouse, 11 december 2026
+    source: Lighthouse, 23 december 2026
 links: []
 cover:
   src: /cases/roadtrip/cover.avif

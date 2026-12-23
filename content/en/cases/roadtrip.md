@@ -19,10 +19,10 @@ result: "A site in two languages on which you drive from stop to stop. It also w
 metrics:
   - label: until the largest picture of Home is there
     value: 2.0 s
-    source: Lighthouse, simulated phone, 11 December 2026
+    source: Lighthouse, simulated phone, 23 December 2026
   - label: for accessibility, best practices and SEO
     value: 100 out of 100
-    source: Lighthouse, 11 December 2026
+    source: Lighthouse, 23 December 2026
 links: []
 cover:
   src: /cases/roadtrip/cover.avif
