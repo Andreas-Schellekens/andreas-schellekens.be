@@ -998,6 +998,20 @@ test.describe('route strip', () => {
 		});
 	}
 
+	test('the bar keeps the wordmark clear of the route on a tablet', async ({ page }) => {
+		await page.goto('/nl/over-mij');
+		await hydrated(page);
+		const strip = page.locator('[data-route-strip]');
+		for (const width of [768, 1024, 1103, 1104, 1440]) {
+			await page.setViewportSize({ width, height: 900 });
+			await page.mouse.wheel(0, 900);
+			await expect(strip).toHaveAttribute('data-shown', 'true');
+			const mark = (await strip.locator('.wordmark').boundingBox())!;
+			const first = (await strip.getByRole('link', { name: 'Home', exact: true }).boundingBox())!;
+			expect(mark.x + mark.width, `at ${width} px`).toBeLessThanOrEqual(first.x);
+		}
+	});
+
 	test.describe('without JavaScript', () => {
 		test.use({ javaScriptEnabled: false });
 		test('the strip never shows and stays inert', async ({ page }) => {

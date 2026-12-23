@@ -8,7 +8,8 @@
 	 * The route on scroll (CLAUDE.md section 3): once the header has left the screen, a slim strip
 	 * with the route map takes its place, so the next stop is one tap away on a long page.
 	 * On a phone it is a pill that floats at the bottom, under the thumb; from 768 px a bar across
-	 * the top with the wordmark (Andreas, 2026-11-22; DECISIONS.md). Hidden and inert until then,
+	 * the top with the wordmark (Andreas, 2026-11-22; DECISIONS.md), which is the mark alone while
+	 * the name would run into the route, as in the header. Hidden and inert until then,
 	 * so without JS it never shows.
 	 */
 	let { locale, current }: { locale: Locale; current: StopId } = $props();
@@ -27,7 +28,7 @@
 
 <div class="strip" data-route-strip data-shown={shown} inert={!shown}>
 	<div class="inner">
-		<a href={stopHref(locale, 'home')} class="wordmark">ANDREAS SCHELLEKENS</a>
+		<a href={stopHref(locale, 'home')} class="wordmark"><span class="mark md:max-wide:block hidden size-8" aria-hidden="true"></span><span class="md:max-wide:sr-only">ANDREAS SCHELLEKENS</span></a>
 		<SiteNav {locale} {current} compact label={DICTIONARY[locale].navStrip} />
 	</div>
 </div>
@@ -95,6 +96,7 @@
 			display: flex;
 			align-items: center;
 			/* 44 px, for a finger. */
+			min-width: --spacing(11);
 			min-height: --spacing(11);
 			position: absolute;
 			left: --spacing(12);
