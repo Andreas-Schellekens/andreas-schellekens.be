@@ -118,7 +118,7 @@ test.describe('English', () => {
 
 test.describe('search and sharing', () => {
 	const SITE = 'https://andreas-schellekens.be';
-	const CASES = ['topobinder', 'schellekens-digital'].flatMap((slug) => [`/nl/projecten/${slug}`, `/en/projects/${slug}`]);
+	const CASES = ['topobinder', 'schellekens-digital', 'roadtrip'].flatMap((slug) => [`/nl/projecten/${slug}`, `/en/projects/${slug}`]);
 	const PAGES = ['/nl', '/nl/over-mij', '/nl/projecten', '/nl/contact', '/en', '/en/about', '/en/projects', '/en/contact', '/nl/privacy', '/en/privacy', ...CASES];
 
 	test.describe('without JavaScript', () => {
@@ -1373,7 +1373,7 @@ test.describe('the car radio of Onderweg', () => {
  * running text. A project row is one link that covers the whole row, so the row is measured.
  */
 test.describe('click zones', () => {
-	const PAGES = ['/nl', '/nl/over-mij', '/nl/projecten', '/nl/projecten/topobinder', '/nl/contact', '/nl/privacy', '/404'];
+	const PAGES = ['/nl', '/nl/over-mij', '/nl/projecten', '/nl/projecten/topobinder', '/nl/projecten/roadtrip', '/nl/contact', '/nl/privacy', '/404'];
 
 	for (const width of [320, 390, 1440]) {
 		test(`every control is at least 44 px high and wide at ${width} px`, async ({ page }) => {
