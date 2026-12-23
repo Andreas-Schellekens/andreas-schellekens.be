@@ -164,7 +164,7 @@ TODO(andreas): laat één of twee mensen de site op hun telefoon gebruiken ("zoe
 
 | Tool | Waarvoor |
 | --- | --- |
-| **Claude Code** (Anthropic), met de modellen Claude Fable 5.2, Claude Opus 5.5 en Claude Sonnet 5.5 | Plannen, de code schrijven, varianten bouwen, tests en metingen draaien, de logboeken bijhouden. Elke commit vermeldt het model |
+| **Claude Code** (Anthropic), met de modellen Claude Fable 5.2, Claude Opus 5.5, Claude Opus 5.6 en Claude Sonnet 5.5 | Plannen, de code schrijven, varianten bouwen, tests en metingen draaien, de logboeken bijhouden. Elke commit vermeldt het model |
 | **Blender**, aangestuurd door Python-scripts die Claude schreef (deels via de Blender MCP) | De renders van het landschap, de auto, de gebouwen, de monitor en de 404. Geen gegenereerde beelden: de modellen en texturen zijn CC0 of CC BY (`ASSETS.md`) |
 | **Unslop** (een skill voor Claude) | Teksten en design nalopen op wat naar AI klinkt |
 | **Impeccable** (een plugin voor Claude) | Een review van het design: toegankelijkheid en afwerking |

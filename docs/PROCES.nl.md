@@ -5,8 +5,8 @@ De Nederlandse versie van `docs/PROCESS.md`. Wie de ene aanpast, past ook de and
 Een overzicht van het proces achter andreas-schellekens.be, geschreven voor iemand die het moet beoordelen (een leerkracht) en er niet bij was. Het is op 2026-12-03 samengesteld uit vier bronnen, zodat elke bewering na te gaan is:
 
 - **De drie chatsessies** met Claude Code waarin de site gebouwd is: "Motion en visual spike planning" (2026-11-17 tot 2026-11-20), "M4 project setup" (2026-11-20 tot 2026-11-25) en "Site animaties toevoegen" (2026-11-28 tot 2026-12-03). De berichten van Andreas staan er letterlijk in, zoals hij ze typte, met typfouten.
-- **`DECISIONS.md`**: het logboek van elke keuze met de reden, geschreven op de dag zelf (67 gedateerde items, in het Engels).
-- **De git-geschiedenis**: 109 commits tussen 2026-11-17 en 2026-12-03, op branch `m1-motion-spike`.
+- **`DECISIONS.md`**: het logboek van elke keuze met de reden, geschreven op de dag zelf (84 gedateerde items, in het Engels).
+- **De git-geschiedenis**: 157 commits tussen 2026-11-17 en 2026-12-23, op `main` (tot 2026-12-04 op branch `m1-motion-spike`).
 - **`PERF.md`**: elke meting, met hoe ze gemeten is.
 
 Wat dit bestand niet doet: het voegt geen nieuwe feiten toe. Waar iets een inschatting van Claude is en niet vastligt, staat dat erbij.
@@ -36,6 +36,7 @@ Wat dit bestand niet doet: het voegt geen nieuwe feiten toe. Waar iets een insch
 | 2026-11-29 | Andreas vraagt of Three.js niet beter was geweest. Antwoord en uitkomst in deel 4 | chat 3 |
 | 2026-12-03 | Footer en privacypagina; een bug die hij op de live site vond opgelost; een klikbare scene en "Onderweg"; `CONTENT.md`, `docs/VARIANTS.md`, dit bestand | `92db3c8`, `2dbd3fa`, `bd51675`, `c3a2452` |
 | 2026-12-10 | De site nagelopen tegen de minimumeisen van de schoolopdracht: elke klikzone naar 44 px, elke losse waarde in de componenten naar een token in één blok, een script dat dat bewaakt; `CONTENT.md` kreeg de sitemap met de redenen, `AGENTS.md` zegt waar tokens en componenten staan; een ontwerpverslag in ontwerp voor hem | `DECISIONS.md` 2026-12-10, `docs/ONTWERPVERSLAG.nl.md` |
+| 2026-12-23 | Afwerkronde op zijn woord ("Alle stappen zijn goed begin maar"): zijn werk op Home in drie looks, de naamsvermelding voor het model van de auto, beelden voor gedeelde links, het verhaal van Topobinder uit zijn eigen antwoorden, een case over deze site. Dezelfde avond live gezet | `4f3cccb` tot en met `8c70a10`, `DECISIONS.md` 2026-12-23 |
 
 ## 3. Keuzes uit varianten
 
@@ -63,8 +64,9 @@ Per rij: wat vergeleken werd, wat Andreas antwoordde en waar het beeld staat. De
 | 2026-12-04 | De 404-pagina | de tekst naast een ingekaderde render, de render als het hele scherm | "de 404 zou gaver zijn dat de render echt full screen is voor een 404 kunnen wel iets gewaagder doen" | `variants/notfound/` |
 | 2026-12-04 | Het scherm op Projecten | een monitor die ervoor gerenderd is, zijn eigen bureaufoto met het scherm uitgesneden | "De gerenderde monitor is erg nice doe die maar" | `variants/showcase/` |
 | 2026-12-11 | De skills op Over mij, nadat hij de lijst "saai geworden" vond | a een wegwijzer met een bord per groep, b elke skill een nummerplaat, c een grote index in het titellettertype | "a wil ik" | `variants/skills/sheet-1440.png` |
+| 2026-12-23 | Zijn werk op Home, een nieuw onderdeel | a reclameborden langs de weg, b een index van namen, c een donkere band met een rij die je opzij schuift | "Ik wil c" | `variants/home-work/sheet-1440.png` |
 
-Eén keer verschilden de aanbeveling van Claude en zijn keuze: voor het designsysteem las Claude look b als het systeem, en de band van c als "het volgende sjabloon" als hij overal zou staan (`DECISIONS.md`, 2026-11-22). Andreas koos c, en c is gebouwd.
+Twee keer verschilden de aanbeveling van Claude en zijn keuze. Voor het designsysteem las Claude look b als het systeem, en de band van c als "het volgende sjabloon" als hij overal zou staan (`DECISIONS.md`, 2026-11-22). Andreas koos c, en c is gebouwd. Voor zijn werk op Home raadde Claude a aan, de reclameborden (`DECISIONS.md`, 2026-12-23). Andreas koos ook daar c.
 
 ## 4. Keuzes en correcties die van Andreas zelf kwamen
 
@@ -101,7 +103,7 @@ De volledige lijst staat achteraan in `DECISIONS.md` ("Details considered and re
 
 ## 6. Hoe het gecontroleerd is
 
-- **Geautomatiseerde tests**: 82 unit tests (`npx vitest --run`) en 68 browsertests met Playwright (`npm run test:e2e`), waaronder: elke pagina toont haar titel zonder JavaScript, een rit kan onderbroken worden, verminderde beweging zet de rit uit.
+- **Geautomatiseerde tests**: 82 unit tests (`npx vitest --run`) en 83 browsertests met Playwright (`npm run test:e2e`), waaronder: elke pagina toont haar titel zonder JavaScript, een rit kan onderbroken worden, verminderde beweging zet de rit uit.
 - **Prestaties, gemeten en gelogd** in `PERF.md`. Op de live site op 2026-11-25: LCP 1,88 tot 2,15 s (budget 2,5 s), Lighthouse Performance 99 tot 100, Accessibility, Best Practices en SEO 100.
 - **Een review door een aparte sessie** (2026-11-21): een tweede sessie, die alleen mocht lezen, bekeek de code van de scene en meldde elf bevindingen; `DECISIONS.md` zegt wat er met elke bevinding gebeurd is.
 - **Door Andreas zelf, op zijn eigen toestellen**: "Ziet en werkt heel goed op gsm" (2026-11-19), "op mijn S26 voelt het qua performance ook goed" (2026-11-18), en de bugmelding van 2026-12-03.
@@ -119,6 +121,6 @@ De volledige lijst staat achteraan in `DECISIONS.md` ("Details considered and re
 | Elk beeld, model en lettertype met bron en licentie | `ASSETS.md` |
 | Het eerste plan en de referentiesites | `docs/PLAN.md`, `docs/REFERENCES.md` |
 | Het designsysteem | `docs/DESIGN-SYSTEM.md` |
-| Het werk zelf, stap voor stap | `git log` (109 commits) |
+| Het werk zelf, stap voor stap | `git log` (148 commits) |
 
 Niet in de repository: de Blender-scenes (ongeveer 380 MB per stuk) en de vergelijkingsrenders op volle grootte staan op de laptop van Andreas; de chatsessies zelf worden door Claude Code op die laptop bewaard en kunnen geëxporteerd worden.

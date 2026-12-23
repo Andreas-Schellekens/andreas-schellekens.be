@@ -5,8 +5,8 @@ A Dutch version is `docs/PROCES.nl.md`; change both together.
 An overview of the process behind andreas-schellekens.be, written for someone who has to judge it (a teacher) and was not there. It was put together on 2026-12-03 from four sources, so every claim can be checked:
 
 - **The three chat sessions** with Claude Code in which the site was built: "Motion en visual spike planning" (2026-11-17 to 2026-11-20), "M4 project setup" (2026-11-20 to 2026-11-25) and "Site animaties toevoegen" (2026-11-28 to 2026-12-03). Andreas's own messages are quoted as he typed them, in Dutch, typos included.
-- **`DECISIONS.md`**: the log of every choice and its reason, written on the day itself (67 dated entries).
-- **The git history**: 109 commits between 2026-11-17 and 2026-12-03, on branch `m1-motion-spike`.
+- **`DECISIONS.md`**: the log of every choice and its reason, written on the day itself (84 dated entries).
+- **The git history**: 157 commits between 2026-11-17 and 2026-12-23, on `main` (until 2026-12-04 on branch `m1-motion-spike`).
 - **`PERF.md`**: every measurement, with how it was measured.
 
 What this file does not do: it adds no new facts. Where something is my reading (Claude's) and not on record, it says so.
@@ -36,6 +36,7 @@ What this file does not do: it adds no new facts. Where something is my reading 
 | 2026-11-29 | Andreas asks whether Three.js would not have been better. Answer and outcome in section 4 | chat 3 |
 | 2026-12-03 | Footer and privacy page; a bug he found on the live site fixed; a clickable scene and "Onderweg"; `CONTENT.md`, `docs/VARIANTS.md`, this file | `92db3c8`, `2dbd3fa`, `bd51675`, `c3a2452` |
 | 2026-12-10 | The site checked against the minimum requirements of the school assignment: every click zone to 44 px, every loose value in the components to a token in one block, a script that guards it; `CONTENT.md` got the sitemap and its reasons, `AGENTS.md` says where tokens and components are; a design report drafted for him | `DECISIONS.md` 2026-12-10, `docs/ONTWERPVERSLAG.nl.md` |
+| 2026-12-23 | Finishing round on his word ("Alle stappen zijn goed begin maar"): his work on Home in three looks, the credit for the car's model, pictures for shared links, the Topobinder story from his own answers, a case about this site. Live the same evening | `4f3cccb` up to `8c70a10`, `DECISIONS.md` 2026-12-23 |
 
 ## 3. Choices made from variants
 
@@ -63,8 +64,9 @@ Each row: what was compared, what Andreas answered, and where the image is. The 
 | 2026-12-04 | The 404 page | the words beside a framed render, the render as the whole screen | "de 404 zou gaver zijn dat de render echt full screen is voor een 404 kunnen wel iets gewaagder doen" | `variants/notfound/` |
 | 2026-12-04 | The screen on Projecten | a monitor rendered for it, his own desk photo with the screen cut out | "De gerenderde monitor is erg nice doe die maar" | `variants/showcase/` |
 | 2026-12-11 | The skills on Over mij, after he found the list "saai geworden" | a a signpost with a sign per group, b every skill a number plate, c a large index in the display face | "a wil ik" | `variants/skills/sheet-1440.png` |
+| 2026-12-23 | His work on Home, a new section | a billboards along the road, b an index of names, c a dark band with a row that is pushed sideways | "Ik wil c" | `variants/home-work/sheet-1440.png` |
 
-Once, my recommendation and his choice differed: for the design system I read look b as the system and c's band as "the next template" if used everywhere (`DECISIONS.md`, 2026-11-22). He chose c, and c was built.
+Twice, my recommendation and his choice differed. For the design system I read look b as the system and c's band as "the next template" if used everywhere (`DECISIONS.md`, 2026-11-22). He chose c, and c was built. For his work on Home I recommended a, the billboards (`DECISIONS.md`, 2026-12-23). He chose c there too.
 
 ## 4. Choices and corrections that came from Andreas himself
 
@@ -101,7 +103,7 @@ The full list is at the end of `DECISIONS.md` ("Details considered and rejected"
 
 ## 6. How it was checked
 
-- **Automated tests**: 82 unit tests (`npx vitest --run`) and 68 browser tests with Playwright (`npm run test:e2e`), among them: every page renders its heading without JavaScript, a drive can be interrupted, reduced motion switches it off.
+- **Automated tests**: 82 unit tests (`npx vitest --run`) and 83 browser tests with Playwright (`npm run test:e2e`), among them: every page renders its heading without JavaScript, a drive can be interrupted, reduced motion switches it off.
 - **Performance, measured and logged** in `PERF.md`. On the live site on 2026-11-25: LCP 1.88 to 2.15 s (budget 2.5 s), Lighthouse Performance 99 to 100, Accessibility, Best Practices and SEO 100.
 - **A review by a separate session** (2026-11-21): a second, read-only session reviewed the stage code and reported eleven findings; `DECISIONS.md` lists what happened to each.
 - **By Andreas himself, on his own devices**: "Ziet en werkt heel goed op gsm" (2026-11-19), "op mijn S26 voelt het qua performance ook goed" (2026-11-18), and the bug report of 2026-12-03.
@@ -119,6 +121,6 @@ The full list is at the end of `DECISIONS.md` ("Details considered and rejected"
 | Every image, model and font with its source and license | `ASSETS.md` |
 | The first plan and the reference sites | `docs/PLAN.md`, `docs/REFERENCES.md` |
 | The design system | `docs/DESIGN-SYSTEM.md` |
-| The work itself, step by step | `git log` (109 commits) |
+| The work itself, step by step | `git log` (148 commits) |
 
 Not in the repository: the Blender scenes (about 380 MB each) and the full-size comparison renders stay on Andreas's laptop; the chat sessions themselves are stored by Claude Code on that laptop and can be exported.

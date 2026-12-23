@@ -2,6 +2,25 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-12-23: the work on Home, the credit, share pictures, a case about this site (deployed)
+
+Measured on Cloudflare version `2eff39d5`, from commit `87a72d3`. `842284bb` followed the same evening and differs only in the date beside the two numbers of the case about this site. **On battery** (status 1, 49 to 43 %), with Firefox, Discord and Steam open: an indication. Lighthouse mobile against the live site with `chrome-headless-shell`:
+
+| Page | Perf / A11y / BP / SEO | LCP | CLS | TBT |
+| --- | --- | --- | --- | --- |
+| `/nl` | 98 to 99 / 100 / 100 / 100 | 2.04 s | 0 | 85 to 145 ms (two runs) |
+| `/nl/over-mij` | 94 / 100 / 100 / 100 | 2.03 s | 0 | 265 ms |
+| `/nl/projecten` | 97 / 100 / 100 / 100 | 2.03 s | 0 | 170 ms |
+| `/nl/projecten/roadtrip` | 98 / 100 / 100 / 100 | 2.36 s | 0 | 40 ms |
+| `/nl/contact` | 99 / 100 / 100 / 100 | 2.05 s | 0 | 27 ms |
+
+- LCP is where it was on 2026-12-11 (1.99 to 2.30 s): the new band on Home sits below the first view and costs it nothing.
+- Over mij has the highest TBT again (265 ms, one run; 153 to 222 ms on 2026-12-11). Its script did not change this round, but it is the first page to look at on mains.
+- First view, on the local build before the deploy: images 77 KB on phones and 205 KB on desktop, as before. Local Lighthouse: Home 97, LCP 2.6 s; Projecten 95, LCP 2.7 s (the local server reads higher than the live site, see 2026-11-25).
+- First JS: 73.7 KB gzip on Home (budget 70, which Andreas allowed to grow; 72.7 KB on 2026-12-11).
+- Checked on the live site by clicking Home, the Topobinder tile in the new band, Over mij, Projecten, the case about this site, Contact and the privacy page, in Dutch at 390 and 1440 and in English at 390: no failed request, no script error, no sideways scroll, no block left half shown, no broken picture, the share picture of every page is there.
+- Not measured: drive frames (the machine was not quiet; nothing in `src/lib/stage/` changed), a real phone or tablet, Safari and Firefox, a screen reader.
+
 ## 2026-12-11: the motion toggle, the screen's tabs, the header on tablets, the signpost (deployed)
 
 Cloudflare version `ba22e677`, from commit `b401f06`. **On battery** (status 1, CPU at 3 %): an indication. Lighthouse mobile against the live site with `chrome-headless-shell`:
