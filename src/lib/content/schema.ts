@@ -20,26 +20,33 @@ export const StopPage = v.strictObject({
 	lead: text
 });
 
-/**
- * Home adds the hero above the landscape (presentation C): two calls to action; and, under the landscape, how Andreas works as a few steps (HowIWork.svelte).
- */
-export const HomePage = v.strictObject({
-	...StopPage.entries,
-	primary: text,
-	secondary: text,
-	steps: v.strictObject({
-		title: text,
-		intro: text,
-		items: v.pipe(v.array(v.strictObject({ title: text, text })), v.minLength(1))
-	})
-});
-
 /** A picture under `static/`: an AVIF, with a WebP of the same name beside it as the fallback. */
 export const CaseCover = v.strictObject({
 	src: v.pipe(text, v.endsWith('.avif')),
 	alt: text,
 	width: v.pipe(v.number(), v.integer(), v.minValue(1)),
 	height: v.pipe(v.number(), v.integer(), v.minValue(1))
+});
+
+/**
+ * Home adds the hero above the landscape (presentation C): two calls to action; and, under the landscape, what he built (HomeWork.svelte)
+ * and how he works as a few steps (HowIWork.svelte).
+ */
+export const HomePage = v.strictObject({
+	...StopPage.entries,
+	primary: text,
+	secondary: text,
+	/** What he built, right under the landscape (HomeWork.svelte), in the order of the row. `href` is a page of this site or an https address. */
+	work: v.strictObject({
+		title: text,
+		all: v.strictObject({ label: text, href: v.pipe(text, v.startsWith('/')) }),
+		items: v.pipe(v.array(v.strictObject({ title: text, text, href: v.pipe(text, v.regex(/^(https:\/\/|\/)\S+$/)), picture: CaseCover })), v.minLength(1), v.maxLength(3))
+	}),
+	steps: v.strictObject({
+		title: text,
+		intro: text,
+		items: v.pipe(v.array(v.strictObject({ title: text, text })), v.minLength(1))
+	})
 });
 
 /**

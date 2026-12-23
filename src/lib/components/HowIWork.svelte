@@ -2,14 +2,14 @@
 	import type { HomeContent } from '#lib/content/schema.ts';
 
 	/**
-	 * Home under the landscape: how Andreas works, as three numbered steps along a stretch of road
+	 * Home under the work: how Andreas works, as three numbered steps along a stretch of road
 	 * (side by side on wide screens, one under the other on a phone). From the content file's frontmatter.
 	 * With motion on the road draws with the scroll and the numbers pop up (motion/page.ts).
 	 */
 	let { steps }: { steps: HomeContent['steps'] } = $props();
 </script>
 
-<section aria-labelledby="how" class="mt-6 md:mt-10">
+<section aria-labelledby="how" class="mt-16 md:mt-24">
 	<h2 id="how" class="title-2 marking">{steps.title}</h2>
 	<p data-rise class="mt-3 max-w-lead text-body-lg leading-lead text-muted md:text-intro">{steps.intro}</p>
 	<ol data-draw class="steps mt-8 grid gap-8 md:mt-12 md:grid-cols-3 md:gap-10">

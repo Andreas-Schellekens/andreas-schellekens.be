@@ -1,0 +1,282 @@
+<script lang="ts">
+	import type { HomeContent } from '#lib/content/schema.ts';
+
+	/**
+	 * Home under the landscape: what Andreas built, before how he works. A visitor has to understand
+	 * that within 30 seconds on a phone (CLAUDE.md section 1), and until 2026-12-23 Home showed no
+	 * work at all. From the content file's frontmatter: the first item is the largest.
+	 *
+	 * Three looks to choose from (docs/VARIANTS.md), `/nl?work=a|b|c`:
+	 * a, billboards along the road; b, an index of names; c, a dark band to push sideways.
+	 * A picture waits for the first paint (`late`); each item is one link.
+	 */
+	let { work, look = 'a' }: { work: HomeContent['work']; look?: 'a' | 'b' | 'c' } = $props();
+
+	const outside = (href: string) => href.startsWith('https://');
+</script>
+
+<section aria-labelledby="work" class="work mt-6 md:mt-10 {look === 'c' ? 'band' : ''}" data-look={look}>
+	<h2 id="work" class="title-2 marking">{work.title}</h2>
+	<ul class="items">
+		{#each work.items as item (item.href)}
+			<li class="item group relative">
+				<div class="board reveal">
+					<picture style:aspect-ratio="{item.picture.width} / {item.picture.height}">
+						<source type="image/avif" srcset={item.picture.src} />
+						<img
+							src={item.picture.src.replace(/\.avif$/, '.webp')}
+							alt={item.picture.alt}
+							width={item.picture.width}
+							height={item.picture.height}
+							loading="lazy"
+							decoding="async"
+							class="late transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-off:group-hover:scale-100"
+						/>
+					</picture>
+				</div>
+				<div class="text">
+					<h3 class="font-display text-title-card leading-tight font-bold tracking-snug text-heading">
+						<a href={item.href} rel={outside(item.href) ? 'noopener' : undefined} class="no-underline after:absolute after:inset-0 after:content-['']">{item.title}</a>
+					</h3>
+					<p class="mt-1.5 max-w-measure leading-relaxed text-ink">{item.text}</p>
+				</div>
+			</li>
+		{/each}
+	</ul>
+	<!-- After the list; on a wide screen it stands beside the title. -->
+	<p class="all"><a href={work.all.href} class="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-4">{work.all.label}</a></p>
+</section>
+
+<style lang="postcss">
+	@reference '../../app.css';
+
+	.items {
+		margin-top: --spacing(8);
+	}
+
+	.all {
+		margin-top: --spacing(4);
+	}
+
+	@media (width >= theme(--breakpoint-md)) {
+		.work {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: end;
+		}
+
+		.items {
+			grid-column: 1 / -1;
+			margin-top: --spacing(10);
+		}
+
+		.all {
+			grid-area: 1 / 2;
+			margin-top: 0;
+		}
+	}
+
+	picture {
+		display: block;
+		overflow: hidden;
+	}
+
+	picture img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: top;
+	}
+
+	/*
+	 * a: billboards. Each picture is a board on two poles beside the road; the road runs under all of
+	 * them and the names stand below it. The first is the nearest, so the largest.
+	 */
+	[data-look='a'] .items {
+		--gap: --spacing(8);
+		--poles: --spacing(9);
+		display: grid;
+		gap: var(--gap);
+	}
+
+	[data-look='a'] .board {
+		position: relative;
+		align-self: end;
+		margin-bottom: var(--poles);
+		padding: calc(var(--hairline) * 5);
+		border-radius: var(--radius-lg);
+		background: var(--color-night);
+	}
+
+	[data-look='a'] .board::before,
+	[data-look='a'] .board::after {
+		content: '';
+		position: absolute;
+		top: 100%;
+		width: calc(var(--hairline) * 7);
+		height: var(--poles);
+		background: var(--color-night);
+	}
+
+	[data-look='a'] .board::before {
+		left: 16%;
+	}
+
+	[data-look='a'] .board::after {
+		right: 16%;
+	}
+
+	[data-look='a'] picture {
+		border-radius: var(--radius-sm);
+	}
+
+	[data-look='a'] .text {
+		position: relative;
+		padding-top: --spacing(7);
+	}
+
+	/* The road, with its dashed centre line: from edge to edge of the window (main clips it). */
+	[data-look='a'] .text::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: -50vw;
+		right: -50vw;
+		height: calc(var(--hairline) * 10);
+		background:
+			repeating-linear-gradient(to right, var(--color-paper) 0 --spacing(3), transparent --spacing(3) --spacing(6)) center / 100% calc(var(--hairline) * 2) no-repeat,
+			var(--color-line);
+	}
+
+	/* The first board is the nearest, so the largest; the next ones stand further down the road. */
+	@media (width < theme(--breakpoint-md)) {
+		[data-look='a'] .item:nth-child(2) .board {
+			width: 86%;
+		}
+
+		[data-look='a'] .item:nth-child(3) .board {
+			width: 72%;
+		}
+	}
+
+	@media (width >= theme(--breakpoint-md)) {
+		[data-look='a'] .items {
+			--poles: --spacing(12);
+			grid-template-columns: minmax(0, 1.65fr) minmax(0, 1.2fr) minmax(0, 0.9fr);
+			grid-template-rows: auto auto;
+			row-gap: 0;
+		}
+
+		[data-look='a'] .item {
+			display: grid;
+			grid-row: span 2;
+			grid-template-rows: subgrid;
+		}
+
+		/* One road under all three: the first item draws it. */
+		[data-look='a'] .item:first-child .text::before {
+			right: -100vw;
+		}
+
+		[data-look='a'] .item:not(:first-child) .text::before {
+			content: none;
+		}
+
+		/* Nearer boards stand on longer poles. */
+		[data-look='a'] .item:nth-child(2) {
+			--poles: --spacing(9);
+		}
+
+		[data-look='a'] .item:nth-child(3) {
+			--poles: --spacing(7);
+		}
+	}
+
+	/* b: an index. The name is the picture; the site itself stands small beside it. */
+	[data-look='b'] .item {
+		display: grid;
+		grid-template-columns: --spacing(28) minmax(0, 1fr);
+		gap: --spacing(4);
+		align-items: center;
+		padding-block: --spacing(5);
+		border-top: var(--hairline) solid var(--color-line);
+	}
+
+	[data-look='b'] .item:last-child {
+		border-bottom: var(--hairline) solid var(--color-line);
+	}
+
+	[data-look='b'] picture {
+		border: var(--hairline) solid var(--color-line);
+		border-radius: var(--radius-lg);
+	}
+
+	@media (width >= theme(--breakpoint-md)) {
+		[data-look='b'] .item {
+			grid-template-columns: minmax(0, 1fr) --spacing(64);
+			gap: --spacing(12);
+			padding-block: --spacing(7);
+		}
+
+		[data-look='b'] .board {
+			order: 2;
+		}
+
+		[data-look='b'] .text {
+			display: grid;
+			grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+			gap: --spacing(10);
+			align-items: center;
+		}
+
+		[data-look='b'] h3 {
+			font-size: var(--text-title-statement);
+		}
+
+		[data-look='b'] .text p {
+			margin-top: 0;
+		}
+	}
+
+	/* c: a dark band; the sites pass by in a row that is pushed sideways (native scroll). */
+	.work[data-look='c'] {
+		/* The band's own side padding: the row runs through it to the window's edges. */
+		--pad: --spacing(5);
+		padding: --spacing(14) var(--pad);
+	}
+
+	[data-look='c'] .items {
+		display: flex;
+		gap: --spacing(5);
+		margin-inline: calc(var(--pad) * -1);
+		padding-inline: var(--pad);
+		overflow-x: auto;
+		scroll-snap-type: x proximity;
+		scroll-padding-inline: var(--pad);
+	}
+
+	[data-look='c'] .item {
+		flex: 0 0 82%;
+		scroll-snap-align: start;
+	}
+
+	[data-look='c'] picture {
+		border-radius: var(--radius-xl);
+	}
+
+	[data-look='c'] .text {
+		padding-block: --spacing(4) --spacing(5);
+	}
+
+	@media (width >= theme(--breakpoint-md)) {
+		.work[data-look='c'] {
+			--pad: max(--spacing(12), calc(50vw - var(--container-page) / 2 + --spacing(12)));
+			padding-block: --spacing(20);
+		}
+
+		[data-look='c'] .item {
+			flex-basis: 46%;
+		}
+	}
+</style>

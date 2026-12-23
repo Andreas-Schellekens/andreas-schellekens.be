@@ -1154,6 +1154,44 @@ test.describe('404', () => {
 	});
 });
 
+test.describe('the work on Home', () => {
+	test.describe('without JavaScript', () => {
+		test.use({ javaScriptEnabled: false });
+
+		test('Home names what he built, each with a link and a picture, and leads to all projects', async ({ page }) => {
+			for (const [path, name, all] of [
+				['/nl', 'Dit heb ik gebouwd', '/nl/projecten'],
+				['/en', 'What I have built', '/en/projects']
+			]) {
+				await page.goto(path);
+				const work = page.getByRole('region', { name });
+				await expect(work.getByRole('heading', { level: 3 })).toHaveText(['Topobinder', 'Schellekens Digital', 'Skolio']);
+				await expect(work.getByRole('link', { name: 'Topobinder' })).toHaveAttribute('href', `${all}/topobinder`);
+				await expect(work.locator(`a[href="${all}"]`)).toHaveCount(1);
+				for (const src of await work.locator('img').evaluateAll((images) => images.map((img) => img.getAttribute('src')!))) {
+					expect((await page.request.get(src)).status(), src).toBe(200);
+				}
+			}
+		});
+	});
+
+	for (const width of [390, 1440]) {
+		test(`the row moves sideways and the page does not, also with the Tab key, at ${width} px`, async ({ page }) => {
+			await page.setViewportSize({ width, height: 844 });
+			await page.goto('/nl');
+			await hydrated(page);
+			const work = page.getByRole('region', { name: 'Dit heb ik gebouwd' });
+			const last = work.getByRole('link', { name: 'Skolio' });
+			await work.getByRole('link', { name: 'Schellekens Digital' }).focus();
+			await page.keyboard.press('Tab');
+			await expect(last).toBeFocused();
+			await expect(work.locator('li').last().locator('picture')).toBeInViewport({ ratio: 0.99 });
+			expect(await work.locator('ul').evaluate((row) => row.scrollLeft)).toBeGreaterThan(0);
+			expect(await page.evaluate(() => [scrollX, document.documentElement.scrollWidth - innerWidth])).toEqual([0, 0]);
+		});
+	}
+});
+
 test.describe('footer and privacy page', () => {
 	test.describe('without JavaScript', () => {
 		test.use({ javaScriptEnabled: false });
