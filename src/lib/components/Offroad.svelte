@@ -45,7 +45,7 @@
 
 	<div class="dash reveal mt-8" class:with-photo={content.photo} data-dash>
 		{#if content.photo}
-			<picture class="photo" style:aspect-ratio="{content.photo.width} / {content.photo.height}">
+			<picture class="photo" style:--shape="{content.photo.width} / {content.photo.height}">
 				<source type="image/avif" srcset={content.photo.src} />
 				<img
 					src={content.photo.src.replace(/\.avif$/, '.webp')}
@@ -194,6 +194,15 @@
 		background: var(--color-night);
 	}
 
+	@media (width >= theme(--breakpoint-sm)) {
+		.dash.with-photo {
+			grid-template-columns: minmax(0, --spacing(56)) minmax(0, 1fr);
+			/* The radio keeps its height; the glovebox takes what it needs when it opens. */
+			grid-template-rows: auto 1fr;
+			align-items: start;
+		}
+	}
+
 	@media (width >= theme(--breakpoint-md)) {
 		.dash {
 			gap: --spacing(5);
@@ -202,20 +211,15 @@
 
 		.dash.with-photo {
 			grid-template-columns: minmax(0, --spacing(68)) minmax(0, 1fr);
-			/* The radio keeps its height; the glovebox takes what it needs when it opens. */
-			grid-template-rows: auto 1fr;
-			align-items: start;
 		}
 
-		.photo {
-			grid-row: span 2;
-		}
 	}
 
+	/* On a phone the photo is as wide as the plates under it, cropped to a square from the top; beside them it keeps its own shape. */
 	.photo {
 		display: block;
 		overflow: hidden;
-		max-width: --spacing(68);
+		aspect-ratio: 1;
 		border-radius: var(--radius-xl);
 		background: var(--color-dusk);
 	}
@@ -225,6 +229,15 @@
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+		object-position: top;
+	}
+
+	/* From here the photo stands beside the radio and keeps its own shape. */
+	@media (width >= theme(--breakpoint-sm)) {
+		.photo {
+			grid-row: span 2;
+			aspect-ratio: var(--shape);
+		}
 	}
 
 	/*

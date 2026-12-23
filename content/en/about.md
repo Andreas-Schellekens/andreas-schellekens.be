@@ -5,15 +5,12 @@ lead: I am Andreas, a student of Applied Computer Science at Thomas More and the
 journey:
   title: My journey in IT so far
   stops:
-    - period: Before 2024
-      title: Curiosity came first
-      text: "Technology fascinated me long before my studies. That is why I chose IT at Thomas More: I wanted to understand how digital products work and improve them myself."
     - period: 2018 to 2024
       title: Sintclara College, Economics and modern languages
       text: Economics and modern languages taught me analytical thinking and made me good with languages. That helps me today to explain technical solutions clearly and to build software that is easy to use.
     - period: "2024"
       title: Started at Thomas More
-      text: In 2024, I started Applied Computer Science at Thomas More, where I laid the foundation in software development, logic and project work.
+      text: "Technology fascinated me long before my studies: I wanted to understand how digital products work and improve them myself. That is why I started Applied Computer Science in 2024, where I laid the foundation in software development, logic and project work."
     - period: "2025"
       title: Learning by building
       text: In projects I tried out new frameworks and built both frontend and backend.

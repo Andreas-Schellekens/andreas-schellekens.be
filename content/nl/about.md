@@ -5,15 +5,12 @@ lead: Ik ben Andreas, student Toegepaste Informatica aan Thomas More en oprichte
 journey:
   title: Mijn voorlopig traject in IT
   stops:
-    - period: Voor 2024
-      title: Nieuwsgierigheid eerst
-      text: "Technologie boeide me al lang voor mijn opleiding. Daarom koos ik voor IT aan Thomas More: ik wilde begrijpen hoe digitale producten werken en ze zelf verbeteren."
     - period: 2018 tot 2024
       title: Sintclara College, Economie moderne talen
       text: In Economie moderne talen leerde ik analytisch denken en werd ik sterk in talen. Dat helpt me vandaag om technische oplossingen helder uit te leggen en gebruiksvriendelijk te bouwen.
     - period: "2024"
       title: Start aan Thomas More
-      text: In 2024 startte ik Toegepaste Informatica aan Thomas More. Daar legde ik de basis in softwareontwikkeling, logisch denken en projectwerk.
+      text: "Technologie boeide me al lang voor mijn opleiding: ik wilde begrijpen hoe digitale producten werken en ze zelf verbeteren. Daarom startte ik in 2024 Toegepaste Informatica. Daar legde ik de basis in softwareontwikkeling, logisch denken en projectwerk."
     - period: "2025"
       title: Leren door te bouwen
       text: In projecten probeerde ik nieuwe frameworks uit en bouwde ik zowel frontend als backend.

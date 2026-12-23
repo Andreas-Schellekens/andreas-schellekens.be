@@ -1038,8 +1038,8 @@ test.describe('the sections of a stop come from its content file', () => {
 			await expect(page.locator('.step')).toHaveCount(3);
 
 			await page.goto('/nl/over-mij');
-			await expect(page.locator('.road .stop')).toHaveCount(5);
-			await expect(page.locator('.road .stop').first()).toContainText('Voor 2024');
+			await expect(page.locator('.road .stop')).toHaveCount(4);
+			await expect(page.locator('.road .stop').first()).toContainText('2018 tot 2024');
 			await expect(page.getByRole('heading', { name: 'Skills', exact: true })).toBeVisible();
 
 			await page.goto('/nl/contact');
