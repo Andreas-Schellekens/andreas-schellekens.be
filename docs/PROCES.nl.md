@@ -6,7 +6,7 @@ Een overzicht van het proces achter andreas-schellekens.be, geschreven voor iema
 
 - **De drie chatsessies** met Claude Code waarin de site gebouwd is: "Motion en visual spike planning" (2026-11-17 tot 2026-11-20), "M4 project setup" (2026-11-20 tot 2026-11-25) en "Site animaties toevoegen" (2026-11-28 tot 2026-12-03). De berichten van Andreas staan er letterlijk in, zoals hij ze typte, met typfouten.
 - **`DECISIONS.md`**: het logboek van elke keuze met de reden, geschreven op de dag zelf (84 gedateerde items, in het Engels).
-- **De git-geschiedenis**: 160 commits tussen 2026-11-17 en 2026-12-23, op `main` (tot 2026-12-04 op branch `m1-motion-spike`).
+- **De git-geschiedenis**: 162 commits tussen 2026-11-17 en 2026-12-23, op `main` (tot 2026-12-04 op branch `m1-motion-spike`).
 - **`PERF.md`**: elke meting, met hoe ze gemeten is.
 
 Wat dit bestand niet doet: het voegt geen nieuwe feiten toe. Waar iets een inschatting van Claude is en niet vastligt, staat dat erbij.

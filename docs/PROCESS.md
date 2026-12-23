@@ -6,7 +6,7 @@ An overview of the process behind andreas-schellekens.be, written for someone wh
 
 - **The three chat sessions** with Claude Code in which the site was built: "Motion en visual spike planning" (2026-11-17 to 2026-11-20), "M4 project setup" (2026-11-20 to 2026-11-25) and "Site animaties toevoegen" (2026-11-28 to 2026-12-03). Andreas's own messages are quoted as he typed them, in Dutch, typos included.
 - **`DECISIONS.md`**: the log of every choice and its reason, written on the day itself (84 dated entries).
-- **The git history**: 160 commits between 2026-11-17 and 2026-12-23, on `main` (until 2026-12-04 on branch `m1-motion-spike`).
+- **The git history**: 162 commits between 2026-11-17 and 2026-12-23, on `main` (until 2026-12-04 on branch `m1-motion-spike`).
 - **`PERF.md`**: every measurement, with how it was measured.
 
 What this file does not do: it adds no new facts. Where something is my reading (Claude's) and not on record, it says so.
