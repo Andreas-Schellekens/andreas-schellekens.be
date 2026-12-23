@@ -43,6 +43,8 @@ const open = async (path, viewport, deviceScaleFactor = 1) => {
 	await page.addStyleTag({ content: STILL });
 	await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((img) => (img.loading = 'eager')));
 	await page.waitForLoadState('networkidle');
+	// Loaded is not shown yet: a picture with decoding="async" (the 404) can miss the still.
+	await page.evaluate(() => Promise.allSettled([...document.images].filter((img) => img.getClientRects().length).map((img) => img.decode())));
 	await page.waitForTimeout(400);
 	return page;
 };
