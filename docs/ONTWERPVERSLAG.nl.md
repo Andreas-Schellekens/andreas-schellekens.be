@@ -98,6 +98,14 @@ TODO(andreas): schrijf in één of twee zinnen waarom je c beter vond dan a. Dit
 
 ![De drie looks voor het werk op Home: a, b en c](variants/home-work/sheet-1440.png)
 
+### De kaarten in het handschoenkastje
+
+In het handschoenkastje lagen drie echte Pokémonkaarten, want die verzamel ik. Alleen heb ik geen licentie voor die tekeningen. Claude maakte drie looks voor eigen kaarten: a, de renders van de site; b, een getekende kever in drie stadia (Bug, Feature, Legacy); c, kaartruggen met hoogtelijnen. Claude raadde b aan, omdat een foto op dat kleine formaat minder goed leest. Ik koos a: "Neem de renders". De donkere beelden zijn daarna wat lichter gemaakt.
+
+![De drie looks voor de kaarten: a, b en c](variants/glovebox-cards/sheet-1440.webp)
+
+TODO(andreas): schrijf in één zin waarom je a koos.
+
 ### De skills: van een lijst naar een wegwijzer
 
 "ook de skills moeten anders dit is saai geworden en past niet meer bij de site". Uit drie looks: "a wil ik".
@@ -215,7 +223,7 @@ TODO(andreas): laat één of twee mensen de site op hun telefoon gebruiken ("zoe
 
 - Een ronde met een schermlezer.
 - Ritmetingen op een Android-telefoon uit de middenklasse; ik heb er geen.
-- De drie Pokémonkaarten in het handschoenkastje: voor die tekeningen is er geen licentie (`ASSETS.md`).
+- De screenshots van Topobinder tonen mijn eigen app, maar op de kaarten daarin staan tekeningen van The Pokémon Company. Daar is geen licentie voor (`ASSETS.md`).
 - Een formulier op Contact. Nu is er alleen mijn mailadres.
 
 ## Gebruikte AI-tools en modellen

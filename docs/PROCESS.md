@@ -66,8 +66,9 @@ Each row: what was compared, what Andreas answered, and where the image is. The 
 | 2026-12-04 | The screen on Projecten | a monitor rendered for it, his own desk photo with the screen cut out | "De gerenderde monitor is erg nice doe die maar" | `variants/showcase/` |
 | 2026-12-11 | The skills on Over mij, after he found the list "saai geworden" | a a signpost with a sign per group, b every skill a number plate, c a large index in the display face | "a wil ik" | `variants/skills/sheet-1440.png` |
 | 2026-12-23 | His work on Home, a new section | a billboards along the road, b an index of names, c a dark band with a row that is pushed sideways | "Ik wil c" | `variants/home-work/sheet-1440.png` |
+| 2026-12-24 | Cards of his own in the glovebox, in place of three Pokémon cards without a licence | a the site's own renders, b a drawn beetle in three stages, c card backs with the route | "Neem de renders" (a) | `variants/glovebox-cards/sheet-1440.webp` |
 
-Twice, my recommendation and his choice differed. For the design system I read look b as the system and c's band as "the next template" if used everywhere (`DECISIONS.md`, 2026-11-22). He chose c, and c was built. For his work on Home I recommended a, the billboards (`DECISIONS.md`, 2026-12-23). He chose c there too.
+Three times, my recommendation and his choice differed. For the design system I read look b as the system and c's band as "the next template" if used everywhere (`DECISIONS.md`, 2026-11-22). He chose c, and c was built. For his work on Home I recommended a, the billboards (`DECISIONS.md`, 2026-12-23). He chose c there too. For the cards in the glovebox I recommended b (`DECISIONS.md`, 2026-12-24). He chose a.
 
 ## 4. Choices and corrections that came from Andreas himself
 

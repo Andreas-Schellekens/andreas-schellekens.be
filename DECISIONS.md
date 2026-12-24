@@ -2,6 +2,14 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-12-24: Cards of his own in the glovebox (Andreas)
+
+- The three Pokémon card scans had no licence, and the school assignment asks to check every picture that is not one's own. Claude proposed cards made for this site; he asked for variants ("Teken varianten"). Three looks, drawn by one script (`art/scripts/cards.mjs`) and shown in the real glovebox on desktop and phone (`docs/VARIANTS.md`): a, the site's own renders; b, a drawn beetle in three stages (Bug, Feature, Legacy); c, card backs with contour lines and the route. Claude recommended b. **He picked a ("Neem de renders").**
+- At the width of a thumb the two dark pictures were hard to read: they are a little lighter on the cards than in the scene, and the phone box is cut closer.
+- The names on the cards (404, Topobinder, Contact) are the same in both languages, so one set of files serves both pages. The caption is now "Kaarten: Ik verzamel Pokémonkaarten. Daar komt Topobinder vandaan.": the fact is his, a heading "Pokémonkaarten" over other cards would be untrue.
+- New file names, so no browser keeps the old pictures. The pictures of this site in its own case that showed the old cards or the old 404 were taken again (`scripts/export-self.mjs`).
+- Still there: card pictures in the screenshots of Topobinder, which show his own app (`ASSETS.md`), and the old scans in the git history.
+
 ## 2026-12-24: The site and the repository beside the school assignment, before handing in (Andreas)
 
 He gave the assignment (7 pages) and asked to check that everything for it is in order: "de repo bv die gaan we denk ik even public moeten zetten de renders staan daar niet maar daar dienen we fotos van in".
