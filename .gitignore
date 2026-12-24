@@ -42,3 +42,6 @@ playwright-report
 # CV and cover letter: they hold a phone number and a home address, never publish them.
 /cv/
 /docs/variants/cv/
+
+# Impeccable (a design review tool) keeps a cache here
+/.impeccable/
