@@ -2,7 +2,7 @@
 
 One place to see, per page, what the site says today, where that text lives, and what is missing or planned. Update it in the same commit that adds, removes or plans content. Rules for content are in `CLAUDE.md` section 8: never invent facts about Andreas, his work or his clients.
 
-Last updated: 2026-12-10.
+Last updated: 2026-12-24.
 
 ## Sitemap: the order, and why
 
@@ -14,6 +14,7 @@ Drafted by Claude on 2026-12-10 from `CLAUDE.md` sections 1 and 2 and from `DECI
 /nl/projecten            Projecten     afternoon
   /nl/projecten/topobinder
   /nl/projecten/schellekens-digital
+  /nl/projecten/roadtrip
 /nl/contact              Contact       dusk
 /nl/privacy              Privacy       from the footer
 (any other address)      404
@@ -52,6 +53,21 @@ Two kinds of visitor (`CLAUDE.md` section 1): a recruiter or teacher who wants t
 | Privacy | Say plainly what the site stores | anyone who looks for it | No cookies, no trackers |
 | 404 | Get a lost visitor back on the road with a smile | anyone | Wrong turn; here are the four stops |
 
+## What can be operated, and what it does when something is missing
+
+The interactive element of the assignment is **the screen on Projecten** (`Showcase.svelte`): a visitor picks a project and its site scrolls past on the monitor. It is chosen over a filter because there are ten projects, few enough to see at once, and because looking at the work says more than sorting it.
+
+| State | What the visitor gets |
+| --- | --- |
+| Start | The first project is chosen and says "1 / 6"; a line above the tabs says there are six and that you can pick one |
+| Choosing | A tab, an arrow or the arrow keys. The chosen tab is dark, the count and the text under the monitor change, a screen reader is told the new project (a live region). The page does not move |
+| Loading | The screen is dark and has its size already, so nothing jumps when the picture comes |
+| Failed picture | The screen stays dark and shows what the picture would have shown; the name, the text and the link under it still work |
+| Empty | No project with a picture: the whole section is left out, and the projects stand in the list below. One project: no tabs, no arrows, no count |
+| Without JavaScript | The tabs still work (radio inputs and CSS); the arrows, which need a script, are hidden |
+
+The other things to operate: the motion toggle (its label says on or off, the choice is kept), the radio and the glovebox on Over mij, the scene itself. An address that does not exist gets the 404: what happened, one button home, and the four stops. There is no form: contact goes by mail, which is an open decision (below).
+
 ## Still to supply by Andreas
 
 | What | For | Status |
@@ -70,6 +86,8 @@ Two kinds of visitor (`CLAUDE.md` section 1): a recruiter or teacher who wants t
 | Unslop pass and Dutch read-through of all copy | every page (section 8) | open |
 | Read-through of the privacy text (written by Claude, not legal advice) | Privacy | open since 2026-12-03 |
 | His read of the sitemap reasons and of the goal, audience and message per page (drafted by Claude from his logged choices) | this file, for the assignment | open since 2026-12-10 |
+| Whether Contact gets a form beside the mail address (it would add sending, a failed state and a line on the privacy page) | Contact | open since 2026-12-24 |
+| Whether the three Pokémon cards in the glovebox stay: there is no licence for the artwork (`ASSETS.md`), and the assignment asks to check that | Over mij | open since 2026-12-24 |
 | A test of the site with one or two people, and what they stumbled over | the design report for the assignment | open |
 | The 3 to 4 cases besides Topobinder, with permission for client work | Projecten (section 12) | open |
 | His read of the receipt in the glovebox (a joke slip of "Tankstation Topobinder": two coffees and a sandwich, 10,10; wording by Claude) | Over mij | built 2026-12-04, proposed wording |
@@ -160,6 +178,8 @@ Where the content comes from. Images, models and fonts are listed one by one, wi
 | The case about this site | `docs/PROCES.nl.md`, `DECISIONS.md` and `PERF.md`; wording by Claude |
 | The short projects | His own descriptions; Flavor Chef's summary and tech from that project's own site |
 | Onderweg (photo, hobbies, the song, the things in the glovebox) | Supplied by Andreas on 2026-12-03 and 2026-12-04; wording by Claude, for him to read |
+| The three Pokémon cards in the glovebox, and the card pictures in the screenshots of Topobinder | The artwork is The Pokémon Company's, the scans come from Scrydex and TCGdex. **There is no licence for it**; using it was Andreas's decision (`ASSETS.md`) |
+| The names on the radio | Titles and performers of real songs, and two radio stations from the game GTA V (Rockstar Games). Names only: no sound, no logo |
 | The lines in the scene, the 404, the receipt | Proposed by Claude, approved or still to be read by Andreas (see the list at the top) |
 | The privacy text | Written by Claude from what the site does; not legal advice |
 | Screenshots of his sites (covers, the screen, case pictures) | Taken from his own live sites (`ASSETS.md`) |

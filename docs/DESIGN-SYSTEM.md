@@ -78,7 +78,8 @@ On the dark page the role tokens change (`ink`, `heading`, `muted`, `line`, `sur
 
 - Looked at on 360x800, 390x844, 1440x900 and 1920x1080.
 - Lighthouse accessibility 100 on the page that uses it (contrast is computed, not judged by eye).
-- No sideways scrolling: the band is as wide as the window, and `main` clips it.
+- No sideways scrolling: the band is as wide as the window, and `main` clips it. So a title that runs off the page is cut, not scrolled to: `h1` to `h3` break a word that is longer than the line (`app.css`, `RisingTitle.svelte`).
+- It holds without its picture: the picture's box keeps its size and a surface of its own, on which the description can be read.
 - Every control is at least 44 px high and wide, for a finger (a link inside running text is exempt). A row that is one link counts as the row. The six radio keys keep 44 px down to 320 px: under 380 px the faceplate loses padding, under 360 px the dashboard runs from edge to edge.
 - `npm run check:tokens` passes: no loose value in the component.
 - An image below the first view must not load before the first paint: give an `<img>` the class `late` and its parent an aspect-ratio (the card covers), or show a background through `:root.loaded` (the band).

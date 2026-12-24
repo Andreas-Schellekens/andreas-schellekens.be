@@ -36,7 +36,8 @@ Wat dit bestand niet doet: het voegt geen nieuwe feiten toe. Waar iets een insch
 | 2026-11-29 | Andreas vraagt of Three.js niet beter was geweest. Antwoord en uitkomst in deel 4 | chat 3 |
 | 2026-12-03 | Footer en privacypagina; een bug die hij op de live site vond opgelost; een klikbare scene en "Onderweg"; `CONTENT.md`, `docs/VARIANTS.md`, dit bestand | `92db3c8`, `2dbd3fa`, `bd51675`, `c3a2452` |
 | 2026-12-10 | De site nagelopen tegen de minimumeisen van de schoolopdracht: elke klikzone naar 44 px, elke losse waarde in de componenten naar een token in één blok, een script dat dat bewaakt; `CONTENT.md` kreeg de sitemap met de redenen, `AGENTS.md` zegt waar tokens en componenten staan; een ontwerpverslag in ontwerp voor hem | `DECISIONS.md` 2026-12-10, `docs/ONTWERPVERSLAG.nl.md` |
-| 2026-12-23 | Afwerkronde op zijn woord ("Alle stappen zijn goed begin maar"): zijn werk op Home in drie looks, de naamsvermelding voor het model van de auto, beelden voor gedeelde links, het verhaal van Topobinder uit zijn eigen antwoorden, een case over deze site. Dezelfde avond live gezet | `4f3cccb` tot en met `9ff805c`, `DECISIONS.md` 2026-12-23 |
+| 2026-12-23 | Afwerkronde op zijn woord ("Alle stappen zijn goed begin maar"): zijn werk op Home in drie looks, de naamsvermelding voor het model van de auto, beelden voor gedeelde links, het verhaal van Topobinder uit zijn eigen antwoorden, een case over deze site. Dezelfde avond live gezet | de commits vanaf `4f3cccb`, `DECISIONS.md` 2026-12-23 |
+| 2026-12-24 | De site en de repository naast de schoolopdracht gelegd, op zijn vraag. Foto's van de renders in `docs/renders/`; lange titels, ontbrekende foto's en de leesbaarheid van de 404 hersteld; het ontwerpverslag aangevuld. Wat er in de git-geschiedenis staat is nagekeken voor er iets openbaar wordt | `DECISIONS.md` 2026-12-24, `docs/renders/README.md` |
 
 ## 3. Keuzes uit varianten
 
@@ -103,7 +104,7 @@ De volledige lijst staat achteraan in `DECISIONS.md` ("Details considered and re
 
 ## 6. Hoe het gecontroleerd is
 
-- **Geautomatiseerde tests**: 82 unit tests (`npx vitest --run`) en 83 browsertests met Playwright (`npm run test:e2e`), waaronder: elke pagina toont haar titel zonder JavaScript, een rit kan onderbroken worden, verminderde beweging zet de rit uit.
+- **Geautomatiseerde tests**: 82 unit tests (`npx vitest --run`) en 92 browsertests met Playwright (`npm run test:e2e`), waaronder: elke pagina toont haar titel zonder JavaScript, een rit kan onderbroken worden, verminderde beweging zet de rit uit.
 - **Prestaties, gemeten en gelogd** in `PERF.md`. Op de live site op 2026-11-25: LCP 1,88 tot 2,15 s (budget 2,5 s), Lighthouse Performance 99 tot 100, Accessibility, Best Practices en SEO 100.
 - **Een review door een aparte sessie** (2026-11-21): een tweede sessie, die alleen mocht lezen, bekeek de code van de scene en meldde elf bevindingen; `DECISIONS.md` zegt wat er met elke bevinding gebeurd is.
 - **Door Andreas zelf, op zijn eigen toestellen**: "Ziet en werkt heel goed op gsm" (2026-11-19), "op mijn S26 voelt het qua performance ook goed" (2026-11-18), en de bugmelding van 2026-12-03.
@@ -121,6 +122,6 @@ De volledige lijst staat achteraan in `DECISIONS.md` ("Details considered and re
 | Elk beeld, model en lettertype met bron en licentie | `ASSETS.md` |
 | Het eerste plan en de referentiesites | `docs/PLAN.md`, `docs/REFERENCES.md` |
 | Het designsysteem | `docs/DESIGN-SYSTEM.md` |
-| Het werk zelf, stap voor stap | `git log` (148 commits) |
+| Het werk zelf, stap voor stap | `git log` |
 
 Niet in de repository: de Blender-scenes (ongeveer 380 MB per stuk) en de vergelijkingsrenders op volle grootte staan op de laptop van Andreas; de chatsessies zelf worden door Claude Code op die laptop bewaard en kunnen geëxporteerd worden.

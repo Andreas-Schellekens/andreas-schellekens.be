@@ -36,6 +36,20 @@ Rules:
 - `content/{nl,en}/`: all text, as Markdown with frontmatter, checked against `src/lib/content/schema.ts` at build time. A new case or page is a content file, not code.
 - `src/lib/i18n.ts`: the interface strings per language.
 
+## A new component
+
+1. Look first whether a part already does it: the table in [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md). A second part for the same job is not added.
+2. Build it from role tokens only, so it also works on the dark surfaces (Contact, a band, the footer).
+3. Give it all its states: hover, visible focus, pressed or selected, and where they can occur empty, loading and failed. A control that cannot be used yet is hidden or `disabled`, never dead.
+4. Real HTML: a link goes somewhere, a button does something, an input has a label. It works with the keyboard and without JavaScript.
+5. Try it with a word longer than the line, without its picture, at 320 px and at 200 % zoom (720 px wide on a 1440 px screen).
+6. Text goes in `content/`, interface words in `i18n.ts`, in both languages.
+7. Describe it in `docs/DESIGN-SYSTEM.md`, in the same commit.
+
+## Writing
+
+Dutch first, then English. Short, plain sentences in the first person; say what it is, not how great it is. A little dry humour in the playful spots only, at most one per screen. The full tone: [CONTENT.md](CONTENT.md), "Tone".
+
 ## Rules that are not negotiable
 
 - Navigation never waits for the drive; scroll is native; landing on a URL shows the car parked there.
@@ -60,4 +74,4 @@ After a change to the interface: look at it at 360x800, 390x844, 1440x900 and 19
 
 ## The paper trail
 
-[CONTENT.md](CONTENT.md) (what the site says and what is still to come), [DECISIONS.md](DECISIONS.md) (choices and why), [docs/VARIANTS.md](docs/VARIANTS.md) (variants tried, chosen or not), [docs/PROCESS.md](docs/PROCESS.md) (the process and who decided what; in Dutch: [docs/PROCES.nl.md](docs/PROCES.nl.md)), [ASSETS.md](ASSETS.md), [PERF.md](PERF.md).
+[CONTENT.md](CONTENT.md) (what the site says and what is still to come), [DECISIONS.md](DECISIONS.md) (choices and why), [docs/VARIANTS.md](docs/VARIANTS.md) (variants tried, chosen or not), [docs/PROCESS.md](docs/PROCESS.md) (the process and who decided what; in Dutch: [docs/PROCES.nl.md](docs/PROCES.nl.md)), [docs/renders/](docs/renders/README.md) (pictures of the Blender renders), [ASSETS.md](ASSETS.md), [PERF.md](PERF.md).

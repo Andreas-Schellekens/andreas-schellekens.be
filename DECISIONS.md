@@ -2,6 +2,23 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-12-24: The site and the repository beside the school assignment, before handing in (Andreas)
+
+He gave the assignment (7 pages) and asked to check that everything for it is in order: "de repo bv die gaan we denk ik even public moeten zetten de renders staan daar niet maar daar dienen we fotos van in".
+
+- **A public repository of its own** ("Maak de openbare repo"): `Andreas-Schellekens/andreas-schellekens.be`, with `main` only. The repository used until now stays private as the archive, because a public one shows every branch with its whole history, and the old site's branch was never meant for that. Every version of every file on `main` was searched for keys, tokens and contact details first. The working notes about his CV left `CLAUDE.md` for `cv/NOTES.md`, outside git, and were taken out of the few commits that held them, so the commits from 2026-12-23 on have another hash there than in the archive.
+- **Pictures of the renders** are in `docs/renders/` with a page that explains how a stop is built: the four stops, the layers of one, the scene from above in Blender, the U-turn, the 404, the monitor, the controller. `art/scripts/previews.mjs` makes them (under 1 MB together), `overview.py` the view from above. Workbench with object colours crashes Blender 5.2 on this scene; with material colours it renders in a second.
+- **The 404 could not be read on small screens, and is fixed** (`NotFound.svelte`). Its words stand on a photo, so no tool that reads colours measured them. Measured now from the pixels behind the words, at twelve sizes: on the live site the white title was at 1.1:1 on the pale mist at 200 % zoom and on a phone on its side, 2.0:1 at 320x640; the wordmark 2.4 to 3.4:1 on wide screens, and 1.2:1 everywhere below 1024 px when the photo does not come. The scrim was tied to the height of the screen, not to the words.
+  - Upright it now hangs on the words and grows with them; on its side it comes from the left at every width, denser under the wordmark. Without the photo the page is sky above and night below. All text passes AA at the twelve sizes, with and without the photo (lowest: the title at 1024x768, 4.5:1 where 3:1 is asked).
+  - At 390x844 it looks as it did; on wide screens the left side is a little darker. Four smoke tests measure the same way; on the old page all four fail.
+- **Two edge cases failed, and are fixed.** Asked for by the assignment (long titles, missing pictures, long content, 200 % zoom), tested on the live site at 320 px, at 200 % zoom and at 1440 px.
+  - A word longer than the line ran off the page in every title, and because `main` clips what sticks out it could not even be scrolled to. `h1` to `h3` have `overflow-wrap: anywhere` (not `break-word`: that one does not count for the width a grid gives a column, and the text under the monitor grew with the word). The letters of the main heading (`RisingTitle`) may break inside a word when the word is longer than a whole line.
+  - A picture that does not come left an empty place on Home, and on the monitor its description was dark on black. The tile has a surface of its own now, the description on the screen is light.
+  - With today's text nothing moved: every heading, paragraph, link and picture on seven pages stands at the same place as on the live site at 320, 390 and 1440 px. Five smoke tests keep both.
+- **The interactive element** of the assignment is the screen on Projecten; its states are written down in `CONTENT.md`. A contact form would show an error state better than anything on the site does now, but how Contact works is his decision (`CLAUDE.md`, section 12), so it was not built.
+- **The report** has the reasons for type, colour and space, look c for Home (against Claude's advice), the skills, the two faults he found himself on 2026-12-11, and the two edge cases. Still his: his own words, the test with one or two people.
+- **Checked and in order** on the live site, eight pages: no sideways scroll at 320 px, 200 % zoom and 1440 px, one `h1` per page, every picture with an `alt`, every control 44 px, contrast of text on plain surfaces, a visible focus and a logical order with the Tab key on Home.
+
 ## 2026-12-23: Finishing round: the work on Home, the credit, share pictures, a case about this site (Andreas)
 
 He asked to spice the site up a little and get it ready for the final upload; from the audit he approved the whole plan: "topobinder: traag door een slechte api, moeilijkste de data, trots de price refresh case over de site mag zeker, klanten ja de site is openbaar de monitor blijft dat ding is kei cool. Alle stappen zijn goed begin maar".

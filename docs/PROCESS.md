@@ -36,7 +36,8 @@ What this file does not do: it adds no new facts. Where something is my reading 
 | 2026-11-29 | Andreas asks whether Three.js would not have been better. Answer and outcome in section 4 | chat 3 |
 | 2026-12-03 | Footer and privacy page; a bug he found on the live site fixed; a clickable scene and "Onderweg"; `CONTENT.md`, `docs/VARIANTS.md`, this file | `92db3c8`, `2dbd3fa`, `bd51675`, `c3a2452` |
 | 2026-12-10 | The site checked against the minimum requirements of the school assignment: every click zone to 44 px, every loose value in the components to a token in one block, a script that guards it; `CONTENT.md` got the sitemap and its reasons, `AGENTS.md` says where tokens and components are; a design report drafted for him | `DECISIONS.md` 2026-12-10, `docs/ONTWERPVERSLAG.nl.md` |
-| 2026-12-23 | Finishing round on his word ("Alle stappen zijn goed begin maar"): his work on Home in three looks, the credit for the car's model, pictures for shared links, the Topobinder story from his own answers, a case about this site. Live the same evening | `4f3cccb` up to `9ff805c`, `DECISIONS.md` 2026-12-23 |
+| 2026-12-23 | Finishing round on his word ("Alle stappen zijn goed begin maar"): his work on Home in three looks, the credit for the car's model, pictures for shared links, the Topobinder story from his own answers, a case about this site. Live the same evening | the commits from `4f3cccb`, `DECISIONS.md` 2026-12-23 |
+| 2026-12-24 | The site and the repository laid beside the school assignment, at his request. Pictures of the renders in `docs/renders/`; long titles, missing pictures and the legibility of the 404 fixed; the design report extended. What the git history holds was checked before anything becomes public | `DECISIONS.md` 2026-12-24, `docs/renders/README.md` |
 
 ## 3. Choices made from variants
 
@@ -103,7 +104,7 @@ The full list is at the end of `DECISIONS.md` ("Details considered and rejected"
 
 ## 6. How it was checked
 
-- **Automated tests**: 82 unit tests (`npx vitest --run`) and 83 browser tests with Playwright (`npm run test:e2e`), among them: every page renders its heading without JavaScript, a drive can be interrupted, reduced motion switches it off.
+- **Automated tests**: 82 unit tests (`npx vitest --run`) and 92 browser tests with Playwright (`npm run test:e2e`), among them: every page renders its heading without JavaScript, a drive can be interrupted, reduced motion switches it off.
 - **Performance, measured and logged** in `PERF.md`. On the live site on 2026-11-25: LCP 1.88 to 2.15 s (budget 2.5 s), Lighthouse Performance 99 to 100, Accessibility, Best Practices and SEO 100.
 - **A review by a separate session** (2026-11-21): a second, read-only session reviewed the stage code and reported eleven findings; `DECISIONS.md` lists what happened to each.
 - **By Andreas himself, on his own devices**: "Ziet en werkt heel goed op gsm" (2026-11-19), "op mijn S26 voelt het qua performance ook goed" (2026-11-18), and the bug report of 2026-12-03.
@@ -121,6 +122,6 @@ The full list is at the end of `DECISIONS.md` ("Details considered and rejected"
 | Every image, model and font with its source and license | `ASSETS.md` |
 | The first plan and the reference sites | `docs/PLAN.md`, `docs/REFERENCES.md` |
 | The design system | `docs/DESIGN-SYSTEM.md` |
-| The work itself, step by step | `git log` (148 commits) |
+| The work itself, step by step | `git log` |
 
 Not in the repository: the Blender scenes (about 380 MB each) and the full-size comparison renders stay on Andreas's laptop; the chat sessions themselves are stored by Claude Code on that laptop and can be exported.

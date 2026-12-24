@@ -3,10 +3,10 @@
 UI/UX, individuele opdracht. Andreas Schellekens.
 
 - Live: https://andreas-schellekens.be
-- Code: https://github.com/Andreas-Schellekens/andreas-schellekensbe (privé; TODO(andreas): de docent toegang geven)
+- Code: https://github.com/Andreas-Schellekens/andreas-schellekens.be
 - Inhoud en structuur: [`CONTENT.md`](../CONTENT.md). Voor een coding agent: [`AGENTS.md`](../AGENTS.md).
 
-> **Ontwerp van dit verslag.** Samengesteld door Claude op 2026-12-10 uit `docs/PROCES.nl.md`, `docs/VARIANTS.md` en `DECISIONS.md`. Elke aanhaling is een bericht van Andreas zoals hij het typte. De tekst errond is van hem om na te lezen en in eigen woorden te zetten. Wat nog van hem moet komen staat als `TODO(andreas)`.
+> **Ontwerp van dit verslag.** Samengesteld door Claude op 2026-12-10, aangevuld op 2026-12-24, uit `docs/PROCES.nl.md`, `docs/VARIANTS.md` en `DECISIONS.md`. Elke aanhaling is een bericht van Andreas zoals hij het typte. De tekst errond is van hem om na te lezen en in eigen woorden te zetten. Wat nog van hem moet komen staat als `TODO(andreas)`.
 
 ## 1. Voor wie is de site, en wat moet de bezoeker doen?
 
@@ -25,7 +25,7 @@ Waarom een auto: mijn klanten zijn garages en transportbedrijven.
 
 ## 2. Welke richtingen heb ik verkend, en waarom deze?
 
-Voor elke visuele keuze liet ik Claude twee of drie echte varianten bouwen, naast elkaar op telefoon en desktop. Ik koos. De volledige lijst (een twintigtal keuzes) staat in `docs/VARIANTS.md`; dit zijn de drie die de richting bepaald hebben.
+Voor elke visuele keuze liet ik Claude twee of drie echte varianten bouwen, naast elkaar op telefoon en desktop. Ik koos. De volledige lijst (een twintigtal keuzes) staat in [`docs/VARIANTS.md`](VARIANTS.md); dit zijn de drie die de richting bepaald hebben.
 
 ### Richting 1: de kleur van de hele site
 
@@ -69,9 +69,42 @@ Gekozen: **c**. "Ik vind C wel erg leuk". Claude raadde b aan en vond de band va
 
 ![Het herkenningspunt van Topobinder: a, b, c](variants/station/station-a-b-c-desktop.webp)
 
+### Waarom lettertype, kleur en ruimte bij de bezoeker passen
+
+- **Kleur.** Eén tint, van bijna wit tot bijna zwart, dezelfde als in de mist en de bomen. Zo lezen foto en knoppen als één plaats. Er is maar één andere kleur, het oranjerood van een achterlicht (Gloed), en die is er alleen voor licht en voor de knop die je verder brengt. Wie 30 seconden heeft, ziet dus meteen waar te klikken.
+- **Lettertype.** Syne voor de titels: breed en een beetje eigenzinnig, en het komt uit mijn eigen merk. Instrument Sans voor de tekst, gekozen naast IBM Plex Sans en Hanken Grotesk op de echte Home-pagina: rustig en vlot leesbaar op een telefoon. Een technisch monospace-lettertype wou ik nergens: een zaakvoerder moet zich niet op een site voor programmeurs voelen.
+- **Ruimte.** Weinig per scherm, veel lucht ertussen, en tekst die nooit breder loopt dan een vlot leesbare regel. Elke knop is minstens 44 px, omdat de eerste bezoeker op zijn telefoon kijkt.
+- **Een nieuwe pagina past vanzelf**, omdat al die keuzes op één plaats staan (`@theme` in `src/app.css`) en een component er alleen namen uit gebruikt. De case over deze site kwam er op 23 december bij als één tekstbestand per taal en wat beelden, zonder een regel nieuwe opmaak.
+
+TODO(andreas): lees deze vier na en zeg of het ook jouw redenen zijn. De keuzes zelf zijn van jou; de uitleg over de bezoeker schreef Claude.
+
+### Hoe het landschap gemaakt is
+
+Alles wat je op de weg ziet is een eigen render uit Blender, geen foto en geen beeld uit een AI-generator. De scènes zijn te groot voor de repo (380 MB per stuk); foto's ervan staan in [`docs/renders/`](renders/README.md).
+
+![De scène van Home van bovenaf in Blender: een filmdecor, alleen wat de camera ziet bestaat](renders/scene-in-blender.webp)
+
+![Elke diepte is een aparte render; de site legt ze weer op elkaar](renders/layers.webp)
+
 ## 3. Mijn eigen keuzes, voor en na
 
-Dit waren geen keuzes uit een lijstje: ik zag iets, zei wat er mis was, en de site veranderde.
+Dit waren geen keuzes uit een lijstje: ik zag iets, zei wat er mis was, en de site veranderde. En soms koos ik iets anders dan wat Claude aanraadde.
+
+### Het werk op Home: niet wat Claude aanraadde
+
+Home vertelde wie ik ben, maar toonde niets van wat ik maak. Claude bouwde drie looks: a, borden langs de weg; b, een lijst met grote namen; c, een donkere band met een rij die je opzij duwt. Claude raadde a aan. Ik koos c: "Ik wil c".
+
+TODO(andreas): schrijf in één of twee zinnen waarom je c beter vond dan a. Dit is net wat de docent hier zoekt.
+
+![De drie looks voor het werk op Home: a, b en c](variants/home-work/sheet-1440.png)
+
+### De skills: van een lijst naar een wegwijzer
+
+"ook de skills moeten anders dit is saai geworden en past niet meer bij de site". Uit drie looks: "a wil ik".
+
+| Voor | Na |
+| --- | --- |
+| ![De skills als lijst op een paneel](variants/skills/skills-now-1440.webp) | ![De skills als wegwijzer](variants/skills/skills-a-1440.webp) |
 
 ### Geen vlakke tekeningen
 
@@ -121,7 +154,7 @@ Mijn idee: "misschien met een echt computerscherm dat naar webpaginas kijkt". Tw
 
 ### De eerste meting haalde het budget niet
 
-De grootste afbeelding kwam te laat in beeld (LCP boven 2,5 s). Oplossing: een statische poster van de stop als eerste beeld; de lagen van het landschap laden erna. Op de live site nu 1,5 tot 2,3 s, Lighthouse 98 tot 100 op de vier onderdelen (`PERF.md`).
+De grootste afbeelding kwam te laat in beeld (LCP boven 2,5 s). Oplossing: een statische poster van de stop als eerste beeld; de lagen van het landschap laden erna. Op de live site nu 2,0 tot 2,4 s (gemeten op 23 december). Lighthouse geeft 94 tot 99 voor snelheid en 100 voor toegankelijkheid, best practices en SEO (`PERF.md`).
 
 ### Drijvende mist: gebouwd, gemeten, verwijderd
 
@@ -130,6 +163,18 @@ Mooi, maar het kostte 2 tot 8 lange frames per 10 ritten. Dezelfde dag weer wegg
 ### Een blok dat 48 px te laag hing, gevonden op de live site
 
 Ik zag het zelf: "jowww wat is hier aan de hand op de live site". De oorzaak: posities werden gemeten terwijl de pagina nog verschoof. Opgelost, door een test gedekt, dezelfde dag live.
+
+### De bewegingsknop deed niets, en de pagina versprong
+
+Ook dit zag ik zelf, door de site te gebruiken: "de beweging aan uit knop werkt niet meer" en "als je van project wisselt gaat je view ineens omhoog naar de pagina wat niet nice is". De knop veranderde wel zijn tekst, maar de auto bleef rijden tot je herlaadde. En een klik op een tab deed de browser naar een onzichtbaar invoerveld bovenaan scrollen. Allebei opgelost en door een test gedekt. Tegelijk zei ik dat de projecten verstopt stonden; sindsdien staan de tabs boven de monitor, met een regel die zegt hoeveel projecten er zijn.
+
+| Voor | Na |
+| --- | --- |
+| ![De tabs onder de monitor, zonder uitleg](variants/showcase-tabs/tabs-before-1440-top.webp) | ![De tabs boven de monitor, met het aantal](variants/showcase-tabs/tabs-above-1440-top.webp) |
+
+### Een 404 die een jaar bleef hangen
+
+Net na een deploy gaven vier nieuwe bestanden een 404. Na twee minuten waren ze er wel, maar een bezoeker die net dan kwam, had de fout een jaar lang in zijn browser bewaard. Nu is dat hoogstens een uur.
 
 ### Three.js: gevraagd en niet gedaan
 
@@ -150,6 +195,18 @@ Groen omlijnd is minstens 44 px, rood is kleiner. Links de live site voor de aan
 
 - **Losse waarden in de code**: 238 maten in rem, 108 in px, 17 kleuren en 58 losse Tailwind-waarden stonden in de componenten. Nu staat elke kleur, lettergrootte, afstand en breekpunt als token in één blok (`@theme` in `src/app.css`), met een naam die zegt waarvoor hij dient (`--color-accent`, `--color-night`, `--text-title-page`). Een script (`npm run check:tokens`) laat de controle falen als er weer een losse waarde bij komt. Schermafbeeldingen van elke pagina op zes formaten, voor en na, zijn pixel voor pixel gelijk: alleen de klikzones zijn gegroeid. Drie nieuwe browsertests meten elke knop en link op 320, 390 en 1440 px.
 
+### Lange woorden en ontbrekende foto's
+
+Bij de laatste controle (2026-12-24) kreeg de site inhoud die ze niet verwacht: een woord dat langer is dan het scherm, en foto's die niet laden. Alles bleef leesbaar op 200 % zoom en op 320 px, op twee dingen na. Een heel lang woord liep in elke titel uit beeld, en een ontbrekende foto op Home liet een gat achter. Nu breekt het woord af en blijft de plaats van de foto staan, met de beschrijving erin. Vijf nieuwe tests bewaken dat.
+
+De foutpagina zelf bleek ook niet overal in orde. Op een klein of gekanteld scherm en op 200 % zoom stond de witte titel op de lichte mist, met een contrast van 1,1 op 1. De donkere waas achter de tekst hing aan het scherm en niet aan de woorden. Nu groeit ze met de tekst mee, en haalt elke tekst er de norm op twaalf schermformaten. Lighthouse meldde dit niet: dat meet geen tekst op een foto.
+
+| Voor | Na |
+| --- | --- |
+| ![Een lange titel op 320 px, voor: afgesneden](variants/assignment/long-title-before-320.webp) | ![Een lange titel op 320 px, na: afgebroken](variants/assignment/long-title-after-320.webp) |
+| ![De 404 op zes formaten, voor](variants/assignment/notfound-contrast-before.webp) | ![De 404 op dezelfde formaten, na](variants/assignment/notfound-contrast-after.webp) |
+| ![Een ontbrekende foto op Home, voor: een gat](variants/assignment/missing-picture-before-390.webp) | ![Een ontbrekende foto op Home, na: een vlak met de beschrijving](variants/assignment/missing-picture-after-390.webp) |
+
 ### Een test met echte mensen
 
 TODO(andreas): laat één of twee mensen de site op hun telefoon gebruiken ("zoek uit wat ik gebouwd heb en hoe je me bereikt"), en schrijf hier op waar ze haperden en wat je daarna aangepast hebt.
@@ -158,7 +215,8 @@ TODO(andreas): laat één of twee mensen de site op hun telefoon gebruiken ("zoe
 
 - Een ronde met een schermlezer.
 - Ritmetingen op een Android-telefoon uit de middenklasse; ik heb er geen.
-- Een cijfer met bron bij Topobinder.
+- De drie Pokémonkaarten in het handschoenkastje: voor die tekeningen is er geen licentie (`ASSETS.md`).
+- Een formulier op Contact. Nu is er alleen mijn mailadres.
 
 ## Gebruikte AI-tools en modellen
 
