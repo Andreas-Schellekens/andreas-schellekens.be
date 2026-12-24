@@ -32,7 +32,8 @@
 
 <!-- The whole screen is the picture of where the wrong turn ended: the car in the mud beside the
      road, its lights on, rendered in Home's scene (art/scripts/stuck.py). The words stand on the
-     dark grass at its foot, over a scrim; the wordmark on the pale sky at its top. -->
+     dark grass at its foot, over a scrim that is as tall as they are, so they can be read on a small
+     screen, a phone on its side and at 200 % zoom too. -->
 <div class="notfound">
 	<picture aria-hidden="true">
 		<source media="(orientation: portrait)" srcset="/notfound/stuck-tall.avif" type="image/avif" />
@@ -50,7 +51,7 @@
 			ANDREAS SCHELLEKENS
 		</a>
 
-		<div class="mt-auto pt-10">
+		<div class="words mt-auto pt-10">
 			<p><span class="plate tabular-nums">{status}</span></p>
 			<h1 tabindex="-1" class="mt-4 max-w-[9ch] font-display text-title-404 leading-sign font-bold tracking-sign text-highlight">
 				{copy.title}
@@ -121,25 +122,61 @@
 		}
 	}
 
-	/* The scrim under the words: Den 950, dense at the foot, gone before the car. */
-	.notfound::after {
-		content: '';
-		position: absolute;
-		z-index: -1;
-		inset: 0;
-		background: linear-gradient(to top, --alpha(var(--color-glass) / 94%) 0%, --alpha(var(--color-glass) / 80%) 38%, --alpha(var(--color-glass) / 0%) 72%);
+	/*
+	 * The scrim under the words, in Den 950. Upright: it hangs on the words, not on the screen, so
+	 * it still covers the title where they fill a small phone; dense at the foot, gone a quarter of
+	 * a screen above them. The wordmark stands dark on the pale sky.
+	 */
+	@media (orientation: portrait) {
+		/* Sky above, night below, also while the picture loads or when it does not come. */
+		.notfound {
+			background: linear-gradient(var(--color-paper) --spacing(20), var(--color-night) --spacing(40));
+		}
+
+		.words {
+			position: relative;
+		}
+
+		.words::before {
+			/* How far above the words it fades out: a quarter of a screen, less on a short one, where
+			   the wordmark stands right above them. */
+			--fade: clamp(--spacing(12), 72svh - --spacing(100), 25svh);
+			content: '';
+			position: absolute;
+			z-index: -1;
+			inset: calc(var(--fade) * -1) -50vw -50vh;
+			background: linear-gradient(
+				to top,
+				--alpha(var(--color-glass) / 94%) 50vh,
+				--alpha(var(--color-glass) / 80%) calc(100% - var(--fade) - --spacing(20)),
+				--alpha(var(--color-glass) / 0%) 100%
+			);
+		}
+	}
+
+	/* On its side the words stand left of the car: the scrim comes from the left and the foot, and
+	   darkens the sky behind the wordmark too, which is white there. */
+	@media (orientation: landscape) {
+		.notfound::after {
+			content: '';
+			position: absolute;
+			z-index: -1;
+			inset: 0;
+			background:
+				linear-gradient(to right, --alpha(var(--color-glass) / 84%) 0%, --alpha(var(--color-glass) / 74%) 55%, --alpha(var(--color-glass) / 0%) 100%),
+				linear-gradient(to top, --alpha(var(--color-glass) / 90%) 0%, --alpha(var(--color-glass) / 0%) 55%);
+		}
+
+		.wordmark {
+			color: var(--color-highlight);
+		}
 	}
 
 	@media (width >= theme(--breakpoint-lg)) and (orientation: landscape) {
 		.notfound::after {
 			background:
-				linear-gradient(to right, --alpha(var(--color-glass) / 78%) 0%, --alpha(var(--color-glass) / 0%) 58%),
+				linear-gradient(to right, --alpha(var(--color-glass) / 78%) 0%, --alpha(var(--color-glass) / 68%) 30%, --alpha(var(--color-glass) / 0%) 62%),
 				linear-gradient(to top, --alpha(var(--color-glass) / 90%) 0%, --alpha(var(--color-glass) / 0%) 55%);
-		}
-
-		/* The scrim from the left darkens the sky behind the wordmark too. */
-		.wordmark {
-			color: var(--color-highlight);
 		}
 	}
 </style>

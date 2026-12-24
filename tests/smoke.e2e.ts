@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import sharp from 'sharp';
 import { car } from '../src/lib/stage/art/home';
 import { PRESETS } from '../src/lib/stage/drive';
 
@@ -1232,6 +1233,54 @@ test.describe('content that is not as expected', () => {
 		expect(box.width / box.height).toBeCloseTo(1.6, 1);
 		await expect(tile.getByRole('link', { name: 'Topobinder' })).toBeVisible();
 	});
+
+	for (const [width, height, picture] of [
+		[320, 640, true],
+		[640, 450, true], // 1280x900 at 200 % zoom
+		[1440, 900, true],
+		[390, 844, false]
+	] as const) {
+		test(`the words on the 404 can be read at ${width}x${height}${picture ? '' : ', also without its picture'}`, async ({ page }) => {
+			await page.setViewportSize({ width, height });
+			if (!picture) await page.route('**/notfound/*', (route) => route.abort());
+			await page.goto('/404');
+			await page.evaluate(() => document.fonts.ready);
+			if (picture) await page.locator('.notfound img').evaluate((img: HTMLImageElement) => img.decode());
+			const texts = await page.evaluate(() => {
+				const canvas = document.createElement('canvas').getContext('2d')!;
+				const found = [...document.querySelectorAll('.notfound .wordmark, .notfound h1, .notfound .words > p:not(:has(a, span))')].map((element) => {
+					canvas.fillStyle = getComputedStyle(element).color;
+					canvas.fillRect(0, 0, 1, 1);
+					const words = document.createRange();
+					words.selectNodeContents(element);
+					const { x, y, width, height } = words.getBoundingClientRect();
+					// The mark in front of the name is no text.
+					const skip = element.matches('.wordmark') ? 46 : 0;
+					return { text: element.textContent!.trim(), least: element.matches('h1') ? 3 : 4.5, color: [...canvas.getImageData(0, 0, 1, 1).data], x: x + skip, y, width: width - skip, height };
+				});
+				// What is behind the words: the page without them.
+				document.head.insertAdjacentHTML('beforeend', '<style>.notfound .wordmark > span, .notfound .plate { visibility: hidden } .notfound * { color: transparent !important }</style>');
+				return found;
+			});
+			expect(texts).toHaveLength(3);
+			const { data, info } = await sharp(await page.screenshot({ fullPage: true })).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+			const luminance = (rgb: ArrayLike<number>) => {
+				const [r, g, b] = [rgb[0], rgb[1], rgb[2]].map((value) => (value / 255 <= 0.03928 ? value / 255 / 12.92 : ((value / 255 + 0.055) / 1.055) ** 2.4));
+				return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+			};
+			for (const { text, least, color, ...box } of texts) {
+				let lowest = 21;
+				for (let y = Math.floor(box.y); y < Math.min(info.height, box.y + box.height); y += 2) {
+					for (let x = Math.floor(box.x); x < Math.min(info.width, box.x + box.width); x += 2) {
+						const at = (y * info.width + x) * 3;
+						const [dark, light] = [luminance(color), luminance(data.subarray(at, at + 3))].sort((a, b) => a - b);
+						lowest = Math.min(lowest, (light + 0.05) / (dark + 0.05));
+					}
+				}
+				expect(lowest, `contrast of "${text}"`).toBeGreaterThanOrEqual(least);
+			}
+		});
+	}
 });
 
 test.describe('footer and privacy page', () => {
