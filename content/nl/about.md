@@ -46,21 +46,21 @@ offroad:
           frames: 24
           columns: 6
         text: "Het liefst games met een uitgebreid verhaal, zoals Elden Ring, of games waar je bij moet nadenken, zoals Satisfactory. Geen standaard shooters."
-      - title: Pokémonkaarten
+      - title: Kaarten
         fan:
-          - src: /about/cards/card-1.avif
-            alt: "Pokémonkaart 1"
+          - src: /about/cards/lost.avif
+            alt: "Kaart 404: de auto zit vast in de modder."
             width: 368
             height: 514
-          - src: /about/cards/card-2.avif
-            alt: "Pokémonkaart 2"
+          - src: /about/cards/station.avif
+            alt: "Kaart Topobinder: de auto aan het tankstation."
             width: 368
-            height: 506
-          - src: /about/cards/card-3.avif
-            alt: "Pokémonkaart 3"
+            height: 514
+          - src: /about/cards/phone-box.avif
+            alt: "Kaart Contact: een verlichte telefooncel in de schemering."
             width: 368
-            height: 506
-        text: "Ik verzamel ze. Daar komt Topobinder vandaan."
+            height: 514
+        text: "Ik verzamel Pokémonkaarten. Daar komt Topobinder vandaan."
       - title: Hardware
         photo:
           src: /about/pc.avif

@@ -46,21 +46,21 @@ offroad:
           frames: 24
           columns: 6
         text: "Ideally games with a long story, like Elden Ring, or games that make you think, like Satisfactory. No standard shooters."
-      - title: Pokémon cards
+      - title: Cards
         fan:
-          - src: /about/cards/card-1.avif
-            alt: "Pokémon card 1"
+          - src: /about/cards/lost.avif
+            alt: "Card 404: the car is stuck in the mud."
             width: 368
             height: 514
-          - src: /about/cards/card-2.avif
-            alt: "Pokémon card 2"
+          - src: /about/cards/station.avif
+            alt: "Card Topobinder: the car at the filling station."
             width: 368
-            height: 506
-          - src: /about/cards/card-3.avif
-            alt: "Pokémon card 3"
+            height: 514
+          - src: /about/cards/phone-box.avif
+            alt: "Card Contact: a lit phone box at dusk."
             width: 368
-            height: 506
-        text: "I collect them. That is where Topobinder comes from."
+            height: 514
+        text: "I collect Pokémon cards. That is where Topobinder comes from."
       - title: Hardware
         photo:
           src: /about/pc.avif
