@@ -286,6 +286,14 @@
 		overflow-x: clip;
 	}
 
+	/* A word longer than its column breaks instead of running off the page. `anywhere`, because the
+	   break then also counts for a grid or a row, which would otherwise grow to fit the word. */
+	h1,
+	h2,
+	h3 {
+		overflow-wrap: anywhere;
+	}
+
 	[data-light='about'] {
 		--stop-paper: var(--color-paper-late-morning);
 	}

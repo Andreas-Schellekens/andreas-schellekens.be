@@ -7,7 +7,7 @@
 	 */
 	let { text }: { text: string } = $props();
 
-	// Word by word, so a line never breaks inside one.
+	// Word by word: a word that does not fit on the line goes to the next one whole.
 	const words = $derived(text.split(' ').map((word) => [...word]));
 </script>
 
@@ -21,9 +21,9 @@
 </span>
 
 <style>
+	/* Breaks between its letters only when it is longer than a whole line. */
 	.word {
 		display: inline-block;
-		white-space: nowrap;
 	}
 
 	/* The mask of one letter, with room below and beside it for descenders and overhang. */

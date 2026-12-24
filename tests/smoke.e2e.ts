@@ -1192,6 +1192,48 @@ test.describe('the work on Home', () => {
 	}
 });
 
+test.describe('content that is not as expected', () => {
+	const LONG = 'Projectadministratieondersteuningsplatform voor vrijwilligersverenigingen';
+
+	for (const path of ['/nl', '/nl/over-mij', '/nl/projecten', '/nl/projecten/topobinder']) {
+		test(`a title longer than the line breaks and stays on the page at 320 px: ${path}`, async ({ page }) => {
+			await page.setViewportSize({ width: 320, height: 640 });
+			await page.emulateMedia({ reducedMotion: 'reduce' });
+			await page.goto(path);
+			await hydrated(page);
+			const tooWide = await page.evaluate((long) => {
+				// The main heading is built letter by letter: make its first word five times as long.
+				const word = document.querySelector('h1 .word')!;
+				const letters = [...word.children];
+				for (let n = 0; n < 4; n++) for (const letter of letters) word.append(letter.cloneNode(true));
+				for (const title of document.querySelectorAll('main h2, main h3, main h3 a')) {
+					if (!title.childElementCount || title.tagName === 'A') title.textContent = long;
+				}
+				// The row on Home runs off the screen on purpose: there a title is measured against its own tile.
+				return [...document.querySelectorAll('main h1, main h2, main h3')]
+					.filter((title) => title.getClientRects().length && !title.closest('.sr-only'))
+					.filter((title) => title.scrollWidth > title.clientWidth + 1 || (!title.closest('.items') && title.getBoundingClientRect().right > innerWidth))
+					.map((title) => title.textContent);
+			}, LONG);
+			expect(tooWide).toEqual([]);
+			expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+		});
+	}
+
+	test('a picture that does not come leaves its place and its description on Home', async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.route((url) => /\.(avif|webp)$/.test(url.pathname) && !url.pathname.startsWith('/stage/'), (route) => route.abort());
+		await page.goto('/nl');
+		await hydrated(page);
+		const tile = page.getByRole('region', { name: 'Dit heb ik gebouwd' }).getByRole('listitem').first();
+		await tile.scrollIntoViewIfNeeded();
+		await expect(tile.getByAltText('De startpagina van Topobinder.')).toBeVisible();
+		const box = (await tile.locator('picture').boundingBox())!;
+		expect(box.width / box.height).toBeCloseTo(1.6, 1);
+		await expect(tile.getByRole('link', { name: 'Topobinder' })).toBeVisible();
+	});
+});
+
 test.describe('footer and privacy page', () => {
 	test.describe('without JavaScript', () => {
 		test.use({ javaScriptEnabled: false });

@@ -154,6 +154,8 @@
 		overflow: hidden;
 		container-type: size;
 		background: var(--color-glass);
+		/* The description of a picture that does not come. */
+		color: var(--color-on-night);
 	}
 
 	.frame > picture,

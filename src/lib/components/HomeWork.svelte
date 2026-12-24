@@ -86,6 +86,8 @@
 		display: block;
 		overflow: hidden;
 		border-radius: var(--radius-xl);
+		/* What shows while the picture loads, or when it does not come: a plate with its description. */
+		background: var(--color-night);
 	}
 
 	picture img {
