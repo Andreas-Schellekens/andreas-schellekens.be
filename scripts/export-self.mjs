@@ -36,15 +36,16 @@ async function day() {
 
 const server = await preview({ preview: { port: PORT, strictPort: true }, logLevel: 'error' });
 const browser = await chromium.launch();
+/** Loaded is not shown yet: a picture the browser decodes later (the 404, one in a drawer that just opened) can miss the still. */
+const shown = (page) => page.evaluate(() => Promise.allSettled([...document.images].filter((img) => img.getClientRects().length).map((img) => img.decode())));
 /** A page as it stands: motion off leaves the poster, so nothing is caught half way. */
 const open = async (path, viewport, deviceScaleFactor = 1) => {
 	const page = await browser.newPage({ viewport, deviceScaleFactor, reducedMotion: 'reduce' });
 	await page.goto(`http://localhost:${PORT}${path}`);
 	await page.addStyleTag({ content: STILL });
-	await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((img) => (img.loading = 'eager')));
+	await page.evaluate(() => document.querySelectorAll('img').forEach((img) => Object.assign(img, { loading: 'eager', decoding: 'sync' })));
 	await page.waitForLoadState('networkidle');
-	// Loaded is not shown yet: a picture with decoding="async" (the 404) can miss the still.
-	await page.evaluate(() => Promise.allSettled([...document.images].filter((img) => img.getClientRects().length).map((img) => img.decode())));
+	await shown(page);
 	await page.waitForTimeout(400);
 	return page;
 };
@@ -69,6 +70,8 @@ try {
 			const page = await open('/nl/over-mij', { width: 1280, height: 800 });
 			await page.locator('[data-dash] summary').click();
 			await page.locator('[data-dash]').evaluate((dash) => scrollTo(0, dash.getBoundingClientRect().top + scrollY - 20));
+			await page.locator('[data-dash] li img').last().waitFor();
+			await shown(page);
 			await page.waitForTimeout(600);
 			await save(sharp(await page.screenshot()), 'dashboard');
 		})(),
