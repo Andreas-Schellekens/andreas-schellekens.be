@@ -154,7 +154,7 @@ Mijn idee: "misschien met een echt computerscherm dat naar webpaginas kijkt". Tw
 
 ### De eerste meting haalde het budget niet
 
-De grootste afbeelding kwam te laat in beeld (LCP boven 2,5 s). Oplossing: een statische poster van de stop als eerste beeld; de lagen van het landschap laden erna. Op de live site nu 2,0 tot 2,4 s (gemeten op 23 december). Lighthouse geeft 94 tot 99 voor snelheid en 100 voor toegankelijkheid, best practices en SEO (`PERF.md`).
+De grootste afbeelding kwam te laat in beeld (LCP boven 2,5 s). Oplossing: een statische poster van de stop als eerste beeld; de lagen van het landschap laden erna. Op de live site nu 2,0 tot 2,3 s (gemeten op 24 december). Lighthouse geeft 98 tot 99 voor snelheid en 100 voor toegankelijkheid, best practices en SEO (`PERF.md`).
 
 ### Drijvende mist: gebouwd, gemeten, verwijderd
 

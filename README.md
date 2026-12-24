@@ -29,7 +29,7 @@ The drive is decoration, never a gate:
 - **Content is Markdown** with frontmatter in `content/nl` and `content/en`, checked against a schema at build time: a missing field fails the build. A new case or project is a content file, not a code change.
 - **Hosting**: Cloudflare Workers static assets.
 
-Measured on the live site with Lighthouse mobile (December 2026): Performance 94 to 99 depending on the page, Accessibility, Best Practices and SEO 100, LCP 2.0 to 2.4 s. The numbers and how they were measured are in [`PERF.md`](PERF.md).
+Measured on the live site with Lighthouse mobile (December 2026): Performance 98 to 99 depending on the page, Accessibility, Best Practices and SEO 100, LCP 2.0 to 2.3 s. The numbers and how they were measured are in [`PERF.md`](PERF.md).
 
 ## Run it
 

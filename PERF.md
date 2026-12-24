@@ -2,6 +2,23 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-12-24: long titles, missing pictures, a 404 that can be read (deployed)
+
+Cloudflare version `0f6f85e3`, from commit `32f2855`. **On mains** (status 2, CPU at 6 %, no game running; Firefox and Discord open), so this also redoes the runs on battery of 2026-12-10, 2026-12-11 and 2026-12-23. Lighthouse 13.6.0 mobile against the live site with `chrome-headless-shell`, one page at a time:
+
+| Page | Perf / A11y / BP / SEO | LCP | CLS | TBT |
+| --- | --- | --- | --- | --- |
+| `/nl` | 99 / 100 / 100 / 100 | 1.99 to 2.00 s | 0 | 0 ms (two runs) |
+| `/nl/over-mij` | 99 / 100 / 100 / 100 | 1.99 to 2.00 s | 0 | 12 to 62 ms (two runs) |
+| `/nl/projecten` | 99 / 100 / 100 / 100 | 1.99 s | 0 | 0 to 22 ms (two runs) |
+| `/nl/projecten/roadtrip` | 98 / 100 / 100 / 100 | 2.29 s | 0 | 0 ms |
+| `/nl/contact` | 99 / 100 / 100 / 100 | 1.99 s | 0 | 0 ms |
+
+- The high TBT of Over mij (153 to 265 ms in the earlier batches) was the battery: 12 and 62 ms on mains.
+- Before the deploy, on the local build: 92 smoke tests and 82 unit tests pass; first-view images 77 KB on phones and 205 KB on desktop, as before; first JS 73.4 KB gzip on Home.
+- Checked on the live site by clicking, in Dutch at 390 and 1440 (8 pages) and in English at 390 (6 pages): no failed request, no script error, no sideways scroll, no block left half shown, no broken picture. An unknown address answers with status 404 and can be read at 320x640, 640x450, 844x390 and 1440x900.
+- Not measured: drive frames (Firefox and Discord were open; nothing in `src/lib/stage/` changed), a real phone or tablet, Safari and Firefox, a screen reader.
+
 ## 2026-12-23: the work on Home, the credit, share pictures, a case about this site (deployed)
 
 Measured on Cloudflare version `2eff39d5`, from commit `87a72d3`. `842284bb` followed the same evening and differs only in the date beside the two numbers of the case about this site. **On battery** (status 1, 49 to 43 %), with Firefox, Discord and Steam open: an indication. Lighthouse mobile against the live site with `chrome-headless-shell`:
