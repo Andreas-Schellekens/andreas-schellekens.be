@@ -2,6 +2,20 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-12-24, evening: the cards in the glovebox (deployed)
+
+Cloudflare version `1b0aa9e0`, from commit `82b9465` (`feat(about): cards from the site's own renders`). On mains, CPU at 6 %. Lighthouse 13.6.0 mobile against the live site with `chrome-headless-shell`, one run per page, only the pages whose files changed and Home:
+
+| Page | Perf / A11y / BP / SEO | LCP | CLS | TBT |
+| --- | --- | --- | --- | --- |
+| `/nl` | 99 / 100 / 100 / 100 | 2.11 s | 0 | 21 ms |
+| `/nl/over-mij` | 99 / 100 / 100 / 100 | 2.02 s | 0 | 26 ms |
+| `/nl/projecten/roadtrip` | 98 / 100 / 100 / 100 | 2.38 s | 0 | 81 ms |
+
+- The three cards are 42 KB together as AVIF, where the three scans were 107 KB.
+- 92 smoke tests and 82 unit tests pass on the local build. On the live site, by clicking, in Dutch at 390 and 1440 and in English at 390: no failed request, no script error, no sideways scroll, no broken picture; the old card files answer 404.
+- Not measured: the other pages (nothing of theirs changed), drive frames, a real phone.
+
 ## 2026-12-24: long titles, missing pictures, a 404 that can be read (deployed)
 
 Cloudflare version `0f6f85e3`, from commit `32f2855`. **On mains** (status 2, CPU at 6 %, no game running; Firefox and Discord open), so this also redoes the runs on battery of 2026-12-10, 2026-12-11 and 2026-12-23. Lighthouse 13.6.0 mobile against the live site with `chrome-headless-shell`, one page at a time:
