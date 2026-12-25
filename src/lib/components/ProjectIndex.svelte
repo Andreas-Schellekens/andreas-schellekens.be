@@ -73,7 +73,7 @@
 					<li>
 						<a
 							href="#{section.id}"
-							class="flex h-10 items-center justify-between gap-3 rounded-full border border-edge px-4 text-caption font-medium text-ink no-underline hover:border-muted lg:h-auto lg:rounded-none lg:border-0 lg:border-t lg:px-0 lg:py-3 lg:text-base"
+							class="flex h-11 items-center justify-between gap-3 rounded-full border border-edge px-4 text-caption font-medium text-ink no-underline hover:border-muted lg:h-auto lg:rounded-none lg:border-0 lg:border-t lg:px-0 lg:py-3 lg:text-base"
 						>
 							{section.name} <span class="text-muted tabular-nums">{section.count}</span>
 						</a>
