@@ -68,7 +68,7 @@ Per rij: wat vergeleken werd, wat Andreas antwoordde en waar het beeld staat. De
 | 2026-12-23 | Zijn werk op Home, een nieuw onderdeel | a reclameborden langs de weg, b een index van namen, c een donkere band met een rij die je opzij schuift | "Ik wil c" | `variants/home-work/sheet-1440.png` |
 | 2026-12-24 | Eigen kaarten in het handschoenkastje, in plaats van drie Pokémonkaarten zonder licentie | a de renders van de site, b een getekende kever in drie stadia, c kaartruggen met de route | "Neem de renders" (a) | `variants/glovebox-cards/sheet-1440.webp` |
 
-Drie keer verschilden de aanbeveling van Claude en zijn keuze. Voor het designsysteem las Claude look b als het systeem, en de band van c als "het volgende sjabloon" als hij overal zou staan (`DECISIONS.md`, 2026-11-22). Andreas koos c, en c is gebouwd. Voor zijn werk op Home raadde Claude a aan, de reclameborden (`DECISIONS.md`, 2026-12-23). Andreas koos ook daar c. Voor de kaarten in het handschoenkastje raadde Claude b aan (`DECISIONS.md`, 2026-12-24). Andreas koos a.
+Drie keer verschilden de aanbeveling van Claude en zijn keuze. Voor het designsysteem las Claude look b als het systeem, en de band van c als "het volgende sjabloon" als hij overal zou staan (`DECISIONS.md`, 2026-11-22). Andreas koos c, en c is gebouwd. Voor zijn werk op Home raadde Claude a aan, de reclameborden (`DECISIONS.md`, 2026-12-23). Andreas koos ook daar c: a vond hij te druk, en de site had rust nodig. Voor de kaarten in het handschoenkastje raadde Claude b aan (`DECISIONS.md`, 2026-12-24). Andreas koos a: hij vond de renders leuker en ze passen bij de site.
 
 ## 4. Keuzes en correcties die van Andreas zelf kwamen
 

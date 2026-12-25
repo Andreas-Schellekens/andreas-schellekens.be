@@ -2,6 +2,22 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-12-24: Why these colours, this type, this space, and why look c on Home (Andreas)
+
+His own reasons, asked for the report. Use them when something new is designed.
+
+- **The green**: "het idee was eigenlijk voor een sereen gevoel te gaan [...] het ging om een mistige herfstwandeling in een naaldbomenbos".
+- **Space**: "ik vond dat gunstige witruimte professionaliteit en rust uitstraalde".
+- **No monospace**: "ik vind dit niet mooi en dit zie je overal toch al het was om uit te blinken".
+- **Look c for the work on Home, not a**: "ik vond A te druk er was echt al heel wat op de site, c was een stuk rustiger en dat had de site nodig naar mijn mening".
+- **The renders on the cards, not the beetle**: "ik vond de renders leuker paste echt bij de site en we hadden die toch al".
+
+## 2026-12-24: No contact form; the test with people is done (Andreas)
+
+- "contact formulier niet". Contact keeps the mail address, LinkedIn and GitHub. The privacy page already says there is no form. Claude had noted that a form would show an error state better than anything on the site does; do not propose it again.
+- "testen is al gebeurd en dat was in orde ik heb dit in de les gedaan een goede feedback van mede studenten gekregen". Asked what came out of it, he wrote: "ik heb de skills pagina anagepast want die was nog rommelig, en heb het naar de wegwijzers, ze vroegen ook of de radio liedjes kon spelen maar dit is niet het geval copyright enzo". Both points are in the report, without names.
+- Rejected: a line under the radio that says it makes no sound ("ne die zin hoeft niet"). The radio stays as it is.
+
 ## 2026-12-24: Cards of his own in the glovebox (Andreas)
 
 - The three Pokémon card scans had no licence, and the school assignment asks to check every picture that is not one's own. Claude proposed cards made for this site; he asked for variants ("Teken varianten"). Three looks, drawn by one script (`art/scripts/cards.mjs`) and shown in the real glovebox on desktop and phone (`docs/VARIANTS.md`): a, the site's own renders; b, a drawn beetle in three stages (Bug, Feature, Legacy); c, card backs with contour lines and the route. Claude recommended b. **He picked a ("Neem de renders").**

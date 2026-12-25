@@ -6,7 +6,7 @@ UI/UX, individuele opdracht. Andreas Schellekens.
 - Code: https://github.com/Andreas-Schellekens/andreas-schellekens.be
 - Inhoud en structuur: [`CONTENT.md`](../CONTENT.md). Voor een coding agent: [`AGENTS.md`](../AGENTS.md).
 
-> **Ontwerp van dit verslag.** Samengesteld door Claude op 2026-12-10, aangevuld op 2026-12-24, uit `docs/PROCES.nl.md`, `docs/VARIANTS.md` en `DECISIONS.md`. Elke aanhaling is een bericht van Andreas zoals hij het typte. De tekst errond is van hem om na te lezen en in eigen woorden te zetten. Wat nog van hem moet komen staat als `TODO(andreas)`.
+> Claude stelde dit verslag samen uit de logboeken van het project (`docs/PROCES.nl.md`, `docs/VARIANTS.md` en `DECISIONS.md`) en uit mijn antwoorden op zijn vragen. Wat tussen aanhalingstekens staat, typte ik zo. De keuzes zijn van mij.
 
 ## 1. Voor wie is de site, en wat moet de bezoeker doen?
 
@@ -33,7 +33,7 @@ Drie tinten op de echte render, met de echte interface erboven: Mist, Den en Mos
 
 ![Drie kleurtinten: den, mist, mos](variants/hue/hue-grades-den-mist-mos.webp)
 
-Gekozen: **Den**. "ik vind dat groen wel iets hebben". Het wijkt af van het blauw van mijn webbureau, maar het landschap en de interface lezen als één wereld. Eén accent erbij (Gloed) voor wat licht geeft en voor de hoofdknop.
+Gekozen: **Den**. "ik vind dat groen wel iets hebben". Ik wou een sereen gevoel, zoals een mistige herfstwandeling in een naaldbomenbos. Het wijkt af van het blauw van mijn webbureau, maar het landschap en de interface lezen als één wereld. Eén accent erbij (Gloed) voor wat licht geeft en voor de hoofdknop.
 
 ### Richting 2: waar het landschap op de pagina staat
 
@@ -71,12 +71,10 @@ Gekozen: **c**. "Ik vind C wel erg leuk". Claude raadde b aan en vond de band va
 
 ### Waarom lettertype, kleur en ruimte bij de bezoeker passen
 
-- **Kleur.** Eén tint, van bijna wit tot bijna zwart, dezelfde als in de mist en de bomen. Zo lezen foto en knoppen als één plaats. Er is maar één andere kleur, het oranjerood van een achterlicht (Gloed), en die is er alleen voor licht en voor de knop die je verder brengt. Wie 30 seconden heeft, ziet dus meteen waar te klikken.
-- **Lettertype.** Syne voor de titels: breed en een beetje eigenzinnig, en het komt uit mijn eigen merk. Instrument Sans voor de tekst, gekozen naast IBM Plex Sans en Hanken Grotesk op de echte Home-pagina: rustig en vlot leesbaar op een telefoon. Een technisch monospace-lettertype wou ik nergens: een zaakvoerder moet zich niet op een site voor programmeurs voelen.
-- **Ruimte.** Weinig per scherm, veel lucht ertussen, en tekst die nooit breder loopt dan een vlot leesbare regel. Elke knop is minstens 44 px, omdat de eerste bezoeker op zijn telefoon kijkt.
+- **Kleur.** De rust van die mistige boswandeling zit in één groentint, van bijna wit tot bijna zwart, dezelfde als in de mist en de bomen. Zo lezen beeld en knoppen als één plaats. Er is maar één andere kleur, het oranjerood van een achterlicht (Gloed), en die is er alleen voor licht en voor de knop die je verder brengt. Wie 30 seconden heeft, ziet dus meteen waar te klikken.
+- **Lettertype.** Syne voor de titels: breed en een beetje eigenzinnig, en het komt uit mijn eigen merk. Instrument Sans voor de tekst, gekozen na een vergelijking met IBM Plex Sans en Hanken Grotesk op de echte Home-pagina: rustig en vlot leesbaar op een telefoon. Een programmeurslettertype (monospace) wou ik nergens. Ik vind dat niet mooi en je ziet het al overal, en ik wou net uitblinken.
+- **Ruimte.** Ik vind dat goede witruimte rust en professionaliteit uitstraalt. Er staat dus weinig op één scherm, met veel lucht ertussen, en tekst loopt nooit breder dan een vlot leesbare regel. Elke knop is minstens 44 px, omdat de eerste bezoeker op zijn telefoon kijkt.
 - **Een nieuwe pagina past vanzelf**, omdat al die keuzes op één plaats staan (`@theme` in `src/app.css`) en een component er alleen namen uit gebruikt. De case over deze site kwam er op 23 december bij als één tekstbestand per taal en wat beelden, zonder een regel nieuwe opmaak.
-
-TODO(andreas): lees deze vier na en zeg of het ook jouw redenen zijn. De keuzes zelf zijn van jou; de uitleg over de bezoeker schreef Claude.
 
 ### Hoe het landschap gemaakt is
 
@@ -92,19 +90,19 @@ Dit waren geen keuzes uit een lijstje: ik zag iets, zei wat er mis was, en de si
 
 ### Het werk op Home: niet wat Claude aanraadde
 
-Home vertelde wie ik ben, maar toonde niets van wat ik maak. Claude bouwde drie looks: a, borden langs de weg; b, een lijst met grote namen; c, een donkere band met een rij die je opzij duwt. Claude raadde a aan. Ik koos c: "Ik wil c".
-
-TODO(andreas): schrijf in één of twee zinnen waarom je c beter vond dan a. Dit is net wat de docent hier zoekt.
+Home vertelde wie ik ben, maar toonde niets van wat ik maak. Claude bouwde drie looks: a, borden langs de weg; b, een lijst met grote namen; c, een donkere band met een rij die je opzij duwt. Claude raadde a aan. Ik koos c: "Ik wil c". Ik vond a te druk, want er was al heel wat te zien op de site. Look c is een stuk rustiger, en dat had de site naar mijn mening nodig.
 
 ![De drie looks voor het werk op Home: a, b en c](variants/home-work/sheet-1440.png)
 
 ### De kaarten in het handschoenkastje
 
-In het handschoenkastje lagen drie echte Pokémonkaarten, want die verzamel ik. Alleen heb ik geen licentie voor die tekeningen. Claude maakte drie looks voor eigen kaarten: a, de renders van de site; b, een getekende kever in drie stadia (Bug, Feature, Legacy); c, kaartruggen met hoogtelijnen. Claude raadde b aan, omdat een foto op dat kleine formaat minder goed leest. Ik koos a: "Neem de renders". De donkere beelden zijn daarna wat lichter gemaakt.
+In het handschoenkastje lagen drie echte Pokémonkaarten, want die verzamel ik. Alleen heb ik geen licentie voor die tekeningen. Claude maakte drie looks voor eigen kaarten: a, de renders van de site; b, een getekende kever in drie stadia (Bug, Feature, Legacy); c, kaartruggen met hoogtelijnen. Claude raadde b aan, omdat een foto op dat kleine formaat minder goed leest. Ik koos a: "Neem de renders". Ik vond ze leuker, ze passen echt bij de site en we hadden ze toch al. De donkere beelden zijn daarna wat lichter gemaakt.
 
 ![De drie looks voor de kaarten: a, b en c](variants/glovebox-cards/sheet-1440.webp)
 
-TODO(andreas): schrijf in één zin waarom je a koos.
+### Geen formulier op Contact
+
+Claude merkte op dat een contactformulier een foutstatus beter zou tonen dan iets anders op de site. Ik koos ervoor om het niet te doen. Op Contact staan mijn mailadres, LinkedIn en GitHub.
 
 ### De skills: van een lijst naar een wegwijzer
 
@@ -162,7 +160,7 @@ Mijn idee: "misschien met een echt computerscherm dat naar webpaginas kijkt". Tw
 
 ### De eerste meting haalde het budget niet
 
-De grootste afbeelding kwam te laat in beeld (LCP boven 2,5 s). Oplossing: een statische poster van de stop als eerste beeld; de lagen van het landschap laden erna. Op de live site nu 2,0 tot 2,3 s (gemeten op 24 december). Lighthouse geeft 98 tot 99 voor snelheid en 100 voor toegankelijkheid, best practices en SEO (`PERF.md`).
+De grootste afbeelding kwam te laat in beeld (LCP boven 2,5 s). Oplossing: een statische poster van de stop als eerste beeld; de lagen van het landschap laden erna. Op de live site nu 2,0 tot 2,4 s (gemeten op 24 december). Lighthouse geeft 98 tot 99 voor snelheid en 100 voor toegankelijkheid, best practices en SEO (`PERF.md`).
 
 ### Drijvende mist: gebouwd, gemeten, verwijderd
 
@@ -217,14 +215,16 @@ De foutpagina zelf bleek ook niet overal in orde. Op een klein of gekanteld sche
 
 ### Een test met echte mensen
 
-TODO(andreas): laat één of twee mensen de site op hun telefoon gebruiken ("zoek uit wat ik gebouwd heb en hoe je me bereikt"), en schrijf hier op waar ze haperden en wat je daarna aangepast hebt.
+Medestudenten hebben de site in de les getest. Dat was in orde, en ik kreeg goede feedback. Twee punten onthield ik:
+
+- **De skills waren nog rommelig.** Ik heb de lijst op Over mij vervangen door de wegwijzer. De voor en na staan hierboven, bij "De skills: van een lijst naar een wegwijzer".
+- **Kan de radio liedjes spelen?** Dat vroegen ze. Het antwoord is nee, vanwege de auteursrechten. Op de radio staan alleen titels en artiesten. Een ingebedde muziekspeler viel eerder al af: die komt van een externe partij, en mijn site laadt nu niets van buiten.
 
 ### Wat nog open staat
 
 - Een ronde met een schermlezer.
 - Ritmetingen op een Android-telefoon uit de middenklasse; ik heb er geen.
 - De screenshots van Topobinder tonen mijn eigen app, maar op de kaarten daarin staan tekeningen van The Pokémon Company. Daar is geen licentie voor (`ASSETS.md`).
-- Een formulier op Contact. Nu is er alleen mijn mailadres.
 
 ## Gebruikte AI-tools en modellen
 

@@ -66,7 +66,7 @@ The interactive element of the assignment is **the screen on Projecten** (`Showc
 | Empty | No project with a picture: the whole section is left out, and the projects stand in the list below. One project: no tabs, no arrows, no count |
 | Without JavaScript | The tabs still work (radio inputs and CSS); the arrows, which need a script, are hidden |
 
-The other things to operate: the motion toggle (its label says on or off, the choice is kept), the radio and the glovebox on Over mij, the scene itself. An address that does not exist gets the 404: what happened, one button home, and the four stops. There is no form: contact goes by mail, which is an open decision (below).
+The other things to operate: the motion toggle (its label says on or off, the choice is kept), the radio and the glovebox on Over mij, the scene itself. An address that does not exist gets the 404: what happened, one button home, and the four stops. There is no form: contact goes by mail (Andreas, 2026-12-24).
 
 ## Still to supply by Andreas
 
@@ -86,8 +86,6 @@ The other things to operate: the motion toggle (its label says on or off, the ch
 | Unslop pass and Dutch read-through of all copy | every page (section 8) | open |
 | Read-through of the privacy text (written by Claude, not legal advice) | Privacy | open since 2026-12-03 |
 | His read of the sitemap reasons and of the goal, audience and message per page (drafted by Claude from his logged choices) | this file, for the assignment | open since 2026-12-10 |
-| Whether Contact gets a form beside the mail address (it would add sending, a failed state and a line on the privacy page) | Contact | open since 2026-12-24 |
-| A test of the site with one or two people, and what they stumbled over | the design report for the assignment | open |
 | The 3 to 4 cases besides Topobinder, with permission for client work | Projecten (section 12) | open |
 | His read of the receipt in the glovebox (a joke slip of "Tankstation Topobinder": two coffees and a sandwich, 10,10; wording by Claude) | Over mij | built 2026-12-04, proposed wording |
 
@@ -144,7 +142,7 @@ Personal, outside study and work: his photo, hobbies and one song in "Onderweg".
 | Part | What it says today | Missing or planned |
 | --- | --- | --- |
 | Lead and note | "Vertel kort over je project, timing en doelen."; replies within 1 to 2 working days | - |
-| Links | E-mail, LinkedIn, GitHub | Contact approach (form or mailto) is an open decision; today mailto only |
+| Links | E-mail, LinkedIn, GitHub | No form: Andreas decided against it (2026-12-24) |
 | Scene | Dusk; a lit phone box | A click: the box rattles and the page moves to the links |
 
 ## Privacy (`content/<locale>/privacy.md`)
