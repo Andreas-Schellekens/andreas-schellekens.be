@@ -38,6 +38,7 @@ Wat dit bestand niet doet: het voegt geen nieuwe feiten toe. Waar iets een insch
 | 2026-12-10 | De site nagelopen tegen de minimumeisen van de schoolopdracht: elke klikzone naar 44 px, elke losse waarde in de componenten naar een token in één blok, een script dat dat bewaakt; `CONTENT.md` kreeg de sitemap met de redenen, `AGENTS.md` zegt waar tokens en componenten staan; een ontwerpverslag in ontwerp voor hem | `DECISIONS.md` 2026-12-10, `docs/ONTWERPVERSLAG.nl.md` |
 | 2026-12-23 | Afwerkronde op zijn woord ("Alle stappen zijn goed begin maar"): zijn werk op Home in drie looks, de naamsvermelding voor het model van de auto, beelden voor gedeelde links, het verhaal van Topobinder uit zijn eigen antwoorden, een case over deze site. Dezelfde avond live gezet | de commits vanaf `4f3cccb`, `DECISIONS.md` 2026-12-23 |
 | 2026-12-24 | De site en de repository naast de schoolopdracht gelegd, op zijn vraag. Foto's van de renders in `docs/renders/`; lange titels, ontbrekende foto's en de leesbaarheid van de 404 hersteld; het ontwerpverslag aangevuld. Wat er in de git-geschiedenis staat is nagekeken voor er iets openbaar wordt | `DECISIONS.md` 2026-12-24, `docs/renders/README.md` |
+| 2026-12-25 | De case Modelmonitor: zijn eigen 3D-monitor voor AI-modellen, met een demo om mee te spelen. Tekst en demo kwamen uit het project zelf. Voor hij live ging: het lettertype in het bestand in plaats van bij Google, een start die meteen iets toont, en geen dag of uur van gebruik in beeld of in de code |
 
 ## 3. Keuzes uit varianten
 

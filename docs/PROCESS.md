@@ -38,6 +38,7 @@ What this file does not do: it adds no new facts. Where something is my reading 
 | 2026-12-10 | The site checked against the minimum requirements of the school assignment: every click zone to 44 px, every loose value in the components to a token in one block, a script that guards it; `CONTENT.md` got the sitemap and its reasons, `AGENTS.md` says where tokens and components are; a design report drafted for him | `DECISIONS.md` 2026-12-10, `docs/ONTWERPVERSLAG.nl.md` |
 | 2026-12-23 | Finishing round on his word ("Alle stappen zijn goed begin maar"): his work on Home in three looks, the credit for the car's model, pictures for shared links, the Topobinder story from his own answers, a case about this site. Live the same evening | the commits from `4f3cccb`, `DECISIONS.md` 2026-12-23 |
 | 2026-12-24 | The site and the repository laid beside the school assignment, at his request. Pictures of the renders in `docs/renders/`; long titles, missing pictures and the legibility of the 404 fixed; the design report extended. What the git history holds was checked before anything becomes public | `DECISIONS.md` 2026-12-24, `docs/renders/README.md` |
+| 2026-12-25 | The Modelmonitor case: his own 3D monitor for AI models, with a demo to play with. Text and demo came from the project itself. Before it went live: the font inside the file instead of at Google, a start that shows something at once, and no day or hour of use on the screen or in the code |
 
 ## 3. Choices made from variants
 

@@ -2,6 +2,23 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-12-25: the Modelmonitor case (deployed)
+
+Cloudflare version `429e20b7`, from commit `4ec7f9e`. On mains, CPU at 4 %. Lighthouse 13.6.0 mobile against the live site with `chrome-headless-shell`.
+
+| Page | Perf / A11y / BP / SEO | LCP | CLS | TBT |
+| --- | --- | --- | --- | --- |
+| `/nl` | 99 / 100 / 100 / 100 | 1.99 s | 0 | 0 ms |
+| `/nl/projecten` | 99 / 100 / 100 / 100 | 1.99 s | 0 | 0 ms |
+| `/nl/projecten/modelmonitor` | 99 / 100 / 100 / 100 | 1.99 s | 0 | 0 ms (two runs) |
+| `/nl/projecten/roadtrip` | 98 / 100 / 100 / 100 | 2.29 s | 0 | 0 ms |
+| `/nl/privacy` | 100 / 100 / 100 / 100 | 0.95 s | 0 | 0 ms |
+
+- On the local preview a case with a cover at the top reads 3.4 s (`roadtrip`, `topobinder`), a second more than on the live site: compare cases there.
+- 95 smoke tests and 82 unit tests pass. On the live site, by clicking, in Dutch at 360 and 1440 and in English at 390: the demo plays, no failed request, no script error, nothing from another host, no sideways scroll, no broken picture.
+- First JS on a case page: 70.7 KB gzip, the same with and without a demo. The demo itself (311 KB, font and recording included) is fetched when it comes into view.
+- Not measured: drive frames, a real phone, a slower computer, a browser other than Chromium.
+
 ## 2026-12-25: scrolling past the demo of the Modelmonitor case (local build)
 
 On battery, headless Chromium on the laptop's own GPU at 1440x900, the wheel over the top of the page and back in two seconds, three interleaved runs per page. Frame times of the page around the demo.
