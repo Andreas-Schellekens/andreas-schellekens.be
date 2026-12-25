@@ -100,6 +100,8 @@
 	--text-intro-lg: 1.3125rem; /* 21 px: the lead of a page from 768 px */
 	--text-wordmark: clamp(0.6875rem, calc((100vw - 11.125rem) / 16), 0.8125rem); /* fits the phone header from 320 px */
 	--text-title-page: clamp(2.75rem, 7vw, 6.5rem);
+	/* The same, but it gives way on the narrowest phones: a case can be one long word (Modelmonitor). */
+	--text-title-case: clamp(min(2.75rem, 11.5vw), 7vw, 6.5rem);
 	--text-title-hero: clamp(2.5rem, 5.8vw, 6.5rem);
 	--text-title-404: clamp(3rem, 8vw, 6.5rem);
 	--text-title-legal: clamp(2.25rem, 6vw, 5rem);

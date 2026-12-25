@@ -31,7 +31,7 @@ Every token is in the `@theme` block at the top of `src/app.css`, and nowhere el
   - A colour at part strength is `--alpha(var(--color-night) / 30%)`, never a second literal.
 - **Type**: Syne for display (`font-display`), Instrument Sans for text (`font-sans`). Never a monospace face; numbers use tabular figures.
   - Fixed steps beside Tailwind's: `text-tiny` 12, `text-label` 13, `text-caption` 15, `text-body-lg` 17, `text-intro` 19, `text-intro-lg` 21 (px at the default root size; they are set in rem).
-  - Fluid sizes, one per kind of title or lead: `text-title-page`, `text-title-hero`, `text-title-404`, `text-title-legal`, `text-title-statement`, `text-title-section` (the `title-2` utility), `text-title-figure`, `text-title-card`, `text-title-track`, `text-title-link`, `text-lead`, `text-lead-statement`, `text-lead-404`, `text-list`, `text-wordmark`.
+  - Fluid sizes, one per kind of title or lead: `text-title-page`, `text-title-case`, `text-title-hero`, `text-title-404`, `text-title-legal`, `text-title-statement`, `text-title-section` (the `title-2` utility), `text-title-figure`, `text-title-card`, `text-title-track`, `text-title-link`, `text-lead`, `text-lead-statement`, `text-lead-404`, `text-list`, `text-wordmark`.
   - Tracking: `tracking-title` (-0.02em, page titles), `tracking-hero`, `tracking-sign`, `tracking-snug`, `tracking-wordmark` and `tracking-wordmark-wide`. Leading: `leading-lead` 1.55, `leading-statement` 1.45, `leading-body` 1.6, `leading-sign` 0.92.
   - Small label: `text-sm text-muted`, sentence case.
 - **Spacing**: Tailwind's scale, 0.25rem a step (`mt-6`; in a `<style>` block `--spacing(6)`). `--spacing-header` is the header's height from 768 px.
@@ -64,6 +64,7 @@ On the dark page the role tokens change (`ink`, `heading`, `muted`, `line`, `sur
 | Band | a dark strip across the whole window, with the stop's building on its lower edge | the buildings at the stops | `class="band"` with `--band-image`. **At most one per stop.** The image shows after the page has loaded |
 | Panel | a block a step darker than the page | the concrete of the forecourts | `class="panel"` for reference material |
 | Signpost | a pole with a dark sign per group, each as long as what it says, with a point at its far end | the direction signs along the road | `Skills.svelte`: the skills of Over mij. A sign is not a link: no arrow, no hover |
+| Demo | a page of its own in a frame, in place of the cover of a case; from 1280 px with a mouse and motion on, else the cover with a link (`CaseDemo`) | the work can be tried | at most one, at the top of a case |
 | Card | a white (`surface`) block with a thin border, the cover on top | the work itself | featured cases only |
 | The car's light | a small disc in Gloed with a glow | the car | marks where the visitor is: on the route, on the journey |
 

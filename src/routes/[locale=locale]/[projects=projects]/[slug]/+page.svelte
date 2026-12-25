@@ -1,4 +1,5 @@
 <script lang="ts">
+	import CaseDemo from '#lib/components/CaseDemo.svelte';
 	import CaseFacts from '#lib/components/CaseFacts.svelte';
 	import PageMeta from '#lib/components/PageMeta.svelte';
 	import RisingTitle from '#lib/components/RisingTitle.svelte';
@@ -30,7 +31,7 @@
 			<h1
 				tabindex="-1"
 				aria-label={work.title}
-				class="font-display text-title-page leading-none font-bold tracking-title text-heading"
+				class="font-display text-title-case leading-none font-bold tracking-title text-heading"
 			>
 				<RisingTitle text={work.title} />
 			</h1>
@@ -43,7 +44,9 @@
 	</header>
 
 	<!-- The work itself, right under what it is and what came of it (those stay above the fold on a phone). -->
-	{#if work.cover}
+	{#if work.demo && work.cover}
+		<CaseDemo demo={work.demo} cover={work.cover} />
+	{:else if work.cover}
 		<picture class="reveal mt-10 block overflow-hidden rounded-2xl border border-line md:mt-14">
 			<source type="image/avif" srcset={work.cover.src} />
 			<img

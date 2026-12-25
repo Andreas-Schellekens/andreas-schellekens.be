@@ -119,7 +119,7 @@ test.describe('English', () => {
 
 test.describe('search and sharing', () => {
 	const SITE = 'https://andreas-schellekens.be';
-	const CASES = ['topobinder', 'schellekens-digital', 'roadtrip'].flatMap((slug) => [`/nl/projecten/${slug}`, `/en/projects/${slug}`]);
+	const CASES = ['topobinder', 'schellekens-digital', 'roadtrip', 'modelmonitor'].flatMap((slug) => [`/nl/projecten/${slug}`, `/en/projects/${slug}`]);
 	const PAGES = ['/nl', '/nl/over-mij', '/nl/projecten', '/nl/contact', '/en', '/en/about', '/en/projects', '/en/contact', '/nl/privacy', '/en/privacy', ...CASES];
 
 	test.describe('without JavaScript', () => {
@@ -219,7 +219,7 @@ test.describe('cases', () => {
 				await screen.locator('label').nth(1).click();
 				await expect(info).toBeHidden();
 				await expect(screen.locator('.info:visible h3')).toHaveText('Schellekens Digital');
-				await expect(page.locator('main article')).toHaveCount(0);
+				await expect(page.locator('main article', { hasText: 'Topobinder' })).toHaveCount(0);
 			});
 		}
 	});
@@ -1103,6 +1103,52 @@ test.describe('the screen on Projecten', () => {
 	});
 });
 
+test.describe('the demo of a case', () => {
+	const CASE = '/nl/projecten/modelmonitor';
+	const frame = (page: Page) => page.locator('.demo iframe');
+	const link = (page: Page) => page.getByRole('link', { name: 'Open de demo' });
+
+	test('on a wide screen it is fetched when it comes into view, and plays', async ({ page }) => {
+		// The privacy page says nothing comes from another party: the recording and the font are in the file.
+		const elsewhere: string[] = [];
+		page.on('request', (request) => {
+			const { protocol, hostname } = new URL(request.url());
+			if (protocol.startsWith('http') && hostname !== 'localhost') elsewhere.push(request.url());
+		});
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto(CASE);
+		await expect(frame(page)).not.toHaveAttribute('src');
+		await expect(link(page)).toBeHidden();
+		await frame(page).scrollIntoViewIfNeeded();
+		await expect(frame(page)).toHaveAttribute('src', '/modelmonitor/demo.html');
+		await expect(page.frameLocator('.demo iframe').locator('#mname')).not.toHaveText('Laden');
+		await page.frameLocator('.demo iframe').locator('body').evaluate(() => document.fonts.ready);
+		expect(elsewhere).toEqual([]);
+	});
+
+	test('the recording says nothing about the day or the hour a model was used', async ({ request }) => {
+		const demo = (await (await request.get('/modelmonitor/demo.html')).text()).replace(/base64,[A-Za-z0-9+/=]+/g, '');
+		expect(demo).toContain('"requests"');
+		expect(demo.match(/\d{12,}|\b\d{1,2}:\d{2}:\d{2}\b/g)).toBeNull();
+	});
+
+	test('on a phone and with motion off the picture stands in for it and leads to it', async ({ page }) => {
+		const fetched: string[] = [];
+		page.on('request', (request) => fetched.push(new URL(request.url()).pathname));
+		await page.setViewportSize({ width: 360, height: 800 });
+		await page.goto(CASE);
+		await link(page).scrollIntoViewIfNeeded();
+		await expect(link(page)).toHaveAttribute('href', '/modelmonitor/demo.html');
+		await expect(frame(page)).toBeHidden();
+		// Off first: a wide window with motion on shows the frame, and would rightly fetch the demo.
+		await page.evaluate(() => (document.documentElement.dataset.motion = 'off'));
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await expect(link(page)).toBeVisible();
+		await expect(frame(page)).toBeHidden();
+		expect(fetched).not.toContain('/modelmonitor/demo.html');
+	});
+});
+
 test.describe('404', () => {
 	/** A static host serves /404.html, with status 404, for every address it does not know. */
 	async function unknown(page: Page, path: string) {
@@ -1465,7 +1511,7 @@ test.describe('the car radio of Onderweg', () => {
  * running text. A project row is one link that covers the whole row, so the row is measured.
  */
 test.describe('click zones', () => {
-	const PAGES = ['/nl', '/nl/over-mij', '/nl/projecten', '/nl/projecten/topobinder', '/nl/projecten/roadtrip', '/nl/contact', '/nl/privacy', '/404'];
+	const PAGES = ['/nl', '/nl/over-mij', '/nl/projecten', '/nl/projecten/topobinder', '/nl/projecten/roadtrip', '/nl/projecten/modelmonitor', '/nl/contact', '/nl/privacy', '/404'];
 
 	for (const width of [320, 390, 1440]) {
 		test(`every control is at least 44 px high and wide at ${width} px`, async ({ page }) => {

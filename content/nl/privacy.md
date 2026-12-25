@@ -16,6 +16,8 @@ Er draait geen analytics en er zijn geen trackers. De lettertypes en afbeeldinge
 
 Zet je de beweging aan of uit, dan onthoudt je browser die keuze in de lokale opslag van je toestel. Die keuze wordt nergens naartoe gestuurd. Je wist ze door de sitegegevens in je browser te verwijderen.
 
+De demo bij de case Modelmonitor bewaart op dezelfde plek welke periode je bekijkt en of het geluid aan staat.
+
 ## Hosting
 
 De site staat bij Cloudflare. Om de pagina's te tonen en te beveiligen verwerkt Cloudflare technische gegevens, zoals je IP-adres en het type browser. Ik gebruik die gegevens niet om bezoekers te volgen.
@@ -36,4 +38,4 @@ Deze site linkt naar onder meer LinkedIn, GitHub en projecten van mezelf en van 
 
 Deze site is van Andreas Schellekens. Heb je een vraag over je gegevens, mail dan naar [andreas.schellekens8@gmail.com](mailto:andreas.schellekens8@gmail.com).
 
-Laatst bijgewerkt op 23 december 2026.
+Laatst bijgewerkt op 25 december 2026.

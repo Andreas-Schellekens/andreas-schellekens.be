@@ -215,6 +215,19 @@ export const CaseMedia = v.strictObject({
 });
 
 /**
+ * A demo to play with at the top of a case (CaseDemo.svelte): a page of its own under `static/`,
+ * shown in a frame so its styles and scripts stay apart from the site's. The case's cover stands in
+ * for it on a small screen, on a touch screen, without JS and with motion off, and links to it.
+ */
+export const CaseDemo = v.strictObject({
+	src: v.pipe(text, v.startsWith('/'), v.endsWith('.html')),
+	/** Names the frame for a screen reader. */
+	title: text,
+	/** The link under the cover. */
+	open: text
+});
+
+/**
  * A long screenshot of a project's site for the screen on Projecten (Showcase.svelte): an AVIF under
  * `static/`, as wide as the screen and as long as the page, which scrolls past in it.
  */
@@ -245,6 +258,8 @@ export const CasePage = v.strictObject({
 	cover: v.optional(CaseCover),
 	/** With one, the project is a tab of the screen on Projecten. */
 	screen: v.optional(ProjectScreen),
+	/** In place of the cover at the top of the page. Needs a cover. */
+	demo: v.optional(CaseDemo),
 	media: v.array(CaseMedia),
 	/** Featured cases are listed first on Projecten. */
 	featured: v.boolean(),

@@ -15,6 +15,7 @@ Drafted by Claude on 2026-12-10 from `CLAUDE.md` sections 1 and 2 and from `DECI
   /nl/projecten/topobinder
   /nl/projecten/schellekens-digital
   /nl/projecten/roadtrip
+  /nl/projecten/modelmonitor
 /nl/contact              Contact       dusk
 /nl/privacy              Privacy       from the footer
 (any other address)      404
@@ -55,7 +56,7 @@ Two kinds of visitor (`CLAUDE.md` section 1): a recruiter or teacher who wants t
 
 ## What can be operated, and what it does when something is missing
 
-The interactive element of the assignment is **the screen on Projecten** (`Showcase.svelte`): a visitor picks a project and its site scrolls past on the monitor. It is chosen over a filter because there are ten projects, few enough to see at once, and because looking at the work says more than sorting it.
+The interactive element of the assignment is **the screen on Projecten** (`Showcase.svelte`): a visitor picks a project and its site scrolls past on the monitor. It is chosen over a filter because there are eleven projects, few enough to see at once, and because looking at the work says more than sorting it.
 
 | State | What the visitor gets |
 | --- | --- |
@@ -126,6 +127,7 @@ Personal, outside study and work: his photo, hobbies and one song in "Onderweg".
 | Case: Topobinder (own, 2026, live) | Pokémon card prices from Cardmarket and binders; rebuilt in Rust and SvelteKit; a cover and four pictures of the app (catalogue, a card with its price chart, price movers, grading). Since 2026-12-23: why the old version was slow, why the data was the hard part, the daily price refresh, and three numbers with a source | His read |
 | Case: Schellekens Digital (own, 2026, live) | The one-person web agency, sites built by hand in Astro, the kintsugi story; a cover and four pictures of the site (the steps, the golden seam, the prices, the about page); featured (Andreas, 2026-12-04) | No metrics; story to be read through |
 | Case: Deze site (own, 2026, live; 2026-12-23) | The road trip, the variants, what was his and what Claude Code did, two numbers with a source, four pictures; the sixth tab on the screen, which holds six at most | His read; measure the numbers again at the last deploy |
+| Case: Modelmonitor (own, 2026, live; 2026-12-25) | His 3D monitor for the AI models on his own PC. The text is his, taken over paragraph by paragraph; at the top a demo to play with, a recording of a real session (`demo` in the content file, `CaseDemo.svelte`). A featured card under the screen: a wide picture of the thing itself, no site to scroll past | The role, the result and the whole English text are Claude's wording, for him to read |
 | Short: Skolio (own, 2026) | School platform, Flutter and .NET, co-founder | Role and kind to confirm |
 | Short: Broodkast (own, 2026) | Dutch Discord bot in Rust | A row, not featured (Andreas, 2026-12-04) |
 | Short: Flavor Chef (school, 2026) | On the screen (Andreas, 2026-12-04): a cooking assistant with recipe search, tools and sources per answer; summary and tech taken from its own site | Role and year are his own (2026-12-04) |
@@ -173,6 +175,7 @@ Where the content comes from. Images, models and fonts are listed one by one, wi
 | The Schellekens Digital case | His agency's site, schellekensdigital.be, read on 2026-11-23 |
 | The Topobinder case | His own description, his answers of 2026-12-23 and the app at topobinder.com (its About page for the sources of the data) |
 | The case about this site | `docs/PROCES.nl.md`, `DECISIONS.md` and `PERF.md`; wording by Claude |
+| The Modelmonitor case | His own text and demo, handed over on 2026-12-25 by the session that built the monitor; role, result and the English by Claude |
 | The short projects | His own descriptions; Flavor Chef's summary and tech from that project's own site |
 | Onderweg (photo, hobbies, the song, the things in the glovebox) | Supplied by Andreas on 2026-12-03 and 2026-12-04; wording by Claude, for him to read |
 | The card pictures in the screenshots of Topobinder | The app is his own; the artwork on the cards it shows is The Pokémon Company's. **There is no licence for it**; showing his app as it is was Andreas's decision (`ASSETS.md`). The cards in the glovebox are made from this site's own renders |

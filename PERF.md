@@ -2,6 +2,20 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-12-25: scrolling past the demo of the Modelmonitor case (local build)
+
+On battery, headless Chromium on the laptop's own GPU at 1440x900, the wheel over the top of the page and back in two seconds, three interleaved runs per page. Frame times of the page around the demo.
+
+| Page | Frames | Median | 95th percentile | Over 32 ms |
+| --- | --- | --- | --- | --- |
+| `/nl/projecten/roadtrip` (no demo) | 478, 487, 494 | 6.1 ms | 6.5 to 6.6 ms | 3, 0, 0 |
+| `/nl/projecten/modelmonitor`, the PC at rest | 476, 479, 483 | 6.1 ms | 6.4 to 6.7 ms | 0, 0, 0 |
+| `/nl/projecten/modelmonitor`, the model writing (one run) | 463 | 6.1 ms | 6.7 ms | 3 |
+| The second export, which starts with the writing: `/nl/projecten/modelmonitor` (two runs) | 443, 450 | 6.1 ms | 6.2 to 6.9 ms | 0, 0 |
+| Beside it: `/nl/projecten/roadtrip` (two runs) | 439, 443 | 6.1 ms | 6.5 ms | 2, 0 |
+
+- Not measured: Lighthouse, a slower computer, the demo's own frame rate, a real phone (which gets a picture with a link).
+
 ## 2026-12-24, evening: the cards in the glovebox (deployed)
 
 Cloudflare version `1b0aa9e0`, from commit `82b9465` (`feat(about): cards from the site's own renders`). On mains, CPU at 6 %. Lighthouse 13.6.0 mobile against the live site with `chrome-headless-shell`, one run per page, only the pages whose files changed and Home:

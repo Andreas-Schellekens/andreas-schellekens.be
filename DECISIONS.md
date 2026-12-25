@@ -2,6 +2,19 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-12-25: The Modelmonitor case, with a demo in a frame (Andreas)
+
+Asked for by another session of his, which built the monitor and handed over the text, the demo and its picture. He looked at it locally and said it may go live.
+
+- **A case can have a `demo`** (`schema.ts`, `CaseDemo.svelte`): a page of its own under `static/`, in an iframe in place of the cover, so its styles and scripts stay apart. The cover stands in for it, with a link, where the frame would be a nuisance or cannot work.
+- **The frame shows from 1280 px, not from 1000** as in the code that came with it: in a window of 1024 and 1100 px the gauges lay over the 3D picture. Also only with a mouse (a finger on it turns the demo instead of scrolling the page), with JS and with motion on.
+- **It is fetched when it comes into view**, by an observer and not `loading="lazy"`: a browser fetches a lazy frame more than a screen early, which here is with the first view and during the drive that leads to the page. Scrolling past it costs nothing measurable beside the case about this site (`PERF.md`).
+- **The text is taken over as it is.** The template asks for a problem and an approach: his first paragraph and the one about the prototypes are those, so the heading "Van drie ontwerpen naar één" became "Mijn aanpak"; the list "Gemaakt met" is the case's `tech`.
+- **Not on the screen of Projecten**: that shows sites that scroll past, and it is full at six. It is the one featured card under it.
+- **A second export the same morning** (at Andreas's word, asked of the session that makes the demo; no model was run for it). The first one loaded its font from Google, while the privacy page and the report say nothing comes from another party: the font is now inside the file, and a smoke test fails when the demo asks for anything outside. The recording now starts 44 seconds later, five seconds before the model writes instead of 49; compared with the first export, every measurement and request is the same. Dragging no longer selects the text of the gauges.
+- **No day or hour of use in the demo** (Andreas: he let it be censored before it went live). A third export: times count from the start of the recording, older requests keep only their order, and the lists, charts and picture show no day or hour. The date of the recording itself stays. Speeds, counts and measurements are the same as before; a smoke test fails when a later export holds a real time.
+- **The privacy page names what the demo keeps** in the browser: the period on view and the sound.
+
 ## 2026-12-24: Why these colours, this type, this space, and why look c on Home (Andreas)
 
 His own reasons, asked for the report. Use them when something new is designed.

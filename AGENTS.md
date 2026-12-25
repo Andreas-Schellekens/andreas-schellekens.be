@@ -29,7 +29,7 @@ Rules:
 
 ## Where the components are
 
-- `src/lib/components/`: everything a page is made of. Shell: `SiteHeader`, `SiteNav` (the route map), `RouteStrip`, `SiteFooter`, `MotionToggle`. Pages: `HomeHero`, `HowIWork`, `StopPage`, `AboutSections`, `Offroad` (the dashboard with radio and glovebox), `ProjectIndex`, `Showcase` (the screen), `CaseCard`, `CaseFacts`, `ContactLinks`, `DriveOn`, `NotFound`. Head: `PageMeta`. Titles: `RisingTitle`.
+- `src/lib/components/`: everything a page is made of. Shell: `SiteHeader`, `SiteNav` (the route map), `RouteStrip`, `SiteFooter`, `MotionToggle`. Pages: `HomeHero`, `HowIWork`, `StopPage`, `AboutSections`, `Offroad` (the dashboard with radio and glovebox), `ProjectIndex`, `Showcase` (the screen), `CaseCard`, `CaseFacts`, `CaseDemo` (a demo in a frame at the top of a case), `ContactLinks`, `DriveOn`, `NotFound`. Head: `PageMeta`. Titles: `RisingTitle`.
 - `src/lib/stage/`: the landscape and the car. `Stage.svelte` draws it, `drive.ts` and `controller.ts` move it, `scene.ts` says what each stop shows. `art/` is generated; never edit it by hand.
 - `src/lib/motion/` (GSAP, loaded after the first view) and `src/lib/play/` (clicks on the scene): only the layout loads them. No page or component imports them.
 - `src/routes/`: the pages. `[locale=locale]/` holds the stops, `[projects=projects]/[slug]/` a case.

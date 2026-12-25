@@ -16,6 +16,8 @@ No analytics run here and there are no trackers. The fonts and images come from 
 
 When you turn motion on or off, your browser keeps that choice in the local storage of your device. It is not sent anywhere. You clear it by removing the site data in your browser.
 
+The demo in the Modelmonitor case keeps, in the same place, which period you are viewing and whether the sound is on.
+
 ## Hosting
 
 The site is hosted by Cloudflare. To serve and protect the pages, Cloudflare processes technical data such as your IP address and the type of browser. I do not use that data to follow visitors.
@@ -36,4 +38,4 @@ This site links to LinkedIn, GitHub and projects of my own and of clients, among
 
 This site belongs to Andreas Schellekens. If you have a question about your data, email [andreas.schellekens8@gmail.com](mailto:andreas.schellekens8@gmail.com).
 
-Last updated on 23 December 2026.
+Last updated on 25 December 2026.
