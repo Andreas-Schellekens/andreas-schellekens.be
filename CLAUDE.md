@@ -14,7 +14,7 @@ How to use this file:
 
 - A personal show-off portfolio for Andreas Schellekens (andreas-schellekens.be). It must prove craft: motion, transitions, polish, performance.
 - It is NOT the client-facing business site. Clients arrive via Schellekens Digital (calm, professional) and click through to see what Andreas can build. This site may be bolder but must feel like the same person: same name, logo, brand anchor.
-- Two audiences, one test: a recruiter/teacher and a garage or transport owner must both understand what Andreas built within 30 seconds, on a phone, without touching the scene.
+- Two audiences, one test: a recruiter/teacher and a client of Schellekens Digital must both understand what Andreas built within 30 seconds, on a phone, without touching the scene.
 - It will grow into a larger school portfolio. Adding a case or page must need a content file only, no code change.
 - The current Next.js site stays live until launch. Old URLs to redirect (301): `/nl`, `/nl/about`, `/nl/projects`, `/nl/contact`, plus the `/en` equivalents. Crawl the old sitemap before launch to catch the rest.
 
@@ -34,7 +34,7 @@ Mistakes of the old site that must not return:
   - Contact: `/nl/contact`, `/en/contact` (final destination)
 - Case pages (`/nl/projecten/<slug>`) belong to the Projecten stop. The car stays parked; only content transitions. No drive for sub-pages.
 - The journey doubles as a day: light progresses from early morning at Home to golden hour or dusk at Contact. This is done with lightness and warmth inside the palette, not with new hues. It gives every stop its own mood for free.
-- Why a car: Andreas's clients are garages and transport companies. The car is a story, not a gimmick. Use an unbranded or debadged car to avoid trademark trouble.
+- Why a car: it ties the four stops together, one road from Home to Contact. The car is a story, not a gimmick. Use an unbranded or debadged car to avoid trademark trouble.
 
 ### Hard UX rules (non-negotiable)
 1. Navigation never waits for animation. On click, the URL and the content change immediately. The drive is decoration that runs in parallel and may finish after the content is already readable.
