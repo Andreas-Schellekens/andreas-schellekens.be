@@ -76,7 +76,7 @@ Drie keer verschilden de aanbeveling van Claude en zijn keuze. Voor het designsy
 
 Dit waren geen keuzes uit een lijstje: hij zag iets, zei wat er mis was of wat hij wilde, en de site veranderde.
 
-- **Het concept.** De auto en de roadtrip zijn zijn idee (zoals hij op 2026-12-03 nog zei). De reden voor een auto staat in de opdracht: zijn klanten zijn garages en transportbedrijven.
+- **Het concept.** De auto en de roadtrip zijn zijn idee (zoals hij op 2026-12-03 nog zei). De auto verbindt de vier stops: wie verder klikt, ziet hem naar de volgende rijden.
 - **Geen vlakke illustraties.** De eerste ontwerpschetsen waren vlakke svg-tekeningen, en dat was niet wat hij bedoelde (2026-11-17). De site ging daarna de fotorealistische weg op, met Blender-renders.
 - **Drie kleuren, geen monospace.** Hij koos voor een hoofdkleur, een tweede kleur en een accent, en wou nergens een monospace-lettertype omdat hij dat niet mooi vindt (2026-11-17). Resultaat: Den, Mist en Gloed; de regel "nooit een monospace-lettertype" in `CLAUDE.md` sectie 4.
 - **Desktop telt even zwaar als telefoon.** Hij vond het heel belangrijk dat de site er ook op desktop goed uitziet, en liet dat in `CLAUDE.md` opnemen (2026-11-17). Resultaat: harde UX-regel 11, en elke controle op 1440 en 1920 px naast 360 en 390.
@@ -85,7 +85,7 @@ Dit waren geen keuzes uit een lijstje: hij zag iets, zei wat er mis was of wat h
 - **Een rustige rit.** Hij vond de rit te snel en had liever een kalme (2026-11-18). De aankomsttijd ging van 1,0 tot 1,5 s naar ongeveer 2,4 s; `CLAUDE.md` sectie 3 is aangepast.
 - **De herkenningspunten.** Bij Over mij wou hij een huis met een werkplaats en een kantoor waar je iemand ziet werken, bij Contact een verlichte telefooncel. Een silhouet achter het raam volstond, er hoefde geen persoon gemodelleerd te worden (2026-11-21).
 - **Duidelijkere navigatie.** De knop op Home sprong meteen naar Projecten. Hij wou in de plaats een knop die er altijd is en naar de volgende stop rijdt, omdat dat duidelijker is (2026-11-21). Resultaat: één knop per stop die verder rijdt.
-- **De feiten over zijn werk.** Rollen, technologie en welk project school, eigen werk of klantenwerk is, komen van hem (2026-11-22, twee lange berichten), net als de correctie dat Binderbase niet meer bestaat en voortaan topobinder.com is (2026-11-20). Waar hij niets gaf, toont de site niets: Topobinder heeft geen cijfer, en plaatshouders laten de controle voor de lancering falen (`npm run check:launch`).
+- **De feiten over zijn werk.** Rollen, technologie en welk project school, eigen werk of klantenwerk is, komen van hem (2026-11-22, twee lange berichten), net als de correctie dat Binderbase niet meer bestaat en voortaan topobinder.com is (2026-11-20). Waar hij niets gaf, toont de site niets, en plaatshouders laten de controle voor de lancering falen (`npm run check:launch`).
 - **Tegen tekst en design die naar AI klinken.** Hij draaide zelf een unslop-ronde over de teksten en vroeg hetzelfde voor het design: weg met kleine labels boven titels, onnodig cursief en onnodige opsommingen (2026-11-22). Resultaat: commits `dd2d3e4` en `388de47`.
 - **Een logo.** Hij vroeg een logo dat ook als favicon werkt: gebaseerd op dat van Schellekens Digital, in de kleuren van deze site en met een A in plaats van een S (2026-11-22).
 - **De auto keert om op Home.** Wie terugrijdt naar het begin, kan van daar niet verder naar links. Hij vroeg daarom dat de auto bij aankomst vanzelf keert (2026-11-22).
@@ -107,7 +107,7 @@ De volledige lijst staat achteraan in `DECISIONS.md` ("Details considered and re
 
 ## 6. Hoe het gecontroleerd is
 
-- **Geautomatiseerde tests**: 82 unit tests (`npx vitest --run`) en 92 browsertests met Playwright (`npm run test:e2e`), waaronder: elke pagina toont haar titel zonder JavaScript, een rit kan onderbroken worden, verminderde beweging zet de rit uit.
+- **Geautomatiseerde tests**: 82 unit tests (`npx vitest --run`) en 95 browsertests met Playwright (`npm run test:e2e`), waaronder: elke pagina toont haar titel zonder JavaScript, een rit kan onderbroken worden, verminderde beweging zet de rit uit.
 - **Prestaties, gemeten en gelogd** in `PERF.md`. Op de live site op 2026-11-25: LCP 1,88 tot 2,15 s (budget 2,5 s), Lighthouse Performance 99 tot 100, Accessibility, Best Practices en SEO 100.
 - **Een review door een aparte sessie** (2026-11-21): een tweede sessie, die alleen mocht lezen, bekeek de code van de scene en meldde elf bevindingen; `DECISIONS.md` zegt wat er met elke bevinding gebeurd is.
 - **Door Andreas zelf, op zijn eigen toestellen**: de site zag er goed uit en werkte goed op zijn telefoon (2026-11-19), voelde vlot op zijn S26 (2026-11-18), en de bugmelding van 2026-12-03.

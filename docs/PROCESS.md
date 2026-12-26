@@ -76,7 +76,7 @@ Three times, my recommendation and his choice differed. For the design system I 
 
 These were not picks from a menu: he saw something, said what was wrong or what he wanted, and the site changed.
 
-- **The concept.** The car and the road trip are his idea (as he said again on 2026-12-03). The reason for a car is in the brief: his clients are garages and transport companies.
+- **The concept.** The car and the road trip are his idea (as he said again on 2026-12-03). The car ties the four stops together: whoever clicks on sees it drive to the next one.
 - **No flat illustrations.** The first design sketches were flat SVG drawings, and that was not what he meant (2026-11-17). The site then went the photoreal route with Blender renders.
 - **Three colours, no monospace.** He chose a main colour, a second colour and an accent, and wanted no monospace face anywhere because he does not like the look of it (2026-11-17). Result: Den, Mist and Gloed; the rule "never a monospace font" in `CLAUDE.md` section 4.
 - **Desktop counts as much as phone.** It mattered a lot to him that the site looks good on desktop too, and he had that put in `CLAUDE.md` (2026-11-17). Result: hard UX rule 11, and every check at 1440 and 1920 px as well as 360 and 390.
@@ -85,7 +85,7 @@ These were not picks from a menu: he saw something, said what was wrong or what 
 - **A calm ride.** He found the drive too fast and preferred a calm one (2026-11-18). The arrival time went from 1.0 to 1.5 s to about 2.4 s; `CLAUDE.md` section 3 was changed.
 - **The landmarks.** At Over mij he wanted a house with a workshop and an office where you see someone at work, at Contact a lit phone box. A silhouette behind the window was enough, no person had to be modelled (2026-11-21).
 - **Navigation that is clearer.** The button on Home jumped straight to Projecten. He wanted a button in its place that is always there and drives to the next stop, because that is clearer (2026-11-21). Result: one button per stop that drives on.
-- **The facts about his work.** Roles, technology and which project is school, own or client work come from him (2026-11-22, two long messages), as does the correction that Binderbase no longer exists and is topobinder.com from now on (2026-11-20). Where he gave nothing, the site shows nothing: Topobinder has no metric, and placeholders fail the launch check (`npm run check:launch`).
+- **The facts about his work.** Roles, technology and which project is school, own or client work come from him (2026-11-22, two long messages), as does the correction that Binderbase no longer exists and is topobinder.com from now on (2026-11-20). Where he gave nothing, the site shows nothing, and placeholders fail the launch check (`npm run check:launch`).
 - **Against AI-sounding text and design.** He ran an unslop pass over the copy himself and asked the same for the design: no more small labels above titles, needless italics and needless lists (2026-11-22). Result: commits `dd2d3e4` and `388de47`.
 - **A logo.** He asked for a logo that also works as a favicon: based on that of Schellekens Digital, in the colours of this site and with an A in place of the S (2026-11-22).
 - **The car turns at Home.** Whoever drives back to the start cannot go further left from there. So he asked that the car turns round by itself on arrival (2026-11-22).
@@ -107,7 +107,7 @@ The full list is at the end of `DECISIONS.md` ("Details considered and rejected"
 
 ## 6. How it was checked
 
-- **Automated tests**: 82 unit tests (`npx vitest --run`) and 92 browser tests with Playwright (`npm run test:e2e`), among them: every page renders its heading without JavaScript, a drive can be interrupted, reduced motion switches it off.
+- **Automated tests**: 82 unit tests (`npx vitest --run`) and 95 browser tests with Playwright (`npm run test:e2e`), among them: every page renders its heading without JavaScript, a drive can be interrupted, reduced motion switches it off.
 - **Performance, measured and logged** in `PERF.md`. On the live site on 2026-11-25: LCP 1.88 to 2.15 s (budget 2.5 s), Lighthouse Performance 99 to 100, Accessibility, Best Practices and SEO 100.
 - **A review by a separate session** (2026-11-21): a second, read-only session reviewed the stage code and reported eleven findings; `DECISIONS.md` lists what happened to each.
 - **By Andreas himself, on his own devices**: the site looked good and worked well on his phone (2026-11-19), felt smooth on his S26 (2026-11-18), and the bug report of 2026-12-03.

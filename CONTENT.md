@@ -1,12 +1,12 @@
-# CONTENT.md: what is on the site, and what is still to come
+# CONTENT.md: what is on the site, and what can still be added
 
-One place to see, per page, what the site says today, where that text lives, and what is missing or planned. Update it in the same commit that adds, removes or plans content. Rules for content are in `CLAUDE.md` section 8: never invent facts about Andreas, his work or his clients.
+One place to see, per page, what the site says today, where that text lives, and what can still be added. Update it in the same commit that adds, removes or plans content. Rules for content are in `CLAUDE.md` section 8: never invent facts about Andreas, his work or his clients.
 
-Last updated: 2026-12-24.
+Last updated: 2026-12-26.
 
 ## Sitemap: the order, and why
 
-Drafted by Claude on 2026-12-10 from `CLAUDE.md` sections 1 and 2 and from `DECISIONS.md`, where Andreas's choices are logged; his to read and correct.
+Drafted by Claude on 2026-12-10 from `CLAUDE.md` sections 1 and 2 and from `DECISIONS.md`, where Andreas's choices are logged.
 
 ```
 /nl                      Home          early morning
@@ -34,13 +34,13 @@ Why this order:
 
 ## Per page: the goal, for whom, and the one message
 
-Two kinds of visitor (`CLAUDE.md` section 1): a recruiter or teacher who wants to see craft, and an owner of a garage or transport company who arrives from Schellekens Digital and wants to see what Andreas can build. Drafted by Claude with the sitemap above; his to read and correct.
+Two kinds of visitor: a recruiter or teacher who wants to see craft, and a client of Schellekens Digital, his web agency, who wants to see what Andreas can build. Drafted by Claude with the sitemap above; the second visitor is in Andreas's words (2026-12-26).
 
 | Page, section | Goal | Mostly for | The one message |
 | --- | --- | --- | --- |
 | Home, hero | Say who this is and start the trip | both | I am Andreas, a student of Toegepaste Informatica and the founder of Schellekens Digital |
 | Home, Dit heb ik gebouwd | Show the work before anything is explained | both | I built these three; look at them |
-| Home, Hoe ik werk | Show that there is a method, in three steps | the owner | First I get clear what you need, then I build it and refine it step by step |
+| Home, Hoe ik werk | Show that there is a method, in three steps | the client | First I get clear what you need, then I build it and refine it step by step |
 | Over mij, Onderweg | Show the person, not only the CV | both | There is someone behind this: a face, hobbies, a song on the radio |
 | Over mij, traject | Give the background in time order | the recruiter or teacher | From curiosity to a degree in IT, learning by building |
 | Over mij, waarom and ambities | Say what drives him and where he is going | the recruiter or teacher | I want problems that are technically hard and of real use |
@@ -48,9 +48,9 @@ Two kinds of visitor (`CLAUDE.md` section 1): a recruiter or teacher who wants t
 | Projecten, the screen | Show the work itself before any text about it | both | These sites exist and you can open them |
 | Projecten, featured cases | Send the visitor into the strongest stories | both | Topobinder and Schellekens Digital are products I built and run; this site shows how I work |
 | Projecten, the list per kind | Show the breadth: own work and school work | the recruiter or teacher | I have built in several stacks and in teams |
-| Projecten, closing band | Turn an interested owner towards Contact | the owner | Your project could be next |
+| Projecten, closing band | Turn an interested client towards Contact | the client | Your project could be next |
 | A case page | Answer above the fold: what is it, what did I do, with what, what came of it | both | One product, my role in it, and its result |
-| Contact | Make writing easy and say what to expect | the owner | Tell me briefly about your project; I answer within one to two working days |
+| Contact | Make writing easy and say what to expect | the client | Tell me briefly about your project; I answer within one to two working days |
 | Privacy | Say plainly what the site stores | anyone who looks for it | No cookies, no trackers |
 | 404 | Get a lost visitor back on the road with a smile | anyone | Wrong turn; here are the four stops |
 
@@ -69,26 +69,17 @@ The interactive element of the assignment is **the screen on Projecten** (`Showc
 
 The other things to operate: the motion toggle (its label says on or off, the choice is kept), the radio and the glovebox on Over mij, the scene itself. An address that does not exist gets the 404: what happened, one button home, and the four stops. There is no form: contact goes by mail (Andreas, 2026-12-24).
 
-## Still to supply by Andreas
+## What can still be added
 
-| What | For | Status |
+Every page is complete: there is no placeholder on the site (`npm run check:launch`). This is what can come later.
+
+| What | Where | Status |
 | --- | --- | --- |
-| Dutch read-through after the unslop pass of 2026-12-04 (27 lines in 9 files, `DECISIONS.md`); a number behind "razendsnel", plain words for "sociale activatie" and "dynamische content", soft skills that are his own | every page | pass done, live since 2026-12-04 |
-| Read-through of the glovebox items (his facts of 2026-12-03, wording by Claude) | "Onderweg" on Over mij | on the page, live |
-| Up to 5 more songs or artists | the car radio in "Onderweg" on Over mij | one song supplied 2026-12-03 |
-| A photo of himself, portrait format | "Onderweg" on Over mij | supplied 2026-12-03, on the page, live |
-| His read of the 404's wording ("... en de auto zit vast in de modder", button "Takel me terug naar huis") and of the picture | 404 | built 2026-12-04, proposed wording |
-| His read of the new texts of 2026-12-23 (wording by Claude): "Dit heb ik gebouwd" on Home, the Topobinder story, the case about this site, the stop of 2024 | Home, Projecten, Over mij | read and approved 2026-12-25, with the Modelmonitor case (role, result and English) |
-| Which client may be shown, with the address of the site | Projecten; he said yes on 2026-12-23, no client is named anywhere yet | open |
-| More screenshots or recordings | Topobinder and Schellekens Digital (`media` is empty) | open since 2026-11-23 |
-| Read-through of the Schellekens Digital story | taken from schellekensdigital.be on 2026-11-23 | open |
-| Whether Fieldcast's year (2026) is right | short project | open |
-| The role of every project, and the kinds assumed for three projects | Projecten | open |
-| Unslop pass and Dutch read-through of all copy | every page (section 8) | open |
-| Read-through of the privacy text (written by Claude, not legal advice) | Privacy | open since 2026-12-03 |
-| His read of the sitemap reasons and of the goal, audience and message per page (drafted by Claude from his logged choices) | this file, for the assignment | open since 2026-12-10 |
-| The 3 to 4 cases besides Topobinder, with permission for client work | Projecten (section 12) | open |
-| His read of the receipt in the glovebox (a joke slip of "Tankstation Topobinder": two coffees and a sandwich, 10,10; wording by Claude) | Over mij | built 2026-12-04, proposed wording |
+| Client work, with the client's name and address | Projecten | waits for a client's permission |
+| More screenshots or recordings | the Topobinder and Schellekens Digital cases | optional |
+| A sixth song or artist | the car radio in "Onderweg" on Over mij | optional, five of the six presets are filled |
+| Another photo of his PC | the glovebox on Over mij | optional |
+| Rewording by Andreas of lines that Claude proposed: the glovebox and its receipt, the sentence on the 404, the privacy text | Over mij, 404, Privacy | on the page and live |
 
 ## Tone
 
@@ -98,7 +89,7 @@ The other things to operate: the motion toggle (its label says on or off, the ch
 
 ## Home (`content/<locale>/home.md`)
 
-| Part | What it says today | Missing or planned |
+| Part | What it says today | Remarks |
 | --- | --- | --- |
 | Hero | Name; "student Toegepaste Informatica en oprichter van Schellekens Digital" (the sentence on designing and building websites left the hero on 2026-12-04, Andreas; it stays in the meta description); buttons "Start met rijden" and "Contact" | - |
 | Dit heb ik gebouwd (2026-12-23) | Topobinder, Schellekens Digital and Skolio with a picture and one sentence, a link to all projects; a dark band with a row that is pushed sideways (his pick) | - |
@@ -107,41 +98,41 @@ The other things to operate: the motion toggle (its label says on or off, the ch
 
 ## Over mij (`content/<locale>/about.md`)
 
-| Part | What it says today | Missing or planned |
+| Part | What it says today | Remarks |
 | --- | --- | --- |
 | Mijn voorlopig traject in IT | Four stops: 2018 to 2024 (Sintclara College, Economie moderne talen), 2024 (curiosity, and the start at Thomas More), 2025 (learning by building), 2026 (Topobinder, Skolio, the Schellekens Digital site) | - |
 | Waarom | Problems that are technically challenging and practically relevant; learns by designing, building and improving | - |
 | Ambities | Strong full-stack developer; products many people use daily; later a technical lead | - |
 | Skills | Front-end, back-end, API, data and AI, tools, soft skills, driving licence B | Confirmed by Andreas 2026-11-23 |
-| Onderweg | His photo; a glovebox with four items (a till receipt as a joke, his pick of 2026-12-04; games: with a story like Elden Ring or that make you think like Satisfactory; cards: he collects Pokémon cards, and Topobinder comes from that; building and repairing PCs); a car radio with five presets: "Southern Nights" by Glen Campbell, "Come On Eileen" by Dexys Midnight Runners, "Banger hart" by Rob de Nijs, and two radio stations from GTA V, West Coast Classics and Non-Stop-Pop FM (all from Andreas, 2026-12-03; the band behind "Come On Eileen" was filled in by Claude and confirmed by him) | First section of the page (Andreas, 2026-12-03). The glovebox is a mix of drawn things and polaroids: the three items are things for now. In the glovebox the games item is a controller rendered in 3D that turns under the pointer (a retro pad for now), the cards item a fan of three cards made from the site's own renders (404, Topobinder, Contact; since 2026-12-24, look a of three, `docs/VARIANTS.md`). Hardware is a polaroid of his desk and PC (a provisional photo, his word). Still to supply: the final photo of his PC, if he wants another; a photo of his PC (and any other photo he wants in there), and his own wording of the items, which he finds not right yet. The sixth preset is free. |
+| Onderweg | His photo; a glovebox with four items (a till receipt as a joke, his pick of 2026-12-04; games: with a story like Elden Ring or that make you think like Satisfactory; cards: he collects Pokémon cards, and Topobinder comes from that; building and repairing PCs); a car radio with five presets: "Southern Nights" by Glen Campbell, "Come On Eileen" by Dexys Midnight Runners, "Banger hart" by Rob de Nijs, and two radio stations from GTA V, West Coast Classics and Non-Stop-Pop FM (all from Andreas, 2026-12-03; the band behind "Come On Eileen" was filled in by Claude and confirmed by him) | First section of the page (Andreas, 2026-12-03). The glovebox is a mix of drawn things and polaroids: the three items are things for now. In the glovebox the games item is a controller rendered in 3D that turns under the pointer (a retro pad for now), the cards item a fan of three cards made from the site's own renders (404, Topobinder, Contact; since 2026-12-24, look a of three, `docs/VARIANTS.md`). Hardware is a polaroid of his desk and PC (a provisional photo, his word). The sixth preset is free. |
 | Scene | Late morning; house, workshop and office with a silhouette. A click on the building: a speech bubble with one of four short lines (`asides`) | Lines proposed by Claude, approved by Andreas on 2026-12-03 |
 
 Personal, outside study and work: his photo, hobbies and one song in "Onderweg". No hometown or anecdotes.
 
 ## Projecten (`content/<locale>/projects.md`, `cases/`, `projects/`)
 
-| Part | What it says today | Missing or planned |
+| Part | What it says today | Remarks |
 | --- | --- | --- |
 | Lead | "Een greep uit wat ik gebouwd heb, van live producten tot lopend teamwerk." | - |
-| The screen (2026-12-04, deployed) | A monitor on which the sites of Topobinder, Schellekens Digital, Skolio, Broodkast and Flavor Chef scroll past, a tab each, with the name, one sentence, role, tech and a link. These are not in the list under it, which holds the school projects | A project joins with `screen` in its content file; the school projects have no picture yet |
-| Case: Topobinder (own, 2026, live) | Pokémon card prices from Cardmarket and binders; rebuilt in Rust and SvelteKit; a cover and four pictures of the app (catalogue, a card with its price chart, price movers, grading). Since 2026-12-23: why the old version was slow, why the data was the hard part, the daily price refresh, and three numbers with a source | His read |
-| Case: Schellekens Digital (own, 2026, live) | The one-person web agency, sites built by hand in Astro, the kintsugi story; a cover and four pictures of the site (the steps, the golden seam, the prices, the about page); featured (Andreas, 2026-12-04) | No metrics; story to be read through |
-| Case: Deze site (own, 2026, live; 2026-12-23) | The road trip, the variants, what was his and what Claude Code did, two numbers with a source, four pictures; the sixth tab on the screen, which holds six at most | His read; measure the numbers again at the last deploy |
-| Case: Modelmonitor (own, 2026, live; 2026-12-25) | His 3D monitor for the AI models on his own PC. The text is his, taken over paragraph by paragraph; at the top a demo to play with, a recording of a real session (`demo` in the content file, `CaseDemo.svelte`). A featured card under the screen: a wide picture of the thing itself, no site to scroll past | The role, the result and the whole English text are Claude's wording, for him to read |
-| Short: Skolio (own, 2026) | School platform, Flutter and .NET, co-founder | Role and kind to confirm |
+| The screen (2026-12-04, deployed) | A monitor on which the sites of Topobinder, Schellekens Digital, Skolio, Broodkast and Flavor Chef scroll past, a tab each, with the name, one sentence, role, tech and a link. These are not in the list under it, which holds the school projects | A project joins with `screen` in its content file; the other school projects have no picture |
+| Case: Topobinder (own, 2026, live) | Pokémon card prices from Cardmarket and binders; rebuilt in Rust and SvelteKit; a cover and four pictures of the app (catalogue, a card with its price chart, price movers, grading). Since 2026-12-23: why the old version was slow, why the data was the hard part, the daily price refresh, and three numbers with a source | - |
+| Case: Schellekens Digital (own, 2026, live) | The one-person web agency, sites built by hand in Astro, the kintsugi story; a cover and four pictures of the site (the steps, the golden seam, the prices, the about page); featured (Andreas, 2026-12-04) | No metrics |
+| Case: Deze site (own, 2026, live; 2026-12-23) | The road trip, the variants, what was his and what Claude Code did, two numbers with a source, four pictures; the sixth tab on the screen, which holds six at most | Measure the numbers again at the last deploy |
+| Case: Modelmonitor (own, 2026, live; 2026-12-25) | His 3D monitor for the AI models on his own PC. The text is his, taken over paragraph by paragraph; at the top a demo to play with, a recording of a real session (`demo` in the content file, `CaseDemo.svelte`). A featured card under the screen: a wide picture of the thing itself, no site to scroll past | The role, the result and the English are Claude's wording, read and approved by Andreas (2026-12-25) |
+| Short: Skolio (own, 2026) | School platform, Flutter and .NET, co-founder | - |
 | Short: Broodkast (own, 2026) | Dutch Discord bot in Rust | A row, not featured (Andreas, 2026-12-04) |
 | Short: Flavor Chef (school, 2026) | On the screen (Andreas, 2026-12-04): a cooking assistant with recipe search, tools and sources per answer; summary and tech taken from its own site | Role and year are his own (2026-12-04) |
-| Short: Fieldcast (school, 2026) | ML web app, own models | Year to confirm |
+| Short: Fieldcast (school, 2026) | ML web app, own models | Year confirmed by Andreas (2026-12-26) |
 | Short: Poutrel (school, 2026) | Group web app in the TALL stack | - |
-| Short: Hyperdrive Festival (school, 2025) | Site for a fictional festival | - |
-| Short: spuddy.be (school, 2025) | Sports buddy platform, an analytical role | - |
+| Short: Hyperdrive Festival (school, 2025) | Site for a fictional festival | Kind confirmed by Andreas (2026-12-26) |
+| Short: spuddy.be (school, 2025) | Sports buddy platform, an analytical role | Kind confirmed by Andreas (2026-12-26) |
 | Closing band | "Jouw project binnenkort?" with a link to Contact | - |
 | Scene | Afternoon; the Topobinder filling station | A click on the station leads to the Topobinder case |
-| Client work | None | He said yes on 2026-12-23; which client, and the address, are open |
+| Client work | None | Can be added once a client agrees |
 
 ## Contact (`content/<locale>/contact.md`)
 
-| Part | What it says today | Missing or planned |
+| Part | What it says today | Remarks |
 | --- | --- | --- |
 | Lead and note | "Vertel kort over je project, timing en doelen."; replies within 1 to 2 working days | - |
 | Links | E-mail, LinkedIn, GitHub | No form: Andreas decided against it (2026-12-24) |
@@ -153,7 +144,7 @@ Eight short sections: cookies (none), analytics and trackers (none), what the br
 
 ## 404 (`src/lib/components/NotFound.svelte`, strings in `src/lib/i18n.ts`)
 
-"Verkeerde afslag": the page does not exist or has moved "en de auto zit vast in de modder", the button "Takel me terug naar huis" (his line), the four stops, all of it standing on a render of the V60 stuck in the mud beside the road that fills the screen (his word, 2026-12-04: a 404 may dare more). The sentence and the English ("Tow me back home") are proposals for him to read. The turn-round sign and its joke are gone.
+"Verkeerde afslag": the page does not exist or has moved "en de auto zit vast in de modder", the button "Takel me terug naar huis" (his line), the four stops, all of it standing on a render of the V60 stuck in the mud beside the road that fills the screen (his word, 2026-12-04: a 404 may dare more). The sentence and the English ("Tow me back home") are Claude's wording. The turn-round sign and its joke are gone.
 
 ## Footer (`src/lib/components/SiteFooter.svelte`, strings in `src/lib/i18n.ts`, addresses in `src/lib/site.ts`)
 
@@ -177,10 +168,10 @@ Where the content comes from. Images, models and fonts are listed one by one, wi
 | The case about this site | `docs/PROCES.nl.md`, `DECISIONS.md` and `PERF.md`; wording by Claude |
 | The Modelmonitor case | His own text and demo, handed over on 2026-12-25 by the session that built the monitor; role, result and the English by Claude |
 | The short projects | His own descriptions; Flavor Chef's summary and tech from that project's own site |
-| Onderweg (photo, hobbies, the song, the things in the glovebox) | Supplied by Andreas on 2026-12-03 and 2026-12-04; wording by Claude, for him to read |
+| Onderweg (photo, hobbies, the song, the things in the glovebox) | Supplied by Andreas on 2026-12-03 and 2026-12-04; wording by Claude |
 | The card pictures in the screenshots of Topobinder | The app is his own; the artwork on the cards it shows is The Pokémon Company's. **There is no licence for it**; showing his app as it is was Andreas's decision (`ASSETS.md`). The cards in the glovebox are made from this site's own renders |
 | The names on the radio | Titles and performers of real songs, and two radio stations from the game GTA V (Rockstar Games). Names only: no sound, no logo |
-| The lines in the scene, the 404, the receipt | Proposed by Claude, approved or still to be read by Andreas (see the list at the top) |
+| The lines in the scene, the 404, the receipt | Proposed by Claude; the lines in the scene approved by Andreas (2026-12-03) |
 | The privacy text | Written by Claude from what the site does; not legal advice |
 | Screenshots of his sites (covers, the screen, case pictures) | Taken from his own live sites (`ASSETS.md`) |
 | The landscape, the car, the buildings, the monitor, the 404 picture | Rendered in Blender from CC0 and CC BY sources (`ASSETS.md`) |
