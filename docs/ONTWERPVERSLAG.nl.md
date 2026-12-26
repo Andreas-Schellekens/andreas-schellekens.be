@@ -6,7 +6,7 @@ UI/UX, individuele opdracht. Andreas Schellekens.
 - Code: https://github.com/Andreas-Schellekens/andreas-schellekens.be
 - Inhoud en structuur: [`CONTENT.md`](../CONTENT.md). Voor een coding agent: [`AGENTS.md`](../AGENTS.md).
 
-> Claude stelde dit verslag samen uit de logboeken van het project (`docs/PROCES.nl.md`, `docs/VARIANTS.md` en `DECISIONS.md`) en uit mijn antwoorden op zijn vragen. Wat tussen aanhalingstekens staat, typte ik zo. De keuzes zijn van mij.
+> Claude stelde dit verslag samen uit de logboeken van het project (`docs/PROCES.nl.md`, `docs/VARIANTS.md` en `DECISIONS.md`) en uit mijn antwoorden op zijn vragen. De keuzes zijn van mij.
 
 ## 1. Voor wie is de site, en wat moet de bezoeker doen?
 
@@ -31,9 +31,9 @@ Voor elke visuele keuze liet ik Claude twee of drie echte varianten bouwen, naas
 
 Drie tinten op de echte render, met de echte interface erboven: Mist, Den en Mos.
 
-![Drie kleurtinten: den, mist, mos](variants/hue/hue-grades-den-mist-mos.webp)
+![Drie kleurtinten: mist, den, mos](variants/hue/hue-grades-den-mist-mos.webp)
 
-Gekozen: **Den**. "ik vind dat groen wel iets hebben". Ik wou een sereen gevoel, zoals een mistige herfstwandeling in een naaldbomenbos. Het wijkt af van het blauw van mijn webbureau, maar het landschap en de interface lezen als één wereld. Eén accent erbij (Gloed) voor wat licht geeft en voor de hoofdknop.
+Gekozen: **Den**. Dat groen sprak me aan. Ik wou een sereen gevoel, zoals een mistige herfstwandeling in een naaldbomenbos. Het wijkt af van het blauw van mijn webbureau, maar het landschap en de interface lezen als één wereld. Eén accent erbij (Gloed) voor wat licht geeft en voor de hoofdknop.
 
 ### Richting 2: waar het landschap op de pagina staat
 
@@ -43,7 +43,7 @@ A een venster, B een naadloze band, C het volledige scherm op Home.
 
 ![Opstelling A, B en C op telefoon](variants/presentation/presentation-a-b-c-phone.webp)
 
-Gekozen: **C op Home, B op de andere stops**. A zag eruit als een kadertje: "nu ziet het idee van de render eruit als een soort van venster alleen had ik graag een nadlooze site/overgang gehad". Daarna: "Ontwerp C is prachtig, hier gaan we mee verder".
+Gekozen: **C op Home, B op de andere stops**. In A zag het landschap eruit als een venster in de pagina, en ik wou een naadloze overgang. Ontwerp C vond ik prachtig, daar ben ik mee verdergegaan.
 
 ### Richting 3: het designsysteem bovenop de render
 
@@ -53,7 +53,7 @@ a: de pagina neemt het licht van de stop over. b: a, plus een wegmarkering en ve
 
 ![Looks a, b en c op Contact](variants/design-looks/design-looks-a-b-c-contact-1440.webp)
 
-Gekozen: **c**. "Ik vind C wel erg leuk". Claude raadde b aan en vond de band van c een risico als hij overal zou staan. Ik koos toch c; de regel werd: hoogstens één band per stop.
+Gekozen: **c**. Claude raadde b aan en vond de band van c een risico als hij overal zou staan. Ik vond c erg geslaagd en koos die toch; de regel werd: hoogstens één band per stop.
 
 ### Nog verkend
 
@@ -78,7 +78,7 @@ Gekozen: **c**. "Ik vind C wel erg leuk". Claude raadde b aan en vond de band va
 
 ### Hoe het landschap gemaakt is
 
-Alles wat je op de weg ziet is een eigen render uit Blender, geen foto en geen beeld uit een AI-generator. De scènes zijn te groot voor de repo (380 MB per stuk); foto's ervan staan in [`docs/renders/`](renders/README.md).
+Alles wat je op de weg ziet is een eigen render uit Blender, geen foto en geen beeld uit een AI-generator. De scènes zijn te groot voor de repo (380 MB per stuk); foto's ervan staan in [`docs/renders/`](renders/README.md). De auto is een bestaand 3D-model: [Volvo V60 Polestar (2013)](https://sketchfab.com/3d-models/504ce39150fe49c7979f702d5f0f8580) van myedsu, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), aangepast.
 
 ![De scène van Home van bovenaf in Blender: een filmdecor, alleen wat de camera ziet bestaat](renders/scene-in-blender.webp)
 
@@ -90,13 +90,13 @@ Dit waren geen keuzes uit een lijstje: ik zag iets, zei wat er mis was, en de si
 
 ### Het werk op Home: niet wat Claude aanraadde
 
-Home vertelde wie ik ben, maar toonde niets van wat ik maak. Claude bouwde drie looks: a, borden langs de weg; b, een lijst met grote namen; c, een donkere band met een rij die je opzij duwt. Claude raadde a aan. Ik koos c: "Ik wil c". Ik vond a te druk, want er was al heel wat te zien op de site. Look c is een stuk rustiger, en dat had de site naar mijn mening nodig.
+Home vertelde wie ik ben, maar toonde niets van wat ik maak. Claude bouwde drie looks: a, borden langs de weg; b, een lijst met grote namen; c, een donkere band met een rij die je opzij duwt. Claude raadde a aan. Ik koos c. Ik vond a te druk, want er was al heel wat te zien op de site. Look c is een stuk rustiger, en dat had de site naar mijn mening nodig.
 
 ![De drie looks voor het werk op Home: a, b en c](variants/home-work/sheet-1440.png)
 
 ### De kaarten in het handschoenkastje
 
-In het handschoenkastje lagen drie echte Pokémonkaarten, want die verzamel ik. Alleen heb ik geen licentie voor die tekeningen. Claude maakte drie looks voor eigen kaarten: a, de renders van de site; b, een getekende kever in drie stadia (Bug, Feature, Legacy); c, kaartruggen met hoogtelijnen. Claude raadde b aan, omdat een foto op dat kleine formaat minder goed leest. Ik koos a: "Neem de renders". Ik vond ze leuker, ze passen echt bij de site en we hadden ze toch al. De donkere beelden zijn daarna wat lichter gemaakt.
+In het handschoenkastje lagen drie echte Pokémonkaarten, want die verzamel ik. Alleen heb ik geen licentie voor die tekeningen. Claude maakte drie looks voor eigen kaarten: a, de renders van de site; b, een getekende kever in drie stadia (Bug, Feature, Legacy); c, kaartruggen met hoogtelijnen. Claude raadde b aan, omdat een foto op dat kleine formaat minder goed leest. Ik koos a. Ik vond de renders leuker, ze passen echt bij de site en ze waren er al. De donkere beelden zijn daarna wat lichter gemaakt.
 
 ![De drie looks voor de kaarten: a, b en c](variants/glovebox-cards/sheet-1440.webp)
 
@@ -106,7 +106,7 @@ Claude merkte op dat een contactformulier een foutstatus beter zou tonen dan iet
 
 ### De skills: van een lijst naar een wegwijzer
 
-"ook de skills moeten anders dit is saai geworden en past niet meer bij de site". Uit drie looks: "a wil ik".
+De lijst met skills was saai geworden en paste niet meer bij de rest van de site. Uit drie looks koos ik a, de wegwijzer.
 
 | Voor | Na |
 | --- | --- |
@@ -114,11 +114,11 @@ Claude merkte op dat een contactformulier een foutstatus beter zou tonen dan iet
 
 ### Geen vlakke tekeningen
 
-Bij de eerste schetsen: "Want zo svgs is wel echt niet wat ik bedoelde?". De site ging de fotorealistische weg op, met renders uit Blender en een Volvo V60 zonder logo's.
+De eerste schetsen waren vlakke tekeningen (svg), en dat was niet wat ik bedoelde. De site ging daarna de fotorealistische weg op, met renders uit Blender en een Volvo V60 zonder logo's.
 
 ### De 404 mag meer durven
 
-Voor: de tekst naast een ingekaderde render. "de 404 zou gaver zijn dat de render echt full screen is voor een 404 kunnen wel iets gewaagder doen".
+Voor: de tekst naast een ingekaderde render. Ik vond dat een 404 gewaagder mag zijn, met de render over het volledige scherm.
 
 | Voor | Na |
 | --- | --- |
@@ -126,7 +126,7 @@ Voor: de tekst naast een ingekaderde render. "de 404 zou gaver zijn dat de rende
 
 ### "Onderweg": van kaartjes naar een echte autoradio
 
-Ik vond de eerste twee looks saai en toonde een foto van een autoradio: "een soort van echte auto radio maar dan wel netjes in de stijl van de site". Uit drie nieuwe looks nam ik een combinatie: "het knopje van de eerste en de lijntjes van de tweede".
+Ik vond de eerste twee looks saai en toonde een foto van een autoradio. Zo moest het eruitzien, maar dan netjes in de stijl van de site. Uit drie nieuwe looks nam ik een combinatie: de draaiknop van de eerste en de lijnen van de tweede.
 
 | Voor | Na |
 | --- | --- |
@@ -140,7 +140,7 @@ De looks waaruit ik combineerde:
 
 ### Het scherm op Projecten
 
-Mijn idee: "misschien met een echt computerscherm dat naar webpaginas kijkt". Twee varianten: mijn eigen bureaufoto met het scherm uitgesneden, of een monitor die ervoor gerenderd is. "De gerenderde monitor is erg nice doe die maar".
+Mijn idee was een echt computerscherm waarop je de webpagina's ziet. Er waren twee varianten: mijn eigen bureaufoto met het scherm uitgesneden, of een monitor die ervoor gerenderd is. Ik koos de gerenderde monitor.
 
 | Mijn bureaufoto | De gerenderde monitor (gekozen) |
 | --- | --- |
@@ -148,12 +148,12 @@ Mijn idee: "misschien met een echt computerscherm dat naar webpaginas kijkt". Tw
 
 ### Nog van mij
 
-- **De auto moet rijden, niet schuiven.** "de auto rijdt nu niet hij schuift verder dat is wel niet wat ik wil hebben". Daarna: draaiende wielen, vering en een gerenderde keerbeweging.
-- **Een rustige rit.** "ik heb liever een rustige ritje en niet snel snel". De aankomst ging van ruim 1 seconde naar ongeveer 2,4.
+- **De auto moet rijden, niet schuiven.** Eerst schoof de auto vooruit zonder echt te rijden, en dat wou ik niet. Daarna kwamen er draaiende wielen, vering en een gerenderde keerbeweging.
+- **Een rustige rit.** Ik wou een kalme rit, geen snelle. De aankomst ging van ruim 1 seconde naar ongeveer 2,4.
 - **Desktop telt even zwaar als telefoon.** Elke controle gebeurt op 360, 390, 1440 en 1920 px.
-- **Eén knop per stop.** "gewoon start met rijden ofzo dat je naar de volgende stop gaat, de knop zal er dan altijd zijn dit is wat duidelijker".
+- **Eén knop per stop.** De knop start de rit naar de volgende stop en is er altijd. Dat is duidelijker.
 - **Nooit een monospace-lettertype**, en drie kleuren: hoofdkleur, tweede kleur, accent.
-- **Meer beweging.** "Ik vind de huidige site nog een beetje bland". GSAP kwam erbij, met mijn akkoord dat de site daardoor iets zwaarder werd.
+- **Meer beweging.** Ik vond de site nog wat flauw. GSAP kwam erbij, met mijn akkoord dat de site daardoor iets zwaarder werd.
 - **Een beetje humor, niet overdrijven.** De auto toetert stil, het kantoor zegt iets, in het handschoenkastje ligt een kassabon.
 
 ## 4. Wat ging er mis, en hoe heb ik het opgelost?
@@ -168,11 +168,11 @@ Mooi, maar het kostte 2 tot 8 lange frames per 10 ritten. Dezelfde dag weer wegg
 
 ### Een blok dat 48 px te laag hing, gevonden op de live site
 
-Ik zag het zelf: "jowww wat is hier aan de hand op de live site". De oorzaak: posities werden gemeten terwijl de pagina nog verschoof. Opgelost, door een test gedekt, dezelfde dag live.
+Ik zag het zelf toen ik de live site bekeek. De oorzaak: posities werden gemeten terwijl de pagina nog verschoof. Opgelost, door een test gedekt, dezelfde dag live.
 
 ### De bewegingsknop deed niets, en de pagina versprong
 
-Ook dit zag ik zelf, door de site te gebruiken: "de beweging aan uit knop werkt niet meer" en "als je van project wisselt gaat je view ineens omhoog naar de pagina wat niet nice is". De knop veranderde wel zijn tekst, maar de auto bleef rijden tot je herlaadde. En een klik op een tab deed de browser naar een onzichtbaar invoerveld bovenaan scrollen. Allebei opgelost en door een test gedekt. Tegelijk zei ik dat de projecten verstopt stonden; sindsdien staan de tabs boven de monitor, met een regel die zegt hoeveel projecten er zijn.
+Ook dit zag ik zelf, door de site te gebruiken: de bewegingsknop werkte niet meer, en bij het wisselen van project sprong de pagina ineens naar boven. De knop veranderde wel zijn tekst, maar de auto bleef rijden tot je herlaadde. En een klik op een tab deed de browser naar een onzichtbaar invoerveld bovenaan scrollen. Allebei opgelost en door een test gedekt. Tegelijk zei ik dat de projecten verstopt stonden; sindsdien staan de tabs boven de monitor, met een regel die zegt hoeveel projecten er zijn.
 
 | Voor | Na |
 | --- | --- |
@@ -184,7 +184,7 @@ Net na een deploy gaven vier nieuwe bestanden een 404. Na twee minuten waren ze 
 
 ### Three.js: gevraagd en niet gedaan
 
-"had three.js eigenlijk niet beter en spectaculairder geweest". Spectaculairder wel, beter niet: een landschap in real time op een telefoon verliest de gerenderde look en de bibliotheek alleen is groter dan de eerste lading van de hele site.
+Ik vroeg of three.js niet beter en spectaculairder was geweest. Spectaculairder wel, beter niet: een landschap in real time op een telefoon verliest de gerenderde look en de bibliotheek alleen is groter dan de eerste lading van de hele site.
 
 ### De controle tegen deze opdracht: klikzones en losse waarden
 

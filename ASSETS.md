@@ -22,6 +22,7 @@ Every asset shipped with the site: file, source, license, attribution, date. No 
 | `@fontsource-variable/instrument-sans` 5.3.0 (latin and latin-ext, variable weight, bundled at build) | https://github.com/Instrument/instrument-sans via Fontsource | OFL-1.1 | Copyright 2022 The Instrument Sans Project Authors | 2026-11-17 |
 | `@fontsource-variable/syne` 5.3.0 (latin, latin-ext and greek, variable weight, bundled at build) | https://gitlab.com/bonjour-monde/fonderie/syne-typeface via Fontsource | OFL-1.1 | Copyright 2019 The Syne Project Authors | 2026-11-17 |
 | `docs/renders/*.webp` (not part of the site) | Small pictures of the own Blender renders, for whoever reads the repository, 2026-12-24 (`art/scripts/previews.mjs`, `overview.py`). The four stops are photographed on the live site, the rest comes from `art/renders/` | Own renders; the car is the CC BY 4.0 model of the table below, credited on that page; the controller is Poly Haven's "Gamepad" (CC0) | Car: "Volvo V60 Polestar (2013)" by myedsu, CC BY 4.0, changed | 2026-12-24 |
+| `docs/report/cover.webp` (not part of the site) | The cover of the design report: a cut of `art/renders/home/composite.png` | Own render; the car is the CC BY 4.0 model of the table below, credited in the report | Car: "Volvo V60 Polestar (2013)" by myedsu, CC BY 4.0, changed | 2026-12-25 |
 | `docs/variants/glovebox-cards/*.webp` | The three looks for the cards in the glovebox (2026-12-24), drawn by `art/scripts/cards.mjs`; not on the site | Own drawings and renders | None | 2026-12-24 |
 
 ## Art sources (M2)

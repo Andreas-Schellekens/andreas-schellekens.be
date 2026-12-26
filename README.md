@@ -70,7 +70,7 @@ The Blender scenes and their source assets are too large for git and are not in 
 
 This is also a school project (UI/UX, individual assignment), so the process is written down. What is handed in:
 
-- [`docs/ONTWERPVERSLAG.nl.md`](docs/ONTWERPVERSLAG.nl.md): the design report, in Dutch.
+- [`docs/ONTWERPVERSLAG.nl.pdf`](docs/ONTWERPVERSLAG.nl.pdf): the design report, in Dutch. Its source is [`docs/ONTWERPVERSLAG.nl.md`](docs/ONTWERPVERSLAG.nl.md); `node scripts/export-report.mjs` makes the PDF again.
 - [`CONTENT.md`](CONTENT.md): the content plan. The pages and why they stand in this order, the goal and message per section, what is missing, the sources.
 - [`AGENTS.md`](AGENTS.md): the working agreements, for people and AI tools.
 

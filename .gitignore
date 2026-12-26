@@ -45,3 +45,6 @@ playwright-report
 
 # Impeccable (a design review tool) keeps a cache here
 /.impeccable/
+
+# What goes to Canvas: copies of files that are in the repository.
+/indienen/

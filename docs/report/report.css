@@ -1,0 +1,89 @@
+/*
+ * The design report as a PDF, in the site's design system. The colours and the type faces are the
+ * tokens of src/app.css: scripts/export-report.mjs puts them on :root. A size here is a size on paper.
+ */
+@page { size: 210mm 297mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 400 10pt/1.54 var(--font-sans); font-variant-numeric: tabular-nums; color: var(--color-ink); }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-edge); text-decoration-thickness: 0.6pt; text-underline-offset: 2pt; }
+code { white-space: nowrap; font: inherit; font-weight: 600; color: var(--color-heading); }
+strong { font-weight: 650; color: var(--color-heading); }
+
+.page { position: relative; width: 210mm; height: 297mm; overflow: hidden; break-after: page; background: var(--paper, var(--color-paper)); }
+.page:last-child { break-after: auto; }
+.flow { position: absolute; inset: 18mm 18mm 20mm; overflow: hidden; }
+.opener .flow { top: var(--opener, 0); }
+
+/* A row: the title of a section in the left column, its text in a line of a comfortable length. */
+.row { display: grid; grid-template-columns: 48mm 118mm; column-gap: 8mm; margin-top: 2.7mm; }
+.row > * { grid-column: 2; }
+.row > h3 { grid-column: 1; }
+.row.head { margin-top: 7.5mm; padding-top: 4mm; border-top: 0.3mm solid var(--color-line); }
+.flow > :first-child { margin-top: 0; }
+.flow > .row.head:first-child { padding-top: 0; border-top: 0; }
+h3 { font: 700 12.5pt/1.22 var(--font-display); letter-spacing: var(--tracking-snug); color: var(--color-heading); text-wrap: balance; }
+.item { position: relative; padding-left: 5.5mm; }
+.item::before { content: ''; position: absolute; left: 0; top: 2.55mm; width: 3mm; height: 0.5mm; background: var(--color-edge); }
+.row.li:not(.head) { margin-top: 1.4mm; }
+
+figure { display: flex; flex-direction: column; margin-top: 4.5mm; }
+.closing { margin-top: 20mm; }
+figure.narrow { margin-left: 56mm; width: 118mm; }
+figure img { display: block; width: 100%; height: auto; border-radius: 1.2mm; }
+figcaption { margin-top: 1.3mm; font-size: 8pt; line-height: 1.4; color: var(--color-muted); }
+.shot { display: block; }
+.grid { display: grid; gap: 3.5mm 3mm; align-items: end; }
+.grid .label { margin-bottom: 1.2mm; font-size: 8pt; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; align-items: start; }
+.pair.stack { grid-template-columns: 1fr; gap: 4mm; }
+.pair .shot { display: flex; flex-direction: column; align-items: flex-start; }
+.pair img { width: auto; max-width: 100%; max-height: var(--max, none); border: 0.2mm solid var(--color-line); }
+.label { display: block; margin-bottom: 1.2mm; font: 700 9pt/1.2 var(--font-display); color: var(--color-heading); }
+
+table { width: 100%; border-collapse: collapse; font-size: 9pt; line-height: 1.45; }
+th { padding: 0 3mm 1.6mm 0; text-align: left; font: 700 9pt/1.2 var(--font-display); color: var(--color-heading); border-bottom: 0.4mm solid var(--color-heading); }
+td { padding: 1.9mm 3mm 1.9mm 0; vertical-align: top; border-bottom: 0.2mm solid var(--color-line); }
+.wide { margin-top: 6mm; }
+
+/* The opener of a question: the stop of that hour across the page, the title under it. */
+.band { position: absolute; inset: 0 0 auto; height: 69mm; overflow: hidden; }
+.band img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.band::after { content: ''; position: absolute; inset: auto 0 0; height: 9mm; background: linear-gradient(transparent, var(--foot, var(--paper, var(--color-paper)))); }
+.title { position: absolute; left: 18mm; right: 18mm; top: 72mm; }
+h2 { max-width: 150mm; font: 700 25pt/1.12 var(--font-display); letter-spacing: var(--tracking-title); color: var(--color-heading); text-wrap: balance; }
+.marking { display: flex; gap: 2mm; margin-bottom: 4.5mm; }
+.marking i { width: 7mm; height: 0.9mm; background: var(--color-line-strong); }
+.dusk .title { top: 69mm; left: 0; right: 0; padding: 3mm 18mm 11mm; background: var(--color-dusk); }
+.dusk { --foot: var(--color-dusk); }
+.dusk h2 { color: var(--color-on-night); }
+.dusk .marking i { background: var(--color-edge); }
+.plain .title { top: 20mm; }
+
+footer { position: absolute; left: 18mm; right: 18mm; bottom: 10mm; display: flex; align-items: center; justify-content: space-between; font-size: 8pt; color: var(--color-muted); }
+footer b { font: 700 9pt/1 var(--font-display); color: var(--color-heading); }
+footer svg { width: 52mm; height: 5mm; overflow: visible; }
+
+.cover .scene { position: absolute; inset: auto 0 0; height: 135mm; }
+.cover .scene img { display: block; width: 100%; height: 100%; }
+.cover .scene::before { content: ''; position: absolute; inset: 0 0 auto; height: 14mm; background: linear-gradient(var(--color-paper), transparent); }
+.cover header { position: absolute; left: 18mm; right: 18mm; top: 17mm; display: flex; align-items: center; justify-content: space-between; font-size: 9pt; color: var(--color-muted); }
+.brand { display: flex; align-items: center; gap: 3mm; font: 700 9pt/1 var(--font-display); letter-spacing: var(--tracking-wordmark-wide); color: var(--color-heading); }
+.brand img { width: 9mm; height: 9mm; }
+.cover .name { position: absolute; left: 18mm; right: 18mm; top: 56mm; }
+h1 { font: 700 47pt/1 var(--font-display); letter-spacing: var(--tracking-title); color: var(--color-heading); }
+.cover .site { margin-top: 5mm; font-size: 17pt; line-height: 1.3; }
+.cover dl { display: grid; grid-template-columns: 14mm 1fr; gap: 1.4mm 0; margin-top: 11mm; font-size: 10pt; }
+.cover dt { color: var(--color-muted); }
+
+.contents h2 { margin-bottom: 14mm; }
+.contents .route { position: relative; display: grid; grid-auto-rows: 27mm; }
+.contents .route svg { position: absolute; left: 0; top: 0; width: 40mm; height: 108mm; }
+.contents .stop { display: grid; grid-template-columns: 108mm 1fr; align-items: center; margin-left: 48mm; text-decoration: none; border-bottom: 0.2mm solid var(--color-line); }
+.contents .stop span { font: 700 14.5pt/1.25 var(--font-display); letter-spacing: var(--tracking-snug); color: var(--color-heading); text-wrap: balance; }
+.contents .stop b { justify-self: end; font: 700 14.5pt/1 var(--font-display); color: var(--color-heading); }
+.contents .stop.last { min-height: 16mm; }
+.contents .stop.last span, .contents .stop.last b { font-size: 11pt; }
+.note { margin: 13mm 0 0 48mm; padding: 5mm 6mm; background: var(--color-panel); border-radius: 1.5mm; font-size: 9.5pt; }
+.files { margin: 5mm 0 0 48mm; font-size: 9.5pt; }
