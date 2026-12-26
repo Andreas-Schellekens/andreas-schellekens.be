@@ -13,13 +13,13 @@ UI/UX, individuele opdracht. Andreas Schellekens.
 Twee soorten bezoekers:
 
 - **Een recruiter of docent**, die wil zien wat ik kan: beweging, afwerking, snelheid.
-- **Een zaakvoerder van een garage of transportbedrijf**, die via mijn webbureau Schellekens Digital komt en wil zien wat ik kan bouwen.
+- **Een klant van Schellekens Digital**, mijn webbureau, die wil zien wat ik kan bouwen.
 
 De toets voor allebei: binnen 30 seconden, op een telefoon, begrijpen wat ik gebouwd heb, zonder de scène aan te raken.
 
 Wat de bezoeker moet doen: de route volgen. Elke pagina is een stop op een roadtrip (Home, Over mij, Projecten, Contact) en eindigt met één knop die naar de volgende stop rijdt. De laatste stop is Contact: daar staat mijn mailadres.
 
-Waarom een auto: mijn klanten zijn garages en transportbedrijven.
+Waarom een auto: de site is een roadtrip, en de auto verbindt de vier stops. Klik je verder, dan rijdt hij naar de volgende.
 
 ![De dag over de vier stops, van ochtend tot schemering](variants/light/day-across-four-stops-desktop.webp)
 
