@@ -78,7 +78,7 @@ The other things to operate: the motion toggle (its label says on or off, the ch
 | Up to 5 more songs or artists | the car radio in "Onderweg" on Over mij | one song supplied 2026-12-03 |
 | A photo of himself, portrait format | "Onderweg" on Over mij | supplied 2026-12-03, on the page, live |
 | His read of the 404's wording ("... en de auto zit vast in de modder", button "Takel me terug naar huis") and of the picture | 404 | built 2026-12-04, proposed wording |
-| His read of the new texts of 2026-12-23 (wording by Claude): "Dit heb ik gebouwd" on Home, the Topobinder story, the case about this site, the stop of 2024 | Home, Projecten, Over mij | open |
+| His read of the new texts of 2026-12-23 (wording by Claude): "Dit heb ik gebouwd" on Home, the Topobinder story, the case about this site, the stop of 2024 | Home, Projecten, Over mij | read and approved 2026-12-25, with the Modelmonitor case (role, result and English) |
 | Which client may be shown, with the address of the site | Projecten; he said yes on 2026-12-23, no client is named anywhere yet | open |
 | More screenshots or recordings | Topobinder and Schellekens Digital (`media` is empty) | open since 2026-11-23 |
 | Read-through of the Schellekens Digital story | taken from schellekensdigital.be on 2026-11-23 | open |

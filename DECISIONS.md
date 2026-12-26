@@ -2,6 +2,14 @@
 
 Log of choices and why. Newest first. Each research entry lists its sources so the next session does not redo the work.
 
+## 2026-12-25: The design report as a PDF in the house style (Andreas)
+
+The assignment takes the report as Markdown or PDF; he asked for a PDF in the house style. The Markdown stays the source and the words are the same. He read it on 2026-12-26 and found it good, except for his own chat messages quoted in it: those are now said in plain, tidy Dutch, because it has to stay professional. The same day the quotes went from `docs/PROCESS.md` and `docs/PROCES.nl.md`, which the report points to. Do not quote him word for word in any of the three; this log and `docs/VARIANTS.md` keep his words.
+
+- **The four questions are the four stops**: each opens with the scene of its hour, from morning to dusk, and the route in the foot of a page says where you are. The colours and faces are read from the `@theme` block, so the report cannot drift from the site.
+- **Printed by Chromium** (Playwright, already here), no new library. The script fills the pages itself: a title stays with its text, a picture with the line that announces it, and it stops with an error when a block would be lost or is too tall.
+- **Sheets with variants above each other are cut apart**, so the variants stand side by side, as the assignment asks. The hue sheet shows only its desktop half; the whole sheet is in `docs/variants/hue/`.
+
 ## 2026-12-25: The Modelmonitor case, with a demo in a frame (Andreas)
 
 Asked for by another session of his, which built the monitor and handed over the text, the demo and its picture. He looked at it locally and said it may go live.
