@@ -2,6 +2,20 @@
 
 Measurements per milestone. Budgets are in CLAUDE.md section 9. Newest first.
 
+## 2026-12-27: the sample projects removed (deployed)
+
+Cloudflare version `fb5ef47f`, from commit `326a9fb`. On battery. Lighthouse 13.6.0 mobile against the live site with `chrome-headless-shell`, one run per page, only the page whose code changed and Home:
+
+| Page | Perf / A11y / BP / SEO | LCP | CLS | TBT |
+| --- | --- | --- | --- | --- |
+| `/nl` | 98 / 100 / 100 / 100 | 2.01 s | 0 | 132 ms |
+| `/nl/projecten` | 96 / 100 / 100 / 100 | 2.04 s | 0 | 188 ms |
+
+- TBT is higher than on 2026-12-25, when the laptop was on mains; not run again on mains.
+- 95 smoke tests and 82 unit tests pass on the local build. On the live site, by clicking, in Dutch at 390 and 1440 and in English at 390: no failed request, no script error, nothing from another host, no sideways scroll, no broken picture. `?list=sample` shows the real projects.
+- First JS on Home: 73.5 KB gzip.
+- Not measured: the other pages, drive frames, a real phone.
+
 ## 2026-12-25: the Modelmonitor case (deployed)
 
 Cloudflare version `429e20b7`, from commit `4ec7f9e`. On mains, CPU at 4 %. Lighthouse 13.6.0 mobile against the live site with `chrome-headless-shell`.
